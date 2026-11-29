@@ -1,6 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { LightDarkScript, type ScriptProps } from "@/light-dark/Script";
+import {
+  LightDarkScript,
+  type LightDarkScriptProps,
+} from "@/light-dark/Script";
 
 function mockMatchMedia(prefersDark: boolean) {
   vi.stubGlobal("matchMedia", (query: string) => ({
@@ -12,7 +15,7 @@ function mockMatchMedia(prefersDark: boolean) {
 }
 
 // Render the script as the server would, then run its inline code
-function runScript(props: ScriptProps = {}) {
+function runScript(props: LightDarkScriptProps = {}) {
   const template = document.createElement("template");
   template.innerHTML = renderToStaticMarkup(<LightDarkScript {...props} />);
 
