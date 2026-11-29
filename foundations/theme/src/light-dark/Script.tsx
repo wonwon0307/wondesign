@@ -1,7 +1,7 @@
 import { serialize } from "@/core/script";
 import type { Mode, Themes } from "./types";
 
-export interface ScriptProps {
+export interface LightDarkScriptProps {
   themes?: Themes;
   defaultMode?: Mode;
   storageKey?: string;
@@ -49,7 +49,7 @@ export function LightDarkScript({
   defaultMode = "system",
   storageKey = "wondesign-light-dark",
   nonce,
-}: Readonly<ScriptProps>) {
+}: Readonly<LightDarkScriptProps>) {
   // first-paint flash를 방지하게 해주는 head에 추가할 스크립트
   return (
     <script
