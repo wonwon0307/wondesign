@@ -1,5 +1,16 @@
 # @wondesign/theme
 
+## 0.2.0
+
+### Minor Changes
+
+- [#168](https://github.com/wonwon0307/wondesign/pull/168) [`39eb9c9`](https://github.com/wonwon0307/wondesign/commit/39eb9c9e65da0fe46664ea76eff1961ffb66d3e0) Thanks [@wonwon0307](https://github.com/wonwon0307)! - Rename the script prop types, so both `/server` entries can be imported together without a name clash.
+
+  - `ScriptProps` from `@wondesign/theme/server` is now `ThemeScriptProps`.
+  - `ScriptProps` from `@wondesign/theme/light-dark/server` is now `LightDarkScriptProps`.
+
+  **Breaking:** update any `import type { ScriptProps }` to the new names. The components and their props are unchanged.
+
 ## 0.1.0
 
 ### Minor Changes
