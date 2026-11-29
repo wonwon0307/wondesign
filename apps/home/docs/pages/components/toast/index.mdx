@@ -35,21 +35,30 @@ pnpm add @wondesign/toast
 - ✅ **Your Own Toaster**: Or use only the store and the hook, and render toasts your own way
 - ✅ **Accessible by Default**: Announced to screen readers without moving focus
 
-Use it for messages that don't need an answer. For messages the user has to
-answer before they carry on, **use an [Alert](/components/alert) instead**.
+👉 Use it for messages that don't need an answer. For messages the user has
+to answer before they carry on, **use an [Alert](/components/alert)
+instead**.
 
 ---
 
-## Entry Points
+## Modules
 
-The package comes with two entry points. Both share the same store of toasts.
+The package comes with two modules. Both share the same toasts, so **use
+one or the other in an app, not both**.
 
 - ⭐ **[Toaster](/components/toast/toaster)** — `@wondesign/toast`. A
-  ready-made `Toaster` and a `toast` function, with types, positions and
-  actions. Start here.
-- ⭐ **[Base](/components/toast/base)** — `@wondesign/toast/base`. The base
-  module for any Toaster, with an external store for toasts and a React hook
-  to read it. Use it to build your own Toaster.
+  ready-made toaster and a `toast` function. Start here.
+- ⭐ **[Store](/components/toast/store)** — `@wondesign/toast/store`. The
+  store behind every toaster, for a toaster with options of your own.
+
+Pick the module by how much of the toast you want to change:
+
+- 💡 **Toasts as they are**: use [Toaster](/components/toast/toaster).
+- 💡 **The same options, with a look of your own**: use `Toaster` with
+  [your own toast component](/components/toast/toaster/examples#building-your-own-toast).
+- 💡 **Options of your own**, like more positions, a new type or your own
+  action buttons: build your own toaster with the
+  [Store](/components/toast/store).
 
 ---
 
