@@ -15,8 +15,20 @@ each. Every hook throws when it's used outside its provider.
 ## Light-Dark
 
 ```tsx
-import { LightDarkProvider, useLightDark } from "@wondesign/theme/light-dark";
-import { LightDarkScript } from "@wondesign/theme/light-dark/server";
+import {
+  LightDarkProvider,
+  useLightDark,
+  type LightDarkProps,
+  type LightDarkOptions,
+  type ColorScheme,
+  type Mode,
+  type Preference,
+  type Themes,
+} from "@wondesign/theme/light-dark";
+import {
+  LightDarkScript,
+  type LightDarkScriptProps,
+} from "@wondesign/theme/light-dark/server";
 ```
 
 ### LightDarkProvider
@@ -50,7 +62,7 @@ interface LightDarkProps {
 Pass the same `themes`, `defaultMode` and `storageKey` as the provider:
 
 ```ts
-interface ScriptProps {
+interface LightDarkScriptProps {
   themes?: Themes;
   defaultMode?: Mode;
   storageKey?: string;
@@ -95,12 +107,23 @@ Before hydration, it returns `defaultMode`, with `"system"` resolved to
 ### Types
 
 ```ts
+// the side that's applied.
 type ColorScheme = "light" | "dark";
+
+// what the user can pick: a side, or following the OS.
 type Mode = ColorScheme | "system";
 
+// the themes for each side. the first of each is its default.
 type Themes = {
   light: readonly [string, ...string[]];
   dark: readonly [string, ...string[]];
+};
+
+// the user's choice: their mode, and the theme for each side.
+type Preference = {
+  mode: Mode;
+  lightTheme: string;
+  darkTheme: string;
 };
 ```
 
@@ -109,8 +132,8 @@ type Themes = {
 ## Named Themes
 
 ```tsx
-import { ThemeProvider, useTheme } from "@wondesign/theme";
-import { ThemeScript } from "@wondesign/theme/server";
+import { ThemeProvider, useTheme, type ThemeProps } from "@wondesign/theme";
+import { ThemeScript, type ThemeScriptProps } from "@wondesign/theme/server";
 ```
 
 ### ThemeProvider
@@ -138,7 +161,7 @@ interface ThemeProps {
 the provider:
 
 ```ts
-interface ScriptProps {
+interface ThemeScriptProps {
   defaultTheme: string;
   storageKey?: string;
 
