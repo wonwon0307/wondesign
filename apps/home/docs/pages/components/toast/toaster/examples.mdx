@@ -1,20 +1,155 @@
-import { DeleteToastsDemo, Preview, ToastDemo } from "@/widgets/preview";
+import { ClearToastsDemo, Preview, ToastDemo } from "@/widgets/preview";
 
 # Examples
 
-This page covers calling `toast` and `deleteToasts`: first showing a toast
-and its status, then every option a toast takes. For `Toaster`, refer to the
-[Usage tab](/components/toast/toaster/usage). Every example assumes `Toaster`
-is [set up](/components/toast/toaster/usage#setting-up-the-toaster), and uses
-the default toast API from `@wondesign/toast`. Press the button in a preview
-to see the toast.
+This page explains what each option of `toast` and each prop of `Toaster`
+does. Each example shows the rendered result, followed by its code. Every
+example assumes `Toaster` is [set up](#setting-up-the-toaster). Press the
+button in a preview to see the toast.
+
+---
+
+## Setting Up the Toaster
+
+Set up `Toaster` by placing it once, where it stays in the page, like the
+root layout. It renders nothing until a toast is shown:
+
+```tsx
+import { Toaster } from "@wondesign/toast";
+
+export function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Toaster />
+      </body>
+    </html>
+  );
+}
+```
+
+### Default Position
+
+Pass `defaultPosition` to choose where a toast without `position` shows. The
+default is `"top-right"`:
+
+```tsx
+<Toaster defaultPosition="bottom" />
+```
+
+### Toasts Over the Limit
+
+Unlike [alerts](/components/alert), toasts don't wait for one another. Up to
+`maxToasts` show at once, and the default is `5`. **The limit counts each
+position on its own**: with the default, five toasts can show at the top
+right and another five at the bottom at the same time. Toasts over the limit
+**wait until an earlier one in the same position closes**, in the order they
+were called:
+
+<Preview>
+  <ToastDemo
+    label="Upload 8 files"
+    message="Uploaded file"
+    duration={2000}
+    count={8}
+  />
+</Preview>
+
+```tsx
+files.forEach((file) => {
+  toast(`Uploaded ${file.name}`, { duration: 2000 });
+});
+```
+
+Pass `maxToasts` to `Toaster` to change the limit:
+
+```tsx
+<Toaster maxToasts={3} />
+```
+
+### Building Your Own Toast
+
+Pass your own component to `Toaster` as `ToastComponent`, and it renders
+every toast in place of the ready-made one. The example below builds it with
+[Headless Toast](/headless/toast), so read its docs carefully first: its
+rules, like how it handles `duration`, apply to your toasts too.
+
+Every toast component should render one toast, and remove it from the store
+with `deleteToast` once it has closed. To play a closing animation, call
+`dismissToast` first: it marks the toast as closed, but keeps it in the
+store while it animates out.
+
+The toast component below passes the toast's `isOpen` and `duration` to
+`Toast`, and dismisses the toast from `onOpenChange`, so the toast closes
+correctly. It calls `deleteToast` once its closing animation ends, watched
+with [`usePresence`](/interactions/disclosure/presence), and styles the toast
+by its `type`:
+
+```tsx
+import { useEffect, useRef } from "react";
+import { usePresence } from "@wondesign/disclosure/presence";
+import { Toaster, type ToastComponentProps } from "@wondesign/toast";
+import {
+  Toast,
+  ToastClose,
+  ToastDescription,
+  ToastMessage,
+} from "@wondesign/headless/Toast";
+
+function MyToast({ toast, dismissToast, deleteToast }: ToastComponentProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { status } = usePresence(ref, toast.isOpen);
+
+  // deletes the toast once its closing animation ends
+  useEffect(() => {
+    if (status === "closed") deleteToast();
+  }, [status, deleteToast]);
+
+  // called when the time is up, by `ToastClose` and Esc
+  const onOpenChange = (newOpen: boolean) => {
+    if (!newOpen) dismissToast();
+  };
+
+  return (
+    <Toast
+      ref={ref}
+      isOpen={toast.isOpen}
+      duration={toast.duration}
+      onOpenChange={onOpenChange}
+      // style the toast by `toast.type`: "default", "info", "success", "warning" or "error"
+      className={toast.type}
+    >
+      <ToastMessage>{toast.message}</ToastMessage>
+      {toast.description && (
+        <ToastDescription>{toast.description}</ToastDescription>
+      )}
+      {toast.action && (
+        <ToastClose onClick={toast.action.onClick}>
+          {toast.action.label}
+        </ToastClose>
+      )}
+    </Toast>
+  );
+}
+
+// renders every toast with `MyToast`, in place of the ready-made toast component
+<Toaster ToastComponent={MyToast} />;
+```
+
+For everything your component receives, refer to the
+[API tab](/components/toast/toaster/api#toastcomponentprops).
 
 ---
 
 ## Showing Toasts
 
-`toast` shows a message, and closes it after `duration` milliseconds (5000 by
-default):
+Call `toast` from anywhere in your app, like an event handler, to show a
+toast. **On the server, it shows nothing**, and only logs a warning in
+development. Pass the message first, and options as the second argument.
+Every option works the same with `toast`, `toast.success` and the rest.
+
+`toast` shows a message, and closes it after `duration` milliseconds:
 
 <Preview>
   <ToastDemo label="Copy link" message="Link copied." />
@@ -29,8 +164,6 @@ const handleClick = () => {
 
 <Button onClick={handleClick}>Copy link</Button>;
 ```
-
-### Status Toasts
 
 Call `toast.info`, `toast.success`, `toast.warning` or `toast.error` to show
 the toast's status:
@@ -53,13 +186,6 @@ toast.warning("You're almost out of storage.");
 toast.error("Couldn't save your changes.");
 ```
 
----
-
-## Options
-
-Pass options as the second argument, to any of the functions above. Every
-option works the same with `toast`, `toast.success` and the rest.
-
 ### Description
 
 Pass `description` to show more detail under the message:
@@ -81,8 +207,8 @@ toast.success("Invite sent", {
 
 ### Duration
 
-Pass `duration`, in milliseconds, to change how long the toast stays. Pass `0`
-to keep it until it's closed:
+Pass `duration`, in milliseconds, to change how long the toast stays. The
+default is `5000`. Pass `0` to keep it until it's closed:
 
 <Preview>
   <ToastDemo label="Short" message="Copied." duration={1000} />
@@ -104,8 +230,10 @@ toast.warning("You're offline.", {
 });
 ```
 
-- 📌 Give a toast with `duration: 0` a way to close it, like an action.
-  Without `onClick`, the action only closes the toast.
+- 📌 **A toast with `duration: 0` needs an action**, since nothing else
+  closes it. For an action that only closes the toast, leave out `onClick`.
+- 📌 **A negative `duration` shows nothing.** It logs a warning in
+  development, and nothing at all in production.
 
 ### Actions
 
@@ -142,8 +270,11 @@ const handleClick = () => {
 ```
 
 Call `event.preventDefault()` in `onClick` to keep the toast open, like when
-the action fails and the user should be able to try again. (Restoring fails
-the first time in this preview.)
+the action fails and the user should be able to try again. **It doesn't stop
+the timer.** The timer pauses while the toast is hovered or focused, like
+right after the action is pressed, and resumes once the user moves away, so
+the toast still closes on its own. To keep it until the user tries again,
+also pass `duration: 0`. (Restoring fails the first time in this preview.)
 
 <Preview>
   <ToastDemo
@@ -185,9 +316,9 @@ const handleClick = () => {
 
 ### Positions
 
-Pass `position` to choose where the toast shows. Without it, the toast shows
-at `Toaster`'s `defaultPosition`, which you can
-[set yourself](/components/toast/toaster/usage#setting-up-the-toaster):
+Pass `position` to choose where the toast shows. The options are `"top"`,
+`"top-right"`, `"bottom"` and `"bottom-right"`. At the top, newer toasts show
+above older ones, and at the bottom, below them:
 
 <Preview>
   <ToastDemo label="Top" message="top toasts appear here." position="top" />
@@ -214,49 +345,27 @@ toast("bottom toasts appear here.", { position: "bottom" });
 
 ---
 
-## Toasts Over the Limit
+## Clearing Toasts
 
-Toasts show together, up to `maxToasts` at once in each position. Toasts over
-the limit wait until an earlier one in the same position closes:
-
-<Preview>
-  <ToastDemo
-    label="Upload 8 files"
-    message="Uploaded file"
-    duration={2000}
-    count={8}
-  />
-</Preview>
-
-```tsx
-files.forEach((file) => {
-  toast(`Uploaded ${file.name}`, { duration: 2000 });
-});
-```
-
----
-
-## Deleting Toasts
-
-Call `deleteToasts` to remove every toast at once, including the waiting
+Call `clearToasts` to remove every toast at once, including the waiting
 ones, like when the user logs out. They disappear right away, without their
 closing animations:
 
 <Preview>
   <ToastDemo
     label="Show toasts"
-    message="Stays until deleted"
+    message="Stays until cleared"
     duration={0}
     count={3}
   />
-  <DeleteToastsDemo />
+  <ClearToastsDemo />
 </Preview>
 
 ```tsx
-import { deleteToasts } from "@wondesign/toast";
+import { clearToasts } from "@wondesign/toast";
 
 async function logOut() {
-  deleteToasts();
+  clearToasts();
   await signOut();
 }
 ```

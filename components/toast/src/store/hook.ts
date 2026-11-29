@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from "react";
 
 import {
+  clearToasts,
   deleteToast,
-  deleteToasts,
   dismissToast,
   getServerSnapshot,
   getSnapshot,
@@ -10,14 +10,16 @@ import {
 } from "./store";
 import type { BaseToastItem } from "./types";
 
-export interface UseToastsResult<T extends BaseToastItem> {
+export interface UseToastStoreResult<T extends BaseToastItem> {
   toasts: T[];
   deleteToast: (id: number) => void;
-  deleteToasts: () => void;
+  clearToasts: () => void;
   dismissToast: (id: number) => void;
 }
 
-export function useToasts<T extends BaseToastItem>(): UseToastsResult<T> {
+export function useToastStore<
+  T extends BaseToastItem,
+>(): UseToastStoreResult<T> {
   const toasts = useSyncExternalStore(
     subscribe,
     getSnapshot,
@@ -27,7 +29,7 @@ export function useToasts<T extends BaseToastItem>(): UseToastsResult<T> {
   return {
     toasts,
     deleteToast,
-    deleteToasts,
+    clearToasts,
     dismissToast,
   };
 }

@@ -1,18 +1,18 @@
-export { Toaster, toast, deleteToasts } from "@wondesign/toast";
+export { Toaster, toast, clearToasts } from "@wondesign/toast";
 
 export type {
   ToastType,
   ToastPosition,
   ToastAction,
   ToastOptions,
+  ToastComponentProps,
   ToastItem,
-  ToastItemProps,
   ToasterProps,
 } from "@wondesign/toast";
 
 // re-export the base module as well
-// deleteToasts are the same thing between the two modules
-export { showToast, useToasts } from "@wondesign/toast/base";
+// clearToasts are the same thing between the two modules
+export { addToast, useToastStore } from "@wondesign/toast/store";
 
-export type { UseToastsResult } from "@wondesign/toast/base";
-export type { BaseToastOptions, BaseToastItem } from "@wondesign/toast/base";
+export type { UseToastStoreResult } from "@wondesign/toast/store";
+export type { BaseToastOptions, BaseToastItem } from "@wondesign/toast/store";

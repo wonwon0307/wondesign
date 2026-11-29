@@ -1,7 +1,7 @@
 export { Toaster } from "./Toaster";
 export { toast } from "./api";
 
-export { deleteToasts } from "./base/store";
+export { clearToasts } from "./store/store";
 
 export type { ToasterProps } from "./Toaster";
 export type {
@@ -10,5 +10,5 @@ export type {
   ToastAction,
   ToastOptions,
   ToastItem,
-  ToastItemProps,
+  ToastComponentProps,
 } from "./types";

@@ -232,7 +232,7 @@
                   "url": "/components/toast",
                   "items": [
                     "[Toaster](/components/toast/toaster)",
-                    "[Base](/components/toast/base)"
+                    "[Store](/components/toast/store)"
                   ]
                 },
                 {
