@@ -1,3 +1,3 @@
 export { LightDarkScript } from "./Script";
 
-export type { ScriptProps } from "./Script";
+export type { LightDarkScriptProps } from "./Script";

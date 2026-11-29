@@ -29,6 +29,7 @@ Otherwise, write your own with CSS's
 ```tsx
 import { LightDarkProvider } from "@wondesign/theme/light-dark";
 import { LightDarkScript } from "@wondesign/theme/light-dark/server";
+// or import from "@wondesign/ui/theme" and "@wondesign/ui/server"
 
 <LightDarkScript />
 <LightDarkProvider>{children}</LightDarkProvider>
@@ -91,6 +92,7 @@ leave `defaultTheme` out of the provider, the first theme is the default:
 ```tsx
 import { ThemeProvider } from "@wondesign/theme";
 import { ThemeScript } from "@wondesign/theme/server";
+// or import from "@wondesign/ui/theme" and "@wondesign/ui/server"
 
 const themes = ["ocean", "forest", "sunset"] as const;
 

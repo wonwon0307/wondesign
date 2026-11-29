@@ -1,3 +1,3 @@
 export { ThemeScript } from "./Script";
 
-export type { ScriptProps } from "./Script";
+export type { ThemeScriptProps } from "./Script";

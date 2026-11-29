@@ -1,9 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { ThemeScript, type ScriptProps } from "@/custom/Script";
+import { ThemeScript, type ThemeScriptProps } from "@/custom/Script";
 
 // Render the script as the server would, then run its inline code
-function runScript(props: ScriptProps) {
+function runScript(props: ThemeScriptProps) {
   const template = document.createElement("template");
   template.innerHTML = renderToStaticMarkup(<ThemeScript {...props} />);
 

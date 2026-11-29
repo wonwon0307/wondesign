@@ -1,6 +1,6 @@
 import { serialize } from "@/core/script";
 
-export interface ScriptProps {
+export interface ThemeScriptProps {
   defaultTheme: string;
   storageKey?: string;
   nonce?: string;
@@ -23,7 +23,7 @@ export function ThemeScript({
   defaultTheme,
   storageKey = "wondesign-theme",
   nonce,
-}: Readonly<ScriptProps>) {
+}: Readonly<ThemeScriptProps>) {
   return (
     <script
       nonce={nonce}
