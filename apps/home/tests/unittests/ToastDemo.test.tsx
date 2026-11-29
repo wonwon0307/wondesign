@@ -1,7 +1,7 @@
 import { fireEvent, render } from "@testing-library/react";
-import { deleteToasts, toast } from "@wondesign/ui/toast";
+import { clearToasts, toast } from "@wondesign/ui/toast";
 
-import { DeleteToastsDemo, ToastDemo } from "@/widgets/preview";
+import { ClearToastsDemo, ToastDemo } from "@/widgets/preview";
 
 vi.mock("@wondesign/ui/toast", () => ({
   toast: Object.assign(vi.fn(), {
@@ -10,7 +10,7 @@ vi.mock("@wondesign/ui/toast", () => ({
     warning: vi.fn(),
     error: vi.fn(),
   }),
-  deleteToasts: vi.fn(),
+  clearToasts: vi.fn(),
 }));
 
 function createClickEvent() {
@@ -158,10 +158,10 @@ describe("ToastDemo", () => {
     expect(toast).toHaveBeenCalledTimes(3);
   });
 
-  it("renders <DeleteToastsDemo> and calls deleteToasts correctly", () => {
-    const { getByText } = render(<DeleteToastsDemo />);
+  it("renders <ClearToastsDemo> and calls clearToasts correctly", () => {
+    const { getByText } = render(<ClearToastsDemo />);
 
-    fireEvent.click(getByText("Delete all"));
-    expect(deleteToasts).toHaveBeenCalled();
+    fireEvent.click(getByText("Clear all"));
+    expect(clearToasts).toHaveBeenCalled();
   });
 });

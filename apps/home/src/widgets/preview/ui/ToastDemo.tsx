@@ -2,7 +2,7 @@
 
 import { Button } from "@wondesign/ui/buttons";
 import {
-  deleteToasts,
+  clearToasts,
   toast,
   type ToastOptions,
   type ToastPosition,
@@ -33,10 +33,10 @@ function showToast(type: ToastType, message: string, options?: ToastOptions) {
   else toast[type](message, options);
 }
 
-export function DeleteToastsDemo() {
+export function ClearToastsDemo() {
   return (
-    <Button variant="secondary" size="small" onClick={() => deleteToasts()}>
-      Delete all
+    <Button variant="secondary" size="small" onClick={() => clearToasts()}>
+      Clear all
     </Button>
   );
 }
