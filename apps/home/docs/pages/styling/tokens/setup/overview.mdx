@@ -45,6 +45,7 @@ are in place before the first paint:
 
 ```tsx
 import { wondesignTokenVariables } from "@wondesign/tokens";
+// or import from "@wondesign/ui/tokens"
 
 <style dangerouslySetInnerHTML={{ __html: wondesignTokenVariables }} />;
 ```
@@ -76,6 +77,7 @@ import {
   defaultSpacing,
   defaultTypography,
 } from "@wondesign/tokens";
+// or import from "@wondesign/ui/tokens"
 
 export const tokenVariables = buildCssVariables({
   spacing: { ...defaultSpacing, md: "10px" },
@@ -137,6 +139,7 @@ import {
   createSimpleBreakpointQueries,
   mediaQueries as defaultMediaQueries,
 } from "@wondesign/tokens";
+// or import from "@wondesign/ui/tokens"
 
 export const mediaQueries = {
   ...defaultMediaQueries,

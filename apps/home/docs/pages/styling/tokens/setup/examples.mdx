@@ -16,6 +16,7 @@ This example uses the WonDesign preset, rendered in the root layout's
 ```tsx
 // app/layout.tsx
 import { wondesignTokenVariables } from "@wondesign/tokens";
+// or import from "@wondesign/ui/tokens"
 
 export default function RootLayout({
   children,
@@ -42,6 +43,7 @@ This example uses the WonDesign preset, rendered in the root `Layout`'s
 // app/root.tsx
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import { wondesignTokenVariables } from "@wondesign/tokens";
+// or import from "@wondesign/ui/tokens"
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -79,6 +81,7 @@ module that builds your values free of browser-only code:
 ```ts
 // src/tokens.ts
 import { buildCssVariables, mergeLightDark } from "@wondesign/tokens";
+// or import from "@wondesign/ui/tokens"
 
 export const tokenVariables = buildCssVariables({
   colors: mergeLightDark(
