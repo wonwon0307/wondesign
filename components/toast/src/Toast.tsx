@@ -12,15 +12,15 @@ import { Description } from "@wondesign/texts/Description";
 import { Heading } from "@wondesign/texts/Heading";
 
 import { styles } from "./styles.css";
-import type { ToastItemProps, ToastType } from "./types";
+import type { ToastComponentProps, ToastType } from "./types";
 
 export function DefaultToast({
   toast,
   deleteToast,
   dismissToast,
-}: Readonly<ToastItemProps>) {
+}: Readonly<ToastComponentProps>) {
   const ref = useRef<HTMLDivElement>(null);
-  const slideDirection = toast.position?.includes("bottom") ? "up" : "down";
+  const slideDirection = toast.position.includes("bottom") ? "up" : "down";
   const { status } = usePresence(ref, toast.isOpen);
 
   useEffect(() => {

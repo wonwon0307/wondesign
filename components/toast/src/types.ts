@@ -1,4 +1,4 @@
-import type { BaseToastItem, BaseToastOptions } from "./base/types";
+import type { BaseToastItem, BaseToastOptions } from "./store/types";
 
 export type ToastType = "info" | "success" | "warning" | "error" | "default";
 export type ToastPosition = "top" | "top-right" | "bottom" | "bottom-right";
@@ -21,12 +21,12 @@ export interface InternalOptions extends ToastOptions {
 
 export interface ToastItem extends BaseToastItem {
   type: ToastType;
-  position?: ToastPosition;
+  position: ToastPosition;
   description?: string;
   action?: ToastAction;
 }
 
-export interface ToastItemProps {
+export interface ToastComponentProps {
   toast: ToastItem;
   dismissToast: () => void;
   deleteToast: () => void;
