@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 
-import { showToast } from "@/base/api";
 import { toast } from "@/api";
+import { addToast } from "@/store/store";
 import { Toaster } from "@/Toaster";
 
 vi.mock("@wondesign/headless/Toast", () => ({
@@ -21,6 +21,17 @@ describe("Toast - corner cases", () => {
   });
 
   describe("Toaster", () => {
+    it("should warn on console if more than one Toaster is mounted", () => {
+      vi.stubEnv("NODE_ENV", "development");
+
+      render(<Toaster />);
+      render(<Toaster />);
+
+      expect(console.warn).toHaveBeenCalledWith(
+        "[WonDesign Toast] More than one Toaster mounted. This may lead to unexpected behavior.",
+      );
+    });
+
     it("should warn on console if maxToasts is a negative number", () => {
       vi.stubEnv("NODE_ENV", "development");
 
@@ -55,11 +66,6 @@ describe("Toast - corner cases", () => {
   });
 
   describe("API", () => {
-    it("calls the base showToast directly", () => {
-      showToast("Test toast");
-      expect(console.warn).not.toHaveBeenCalled();
-    });
-
     it("warns on console if API is called with an invalid duration value", () => {
       vi.stubEnv("NODE_ENV", "development");
 
@@ -75,6 +81,11 @@ describe("Toast - corner cases", () => {
 
       toast("Test toast", { duration: -1 });
 
+      expect(console.warn).not.toHaveBeenCalled();
+    });
+
+    it("should call addToast directly with no options", () => {
+      addToast("Test toast");
       expect(console.warn).not.toHaveBeenCalled();
     });
   });
