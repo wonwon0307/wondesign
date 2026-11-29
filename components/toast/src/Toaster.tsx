@@ -1,16 +1,16 @@
 import { useEffect, useMemo } from "react";
 import { ToastArea, type ToastAreaProps } from "@wondesign/headless/Toast";
 
-import { useToasts } from "./base/hook";
+import { useToastStore } from "./store/hook";
 import { DefaultToast } from "./Toast";
 import { styles } from "./styles.css";
-import type { ToastItem, ToastItemProps, ToastPosition } from "./types";
+import type { ToastComponentProps, ToastItem, ToastPosition } from "./types";
 
 export interface ToasterProps extends Omit<
   ToastAreaProps,
   "children" | "asChild"
 > {
-  ToastComponent?: React.ComponentType<ToastItemProps>;
+  ToastComponent?: React.ComponentType<ToastComponentProps>;
   defaultPosition?: ToastPosition;
   maxToasts?: number;
 }
@@ -22,14 +22,16 @@ const positions = [
   "bottom-right",
 ] as ToastPosition[];
 
+let mountedToasters = 0;
+
 export function Toaster({
   ToastComponent = DefaultToast,
   defaultPosition = "top-right",
   maxToasts = 5,
   ...rest
 }: Readonly<ToasterProps>) {
-  const { toasts, deleteToast, deleteToasts, dismissToast } =
-    useToasts<ToastItem>();
+  const { toasts, clearToasts, deleteToast, dismissToast } =
+    useToastStore<ToastItem>();
 
   const toastsByPosition = useMemo(() => {
     const grouped: Record<string, typeof toasts> = {};
@@ -44,10 +46,19 @@ export function Toaster({
   }, [toasts, defaultPosition]);
 
   useEffect(() => {
+    mountedToasters++;
+
+    if (mountedToasters > 1 && process.env.NODE_ENV !== "production") {
+      console.warn(
+        "[WonDesign Toast] More than one Toaster mounted. This may lead to unexpected behavior.",
+      );
+    }
+
     return () => {
-      deleteToasts();
+      clearToasts();
+      mountedToasters--;
     };
-  }, [deleteToasts]);
+  }, [clearToasts]);
 
   if (maxToasts <= 0) {
     if (process.env.NODE_ENV !== "production") {
@@ -68,7 +79,10 @@ export function Toaster({
             .map((toast) => (
               <ToastComponent
                 key={toast.id}
-                toast={toast}
+                toast={{
+                  ...toast,
+                  position: toast.position ?? defaultPosition,
+                }}
                 dismissToast={() => dismissToast(toast.id)}
                 deleteToast={() => deleteToast(toast.id)}
               />
