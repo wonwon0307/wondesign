@@ -22,7 +22,7 @@ from `useTooltip` yourself, usually in a small wrapper of your own.
 import { Tooltip, useTooltip } from "@wondesign/headless/Tooltip";
 
 function MyTooltipContent({ children }: { children: React.ReactNode }) {
-  const { content, isPositioned } = useTooltip();
+  const { content, arrow, isPositioned } = useTooltip();
 
   return (
     <Tooltip.Content
@@ -35,6 +35,17 @@ function MyTooltipContent({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
+      <Tooltip.Arrow
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: 8,
+          height: 8,
+          background: "inherit",
+          transform: `translate(${arrow.x}px, ${arrow.y}px) rotate(45deg)`,
+        }}
+      />
     </Tooltip.Content>
   );
 }
