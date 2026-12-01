@@ -2,14 +2,16 @@ import { useEffect } from "react";
 import {
   AlertProvider,
   AlertBackdrop,
+  AlertTitle,
   AlertMessage,
 } from "@wondesign/headless/Alert";
+import { AppIcon } from "@wondesign/icons";
 import { Description } from "@wondesign/texts/Description";
+import { Heading } from "@wondesign/texts/Heading";
 
 import { useAlertStore } from "@/store/hook";
-import { Buttons } from "./Buttons";
+import { Close, Confirm } from "./Buttons";
 import { Content } from "./Content";
-import { Header } from "./Header";
 import { styles } from "./styles.css";
 import type { AlertObject } from "./types";
 
@@ -26,8 +28,7 @@ export function Alerter({
   confirmLabel = "Confirm",
   cancelLabel = "Cancel",
 }: Readonly<AlerterProps>) {
-  const { alert, dismissAlert, removeAlert, clearAlerts } =
-    useAlertStore<AlertObject>();
+  const { alert, dismiss, remove, clearAll } = useAlertStore<AlertObject>();
 
   useEffect(() => {
     mountedAlerters++;
@@ -40,45 +41,51 @@ export function Alerter({
 
     return () => {
       mountedAlerters--;
-      clearAlerts();
+      clearAll();
     };
-  }, [clearAlerts]);
+  }, [clearAll]);
 
   if (!alert) return null;
 
-  const onOpenChange = (isOpen: boolean) => {
-    if (!isOpen) {
-      dismissAlert(alert.id, false);
-    }
-  };
-
-  const remove = () => {
-    removeAlert(alert.id);
-  };
-
-  const dismiss = (confirmed: boolean) => {
-    dismissAlert(alert.id, confirmed);
-  };
+  const centralize = alert.centralize ?? false;
 
   return (
-    <AlertProvider
-      key={alert.id}
-      isOpen={alert.isOpen}
-      onOpenChange={onOpenChange}
-    >
+    <AlertProvider key={alert.id} isOpen={alert.isOpen} onOpenChange={dismiss}>
       <AlertBackdrop className={styles.backdrop} />
       <Content remove={remove} centralize={alert.centralize}>
-        <Header alert={alert} />
+        <div className={styles.header({ centralize })}>
+          {alert.icon && (
+            <AppIcon
+              icon={alert.icon}
+              size={24}
+              className={styles.icon({ variant: alert.variant ?? "secondary" })}
+            />
+          )}
+          <AlertTitle asChild>
+            <Heading level={3} size="smaller">
+              {alert.title}
+            </Heading>
+          </AlertTitle>
+        </div>
         <AlertMessage asChild className={styles.description}>
           <Description size="small">{alert.message}</Description>
         </AlertMessage>
-        <Buttons
-          alert={alert}
-          dismiss={dismiss}
-          closeLabel={closeLabel}
-          confirmLabel={confirmLabel}
-          cancelLabel={cancelLabel}
-        />
+        <div className={styles.buttons({ centralize })}>
+          <Close
+            alert={alert}
+            centralize={centralize}
+            closeLabel={closeLabel}
+            cancelLabel={cancelLabel}
+          />
+          {alert.type === "confirm" && (
+            <Confirm
+              alert={alert}
+              dismiss={dismiss}
+              centralize={centralize}
+              confirmLabel={confirmLabel}
+            />
+          )}
+        </div>
       </Content>
     </AlertProvider>
   );

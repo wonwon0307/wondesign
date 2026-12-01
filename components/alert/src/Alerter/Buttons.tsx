@@ -1,59 +1,65 @@
 import { Button } from "@wondesign/buttons/Button";
 import { AlertClose } from "@wondesign/headless/Alert";
 
-import { styles } from "./styles.css";
-import type { AlertObject } from "./types";
+import type { AlertObject, ConfirmItem } from "./types";
 
-interface Props {
-  alert: AlertObject;
-  dismiss: (confirmed: boolean) => void;
-  closeLabel: string;
-  confirmLabel: string;
-  cancelLabel: string;
-}
-
-export function Buttons({
+export function Close({
   alert,
-  dismiss,
+  centralize,
   closeLabel,
-  confirmLabel,
   cancelLabel,
-}: Readonly<Props>) {
-  const centralize = alert.centralize ?? false;
-
+}: Readonly<{
+  alert: AlertObject;
+  centralize: boolean;
+  closeLabel: string;
+  cancelLabel: string;
+}>) {
   if (alert.type === "alert") {
     return (
-      <div className={styles.buttons({ centralize })}>
-        <AlertClose asChild>
-          <Button
-            variant={alert.variant ?? "secondary"}
-            outlined
-            stretch={centralize}
-            size="small"
-          >
-            {alert.closeLabel ?? closeLabel}
-          </Button>
-        </AlertClose>
-      </div>
+      <AlertClose asChild>
+        <Button
+          variant={alert.variant ?? "secondary"}
+          outlined
+          stretch={centralize}
+          size="small"
+        >
+          {alert.closeLabel ?? closeLabel}
+        </Button>
+      </AlertClose>
     );
   }
 
-  const onConfirm = () => {
-    dismiss(true);
-  };
+  return (
+    <AlertClose asChild>
+      <Button variant="secondary" outlined stretch={centralize} size="small">
+        {alert.cancelLabel ?? cancelLabel}
+      </Button>
+    </AlertClose>
+  );
+}
+
+export function Confirm({
+  alert,
+  dismiss,
+  centralize,
+  confirmLabel,
+}: Readonly<{
+  alert: ConfirmItem;
+  dismiss: (result?: boolean) => void;
+  centralize: boolean;
+  confirmLabel: string;
+}>) {
+  const confirm = () => dismiss(true);
 
   return (
-    <div className={styles.buttons({ centralize })}>
-      <AlertClose asChild>
-        <Button variant="secondary" outlined stretch={centralize} size="small">
-          {alert.cancelLabel ?? cancelLabel}
-        </Button>
-      </AlertClose>
-      <AlertClose asChild onClick={onConfirm}>
-        <Button variant={alert.variant} stretch={centralize} size="small">
-          {alert.confirmLabel ?? confirmLabel}
-        </Button>
-      </AlertClose>
-    </div>
+    <AlertClose asChild onClick={confirm}>
+      <Button
+        variant={alert.variant ?? "primary"}
+        stretch={centralize}
+        size="small"
+      >
+        {alert.confirmLabel ?? confirmLabel}
+      </Button>
+    </AlertClose>
   );
 }

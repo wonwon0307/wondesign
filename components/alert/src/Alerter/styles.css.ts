@@ -64,6 +64,7 @@ const alert = recipe({
     centralize: {
       true: {
         alignItems: "center",
+        textAlign: "center",
       },
     },
   },
@@ -72,7 +73,7 @@ const alert = recipe({
 const header = recipe({
   base: {
     display: "flex",
-    padding: ` 0 ${tokens.spacing.xl}`,
+    padding: `0 ${tokens.spacing.xl}`,
   },
   variants: {
     centralize: {
