@@ -1,7 +1,7 @@
+import { useRef, useState } from "react";
 import { act, fireEvent, render } from "@testing-library/react";
 
 import { usePresence } from "@/presence/usePresence";
-import { useRef, useState } from "react";
 
 function TestComponent() {
   const [isOpen, setIsOpen] = useState(false);
