@@ -53,12 +53,12 @@ export function addAlert<T extends object>(
   });
 }
 
-export function dismissAlert(id: number, result?: boolean): void {
+export function dismissAlert(id: number, result: boolean): void {
   const resolver = resolvers.get(id);
 
   if (!resolver) return;
 
-  resolver(result ?? false);
+  resolver(result);
   resolvers.delete(id);
   alerts = alerts.map((alert) =>
     alert.id === id ? { ...alert, isOpen: false } : alert,
@@ -66,11 +66,11 @@ export function dismissAlert(id: number, result?: boolean): void {
   notify();
 }
 
-export function removeAlert(id: number, result?: boolean): void {
+export function removeAlert(id: number, result: boolean): void {
   const resolver = resolvers.get(id);
 
   if (resolver) {
-    resolver(result ?? false);
+    resolver(result);
     resolvers.delete(id);
   }
 

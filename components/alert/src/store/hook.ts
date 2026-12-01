@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 import {
   clearAlerts,
@@ -12,9 +12,9 @@ import type { BaseAlertItem } from "./types";
 
 export interface UseAlertStoreResult<T extends BaseAlertItem> {
   alert: T | null;
-  dismissAlert: (id: number, result?: boolean) => void;
-  removeAlert: (id: number, result?: boolean) => void;
-  clearAlerts: () => void;
+  dismiss: (result?: boolean) => void;
+  remove: (result?: boolean) => void;
+  clearAll: () => void;
 }
 
 export function useAlertStore<
@@ -26,5 +26,25 @@ export function useAlertStore<
     getServerSnapshot,
   ) as T | null;
 
-  return { alert, dismissAlert, removeAlert, clearAlerts };
+  const dismiss = useCallback(
+    (result?: boolean) => {
+      if (!alert) return;
+      dismissAlert(alert.id, result ?? false);
+    },
+    [alert],
+  );
+
+  const remove = useCallback(
+    (result?: boolean) => {
+      if (!alert) return;
+      removeAlert(alert.id, result ?? false);
+    },
+    [alert],
+  );
+
+  const clearAll = useCallback(() => {
+    clearAlerts();
+  }, []);
+
+  return { alert, dismiss, remove, clearAll };
 }
