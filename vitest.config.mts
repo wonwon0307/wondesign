@@ -12,6 +12,7 @@ export default defineConfig({
         "**/*/tests/*",
         "**/dist/*",
         "**/node_modules/*",
+        "**/demos/**",
       ],
       provider: "v8",
       reporter: [["text", { skipFull: true }]],
