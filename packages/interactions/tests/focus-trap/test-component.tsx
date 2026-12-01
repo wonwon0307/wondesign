@@ -1,6 +1,6 @@
 import { useRef } from "react";
 
-import { useFocusTrap } from "@/trap/useFocusTrap";
+import { useFocusTrap } from "@/focus-trap/useFocusTrap";
 
 export function TestComponent({
   children,

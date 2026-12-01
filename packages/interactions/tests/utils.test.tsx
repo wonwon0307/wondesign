@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 
-import { getFocusableElements } from "@/utils";
+import { getFocusableElements } from "@/utils/focus";
 
 function getTestIds(container: HTMLElement) {
   return getFocusableElements(container).map(

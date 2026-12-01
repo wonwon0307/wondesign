@@ -1,52 +1,9 @@
-import { useRef } from "react";
 import { render, renderHook } from "@testing-library/react";
 
 import { useBackgroundInert } from "@/background-inert/useBackgroundInert";
+import { TestComponent } from "./test-component";
 
-function TestComponent({
-  children,
-  enabled = false,
-}: {
-  children: React.ReactNode;
-  enabled?: boolean;
-}) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  useBackgroundInert(containerRef, { enabled });
-
-  return <div ref={containerRef}>{children}</div>;
-}
-
-describe("useBackgroundInert", () => {
-  it("correctly sets all background elements to inert", () => {
-    const { getByTestId, rerender } = render(
-      <div>
-        <TestComponent enabled={true}>
-          <div data-testid="inner-div" />
-        </TestComponent>
-        <div data-testid="outside-div" />
-      </div>,
-    );
-    const outsideDiv = getByTestId("outside-div");
-    const innerDiv = getByTestId("inner-div");
-    expect(outsideDiv.hasAttribute("inert")).toBe(true);
-    expect(innerDiv.hasAttribute("inert")).toBe(false);
-    expect(outsideDiv.getAttribute("data-wondesign-inert")).toBeTruthy();
-
-    // should clear when it is turned off
-    rerender(
-      <div>
-        <TestComponent enabled={false}>
-          <div data-testid="inner-div" />
-          <button data-testid="inner-button" />
-        </TestComponent>
-        <div data-testid="outside-div" />
-        <button data-testid="outside-button" />
-      </div>,
-    );
-    expect(outsideDiv.hasAttribute("inert")).toBe(false);
-    expect(outsideDiv.getAttribute("data-wondesign-inert")).toBeFalsy();
-  });
-
+describe("useBackgroundInert - cornercases", () => {
   it("should handle nested containers correctly", () => {
     const { getByTestId, rerender } = render(
       <div>
@@ -99,35 +56,6 @@ describe("useBackgroundInert", () => {
     expect(innerDiv.hasAttribute("inert")).toBe(false);
     expect(middleDiv.hasAttribute("inert")).toBe(false);
     expect(outsideDiv.hasAttribute("inert")).toBe(false);
-  });
-
-  it("should ignore already-inert elements", () => {
-    const { getByTestId, rerender } = render(
-      <div>
-        <TestComponent enabled={true}>
-          <div data-testid="inner-div" />
-        </TestComponent>
-        <div data-testid="outside-div" inert />
-      </div>,
-    );
-
-    const innerDiv = getByTestId("inner-div");
-    const outsideDiv = getByTestId("outside-div");
-
-    expect(innerDiv.hasAttribute("inert")).toBe(false);
-    expect(outsideDiv.hasAttribute("inert")).toBe(true);
-
-    rerender(
-      <div>
-        <TestComponent enabled={false}>
-          <div data-testid="inner-div" />
-        </TestComponent>
-        <div data-testid="outside-div" inert />
-      </div>,
-    );
-
-    expect(innerDiv.hasAttribute("inert")).toBe(false);
-    expect(outsideDiv.hasAttribute("inert")).toBe(true);
   });
 
   it("should gracefully handle no parent or null containerRef", () => {
