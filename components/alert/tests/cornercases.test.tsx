@@ -1,79 +1,65 @@
-import { act, fireEvent, render, waitFor } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 
-import { Alerter } from "@/Alerter";
-import { showAlert } from "@/api";
-import { deleteAll, respond } from "@/store";
+import { useAlertStore } from "@/store/hook";
+import { addAlert } from "@/store/store";
 
-vi.mock("@wondesign/headless/Alert", async (original) => {
-  const { Alert } =
-    await original<typeof import("@wondesign/headless/Alert")>();
+function TestComponent() {
+  const { alert, clearAll, dismiss, remove } = useAlertStore();
 
-  // coverage를 위해 Backdrop을 Trigger로 대체
-  return {
-    Alert: Object.assign(Alert, {
-      Backdrop: () => <Alert.Trigger>Trigger</Alert.Trigger>,
-    }),
-  };
-});
+  return (
+    <div>
+      <button onClick={() => addAlert("Test Alert", "This is a test alert")}>
+        Show Alert
+      </button>
+      <button onClick={() => clearAll()}>Delete All</button>
+      <button onClick={() => dismiss()}>Dismiss {alert?.title}</button>
+      <button onClick={() => remove()}>Remove {alert?.title}</button>
+      {alert && (
+        <div data-testid="alert">
+          {alert?.title} state: {alert?.isOpen ? "open" : "closed"}
+        </div>
+      )}
+    </div>
+  );
+}
 
 describe("Alerter - corner cases", () => {
-  // COVERAGE PURPOSE
-  it("removes the alert when deleteAll has been called", async () => {
-    const { getByText, queryByText } = render(
-      <div>
-        <Alerter />
-        <button onClick={() => showAlert("Test Alert", "This is a test alert")}>
-          Show Alert
-        </button>
-      </div>,
-    );
+  it("correctly handles dismiss and reject corner cases", () => {
+    const { getByText, queryByTestId } = render(<TestComponent />);
+
+    // coverage purpose: does nothing
+    fireEvent.click(getByText("Dismiss"));
+    fireEvent.click(getByText("Remove"));
 
     fireEvent.click(getByText("Show Alert"));
-    expect(getByText("Test Alert")).toBeTruthy();
+    expect(getByText("Test Alert state: open")).toBeTruthy();
 
-    act(() => {
-      deleteAll();
-    });
+    fireEvent.click(getByText("Dismiss Test Alert"));
+    expect(getByText("Test Alert state: closed")).toBeTruthy();
 
-    await waitFor(() => {
-      expect(queryByText("Test Alert")).toBeNull();
-    });
+    fireEvent.click(getByText("Remove Test Alert"));
+    expect(queryByTestId("alert")).toBeNull();
   });
 
-  it("does nothing respond is called with a non-existing id", () => {
-    const { getByText } = render(
-      <div>
-        <Alerter />
-        <button onClick={() => showAlert("Test Alert", "This is a test alert")}>
-          Show Alert
-        </button>
-      </div>,
-    );
+  it("deletes alert without dismissing it first", () => {
+    const { getByText, queryByTestId } = render(<TestComponent />);
 
     fireEvent.click(getByText("Show Alert"));
-    expect(getByText("Test Alert")).toBeTruthy();
+    expect(getByText("Test Alert state: open")).toBeTruthy();
 
-    act(() => {
-      respond(32, false);
-    });
-
-    expect(getByText("Test Alert")).toBeTruthy();
+    fireEvent.click(getByText("Remove Test Alert"));
+    expect(queryByTestId("alert")).toBeNull();
   });
 
-  it("does not call closeAlert() when onOpenChange(true) is triggered", () => {
-    const { getByText } = render(
-      <div>
-        <Alerter />
-        <button onClick={() => showAlert("Test Alert", "This is a test alert")}>
-          Show Alert
-        </button>
-      </div>,
-    );
+  it("handles clearAll correctly", () => {
+    const { getByText, queryByTestId } = render(<TestComponent />);
 
     fireEvent.click(getByText("Show Alert"));
-    expect(getByText("Test Alert")).toBeTruthy();
+    fireEvent.click(getByText("Show Alert"));
+    fireEvent.click(getByText("Show Alert"));
+    expect(getByText("Test Alert state: open")).toBeTruthy();
 
-    fireEvent.click(getByText("Trigger"));
-    expect(getByText("Test Alert")).toBeTruthy(); // should still be visible
+    fireEvent.click(getByText("Delete All"));
+    expect(queryByTestId("alert")).toBeNull();
   });
 });

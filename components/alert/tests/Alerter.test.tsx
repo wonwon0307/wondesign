@@ -1,20 +1,11 @@
 import { fireEvent, render } from "@testing-library/react";
-import { Alert as HeadlessAlert } from "@wondesign/headless/Alert";
 
-import { Alerter } from "@/Alerter";
-import { showAlert, showConfirm } from "@/api";
-import type { AlertComponentProps } from "@/types";
+import { Alerter } from "@/Alerter/Alerter";
+import { showAlert, showConfirm } from "@/Alerter/api";
 
-function TestAlert({ alert, deleteAlert }: AlertComponentProps) {
-  return (
-    <HeadlessAlert isOpen={alert.isOpen} onOpenChange={deleteAlert}>
-      <HeadlessAlert.Content>
-        <HeadlessAlert.Title>{alert.title}</HeadlessAlert.Title>
-        <HeadlessAlert.Close>{alert.closeText}</HeadlessAlert.Close>
-      </HeadlessAlert.Content>
-    </HeadlessAlert>
-  );
-}
+vi.mock("@wondesign/icons", () => ({
+  AppIcon: ({ icon }: { icon: string }) => <span>{icon}-icon</span>,
+}));
 
 describe("Alerter", () => {
   it("renders with default texts correctly", () => {
@@ -47,7 +38,7 @@ describe("Alerter", () => {
     // Confirm 버튼 클릭 시 Confirm이 보여야 한다
     fireEvent.click(getByText("Show Confirm"));
     expect(getByText("Cancel")).toBeTruthy();
-    expect(getByText("OK")).toBeTruthy();
+    expect(getByText("Confirm")).toBeTruthy();
 
     // dismiss
     fireEvent.click(getByText("Cancel"));
@@ -57,12 +48,22 @@ describe("Alerter", () => {
   it("respects alerter-wide default texts", () => {
     const { getByText, queryByText } = render(
       <div>
-        <Alerter cancelText="취소" closeText="닫기" confirmText="확인" />
-        <button onClick={() => showAlert("Test Alert", "This is a test alert")}>
+        <Alerter cancelLabel="취소" closeLabel="닫기" confirmLabel="확인" />
+        <button
+          onClick={() =>
+            showAlert("Test Alert", "This is a test alert", {
+              variant: "destructive",
+            })
+          }
+        >
           Show Alert
         </button>
         <button
-          onClick={() => showConfirm("Test Confirm", "This is a test confirm")}
+          onClick={() =>
+            showConfirm("Test Confirm", "This is a test confirm", {
+              variant: "destructive",
+            })
+          }
         >
           Show Confirm
         </button>
@@ -80,8 +81,91 @@ describe("Alerter", () => {
     expect(queryByText("OK")).toBeNull();
     expect(getByText("취소")).toBeTruthy();
     expect(getByText("확인")).toBeTruthy();
-    fireEvent.click(getByText("취소"));
+    fireEvent.click(getByText("확인"));
     expect(queryByText("Test Confirm")).toBeNull();
+  });
+
+  it("respects per-alert override texts", () => {
+    const { getByText, queryByText } = render(
+      <div>
+        <Alerter />
+        <button
+          onClick={() =>
+            showAlert("Test Alert", "This is a test alert", {
+              closeLabel: "Quit",
+            })
+          }
+        >
+          Show Alert
+        </button>
+        <button
+          onClick={() =>
+            showConfirm("Test Confirm", "This is a test confirm", {
+              cancelLabel: "Back",
+              confirmLabel: "Delete",
+            })
+          }
+        >
+          Show Confirm
+        </button>
+      </div>,
+    );
+
+    fireEvent.click(getByText("Show Alert"));
+    expect(queryByText("Close")).toBeNull();
+    expect(getByText("Quit")).toBeTruthy();
+    fireEvent.click(getByText("Quit"));
+    expect(queryByText("Test Alert")).toBeNull();
+
+    fireEvent.click(getByText("Show Confirm"));
+    expect(queryByText("Cancel")).toBeNull();
+    expect(queryByText("OK")).toBeNull();
+    expect(getByText("Back")).toBeTruthy();
+    expect(getByText("Delete")).toBeTruthy();
+    fireEvent.click(getByText("Back"));
+    expect(queryByText("Test Confirm")).toBeNull();
+  });
+
+  it("renders alerts with icon", () => {
+    const { getByText } = render(
+      <div>
+        <Alerter />
+        <button
+          onClick={() =>
+            showAlert("Alert With Icon", "This is a test alert with icon", {
+              icon: "download",
+            })
+          }
+        >
+          With Icon
+        </button>
+        <button
+          onClick={() =>
+            showAlert(
+              "Alert With Icon Centralized",
+              "This is a test alert with icon centralized",
+              {
+                icon: "palette",
+                centralize: true,
+                variant: "primary",
+              },
+            )
+          }
+        >
+          With Icon Centralized
+        </button>
+      </div>,
+    );
+
+    fireEvent.click(getByText("With Icon"));
+    expect(getByText("Alert With Icon")).toBeTruthy();
+    expect(getByText("download-icon")).toBeTruthy();
+    fireEvent.click(getByText("Close"));
+
+    fireEvent.click(getByText("With Icon Centralized"));
+    expect(getByText("Alert With Icon Centralized")).toBeTruthy();
+    expect(getByText("palette-icon")).toBeTruthy();
+    fireEvent.click(getByText("Close"));
   });
 
   it("shows the next alert in queue when the current alert is deleted", () => {
@@ -109,62 +193,19 @@ describe("Alerter", () => {
     expect(queryByText("Test Alert 2")).toBeNull();
   });
 
-  it("respects per-alert override texts", () => {
-    const { getByText, queryByText } = render(
+  it("warns in console when multiple alerters are mounted", () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    render(
       <div>
         <Alerter />
-        <button
-          onClick={() =>
-            showAlert("Test Alert", "This is a test alert", {
-              closeText: "Quit",
-            })
-          }
-        >
-          Show Alert
-        </button>
-        <button
-          onClick={() =>
-            showConfirm("Test Confirm", "This is a test confirm", {
-              cancelText: "Back",
-              confirmText: "Delete",
-              isDestructive: true,
-            })
-          }
-        >
-          Show Confirm
-        </button>
+        <Alerter />
       </div>,
     );
 
-    fireEvent.click(getByText("Show Alert"));
-    expect(queryByText("Close")).toBeNull();
-    expect(getByText("Quit")).toBeTruthy();
-    fireEvent.click(getByText("Quit"));
-    expect(queryByText("Test Alert")).toBeNull();
-
-    fireEvent.click(getByText("Show Confirm"));
-    expect(queryByText("Cancel")).toBeNull();
-    expect(queryByText("OK")).toBeNull();
-    expect(getByText("Back")).toBeTruthy();
-    expect(getByText("Delete")).toBeTruthy();
-    fireEvent.click(getByText("Back"));
-    expect(queryByText("Test Confirm")).toBeNull();
-  });
-
-  it("deletes the alert right away when deleteAlert is called", () => {
-    const { getByText, queryByText } = render(
-      <div>
-        <Alerter AlertComponent={TestAlert} />
-        <button onClick={() => showAlert("Test Alert", "This is a test alert")}>
-          Show Alert
-        </button>
-      </div>,
+    expect(console.warn).toHaveBeenCalledWith(
+      "[WonDesign Alert] More than one Alerter mounted. This may lead to unexpected behavior.",
     );
-
-    fireEvent.click(getByText("Show Alert"));
-    expect(getByText("Test Alert")).toBeTruthy();
-    expect(getByText("Close")).toBeTruthy();
-    fireEvent.click(getByText("Close"));
-    expect(queryByText("Test Alert")).toBeNull();
+    vi.restoreAllMocks();
   });
 });

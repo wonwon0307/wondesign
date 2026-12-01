@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { renderToString } from "react-dom/server";
 
-import { Alerter } from "@/Alerter";
-import { showAlert, showConfirm } from "@/api";
+import { Alerter } from "@/Alerter/Alerter";
+import { showAlert, showConfirm } from "@/Alerter/api";
 
 describe("Alerter - SSR tests", () => {
   beforeEach(() => {
