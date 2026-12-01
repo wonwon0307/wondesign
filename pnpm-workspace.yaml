@@ -22,9 +22,5 @@ minimumReleaseAgeExclude:
   - "@wondocs/next-plugin@0.1.0"
 
 overrides:
+  "cross-spawn": "7.1.0"
   "katex": "0.18.2"
-  "minimatch": "11.0.1"
-
-audit:
-  ignore:
-    - GHSA-fc5q-39xc-vjpf
