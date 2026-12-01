@@ -23,7 +23,7 @@ function TestComponent() {
   );
 }
 
-describe("Alerter - corner cases", () => {
+describe("Alerter - store", () => {
   it("correctly handles dismiss and reject corner cases", () => {
     const { getByText, queryByTestId } = render(<TestComponent />);
 
