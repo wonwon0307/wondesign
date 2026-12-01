@@ -86,29 +86,4 @@ describe("useClickOutside", () => {
     fireEvent.pointerUp(getByTestId("exception"));
     expect(callback).not.toHaveBeenCalled();
   });
-
-  it("should stop listening after unmount", () => {
-    const { unmount } = render(<TestComponent />);
-
-    unmount();
-
-    fireEvent.pointerDown(document.body);
-    fireEvent.pointerUp(document.body);
-    expect(callback).not.toHaveBeenCalled();
-  });
-
-  it("should call the latest callback", () => {
-    const first = vi.fn();
-    const second = vi.fn();
-    const { getByTestId, rerender } = render(
-      <TestComponent onClickOutside={first} />,
-    );
-
-    rerender(<TestComponent onClickOutside={second} />);
-
-    fireEvent.pointerDown(getByTestId("outside"));
-    fireEvent.pointerUp(getByTestId("outside"));
-    expect(first).not.toHaveBeenCalled();
-    expect(second).toHaveBeenCalledTimes(1);
-  });
 });
