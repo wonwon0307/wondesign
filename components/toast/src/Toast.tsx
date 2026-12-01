@@ -50,7 +50,9 @@ export function DefaultToast({
           <div className={styles.messageArea}>
             <div className={styles.emptySpace} />
             <ToastDescription asChild>
-              <Description size="small">{toast.description}</Description>
+              <Description size="small" className={styles.description}>
+                {toast.description}
+              </Description>
             </ToastDescription>
           </div>
         )}
