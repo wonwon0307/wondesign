@@ -43,7 +43,7 @@ const formButton = recipe({
         fontSize: tokens.typography.fontSize.bodySmall,
       },
       medium: {
-        padding: `${tokens.spacing.sm} ${tokens.spacing.lg}`,
+        padding: `${tokens.spacing.xs} ${tokens.spacing.lg}`,
         fontSize: tokens.typography.fontSize.bodyMedium,
       },
       large: {
@@ -65,7 +65,7 @@ const formButton = recipe({
       "secondary-outlined": {
         color: tokens.colors.textMuted,
         backgroundColor: "transparent",
-        border: `1px solid ${tokens.colors.textMuted}`,
+        border: `1px solid ${tokens.colors.border}`,
       },
       "secondary-filled": {
         color: tokens.colors.text,
