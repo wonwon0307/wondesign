@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { getFocusableElements } from "@/utils";
+import { getFocusableElements } from "@/utils/focus";
 
 export type UseAutoFocusOptions<TReturn extends HTMLElement = HTMLElement> = {
   enabled?: boolean;
