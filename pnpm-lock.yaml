@@ -301,15 +301,18 @@ importers:
 
   components/alert:
     dependencies:
+      '@vanilla-extract/recipes':
+        specifier: 'catalog:'
+        version: 0.5.7(@vanilla-extract/css@1.21.3)
       '@wondesign/buttons':
         specifier: workspace:*
         version: link:../buttons
-      '@wondesign/disclosure':
-        specifier: workspace:*
-        version: link:../../foundations/disclosure
       '@wondesign/headless':
         specifier: workspace:*
         version: link:../headless
+      '@wondesign/icons':
+        specifier: workspace:*
+        version: link:../icons
       '@wondesign/texts':
         specifier: workspace:*
         version: link:../texts
