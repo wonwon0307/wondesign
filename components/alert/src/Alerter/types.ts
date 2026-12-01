@@ -18,13 +18,13 @@ export interface ConfirmOptions {
   cancelLabel?: string;
 }
 
+export interface AlertItem extends BaseAlertItem, AlertOptions {
+  type: "alert";
+}
+
+export interface ConfirmItem extends BaseAlertItem, ConfirmOptions {
+  type: "confirm";
+}
+
 // alert object from store
-export type AlertObject = BaseAlertItem &
-  (
-    | ({
-        type: "alert";
-      } & AlertOptions)
-    | ({
-        type: "confirm";
-      } & ConfirmOptions)
-  );
+export type AlertObject = AlertItem | ConfirmItem;
