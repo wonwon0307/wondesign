@@ -1,4 +1,4 @@
-import { getArrowPosition } from "@/arrow";
+import { getArrowPosition } from "@/position/arrow";
 
 describe("getArrowPosition", () => {
   const triggerRect = new DOMRect(0, 0, 100, 50);

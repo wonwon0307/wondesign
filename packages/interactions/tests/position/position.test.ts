@@ -1,9 +1,9 @@
-import { getContentPosition } from "@/position";
+import { getContentPosition } from "@/position/position";
 import type {
   FloatingAlign,
   FloatingOptions,
   FloatingPlacement,
-} from "@/types";
+} from "@/position/types";
 
 describe("getContentPosition", () => {
   const triggerRect = new DOMRect(300, 300, 100, 50);

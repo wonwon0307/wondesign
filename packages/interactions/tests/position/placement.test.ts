@@ -1,9 +1,9 @@
-import { finalizePlacement } from "@/placement";
+import { finalizePlacement } from "@/position/placement";
 import type {
   FloatingAlign,
   FloatingOptions,
   FloatingPlacement,
-} from "@/types";
+} from "@/position/types";
 
 describe("finalizePlacement", () => {
   const contentRect = new DOMRect(0, 0, 100, 50);
