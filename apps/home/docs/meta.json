@@ -225,7 +225,15 @@
               "type": "group",
               "label": "Feedback",
               "items": [
-                "[Alert](/components/alert)",
+                {
+                  "type": "link",
+                  "label": "Alert",
+                  "url": "/components/alert",
+                  "items": [
+                    "[Alerter](/components/alert/alerter)",
+                    "[Store](/components/alert/store)"
+                  ]
+                },
                 {
                   "type": "link",
                   "label": "Toast",
