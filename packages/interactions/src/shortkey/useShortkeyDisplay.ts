@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
-import { parseShortkey } from "./parse";
 import { useIsApple } from "./isApple";
+import { parseShortkey } from "./parse";
 import type { BaseKey } from "./types/basekey";
 import type { Shortkey } from "./types/shortkey";
 
