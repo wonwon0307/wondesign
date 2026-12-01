@@ -1,0 +1,296 @@
+import { Keyboard } from "@wondesign/ui/code";
+import { AlertDemo } from "@/widgets/demos";
+import { Preview } from "@/widgets/preview";
+
+# Examples
+
+This page explains what each option of `showAlert` and `showConfirm` and
+each prop of `Alerter` does. Each example shows the rendered result, followed
+by its code. Every example assumes `Alerter` is
+[set up](#setting-up-the-alerter). Press the button in a preview to see the
+item.
+
+This page uses three terms:
+
+- 📖 **Alert**: shown by `showAlert`, with a single button to close it.
+- 📖 **Confirm**: shown by `showConfirm`, with a button to confirm and one to
+  cancel.
+- 📖 **Item**: either of the two.
+
+---
+
+## Setting Up the Alerter
+
+Set up `Alerter` by placing it once, where it stays in the page, like the
+root layout. It renders nothing until an item is shown:
+
+```tsx
+import { Alerter } from "@wondesign/alert";
+
+export function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Alerter />
+      </body>
+    </html>
+  );
+}
+```
+
+### Default Labels
+
+The buttons read "Close" on an alert, and "Confirm" and "Cancel" on a
+confirm. Pass `closeLabel`, `confirmLabel` and `cancelLabel` to change them
+across your app, like for another language. A label passed to `showAlert` or
+`showConfirm` still wins:
+
+```tsx
+<Alerter closeLabel="Back" confirmLabel="OK" cancelLabel="Go back" />
+```
+
+---
+
+## Showing Items
+
+Call `showAlert` or `showConfirm` from anywhere in your app, like an event
+handler, to show an item. **On the server, it shows nothing, and resolves
+right away**, and only logs a warning in development. Pass the title and the
+message first, and options as the third argument.
+
+`showAlert` shows an alert, with a single button to close it. Await it to run
+something once the alert closes.
+
+`showConfirm` shows a confirm, and resolves to `true` when the user
+confirms, and `false` when they cancel. {<Keyboard>Esc</Keyboard>} works like
+"Close" on an alert and "Cancel" on a confirm:
+
+<Preview>
+  <AlertDemo
+    type="alert"
+    label="Alert"
+    title="Upload failed"
+    description="The file is larger than 10 MB."
+  />
+  <AlertDemo
+    type="confirm"
+    label="Confirm"
+    title="Place your order?"
+    description="Your card will be charged $24.99."
+  />
+</Preview>
+
+```tsx
+import { showAlert, showConfirm } from "@wondesign/alert";
+
+const handleAlert = async () => {
+  await showAlert("Upload failed", "The file is larger than 10 MB.");
+  openFilePicker();
+};
+
+const handleConfirm = async () => {
+  const confirmed = await showConfirm(
+    "Place your order?",
+    "Your card will be charged $24.99.",
+  );
+
+  if (confirmed) placeOrder();
+};
+
+<Button onClick={handleAlert}>Alert</Button>
+<Button onClick={handleConfirm}>Confirm</Button>
+```
+
+### Labels
+
+Pass `closeLabel` to `showAlert`, or `confirmLabel` and `cancelLabel` to
+`showConfirm`, to change the buttons' labels for one item:
+
+<Preview>
+  <AlertDemo
+    type="confirm"
+    label="Save"
+    title="Save changes?"
+    description="Your team will see the new version."
+    confirmLabel="Save"
+    cancelLabel="Not yet"
+  />
+</Preview>
+
+```tsx
+showConfirm("Save changes?", "Your team will see the new version.", {
+  confirmLabel: "Save",
+  cancelLabel: "Not yet",
+});
+```
+
+### Variant
+
+Pass `variant` to change the look of the main button: the close button on an
+alert, and the confirm button on a confirm. The default is `"secondary"` on
+an alert, and `"primary"` on a confirm. Use `"destructive"` when confirming
+would delete or lose something:
+
+<Preview>
+  <AlertDemo
+    type="confirm"
+    label="Delete"
+    title="Delete this file?"
+    description="This can't be undone."
+    variant="destructive"
+    confirmLabel="Delete"
+  />
+</Preview>
+
+```tsx
+showConfirm("Delete this file?", "This can't be undone.", {
+  variant: "destructive",
+  confirmLabel: "Delete",
+});
+```
+
+### Icon
+
+Pass `icon` to show an [icon](/components/icons) above the title. It's
+decorative, so screen readers skip it:
+
+<Preview>
+  <AlertDemo
+    type="alert"
+    label="Go offline"
+    title="You're offline"
+    description="Changes will sync once you're back online."
+    icon="warning"
+  />
+</Preview>
+
+```tsx
+showAlert("You're offline", "Changes will sync once you're back online.", {
+  icon: "warning",
+});
+```
+
+### Centralize
+
+Pass `centralize` to center the item's content, and stretch its buttons
+across the item:
+
+<Preview>
+  <AlertDemo
+    type="confirm"
+    label="Sign out"
+    title="Sign out?"
+    description="You'll need to sign in again to continue."
+    centralize
+  />
+  <AlertDemo
+    type="alert"
+    label="Pay"
+    title="Payment complete"
+    description="A receipt has been sent to your email."
+    icon="check-circle"
+    centralize
+  />
+</Preview>
+
+```tsx
+showConfirm("Sign out?", "You'll need to sign in again to continue.", {
+  centralize: true,
+});
+
+showAlert("Payment complete", "A receipt has been sent to your email.", {
+  icon: "check-circle",
+  centralize: true,
+});
+```
+
+---
+
+## Multiple Items at Once
+
+Only one item shows at a time. Items shown while another is open **wait
+until it has finished closing**, then show one by one, in the order they
+were called:
+
+<Preview>
+  <AlertDemo
+    type="alert"
+    label="Upload"
+    title="Upload failed"
+    description="photo-1.jpg is larger than 10 MB."
+    queued={[
+      {
+        title: "Upload failed",
+        description: "photo-2.jpg is larger than 10 MB.",
+      },
+      {
+        title: "Upload failed",
+        description: "photo-3.jpg is larger than 10 MB.",
+      },
+    ]}
+  />
+</Preview>
+
+```tsx
+const handleClick = () => {
+  showAlert("Upload failed", "photo-1.jpg is larger than 10 MB.");
+  showAlert("Upload failed", "photo-2.jpg is larger than 10 MB.");
+  showAlert("Upload failed", "photo-3.jpg is larger than 10 MB.");
+};
+
+<Button onClick={handleClick}>Upload</Button>;
+```
+
+### One After Another
+
+Await an item before showing the next, so the next one can depend on the
+answer. The next one waits the same way, and shows once the first has
+finished closing:
+
+<Preview>
+  <AlertDemo
+    type="confirm"
+    label="Remove"
+    title="Remove from cart?"
+    description="You can add it again later."
+    followUp={{
+      title: "Removed from cart",
+      description: "Your total has been updated.",
+    }}
+  />
+</Preview>
+
+```tsx
+const handleClick = async () => {
+  const confirmed = await showConfirm(
+    "Remove from cart?",
+    "You can add it again later.",
+  );
+
+  if (confirmed) {
+    removeFromCart(product);
+    showAlert("Removed from cart", "Your total has been updated.");
+  }
+};
+
+<Button onClick={handleClick}>Remove</Button>;
+```
+
+---
+
+## Clearing Items
+
+Call `clearAlerts` to remove every item at once, including the waiting
+ones, like when the user logs out. They disappear right away, without their
+closing animations. Every removed confirm resolves `showConfirm` to `false`,
+and every removed alert resolves `showAlert`:
+
+```tsx
+import { clearAlerts } from "@wondesign/alert";
+
+async function logOut() {
+  clearAlerts();
+  await signOut();
+}
+```

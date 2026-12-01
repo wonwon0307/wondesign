@@ -1,0 +1,176 @@
+import { Keyboard } from "@wondesign/ui/code";
+
+# Usage
+
+To build your own alerter, declare your types, wrap `addAlert` once, and
+render the alerts from `useAlertStore`. Rendering them with
+[Headless Alert](/headless/alert) is strongly recommended, so focus, the page
+behind and screen readers stay handled. For every function, hook and type,
+refer to the [API tab](/components/alert/store/api).
+
+---
+
+## Declaring Your Types
+
+Declare the options your alerts take, and the alerts your alerter receives,
+by extending the base type. Then wrap `addAlert` once, so the rest of your
+app calls a typed function:
+
+```ts
+import { addAlert, type BaseAlertItem } from "@wondesign/alert/store";
+
+interface MyAlertOptions {
+  tone?: "neutral" | "danger";
+  confirmLabel?: string;
+}
+
+interface MyAlertItem extends BaseAlertItem {
+  tone?: "neutral" | "danger";
+  confirmLabel?: string;
+}
+
+export function ask(title: string, message: string, options?: MyAlertOptions) {
+  // ...
+  return addAlert<MyAlertOptions>(title, message, options);
+}
+```
+
+- 📌 Pass the type to `addAlert`. Without it, **the options aren't
+  type-checked correctly**: a misspelled option still compiles, and is passed
+  on to your alerter as it is.
+
+---
+
+## Building Your Alerter
+
+Your options only take effect in an alerter of your own, which reads the
+store and renders the alert. To build it from scratch, follow the
+[Alert Dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/)
+of the WAI-ARIA Authoring Practices.
+
+The examples below build it with [Headless Alert](/headless/alert), so read
+its docs for its rules carefully first.
+
+### The Alerter
+
+An alerter should read the alert from the store with `useAlertStore`, and
+pass it to the alert component, along with the functions to dismiss and
+remove it. The store holds every alert in the order they were added, and
+gives the alerter only the first one, so the rest wait their turn.
+
+The example below renders the alert with a `key`, so every alert starts with
+fresh state. It also clears every alert when it unmounts, so old alerts
+don't show up again when it mounts again:
+
+```tsx
+import { useEffect } from "react";
+import { useAlertStore } from "@wondesign/alert/store";
+
+export function MyAlerter() {
+  const { alert, dismiss, remove, clearAll } = useAlertStore<MyAlertItem>();
+
+  useEffect(() => clearAll, [clearAll]);
+
+  if (!alert) return null;
+
+  return (
+    <MyAlert key={alert.id} alert={alert} dismiss={dismiss} remove={remove} />
+  );
+}
+```
+
+```tsx
+// near the root of your app, like the root layout
+<body>
+  {children}
+  <MyAlerter />
+</body>
+```
+
+### The Alert Component
+
+Every alert component should render one alert, and answer it with
+`remove`: it resolves the promise from `addAlert` with the result you pass,
+and removes the alert from the store, so the next one can show. The promise
+resolves to `false` if you pass nothing.
+
+To play a closing animation, answer it with `dismiss` first: it resolves the
+promise the same way, and marks the alert as closed, but keeps it in the
+store while it animates out. Then remove it with `remove` once the animation
+ends.
+
+The alert component below passes the alert's `isOpen` to `Alert`, and
+dismisses the alert with `false` from `onOpenChange`, so "Cancel" and
+{<Keyboard>Esc</Keyboard>} answer it correctly. The confirm button dismisses
+it with `true` first. It calls `remove` once its closing animation ends,
+watched with the `status` from `useAlert`:
+
+```tsx
+import { useEffect } from "react";
+import { Alert, useAlert } from "@wondesign/headless/Alert";
+
+interface MyAlertProps {
+  alert: MyAlertItem;
+  dismiss: (result?: boolean) => void;
+  remove: () => void;
+}
+
+function MyAlert({ alert, dismiss, remove }: MyAlertProps) {
+  // called by `Alert.Close` and Esc
+  const onOpenChange = (newOpen: boolean) => {
+    if (!newOpen) dismiss(false);
+  };
+
+  return (
+    <Alert isOpen={alert.isOpen} onOpenChange={onOpenChange}>
+      <MyContent remove={remove}>
+        <Alert.Title>{alert.title}</Alert.Title>
+        <Alert.Message>{alert.message}</Alert.Message>
+        <Alert.Close>Cancel</Alert.Close>
+        <Alert.Close className={alert.tone} onClick={() => dismiss(true)}>
+          {alert.confirmLabel ?? "Confirm"}
+        </Alert.Close>
+      </MyContent>
+    </Alert>
+  );
+}
+
+function MyContent({
+  children,
+  remove,
+}: {
+  children: React.ReactNode;
+  remove: () => void;
+}) {
+  const { status } = useAlert();
+
+  // removes the alert once its closing animation ends
+  useEffect(() => {
+    if (status === "closed") remove();
+  }, [status, remove]);
+
+  return <Alert.Content className="content">{children}</Alert.Content>;
+}
+```
+
+---
+
+## Showing Alerts
+
+`addAlert` isn't a hook, so your function can be called from any code that
+runs in the browser, like an event handler, an effect, or a function outside
+React altogether. It returns a promise of the answer. **On the server, it
+adds nothing, and resolves to `false` right away**, and only logs a warning
+in development:
+
+```ts
+import { ask } from "./ask";
+
+export async function deleteDraft(draft: Draft) {
+  const confirmed = await ask("Delete this draft?", "This can't be undone.", {
+    tone: "danger",
+  });
+
+  if (confirmed) await api.delete(draft);
+}
+```

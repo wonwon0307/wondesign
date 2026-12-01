@@ -21,7 +21,7 @@ from `usePopover` yourself, usually in a small wrapper of your own.
 import { Popover, usePopover } from "@wondesign/headless/Popover";
 
 function MyPopoverContent({ children }: { children: React.ReactNode }) {
-  const { content, isPositioned } = usePopover();
+  const { content, arrow, isPositioned } = usePopover();
 
   return (
     <Popover.Content
@@ -34,6 +34,17 @@ function MyPopoverContent({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
+      <Popover.Arrow
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: 8,
+          height: 8,
+          background: "inherit",
+          transform: `translate(${arrow.x}px, ${arrow.y}px) rotate(45deg)`,
+        }}
+      />
     </Popover.Content>
   );
 }

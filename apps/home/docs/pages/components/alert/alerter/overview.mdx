@@ -1,0 +1,101 @@
+import { AlertDemo } from "@/widgets/demos";
+import { Preview } from "@/widgets/preview";
+
+# Alerter
+
+`Alerter` shows alerts and confirms from a single `showAlert` or
+`showConfirm` call, from anywhere in your app, and lets you await the user's
+answer. They're built on [Headless Alert](/headless/alert), so focus, the
+page behind and screen readers are already handled.
+
+For a look or options of your own, like more buttons, build your own alerter
+with the [Store](/components/alert/store) instead. For messages that don't
+need an answer, use a [Toast](/components/toast) instead.
+
+```tsx
+import { Alerter, showAlert, showConfirm } from "@wondesign/alert";
+// or
+import { Alerter, showAlert, showConfirm } from "@wondesign/ui/alert";
+```
+
+---
+
+## Key Features
+
+- ✅ **Ready to Use**: Show an alert or a confirm with one function call
+- ✅ **Awaitable**: Await the user's answer, like `window.confirm`
+- ✅ **One at a Time**: Items shown while another is open wait their turn, in order
+- ✅ **Closes on Esc**: Esc closes an alert and cancels a confirm
+- ✅ **No Accidental Closes**: Clicking outside the item leaves it open
+- ✅ **Icons**: Show an icon above the title
+- ✅ **Button Looks**: Change the look of the main button, like for a destructive action
+- ✅ **App-Wide Labels**: Set the default button labels once, like for another language
+- ✅ **Accessible by Default**: Announced as an alert dialog, with focus moved in and kept inside
+
+---
+
+## Usage
+
+`Alerter` helps you ask the user quickly. Place it once near the root of your
+app, and call `showAlert` or `showConfirm` wherever you need one, like in an
+event handler. For what each prop of `Alerter` and each option of the
+functions does, refer to the
+[Examples tab](/components/alert/alerter/examples).
+
+<Preview>
+  <AlertDemo
+    type="confirm"
+    label="Submit"
+    title="Submit your application?"
+    description="You can't edit it after submitting."
+  />
+</Preview>
+
+```tsx
+// once, near the root of your app
+<body>
+  {children}
+  <Alerter />
+</body>;
+
+// show a confirm using the API
+const handleClick = async () => {
+  const confirmed = await showConfirm(
+    "Submit your application?",
+    "You can't edit it after submitting.",
+  );
+
+  // true when the user confirms
+  if (confirmed) submit();
+};
+
+<Button onClick={handleClick}>Submit</Button>;
+```
+
+For every function, prop and type, refer to the
+[API tab](/components/alert/alerter/api).
+
+- 📌 `Alerter` is a client component, so it can go straight into a server
+  layout, like the root layout of a NextJS app.
+- ⚠️ **Place `Alerter` exactly once**, and not next to an alerter built with
+  the [Store](/components/alert/store). Every alerter reads the same items,
+  so **every item shows up in each of them**.
+- ⚠️ **Keep `Alerter` in the page at all times.** When it unmounts, **every
+  item is removed**, including the waiting ones: `showConfirm` resolves to
+  `false`, and `showAlert` resolves.
+
+---
+
+## Known Issues
+
+- 🐞 **Inherited from Headless Alert**: The items are built on
+  [Headless Alert](/headless/alert), so they share its
+  [known issues](/headless/alert#known-issues), like the page shifting
+  sideways while an item is open.
+
+---
+
+## Upcoming Features
+
+- 🔜 **Prompts**: Ask for a line of text, like `window.prompt`, and await the answer
+- 🔜 **Priority**: Show an urgent item before the ones already waiting

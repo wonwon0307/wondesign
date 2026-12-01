@@ -192,6 +192,10 @@ const message = style({
   fontWeight: tokens.typography.fontWeight.medium,
 });
 
+const description = style({
+  color: tokens.colors.textMuted,
+});
+
 const emptySpace = style({
   height: 24,
   width: 24,
@@ -203,5 +207,6 @@ export const styles = {
   textArea,
   messageArea,
   message,
+  description,
   emptySpace,
 };

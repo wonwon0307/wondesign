@@ -1,16 +1,12 @@
-export {
-  Alerter,
-  showAlert,
-  showConfirm,
-  deleteAlerts,
-} from "@wondesign/alert";
-
+export { Alerter, showAlert, showConfirm } from "@wondesign/alert";
 export type {
-  AlertComponentProps,
-  AlertItem,
   AlertOptions,
-  ConfirmComponentProps,
-  ConfirmItem,
   ConfirmOptions,
   AlerterProps,
 } from "@wondesign/alert";
+
+export { addAlert, clearAlerts, useAlertStore } from "@wondesign/alert/store";
+export type {
+  BaseAlertItem,
+  UseAlertStoreResult,
+} from "@wondesign/alert/store";

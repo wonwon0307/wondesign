@@ -1,5 +1,50 @@
 ---
 title: Alert
 description: Alerts and confirms shown with a single function call, from anywhere in your app, one at a time.
-type: tabs
 ---
+
+import { Callout } from "@wondesign/ui/texts";
+import { PackageInfo } from "@/entities/package";
+
+<PackageInfo name="@wondesign/alert" relPath="components/alert">
+  `@wondesign/alert` shows alerts and confirms with a single function call, from
+  anywhere in your app, and lets you await the user's answer. They're built on
+  [Headless Alert](/headless/alert), so focus, the page behind and screen
+  readers are already handled.
+</PackageInfo>
+
+---
+
+## Installation
+
+```bash
+pnpm add @wondesign/alert
+```
+
+<Callout variant="warning" title="Requires React 19.2">
+  `@wondesign/alert` needs React 19.2 or later.
+</Callout>
+
+---
+
+## Key Features
+
+- ✅ **Ready to Use**: Show an alert or a confirm with one function call
+- ✅ **Awaitable**: Await the user's answer, like `window.confirm`
+- ✅ **One at a Time**: Alerts shown while another is open wait their turn
+- ✅ **Your Own Alerter**: Or use only the store and the hook, and render alerts your own way
+- ✅ **Accessible by Default**: Announced as an alert dialog, with focus moved in and kept inside
+
+👉 Use it when the user has to answer before they carry on, like confirming
+a destructive action. For messages that don't need an answer, **use a
+[Toast](/components/toast) instead**.
+
+---
+
+## Modules
+
+The package comes with two modules. Both share the same alerts, so **use
+one or the other in an app, not both**.
+
+- ⭐ **[Alerter](/components/alert/alerter)** — `@wondesign/alert`. Ready-made alerts and confirms. Start here.
+- ⭐ **[Store](/components/alert/store)** — `@wondesign/alert/store`. For an alerter with a look or options of your own.
