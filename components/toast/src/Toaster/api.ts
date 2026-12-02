@@ -1,4 +1,4 @@
-import { addToast } from "./store/store";
+import { addToast } from "@/store/store";
 import type { InternalOptions, ToastOptions, ToastType } from "./types";
 
 function dispatch(type: ToastType, message: string, options?: ToastOptions) {

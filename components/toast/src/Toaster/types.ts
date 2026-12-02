@@ -1,18 +1,19 @@
-import type { BaseToastItem, BaseToastOptions } from "./store/types";
+import type { BaseToastItem, BaseToastOptions } from "@/store/types";
 
 export type ToastType = "info" | "success" | "warning" | "error" | "default";
-export type ToastPosition = "top" | "top-right" | "bottom" | "bottom-right";
-
-export interface ToastAction {
-  variant: "primary" | "secondary" | "destructive";
-  label: string;
-  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
-}
+export type ToastPosition =
+  | "top-left"
+  | "top-center"
+  | "top-right"
+  | "bottom-left"
+  | "bottom-center"
+  | "bottom-right";
 
 export interface ToastOptions extends BaseToastOptions {
   position?: ToastPosition;
   description?: string;
-  action?: ToastAction;
+  icon?: React.ReactNode;
+  action?: React.ReactNode;
 }
 
 export interface InternalOptions extends ToastOptions {
@@ -23,11 +24,10 @@ export interface ToastItem extends BaseToastItem {
   type: ToastType;
   position: ToastPosition;
   description?: string;
-  action?: ToastAction;
+  icon?: React.ReactNode;
+  action?: React.ReactNode;
 }
 
 export interface ToastComponentProps {
   toast: ToastItem;
-  dismissToast: () => void;
-  deleteToast: () => void;
 }

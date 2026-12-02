@@ -2,6 +2,51 @@ import { style, keyframes } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { colorWithOpacity, mediaQueries, tokens } from "@wondesign/tokens";
 
+const group = recipe({
+  base: {
+    display: "flex",
+    gap: tokens.spacing.md,
+    position: "fixed",
+    zIndex: tokens.zIndex.toast,
+  },
+  variants: {
+    position: {
+      "top-left": {
+        flexDirection: "column-reverse",
+        top: tokens.spacing.layoutSmall,
+        left: tokens.spacing.layoutSmall,
+      },
+      "bottom-left": {
+        flexDirection: "column",
+        bottom: tokens.spacing.layoutSmall,
+        left: tokens.spacing.layoutSmall,
+      },
+      "top-center": {
+        flexDirection: "column-reverse",
+        top: tokens.spacing.layoutSmall,
+        left: "50%",
+        transform: "translateX(-50%)",
+      },
+      "bottom-center": {
+        flexDirection: "column",
+        bottom: tokens.spacing.layoutSmall,
+        left: "50%",
+        transform: "translateX(-50%)",
+      },
+      "top-right": {
+        flexDirection: "column-reverse",
+        top: tokens.spacing.layoutSmall,
+        right: tokens.spacing.layoutSmall,
+      },
+      "bottom-right": {
+        flexDirection: "column",
+        bottom: tokens.spacing.layoutSmall,
+        right: tokens.spacing.layoutSmall,
+      },
+    },
+  },
+});
+
 const slideUpEnter = keyframes({
   from: { transform: "translateY(100%)", opacity: 0 },
   to: { transform: "translateY(0)", opacity: 1 },
@@ -22,49 +67,12 @@ const slideDownExit = keyframes({
   to: { transform: "translateY(-100%)", opacity: 0 },
 });
 
-const group = recipe({
-  base: {
-    display: "flex",
-    gap: tokens.spacing.md,
-    position: "fixed",
-    zIndex: tokens.zIndex.toast,
-  },
-  variants: {
-    position: {
-      top: {
-        flexDirection: "column-reverse",
-        top: tokens.spacing.layoutSmall,
-        left: "50%",
-        transform: "translateX(-50%)",
-      },
-      bottom: {
-        flexDirection: "column",
-        bottom: tokens.spacing.layoutSmall,
-        left: "50%",
-        transform: "translateX(-50%)",
-      },
-      "top-right": {
-        flexDirection: "column-reverse",
-        top: tokens.spacing.layoutSmall,
-        right: tokens.spacing.layoutSmall,
-      },
-      "bottom-right": {
-        flexDirection: "column",
-        bottom: tokens.spacing.layoutSmall,
-        right: tokens.spacing.layoutSmall,
-      },
-    },
-  },
-});
-
 const toast = recipe({
   base: {
     display: "inline-flex",
-    alignItems: "center",
     padding: `${tokens.spacing.md} ${tokens.spacing.lg}`,
     gap: tokens.spacing.lg,
     width: "360px",
-    maxWidth: `calc(100vw - 2 * ${tokens.spacing.layoutSmall})`,
     borderRadius: tokens.radius.md,
     boxShadow: tokens.elevation.lv1,
     backdropFilter: "blur(12px) saturate(1.5)",
@@ -178,35 +186,22 @@ const textArea = style({
   display: "flex",
   flexDirection: "column",
   gap: tokens.spacing.sm,
-});
-
-const messageArea = style({
-  display: "flex",
-  alignItems: "center",
-  gap: tokens.spacing.lg,
+  fontFamily: tokens.typography.fontFamily.normal,
 });
 
 const message = style({
   margin: `${tokens.spacing.sm} 0`,
+  color: tokens.colors.text,
   fontSize: tokens.typography.fontSize.bodyMedium,
   fontWeight: tokens.typography.fontWeight.medium,
+  lineHeight: tokens.typography.lineHeight.heading,
 });
 
 const description = style({
   color: tokens.colors.textMuted,
+  fontSize: tokens.typography.fontSize.bodySmall,
+  fontWeight: tokens.typography.fontWeight.regular,
+  lineHeight: tokens.typography.lineHeight.body,
 });
 
-const emptySpace = style({
-  height: 24,
-  width: 24,
-});
-
-export const styles = {
-  group,
-  toast,
-  textArea,
-  messageArea,
-  message,
-  description,
-  emptySpace,
-};
+export const styles = { group, toast, textArea, message, description };
