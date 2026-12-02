@@ -1,7 +1,7 @@
 import { act, fireEvent, render } from "@testing-library/react";
 
-import { toast } from "@/api";
-import { Toaster } from "@/Toaster";
+import { toast } from "@/Toaster/api";
+import { Toaster } from "@/Toaster/Toaster";
 
 describe("Toast - Toaster", () => {
   beforeEach(() => {
@@ -70,7 +70,7 @@ describe("Toast - Toaster", () => {
             toast("Test Message", {
               duration: 1000,
               description: "Test Description",
-              position: "bottom",
+              position: "bottom-center",
             })
           }
         >
@@ -101,11 +101,7 @@ describe("Toast - Toaster", () => {
         <button
           onClick={() =>
             toast("Test Message", {
-              action: {
-                variant: "secondary",
-                label: "Close",
-                onClick: vi.fn(),
-              },
+              action: <button>Close</button>,
             })
           }
         >

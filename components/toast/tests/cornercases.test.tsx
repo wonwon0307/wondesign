@@ -1,8 +1,8 @@
 import { render } from "@testing-library/react";
 
-import { toast } from "@/api";
 import { addToast } from "@/store/store";
-import { Toaster } from "@/Toaster";
+import { toast } from "@/Toaster/api";
+import { Toaster } from "@/Toaster/Toaster";
 
 vi.mock("@wondesign/headless/Toast", () => ({
   ToastArea: () => <div>Toast Area</div>,
@@ -35,22 +35,22 @@ describe("Toast - corner cases", () => {
     it("should warn on console if maxToasts is a negative number", () => {
       vi.stubEnv("NODE_ENV", "development");
 
-      const { queryByText } = render(<Toaster maxToasts={-1} />);
+      const { queryByText } = render(<Toaster maxPerPosition={-1} />);
 
       expect(console.warn).toHaveBeenCalledWith(
-        "[WonDesign Toast] maxToasts must be greater than 0. No toasts will be shown.",
+        "[WonDesign Toast] maxPerPosition must be greater than 0. No toasts will be shown.",
       );
       // should render nothing
       expect(queryByText("Toast Area")).toBeNull();
     });
 
-    it("should warn on console if maxToasts is 0", () => {
+    it("should warn on console if maxPerPosition is 0", () => {
       vi.stubEnv("NODE_ENV", "development");
 
-      const { queryByText } = render(<Toaster maxToasts={0} />);
+      const { queryByText } = render(<Toaster maxPerPosition={0} />);
 
       expect(console.warn).toHaveBeenCalledWith(
-        "[WonDesign Toast] maxToasts must be greater than 0. No toasts will be shown.",
+        "[WonDesign Toast] maxPerPosition must be greater than 0. No toasts will be shown.",
       );
       // should render nothing
       expect(queryByText("Toast Area")).toBeNull();
@@ -59,7 +59,7 @@ describe("Toast - corner cases", () => {
     it("should not warn on console in production", () => {
       vi.stubEnv("NODE_ENV", "production");
 
-      render(<Toaster maxToasts={-1} />);
+      render(<Toaster maxPerPosition={-1} />);
 
       expect(console.warn).not.toHaveBeenCalled();
     });

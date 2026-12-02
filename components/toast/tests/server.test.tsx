@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { renderToString } from "react-dom/server";
-import { toast } from "@/api";
 
-import { Toaster } from "@/Toaster";
+import { toast } from "@/Toaster/api";
+import { Toaster } from "@/Toaster/Toaster";
 
 vi.mock("@wondesign/headless/Toast", () => ({
   ToastArea: () => <div>Toast Area</div>,
