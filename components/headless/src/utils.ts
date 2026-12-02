@@ -8,9 +8,9 @@ export function mergeRef<T>(
         return typeof cleanup === "function" ? cleanup : () => ref(null);
       }
       if (ref != null) {
-        (ref as React.RefObject<T | null>).current = node;
+        ref.current = node;
         return () => {
-          (ref as React.RefObject<T | null>).current = null;
+          ref.current = null;
         };
       }
     });
