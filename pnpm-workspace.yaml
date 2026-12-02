@@ -9,6 +9,8 @@ catalog:
   "@vanilla-extract/recipes": "^0.5.7"
   "@vanilla-extract/rollup-plugin": "^1.5.4"
   clsx: "^2.1.1"
+  react: "^19.3.1"
+  react-dom: "^19.3.1"
 
 allowBuilds:
   '@swc/core': true
