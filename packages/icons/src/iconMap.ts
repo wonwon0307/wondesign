@@ -8,6 +8,7 @@ import { CheckFill } from "./components/CheckFill";
 import { Check } from "./components/Check";
 import { ChevronDown } from "./components/ChevronDown";
 import { ChevronRight } from "./components/ChevronRight";
+import { Close } from "./components/Close";
 import { ColorTheme } from "./components/ColorTheme";
 import { CopyCode } from "./components/CopyCode";
 import { Copy } from "./components/Copy";
@@ -36,6 +37,7 @@ export type IconName =
   | "check"
   | "chevron-down"
   | "chevron-right"
+  | "close"
   | "color-theme"
   | "copy-code"
   | "copy"
@@ -64,6 +66,7 @@ export const iconMap: Record<IconName, ComponentType<IconProps>> = {
   check: Check,
   "chevron-down": ChevronDown,
   "chevron-right": ChevronRight,
+  close: Close,
   "color-theme": ColorTheme,
   "copy-code": CopyCode,
   copy: Copy,
