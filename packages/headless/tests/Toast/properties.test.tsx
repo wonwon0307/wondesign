@@ -48,6 +48,18 @@ describe("Toast - properties", () => {
     expect(getByTestId("toast-area").parentElement).not.toBe(document.body);
   });
 
+  it("respects the keepMounted prop", () => {
+    const { getByTestId } = render(
+      <TestComponent isOpen={false} keepMounted />,
+    );
+
+    act(() => vi.advanceTimersToNextFrame());
+
+    const toast = getByTestId("toast");
+    expect(toast).toBeTruthy();
+    expect(toast.dataset.state).toBe("closed");
+  });
+
   it("supports controlled mode", () => {
     const controlledOpen = vi.fn();
 
