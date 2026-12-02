@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
-import { useOpenState } from "@wondesign/disclosure/open-state";
-import { usePresence } from "@wondesign/disclosure/presence";
-import { useEscapeKey } from "@wondesign/key-events/escape-key";
+import { useOpenState } from "@wondesign/interactions/open-state";
+import { usePresence } from "@wondesign/interactions/presence";
+import { useEscapeKey } from "@wondesign/interactions/escape-key";
 
 import { AsChild } from "@/AsChild/AsChild";
 import { mergeRef } from "@/utils";

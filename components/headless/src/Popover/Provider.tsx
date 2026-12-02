@@ -1,10 +1,11 @@
 import { useId, useMemo, useState } from "react";
-import { useOpenState } from "@wondesign/disclosure/open-state";
-import { usePresence } from "@wondesign/disclosure/presence";
-import { useAutoFocus } from "@wondesign/focus/auto-focus";
-import { useEscapeKey } from "@wondesign/key-events/escape-key";
-import { useClickOutside } from "@wondesign/pointer/click-outside";
-import { useFloatingPosition, type FloatingOptions } from "@wondesign/position";
+import { useAutoFocus } from "@wondesign/interactions/auto-focus";
+import { useClickOutside } from "@wondesign/interactions/click-outside";
+import { useEscapeKey } from "@wondesign/interactions/escape-key";
+import { useOpenState } from "@wondesign/interactions/open-state";
+import { useFloatingPosition } from "@wondesign/interactions/position";
+import { usePresence } from "@wondesign/interactions/presence";
+import type { FloatingOptions } from "@wondesign/interactions/position";
 
 import { PopoverContext } from "./contexts";
 

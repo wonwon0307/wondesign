@@ -1,12 +1,12 @@
 import { useId, useMemo, useRef, useState } from "react";
-import { useOpenState } from "@wondesign/disclosure/open-state";
-import { usePresence } from "@wondesign/disclosure/presence";
-import { useScrollLock } from "@wondesign/disclosure/scroll-lock";
-import { useAutoFocus } from "@wondesign/focus/auto-focus";
-import { useBackgroundInert } from "@wondesign/focus/background-inert";
-import { useFocusTrap } from "@wondesign/focus/trap";
-import { useEscapeKey } from "@wondesign/key-events/escape-key";
-import { useClickOutside } from "@wondesign/pointer/click-outside";
+import { useAutoFocus } from "@wondesign/interactions/auto-focus";
+import { useBackgroundInert } from "@wondesign/interactions/background-inert";
+import { useClickOutside } from "@wondesign/interactions/click-outside";
+import { useEscapeKey } from "@wondesign/interactions/escape-key";
+import { useFocusTrap } from "@wondesign/interactions/focus-trap";
+import { useOpenState } from "@wondesign/interactions/open-state";
+import { usePresence } from "@wondesign/interactions/presence";
+import { useScrollLock } from "@wondesign/interactions/scroll-lock";
 
 import { ModalContext } from "./contexts";
 

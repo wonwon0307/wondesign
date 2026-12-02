@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { useArrowNavigation } from "@wondesign/focus/arrow-navigation";
+import { useArrowNavigation } from "@wondesign/interactions/arrow-navigation";
 
 import { AsChild } from "@/AsChild/AsChild";
 import { mergeRef } from "@/utils";

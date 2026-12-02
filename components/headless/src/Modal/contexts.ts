@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { PresenceStatus } from "@wondesign/disclosure/presence";
+import type { PresenceStatus } from "@wondesign/interactions/presence";
 
 type ModalContextValue = {
   isOpen: boolean;

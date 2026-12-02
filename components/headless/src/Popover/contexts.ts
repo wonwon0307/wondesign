@@ -1,6 +1,9 @@
 import { createContext, useContext } from "react";
-import type { PresenceStatus } from "@wondesign/disclosure/presence";
-import type { FloatingPlacement, Position } from "@wondesign/position";
+import type { PresenceStatus } from "@wondesign/interactions/presence";
+import type {
+  FloatingPlacement,
+  Position,
+} from "@wondesign/interactions/position";
 
 type PopoverContextValue = {
   isOpen: boolean;

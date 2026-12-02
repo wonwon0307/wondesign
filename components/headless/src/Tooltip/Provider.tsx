@@ -6,12 +6,13 @@ import {
   useRef,
   useState,
 } from "react";
-import { useOpenState } from "@wondesign/disclosure/open-state";
-import { usePresence } from "@wondesign/disclosure/presence";
-import { useEscapeKey } from "@wondesign/key-events/escape-key";
-import { useClickOutside } from "@wondesign/pointer/click-outside";
-import { useLongPress } from "@wondesign/pointer/long-press";
-import { useFloatingPosition, type FloatingOptions } from "@wondesign/position";
+import { useClickOutside } from "@wondesign/interactions/click-outside";
+import { useEscapeKey } from "@wondesign/interactions/escape-key";
+import { useLongPress } from "@wondesign/interactions/long-press";
+import { useOpenState } from "@wondesign/interactions/open-state";
+import { useFloatingPosition } from "@wondesign/interactions/position";
+import { usePresence } from "@wondesign/interactions/presence";
+import type { FloatingOptions } from "@wondesign/interactions/position";
 
 import { TooltipContext } from "./contexts";
 

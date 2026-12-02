@@ -1,5 +1,5 @@
 import { useMemo, useRef } from "react";
-import { usePresence } from "@wondesign/disclosure/presence";
+import { usePresence } from "@wondesign/interactions/presence";
 
 import { AsChild } from "@/AsChild/AsChild";
 import { mergeRef } from "@/utils";

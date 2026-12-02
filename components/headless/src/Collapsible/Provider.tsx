@@ -1,6 +1,6 @@
 import { useId, useMemo, useRef, useState } from "react";
-import { useOpenState } from "@wondesign/disclosure/open-state";
-import { usePresence } from "@wondesign/disclosure/presence";
+import { useOpenState } from "@wondesign/interactions/open-state";
+import { usePresence } from "@wondesign/interactions/presence";
 
 import { CollapsibleContext } from "./contexts";
 
