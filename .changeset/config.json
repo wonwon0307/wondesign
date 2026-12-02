@@ -5,7 +5,7 @@
     { "repo": "wonwon0307/wondesign" }
   ],
   "commit": false,
-  "fixed": [],
+  "fixed": [["@wondesign/headless", "@wondesign/interactions"]],
   "linked": [],
   "access": "restricted",
   "baseBranch": "main",
