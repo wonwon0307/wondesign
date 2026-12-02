@@ -22,6 +22,18 @@ export function getServerSnapshot(): BaseToastItem[] {
   return empty;
 }
 
+function dismissToast(id: number): void {
+  toasts = toasts.map((toast) =>
+    toast.id === id ? { ...toast, isOpen: false } : toast,
+  );
+  notify();
+}
+
+function deleteToast(id: number): void {
+  toasts = toasts.filter((toast) => toast.id !== id);
+  notify();
+}
+
 export function addToast<T extends BaseToastOptions>(
   message: string,
   options?: T,
@@ -52,21 +64,11 @@ export function addToast<T extends BaseToastOptions>(
     isOpen: true,
     message,
     duration,
+    dismiss: () => dismissToast(newToast.id),
+    remove: () => deleteToast(newToast.id),
   };
 
   toasts = [...toasts, newToast];
-  notify();
-}
-
-export function dismissToast(id: number): void {
-  toasts = toasts.map((toast) =>
-    toast.id === id ? { ...toast, isOpen: false } : toast,
-  );
-  notify();
-}
-
-export function deleteToast(id: number): void {
-  toasts = toasts.filter((toast) => toast.id !== id);
   notify();
 }
 

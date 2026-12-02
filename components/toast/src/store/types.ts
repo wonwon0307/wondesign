@@ -7,4 +7,6 @@ export interface BaseToastItem {
   isOpen: boolean;
   message: string;
   duration: number;
+  dismiss: () => void;
+  remove: () => void;
 }
