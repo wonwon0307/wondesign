@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 
-import { Paragraph } from "@/Paragraph";
+import { Paragraph } from "@/Paragraph/Paragraph";
 
 describe("Paragraph", () => {
   it("renders the paragraph with the correct content", () => {

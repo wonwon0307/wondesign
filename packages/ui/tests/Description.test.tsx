@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 
-import { Description } from "@/Description";
+import { Description } from "@/Description/Description";
 
 describe("Description", () => {
   it("renders the description with the correct content", () => {

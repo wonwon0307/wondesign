@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 
-import { Badge } from "@/Badge";
+import { Badge } from "@/Badge/Badge";
 
 describe("Badge", () => {
   it("renders the badge with correct label and default properties", () => {

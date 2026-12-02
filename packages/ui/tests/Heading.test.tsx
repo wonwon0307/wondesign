@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 
-import { Heading } from "@/Heading";
+import { Heading } from "@/Heading/Heading";
 
 describe("Heading", () => {
   it("renders the heading with the correct content", () => {
