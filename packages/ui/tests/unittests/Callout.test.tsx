@@ -2,10 +2,6 @@ import { render } from "@testing-library/react";
 
 import { Callout } from "@/Callout/Callout";
 
-vi.mock("@wondesign/icons", () => ({
-  AppIcon: ({ icon }: { icon: string }) => <svg data-testid={`${icon}-icon`} />,
-}));
-
 describe("Callout", () => {
   it("renders correctly with default props", () => {
     const { getByText } = render(<Callout>Test Content</Callout>);
@@ -40,7 +36,7 @@ describe("Callout", () => {
   });
 
   it("renders all variants correctly", () => {
-    const { getByTestId, getByText } = render(
+    const { getByText } = render(
       <>
         <Callout variant="info">Info Content</Callout>
         <Callout variant="success">Success Content</Callout>
@@ -50,13 +46,13 @@ describe("Callout", () => {
     );
 
     expect(getByText("Info Content")).toBeTruthy();
-    expect(getByTestId("info-icon")).toBeTruthy();
+    expect(getByText("info-icon")).toBeTruthy();
     expect(getByText("Success Content")).toBeTruthy();
-    expect(getByTestId("check-fill-icon")).toBeTruthy();
+    expect(getByText("check-fill-icon")).toBeTruthy();
     expect(getByText("Warning Content")).toBeTruthy();
-    expect(getByTestId("warning-icon")).toBeTruthy();
+    expect(getByText("warning-icon")).toBeTruthy();
     expect(getByText("Error Content")).toBeTruthy();
-    expect(getByTestId("alert-icon")).toBeTruthy();
+    expect(getByText("alert-icon")).toBeTruthy();
   });
 
   it("renders correctly with different sizes", () => {

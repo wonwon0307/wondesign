@@ -2,10 +2,6 @@ import { render } from "@testing-library/react";
 
 import { IconLink } from "@/IconLink/IconLink";
 
-vi.mock("@wondesign/icons", () => ({
-  AppIcon: ({ icon }: { icon: string }) => <span>{icon}</span>,
-}));
-
 describe("IconLink", () => {
   it("renders children mode correctly", () => {
     const { getByText } = render(
@@ -20,7 +16,7 @@ describe("IconLink", () => {
   it("renders icon mode correctly", () => {
     const { getByText } = render(<IconLink icon="check-fill" />);
 
-    expect(getByText("check-fill")).toBeTruthy(); // mocked in line 5
+    expect(getByText("check-fill-icon")).toBeTruthy();
   });
 
   it("renders all appearances correctly", () => {
