@@ -1,5 +1,5 @@
 import { Button, type ButtonProps } from "@wondesign/headless/Button";
-import { useShortkeyDisplay } from "@wondesign/key-events/shortkey";
+import { useShortkeyDisplay } from "@wondesign/interactions/shortkey";
 
 import { useSidebarInternal } from "@/contexts/sidebar";
 

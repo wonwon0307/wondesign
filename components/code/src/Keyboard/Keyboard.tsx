@@ -1,7 +1,7 @@
 import {
   useShortkeyDisplay,
   type Shortkey,
-} from "@wondesign/key-events/shortkey";
+} from "@wondesign/interactions/shortkey";
 import { clsx } from "clsx";
 
 import { styles } from "./styles.css";

@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
 import { Button } from "@wondesign/buttons/Button";
-import { usePresence } from "@wondesign/disclosure/presence";
 import {
   Toast,
   ToastClose,
@@ -8,6 +7,7 @@ import {
   ToastDescription,
 } from "@wondesign/headless/Toast";
 import { AppIcon, type IconName } from "@wondesign/icons";
+import { usePresence } from "@wondesign/interactions/presence";
 import { Description } from "@wondesign/texts/Description";
 import { Heading } from "@wondesign/texts/Heading";
 

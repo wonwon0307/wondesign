@@ -30,10 +30,9 @@
   "dependencies": {
     "@vanilla-extract/recipes": "catalog:",
     "@wondesign/code": "workspace:*",
-    "@wondesign/disclosure": "workspace:*",
     "@wondesign/headless": "workspace:*",
     "@wondesign/icons": "workspace:*",
-    "@wondesign/key-events": "workspace:*",
+    "@wondesign/interactions": "workspace:*",
     "@wondesign/separators": "workspace:*",
     "@wondesign/tooltip": "workspace:*",
     "clsx": "catalog:"

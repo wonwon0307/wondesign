@@ -28,7 +28,7 @@
   "dependencies": {
     "@vanilla-extract/recipes": "catalog:",
     "@wondesign/buttons": "workspace:*",
-    "@wondesign/key-events": "workspace:*",
+    "@wondesign/interactions": "workspace:*",
     "clsx": "catalog:",
     "shiki": "^4.6.0"
   },
