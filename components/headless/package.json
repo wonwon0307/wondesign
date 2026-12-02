@@ -26,15 +26,11 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
+  "dependencies": {
+    "@wondesign/interactions": "workspace:*"
+  },
   "peerDependencies": {
     "react": "^19.2",
     "react-dom": "^19.2"
-  },
-  "dependencies": {
-    "@wondesign/disclosure": "workspace:*",
-    "@wondesign/focus": "workspace:*",
-    "@wondesign/key-events": "workspace:*",
-    "@wondesign/pointer": "workspace:*",
-    "@wondesign/position": "workspace:*"
   }
 }
