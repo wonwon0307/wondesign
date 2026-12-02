@@ -99,12 +99,11 @@ describe("Button", () => {
 
     const text = getByText("Loading");
     expect(text.className).toContain("hide");
-
-    expect(getByTestId("spinner")).toBeTruthy();
+    expect(getByText("loading-icon")).toBeTruthy();
   });
 
   it("renders a left loading button correctly", () => {
-    const { getByTestId, getByText } = render(
+    const { getByText } = render(
       <Button isLoading fallbackPosition="left" data-testid="button">
         Loading
       </Button>,
@@ -114,7 +113,9 @@ describe("Button", () => {
     expect(button).toBeTruthy();
     expect(button.dataset.loading).toBe("true");
 
-    expect(getByTestId("spinner")).toBeTruthy();
+    const text = getByText("Loading");
+    expect(text.className).not.toContain("hide");
+    expect(getByText("loading-icon")).toBeTruthy();
   });
 
   it("renders custom loading fallback correctly", () => {
@@ -130,6 +131,6 @@ describe("Button", () => {
 
     expect(getByText("Custom")).toBeTruthy();
 
-    expect(queryByTestId("spinner")).toBeNull();
+    expect(queryByTestId("spinner-icon")).toBeNull();
   });
 });

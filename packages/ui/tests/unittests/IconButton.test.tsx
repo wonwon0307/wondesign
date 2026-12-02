@@ -16,7 +16,7 @@ describe("IconButton", () => {
   it("renders icon mode correctly", () => {
     const { getByText } = render(<IconButton icon="check-fill" />);
 
-    expect(getByText("check-fill")).toBeTruthy(); // mocked in line 5
+    expect(getByText("check-fill-icon")).toBeTruthy();
   });
 
   it("renders all appearances correctly", () => {
@@ -65,8 +65,10 @@ describe("IconButton", () => {
       <IconButton icon="check-fill" isLoading data-testid="button" />,
     );
 
-    expect(getByText("check-fill").parentElement?.className).toContain("hide");
-    expect(getByText("Spinner")).toBeTruthy();
+    expect(getByText("check-fill-icon").parentElement?.className).toContain(
+      "hide",
+    );
+    expect(getByText("loading-icon")).toBeTruthy();
     expect(getByTestId("button").dataset.loading).toBe("true");
   });
 
@@ -80,8 +82,10 @@ describe("IconButton", () => {
       />,
     );
 
-    expect(getByText("check-fill").parentElement?.className).toContain("hide");
-    expect(queryByText("Spinner")).toBeNull();
+    expect(getByText("check-fill-icon").parentElement?.className).toContain(
+      "hide",
+    );
+    expect(queryByText("loading-icon")).toBeNull();
     expect(getByText("Custom Loading Fallback")).toBeTruthy();
     expect(getByTestId("button").dataset.loading).toBe("true");
   });

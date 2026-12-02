@@ -2,6 +2,8 @@ import { render } from "@testing-library/react";
 
 import { Spinner } from "@/Spinner/Spinner";
 
+vi.unmock("@wondesign/icons");
+
 describe("Spinner", () => {
   it("renders the default Spinner correctly", () => {
     const { getByTestId } = render(<Spinner data-testid="spinner" />);
