@@ -22,8 +22,8 @@
       "default": "./dist/store/index.mjs"
     },
     ".": {
-      "types": "./dist/index.d.mts",
-      "default": "./dist/index.mjs"
+      "types": "./dist/Toaster/index.d.mts",
+      "default": "./dist/Toaster/index.mjs"
     }
   },
   "scripts": {
@@ -34,11 +34,8 @@
   },
   "dependencies": {
     "@vanilla-extract/recipes": "catalog:",
-    "@wondesign/buttons": "workspace:*",
     "@wondesign/headless": "workspace:*",
-    "@wondesign/icons": "workspace:*",
-    "@wondesign/interactions": "workspace:*",
-    "@wondesign/texts": "workspace:*"
+    "@wondesign/icons": "workspace:*"
   },
   "devDependencies": {
     "@vanilla-extract/css": "catalog:",
