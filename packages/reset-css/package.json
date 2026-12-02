@@ -19,7 +19,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/wonwon0307/wondesign.git",
-    "directory": "foundations/reset-css"
+    "directory": "packages/reset-css"
   },
   "publishConfig": {
     "access": "public",
