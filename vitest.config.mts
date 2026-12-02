@@ -2,7 +2,7 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    projects: ["apps/*", "components/*", "foundations/*", "packages/*"],
+    projects: ["apps/*", "components/*", "packages/*"],
     coverage: {
       exclude: [
         "**/index.ts",
