@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { BindableShortkey } from "@wondesign/key-events/shortkey";
+import type { BindableShortkey } from "@wondesign/interactions/shortkey";
 
 type SidebarContextValue = {
   // states

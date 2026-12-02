@@ -1,9 +1,9 @@
 import { useEffect, useId, useMemo, useRef } from "react";
-import { useOpenState } from "@wondesign/disclosure/open-state";
+import { useOpenState } from "@wondesign/interactions/open-state";
 import {
   useShortkey,
   type BindableShortkey,
-} from "@wondesign/key-events/shortkey";
+} from "@wondesign/interactions/shortkey";
 
 import { SidebarContext } from "./sidebar";
 import { useIsMobile } from "./useIsMobile";
