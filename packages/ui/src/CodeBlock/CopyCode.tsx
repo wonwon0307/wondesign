@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { IconButton } from "@wondesign/buttons/IconButton";
-import { Pressable, type PressableProps } from "@wondesign/buttons/Pressable";
+
+import { IconButton } from "@/IconButton/IconButton";
+import { Pressable, type PressableProps } from "@/Pressable/Pressable";
 
 export interface CopyCodeButtonProps extends Omit<
   PressableProps,
