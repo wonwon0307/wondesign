@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 
-import { Skeleton } from "@/Skeleton";
+import { Skeleton } from "@/Skeleton/Skeleton";
 
 describe("Skeleton", () => {
   it("renders the default Skeleton correctly", () => {

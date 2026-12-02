@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 
-import { Spinner } from "@/Spinner";
+import { Spinner } from "@/Spinner/Spinner";
 
 describe("Spinner", () => {
   it("renders the default Spinner correctly", () => {
