@@ -82,7 +82,7 @@ describe("CopyCodeButton", () => {
     });
     expect(onCopyFail).toHaveBeenCalled();
     expect(console.error).toHaveBeenCalledWith(
-      "[WonDesign Code] CopyCodeButton: copy failed",
+      "[WonDesign UI] CopyCodeButton: copy failed",
       expect.any(Error),
     );
   });

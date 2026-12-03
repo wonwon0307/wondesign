@@ -67,7 +67,7 @@ export function CodeBlock({
       } catch (err) {
         if (cancelled) return;
         console.error(
-          "[WonDesign Code] CodeBlock syntax highlighting failed",
+          "[WonDesign UI] CodeBlock syntax highlighting failed",
           err,
         );
         setFailed(true);
@@ -114,7 +114,7 @@ export function CodeBlock({
       <code className={styles.code({ showLineNumbers })}>
         {tokens.map((line, i) => (
           <span
-            key={`${i}:${line}`}
+            key={`${i}-${line.map((token) => token.offset).join(",")}`}
             className={styles.line({ showLineNumbers })}
             data-line={i + 1}
           >

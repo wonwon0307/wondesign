@@ -28,7 +28,7 @@ export function CopyCodeButton({
     try {
       await navigator.clipboard.writeText(code);
     } catch (err) {
-      console.error("[WonDesign Code] CopyCodeButton: copy failed", err);
+      console.error("[WonDesign UI] CopyCodeButton: copy failed", err);
       onCopyFail?.();
       return;
     }

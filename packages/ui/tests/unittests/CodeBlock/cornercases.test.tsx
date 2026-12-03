@@ -74,7 +74,7 @@ describe("CodeBlock - corner cases", () => {
     expect(lines[1].textContent).toBe(" ");
 
     expect(consoleError).toHaveBeenCalledWith(
-      "[WonDesign Code] CodeBlock syntax highlighting failed",
+      "[WonDesign UI] CodeBlock syntax highlighting failed",
       error,
     );
 
