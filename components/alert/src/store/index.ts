@@ -1,5 +1,6 @@
+export { addAlert, addConfirm, addPrompt } from "./api";
 export { useAlertStore } from "./hook";
-export { addAlert, clearAlerts } from "./store";
+export { clearAlerts } from "./store";
 
 export type { UseAlertStoreResult } from "./hook";
-export type { BaseAlertItem } from "./types";
+export type { AlertRecord, AlertType } from "./types";
