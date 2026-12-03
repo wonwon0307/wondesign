@@ -1,65 +1,89 @@
-import { fireEvent, render } from "@testing-library/react";
+import { act, fireEvent, render } from "@testing-library/react";
 
+import { Alerter } from "@/Alerter/Alerter";
+import { showAlert } from "@/Alerter/api";
 import { useAlertStore } from "@/store/hook";
-import { addAlert } from "@/store/store";
-
-function TestComponent() {
-  const { alert, clearAll, dismiss, remove } = useAlertStore();
-
-  return (
-    <div>
-      <button onClick={() => addAlert("Test Alert", "This is a test alert")}>
-        Show Alert
-      </button>
-      <button onClick={() => clearAll()}>Delete All</button>
-      <button onClick={() => dismiss()}>Dismiss {alert?.title}</button>
-      <button onClick={() => remove()}>Remove {alert?.title}</button>
-      {alert && (
-        <div data-testid="alert">
-          {alert?.title} state: {alert?.isOpen ? "open" : "closed"}
-        </div>
-      )}
-    </div>
-  );
-}
+import { clearAlerts } from "@/store/store";
 
 describe("Alerter - store", () => {
-  it("correctly handles dismiss and reject corner cases", () => {
-    const { getByText, queryByTestId } = render(<TestComponent />);
+  it("handles clearAll correctly", () => {
+    const { getByText, queryByText } = render(<Alerter />);
 
-    // coverage purpose: does nothing
-    fireEvent.click(getByText("Dismiss"));
+    act(() => {
+      showAlert("Test Alert", "This is a test alert");
+      showAlert("Test Alert 2", "This is test alert 2");
+      showAlert("Test Alert 3", "This is test alert 3");
+    });
+
+    expect(getByText("Test Alert")).toBeTruthy();
+    expect(queryByText("Test Alert 2")).toBeNull();
+    expect(queryByText("Test Alert 3")).toBeNull();
+
+    act(() => {
+      clearAlerts();
+    });
+    expect(queryByText("Test Alert")).toBeNull();
+    expect(queryByText("Test Alert 2")).toBeNull();
+    expect(queryByText("Test Alert 3")).toBeNull();
+  });
+
+  it("handles remove without dismissing prior", () => {
+    // COVERAGE PURPOSE
+    const TestComponent = () => {
+      const { item } = useAlertStore();
+
+      const handleClose = () => {
+        item?.remove();
+      };
+
+      return (
+        <div>
+          {item ? item.title : null}
+          <button onClick={handleClose}>Remove</button>
+        </div>
+      );
+    };
+    const { getByText, queryByText } = render(<TestComponent />);
+
+    act(() => {
+      showAlert("Test Alert", "This is a test alert");
+    });
+
+    expect(getByText("Test Alert")).toBeTruthy();
     fireEvent.click(getByText("Remove"));
 
-    fireEvent.click(getByText("Show Alert"));
-    expect(getByText("Test Alert state: open")).toBeTruthy();
-
-    fireEvent.click(getByText("Dismiss Test Alert"));
-    expect(getByText("Test Alert state: closed")).toBeTruthy();
-
-    fireEvent.click(getByText("Remove Test Alert"));
-    expect(queryByTestId("alert")).toBeNull();
+    expect(queryByText("Test Alert")).toBeNull();
   });
 
-  it("deletes alert without dismissing it first", () => {
-    const { getByText, queryByTestId } = render(<TestComponent />);
+  it("handles clearAll while an alert is closing", () => {
+    // COVERAGE PURPOSE
+    const TestComponent = () => {
+      const { item } = useAlertStore();
 
-    fireEvent.click(getByText("Show Alert"));
-    expect(getByText("Test Alert state: open")).toBeTruthy();
+      const handleDismiss = () => {
+        item?.dismiss();
+      };
 
-    fireEvent.click(getByText("Remove Test Alert"));
-    expect(queryByTestId("alert")).toBeNull();
-  });
+      return (
+        <div>
+          {item ? item.title : null}
+          <button onClick={handleDismiss}>Dismiss</button>
+        </div>
+      );
+    };
+    const { getByText, queryByText } = render(<TestComponent />);
 
-  it("handles clearAll correctly", () => {
-    const { getByText, queryByTestId } = render(<TestComponent />);
+    act(() => {
+      showAlert("Test Alert", "This is a test alert");
+    });
 
-    fireEvent.click(getByText("Show Alert"));
-    fireEvent.click(getByText("Show Alert"));
-    fireEvent.click(getByText("Show Alert"));
-    expect(getByText("Test Alert state: open")).toBeTruthy();
+    fireEvent.click(getByText("Dismiss"));
+    // dismissed but not removed yet, so it stays in the store
+    expect(getByText("Test Alert")).toBeTruthy();
 
-    fireEvent.click(getByText("Delete All"));
-    expect(queryByTestId("alert")).toBeNull();
+    act(() => {
+      clearAlerts();
+    });
+    expect(queryByText("Test Alert")).toBeNull();
   });
 });

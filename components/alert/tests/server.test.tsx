@@ -2,7 +2,7 @@
 import { renderToString } from "react-dom/server";
 
 import { Alerter } from "@/Alerter/Alerter";
-import { showAlert, showConfirm } from "@/Alerter/api";
+import { showAlert, showConfirm, showPrompt } from "@/Alerter/api";
 
 describe("Alerter - SSR tests", () => {
   beforeEach(() => {
@@ -23,6 +23,9 @@ describe("Alerter - SSR tests", () => {
     await expect(
       showConfirm("Test Confirm", "This is a test confirm"),
     ).resolves.toBe(false);
+    await expect(
+      showPrompt("Test Prompt", "This is a test prompt"),
+    ).resolves.toBe(null);
 
     expect(console.warn).not.toHaveBeenCalled();
   });

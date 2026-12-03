@@ -1,30 +1,48 @@
-import { fireEvent, render } from "@testing-library/react";
+import { act, fireEvent, render } from "@testing-library/react";
 
 import { Alerter } from "@/Alerter/Alerter";
-import { showAlert } from "@/Alerter/api";
+import { showAlert, showConfirm, showPrompt } from "@/Alerter/api";
 
 describe("Alerter", () => {
-  it("shows the next alert in queue when the current alert is deleted", () => {
-    const callTwo = () => {
-      showAlert("Test Alert 1", "This is the first test alert");
-      showAlert("Test Alert 2", "This is the second test alert");
-    };
-    const { getByText, queryByText } = render(
-      <div>
-        <Alerter />
-        <button onClick={callTwo}>Show Alert</button>
-      </div>,
-    );
+  it("renders alert, confirm and prompt using APIs correctly", () => {
+    const { getByText } = render(<Alerter />);
 
-    fireEvent.click(getByText("Show Alert"));
+    act(() => {
+      showAlert("Test Alert", "This is a test alert");
+    });
+    expect(getByText("Test Alert")).toBeTruthy();
+    fireEvent.click(getByText("Close"));
+
+    act(() => {
+      showConfirm("Test Confirm", "This is a test confirm");
+    });
+    expect(getByText("Test Confirm")).toBeTruthy();
+    fireEvent.click(getByText("Cancel"));
+
+    act(() => {
+      showPrompt("Test Prompt", "This is a test prompt");
+    });
+    expect(getByText("Test Prompt")).toBeTruthy();
+    fireEvent.click(getByText("Cancel"));
+  });
+
+  it("only shows one alert at a time, and queues ones called while another is active", () => {
+    const { getByText, queryByText } = render(<Alerter />);
+
+    act(() => {
+      showAlert("Test Alert 1", "This is the first test alert");
+    });
     expect(getByText("Test Alert 1")).toBeTruthy();
+
+    act(() => {
+      showAlert("Test Alert 2", "This is the second test alert");
+    });
+    expect(queryByText("Test Alert 2")).toBeNull();
 
     fireEvent.click(getByText("Close"));
     expect(queryByText("Test Alert 1")).toBeNull();
     expect(getByText("Test Alert 2")).toBeTruthy();
 
-    // The next alert in the queue should be shown
-    expect(getByText("Close")).toBeTruthy();
     fireEvent.click(getByText("Close"));
     expect(queryByText("Test Alert 2")).toBeNull();
   });
