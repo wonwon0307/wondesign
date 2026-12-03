@@ -34,10 +34,7 @@
   },
   "dependencies": {
     "@vanilla-extract/recipes": "catalog:",
-    "@wondesign/buttons": "workspace:*",
-    "@wondesign/headless": "workspace:*",
-    "@wondesign/icons": "workspace:*",
-    "@wondesign/texts": "workspace:*"
+    "@wondesign/headless": "workspace:*"
   },
   "devDependencies": {
     "@vanilla-extract/css": "catalog:",
