@@ -1,30 +1,67 @@
-import type { IconName } from "@wondesign/icons";
-
-import type { BaseAlertItem } from "@/store/types";
-
-// API options
+// API Options
 export interface AlertOptions {
-  icon?: IconName;
-  centralize?: boolean;
-  variant?: "primary" | "secondary" | "destructive";
   closeLabel?: string;
 }
 
 export interface ConfirmOptions {
-  icon?: IconName;
-  centralize?: boolean;
-  variant?: "primary" | "secondary" | "destructive";
   confirmLabel?: string;
   cancelLabel?: string;
 }
 
-export interface AlertItem extends BaseAlertItem, AlertOptions {
+export interface PromptOptions {
+  confirmLabel?: string;
+  cancelLabel?: string;
+  defaultValue?: string;
+  placeholder?: string;
+}
+
+interface AlertItem {
   type: "alert";
+  id: number;
+  isOpen: boolean;
+  title: string;
+  message: string;
+  closeLabel: string;
+  dismiss: () => void;
+  remove: () => void;
 }
 
-export interface ConfirmItem extends BaseAlertItem, ConfirmOptions {
+interface ConfirmItem {
   type: "confirm";
+  id: number;
+  isOpen: boolean;
+  title: string;
+  message: string;
+  confirmLabel: string;
+  cancelLabel: string;
+  dismiss: (result?: boolean) => void;
+  remove: (result?: boolean) => void;
 }
 
-// alert object from store
-export type AlertObject = AlertItem | ConfirmItem;
+interface PromptItem {
+  type: "prompt";
+  id: number;
+  isOpen: boolean;
+  title: string;
+  message: string;
+  confirmLabel: string;
+  cancelLabel: string;
+  defaultValue?: string;
+  placeholder?: string;
+  dismiss: (result?: string | null) => void;
+  remove: (result?: string | null) => void;
+}
+
+export type AlerterItem = AlertItem | ConfirmItem | PromptItem;
+
+export interface AlertComponentProps {
+  alert: AlertItem;
+}
+
+export interface ConfirmComponentProps {
+  confirm: ConfirmItem;
+}
+
+export interface PromptComponentProps {
+  prompt: PromptItem;
+}

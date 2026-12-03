@@ -1,7 +1,13 @@
-export { showAlert, showConfirm } from "./api";
-export { clearAlerts } from "@/store/store";
-
 export { Alerter } from "./Alerter";
-export type { AlerterProps } from "./Alerter";
+export { showAlert, showConfirm, showPrompt } from "./api";
 
-export type { AlertOptions, ConfirmOptions } from "./types";
+export type { AlerterProps } from "./Alerter";
+export type {
+  AlerterItem,
+  AlertOptions,
+  ConfirmOptions,
+  PromptOptions,
+  AlertComponentProps,
+  ConfirmComponentProps,
+  PromptComponentProps,
+} from "./types";

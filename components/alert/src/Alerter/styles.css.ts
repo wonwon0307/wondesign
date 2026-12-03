@@ -1,5 +1,4 @@
 import { style, keyframes } from "@vanilla-extract/css";
-import { recipe } from "@vanilla-extract/recipes";
 import { mediaQueries, tokens } from "@wondesign/tokens";
 
 const fadeIn = keyframes({
@@ -20,121 +19,71 @@ const backdrop = style({
   zIndex: tokens.zIndex.overlay,
 });
 
-const alert = recipe({
-  base: {
-    display: "flex",
-    flexDirection: "column",
-    maxWidth: "360px",
-    width: "100%",
-    position: "fixed",
-    top: "35%",
-    left: "50%",
-    transform: "translate(-50%, -50%)",
-    backgroundColor: tokens.colors.surface,
-    borderRadius: tokens.radius.md,
-    zIndex: tokens.zIndex.alert,
-    selectors: {
-      "&[data-state='open']": {
-        animation: `${fadeIn} 0.3s ease`,
-        "@media": {
-          [mediaQueries.reducedMotion]: {
-            animation: "none",
-          },
-        },
-      },
-      "&[data-state='closed']": {
-        animation: `${fadeOut} 0.3s ease forwards`,
-        "@media": {
-          [mediaQueries.reducedMotion]: {
-            animation: "none",
-          },
+const main = style({
+  display: "flex",
+  flexDirection: "column",
+  maxWidth: "360px",
+  width: "100%",
+  position: "fixed",
+  top: "35%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  backgroundColor: tokens.colors.surface,
+  borderRadius: tokens.radius.md,
+  zIndex: tokens.zIndex.alert,
+  selectors: {
+    "&[data-state='open']": {
+      animation: `${fadeIn} 0.3s ease`,
+      "@media": {
+        [mediaQueries.reducedMotion]: {
+          animation: "none",
         },
       },
     },
-    "@media": {
-      [mediaQueries.breakpoints.small]: {
-        width: "90%",
-      },
-      [mediaQueries.breakpoints.notSmall]: {
-        width: "50%",
-      },
-    },
-  },
-  variants: {
-    centralize: {
-      true: {
-        alignItems: "center",
-        textAlign: "center",
+    "&[data-state='closed']": {
+      animation: `${fadeOut} 0.3s ease forwards`,
+      "@media": {
+        [mediaQueries.reducedMotion]: {
+          animation: "none",
+        },
       },
     },
   },
-});
-
-const header = recipe({
-  base: {
-    display: "flex",
-    padding: `0 ${tokens.spacing.xl}`,
-  },
-  variants: {
-    centralize: {
-      true: {
-        flexDirection: "column",
-        alignItems: "center",
-        paddingTop: tokens.spacing.xl,
-      },
-      false: {
-        flexDirection: "row",
-        paddingTop: tokens.spacing.md,
-        gap: tokens.spacing.md,
-      },
+  "@media": {
+    [mediaQueries.breakpoints.small]: {
+      width: "90%",
+    },
+    [mediaQueries.breakpoints.notSmall]: {
+      width: "50%",
     },
   },
 });
 
-const icon = recipe({
-  base: {},
-  variants: {
-    variant: {
-      primary: {
-        color: tokens.colors.primary,
-      },
-      secondary: {
-        color: tokens.colors.text,
-      },
-      destructive: {
-        color: tokens.colors.error,
-      },
-    },
-  },
+const title = style({
+  margin: `${tokens.spacing.md} 0`,
+  color: tokens.colors.text,
+  fontSize: tokens.typography.fontSize.headingSmall,
+  fontWeight: tokens.typography.fontWeight.medium,
+  lineHeight: tokens.typography.lineHeight.heading,
 });
 
-const description = style({
-  padding: `0 ${tokens.spacing.xl} ${tokens.spacing.md} ${tokens.spacing.xl}`,
+const message = style({
   color: tokens.colors.textMuted,
+  fontSize: tokens.typography.fontSize.bodyMedium,
+  fontWeight: tokens.typography.fontWeight.regular,
+  lineHeight: tokens.typography.lineHeight.body,
 });
 
-const buttons = recipe({
-  base: {
-    display: "flex",
-    alignItems: "center",
-    marginTop: tokens.spacing.lg,
-    padding: `${tokens.spacing.md} ${tokens.spacing.xl}`,
-    gap: tokens.spacing.md,
-    borderTop: `1px solid ${tokens.colors.borderMuted}`,
-    borderBottomLeftRadius: "inherit",
-    borderBottomRightRadius: "inherit",
-    backgroundColor: tokens.colors.backgroundMuted,
-  },
-  variants: {
-    centralize: {
-      true: {
-        width: "100%",
-      },
-      false: {
-        justifyContent: "flex-end",
-      },
-    },
-  },
+const buttons = style({
+  display: "flex",
+  alignItems: "center",
+  marginTop: tokens.spacing.lg,
+  padding: `${tokens.spacing.md} ${tokens.spacing.xl}`,
+  gap: tokens.spacing.md,
+  borderTop: `1px solid ${tokens.colors.borderMuted}`,
+  borderBottomLeftRadius: "inherit",
+  borderBottomRightRadius: "inherit",
+  backgroundColor: tokens.colors.backgroundMuted,
 });
 
-export const styles = { backdrop, alert, header, icon, description, buttons };
+export const styles = { backdrop, main, title, message, buttons };

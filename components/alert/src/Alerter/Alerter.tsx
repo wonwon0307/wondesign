@@ -1,21 +1,20 @@
-import { useEffect } from "react";
-import {
-  AlertProvider,
-  AlertBackdrop,
-  AlertTitle,
-  AlertMessage,
-} from "@wondesign/headless/Alert";
-import { AppIcon } from "@wondesign/icons";
-import { Description } from "@wondesign/texts/Description";
-import { Heading } from "@wondesign/texts/Heading";
+import { useEffect, useMemo } from "react";
 
 import { useAlertStore } from "@/store/hook";
-import { Close, Confirm } from "./Buttons";
-import { Content } from "./Content";
-import { styles } from "./styles.css";
-import type { AlertObject } from "./types";
+import { DefaultAlert } from "./Alert";
+import { DefaultConfirm } from "./Confirm";
+import { DefaultPrompt } from "./Prompt";
+import type {
+  AlertComponentProps,
+  AlerterItem,
+  ConfirmComponentProps,
+  PromptComponentProps,
+} from "./types";
 
 export interface AlerterProps {
+  AlertComponent?: React.ComponentType<AlertComponentProps>;
+  ConfirmComponent?: React.ComponentType<ConfirmComponentProps>;
+  PromptComponent?: React.ComponentType<PromptComponentProps>;
   closeLabel?: string;
   confirmLabel?: string;
   cancelLabel?: string;
@@ -24,11 +23,30 @@ export interface AlerterProps {
 let mountedAlerters = 0;
 
 export function Alerter({
+  AlertComponent = DefaultAlert,
+  ConfirmComponent = DefaultConfirm,
+  PromptComponent = DefaultPrompt,
   closeLabel = "Close",
   confirmLabel = "Confirm",
   cancelLabel = "Cancel",
 }: Readonly<AlerterProps>) {
-  const { alert, dismiss, remove, clearAll } = useAlertStore<AlertObject>();
+  const { item, clearAlerts } = useAlertStore<AlerterItem>();
+
+  const alert: AlerterItem | null = useMemo(() => {
+    if (!item) return null;
+
+    if (item.type === "alert") {
+      return {
+        ...item,
+        closeLabel: item.closeLabel ?? closeLabel,
+      };
+    }
+    return {
+      ...item,
+      confirmLabel: item.confirmLabel ?? confirmLabel,
+      cancelLabel: item.cancelLabel ?? cancelLabel,
+    };
+  }, [item, closeLabel, confirmLabel, cancelLabel]);
 
   useEffect(() => {
     mountedAlerters++;
@@ -41,52 +59,19 @@ export function Alerter({
 
     return () => {
       mountedAlerters--;
-      clearAll();
+      clearAlerts();
     };
-  }, [clearAll]);
+  }, [clearAlerts]);
 
   if (!alert) return null;
 
-  const centralize = alert.centralize ?? false;
+  if (alert.type === "alert") {
+    return <AlertComponent key={alert.id} alert={alert} />;
+  }
 
-  return (
-    <AlertProvider key={alert.id} isOpen={alert.isOpen} onOpenChange={dismiss}>
-      <AlertBackdrop className={styles.backdrop} />
-      <Content remove={remove} centralize={alert.centralize}>
-        <div className={styles.header({ centralize })}>
-          {alert.icon && (
-            <AppIcon
-              icon={alert.icon}
-              size={24}
-              className={styles.icon({ variant: alert.variant ?? "secondary" })}
-            />
-          )}
-          <AlertTitle asChild>
-            <Heading level={3} size="smaller">
-              {alert.title}
-            </Heading>
-          </AlertTitle>
-        </div>
-        <AlertMessage asChild className={styles.description}>
-          <Description size="small">{alert.message}</Description>
-        </AlertMessage>
-        <div className={styles.buttons({ centralize })}>
-          <Close
-            alert={alert}
-            centralize={centralize}
-            closeLabel={closeLabel}
-            cancelLabel={cancelLabel}
-          />
-          {alert.type === "confirm" && (
-            <Confirm
-              alert={alert}
-              dismiss={dismiss}
-              centralize={centralize}
-              confirmLabel={confirmLabel}
-            />
-          )}
-        </div>
-      </Content>
-    </AlertProvider>
-  );
+  if (alert.type === "confirm") {
+    return <ConfirmComponent key={alert.id} confirm={alert} />;
+  }
+
+  return <PromptComponent key={alert.id} prompt={alert} />;
 }
