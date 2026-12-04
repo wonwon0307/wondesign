@@ -20,9 +20,11 @@ export function SidebarGroup({
   right,
   defaultOpen = false,
   subitemsOnCollapse = "flatten",
+  ...rest
 }: Readonly<SidebarGroupProps>) {
   return (
     <SidebarGroupRoot
+      {...rest}
       variant="collapsible"
       defaultOpen={defaultOpen}
       subitemsOnCollapse={subitemsOnCollapse}

@@ -22,10 +22,14 @@ export function SidebarItem({
   children,
   defaultOpen = false,
   subitemsOnCollapse = "flatten",
+  href,
   label,
   right,
+  icon,
+  as,
   isActive = false,
   isDisabled = false,
+  openInNewTab,
   ...rest
 }: Readonly<SidebarItemProps>) {
   const { state, collapse } = useSidebarInternal();
@@ -34,6 +38,7 @@ export function SidebarItem({
 
   return (
     <SidebarItemRoot
+      {...rest}
       label={label}
       variant="collapsible"
       hasSubitems={Boolean(children)}
@@ -41,10 +46,13 @@ export function SidebarItem({
       subitemsOnCollapse={subitemsOnCollapse}
     >
       <SidebarItemHeader
-        {...rest}
+        href={href}
+        icon={icon}
         right={right}
+        as={as}
         isActive={isActive}
         isDisabled={isDisabled}
+        openInNewTab={openInNewTab}
         className={styles.header({ isActive, isDisabled, collapsed })}
       />
       {Boolean(children) && (
