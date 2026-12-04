@@ -1,23 +1,23 @@
 import { defineConfig } from "tsdown";
+import { vanillaExtractPlugin } from "@vanilla-extract/rollup-plugin";
+
+const clientComponentPaths = new Set([
+  "CodeBlock/index.mjs",
+  "Keyboard/index.mjs",
+  "Toast/index.mjs",
+]);
 
 export default defineConfig([
   {
-    entry: ["src/entries/*.ts"],
+    entry: ["src/*/index.ts"],
+    plugins: [vanillaExtractPlugin()],
     format: ["esm"],
     dts: true,
     clean: false,
-    outDir: "dist/entries",
-  },
-  {
-    entry: ["src/css.ts"],
-    format: ["esm"],
-    dts: true,
-    clean: false,
-    deps: {
-      alwaysBundle: [/^@wondesign\/theme\//],
-    },
-    css: {
-      fileName: "styles.css",
+    banner: (chunk) => {
+      if (clientComponentPaths.has(chunk.fileName)) {
+        return { js: '"use client";' };
+      }
     },
   },
 ]);
