@@ -13,6 +13,7 @@ export type SidebarToggleProps = ButtonProps;
 export function SidebarToggle({
   children = <DefaultToggleIcon />,
   className,
+  "aria-label": ariaLabel = "Toggle sidebar",
   ...rest
 }: Readonly<SidebarToggleProps>) {
   const { collapse, state, toggle, side, isMobile, contentId, shortkey } =
@@ -41,6 +42,7 @@ export function SidebarToggle({
       className={clsx(styles.toggle, className)}
       aria-controls={contentId}
       aria-expanded={state !== "closed"}
+      aria-label={ariaLabel}
       aria-keyshortcuts={keys ? keys.keyShortcuts : undefined}
       data-open={state === "expanded"}
       data-side={side}
