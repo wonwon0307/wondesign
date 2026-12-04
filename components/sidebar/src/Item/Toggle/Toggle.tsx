@@ -5,7 +5,7 @@ import {
 import { AppIcon } from "@wondesign/icons";
 import { clsx } from "clsx";
 
-import { useSidebarItem } from "../context";
+import { useSidebarItem } from "@/contexts/item";
 import { styles } from "./styles.css";
 
 export type SidebarItemToggleProps = CollapsibleToggleProps;

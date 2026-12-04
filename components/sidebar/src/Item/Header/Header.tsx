@@ -1,8 +1,8 @@
 import { Anchor, type AnchorProps } from "@wondesign/headless/Anchor";
 import { clsx } from "clsx";
 
+import { useSidebarItem } from "@/contexts/item";
 import { useSidebarInternal } from "@/contexts/sidebar";
-import { useSidebarItem } from "../context";
 import { styles } from "./styles.css";
 
 export interface SidebarItemHeaderProps extends Omit<AnchorProps, "href"> {
