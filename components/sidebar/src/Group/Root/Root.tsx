@@ -3,8 +3,8 @@ import { CollapsibleProvider } from "@wondesign/headless/Collapsible";
 import { clsx } from "clsx";
 
 import { SidebarNavItemContext, useSidebarNav } from "@/contexts/body";
+import { GroupContext } from "@/contexts/group";
 import { useSidebarInternal } from "@/contexts/sidebar";
-import { GroupContext } from "../context";
 import { styles } from "./styles.css";
 
 export type SidebarGroupRootProps = React.HTMLAttributes<HTMLElement> & {

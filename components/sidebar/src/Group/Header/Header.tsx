@@ -1,7 +1,7 @@
 import { clsx } from "clsx";
 
 import { useSidebarInternal } from "@/contexts/sidebar";
-import { useSidebarGroup } from "../context";
+import { useSidebarGroup } from "@/contexts/group";
 import { styles } from "./styles.css";
 
 export interface SidebarGroupHeaderProps extends React.HTMLAttributes<HTMLElement> {

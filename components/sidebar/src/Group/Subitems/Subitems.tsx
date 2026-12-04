@@ -1,8 +1,8 @@
 import { CollapsibleContent } from "@wondesign/headless/Collapsible";
 import { clsx } from "clsx";
 
+import { useSidebarGroup } from "@/contexts/group";
 import { useSidebarInternal } from "@/contexts/sidebar";
-import { useSidebarGroup } from "../context";
 import { styles } from "./styles.css";
 
 export interface SidebarGroupSubitemsProps extends React.HTMLAttributes<HTMLElement> {

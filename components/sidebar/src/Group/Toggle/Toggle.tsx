@@ -4,6 +4,7 @@ import {
 } from "@wondesign/headless/Collapsible";
 import { clsx } from "clsx";
 
+import { useSidebarGroup } from "@/contexts/group";
 import { styles } from "./styles.css";
 
 export interface SidebarGroupToggleProps extends CollapsibleToggleProps {
@@ -15,6 +16,8 @@ export function SidebarGroupToggle({
   className,
   ...rest
 }: Readonly<SidebarGroupToggleProps>) {
+  useSidebarGroup();
+
   return (
     <CollapsibleToggle
       {...rest}
