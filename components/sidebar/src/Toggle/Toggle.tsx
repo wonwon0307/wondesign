@@ -1,24 +1,24 @@
-import { Keyboard } from "@wondesign/code/Keyboard";
-import { Tooltip } from "@wondesign/tooltip";
+import { Fragment } from "react";
+import { Button, type ButtonProps } from "@wondesign/headless/Button";
+import { AppIcon } from "@wondesign/icons";
+import { useShortkeyDisplay } from "@wondesign/interactions/shortkey";
 import { clsx } from "clsx";
 
 import { useSidebarInternal } from "@/contexts/sidebar";
-import { HeadlessToggle, type HeadlessToggleProps } from "./Headless";
-import { DefaultToggleIcon } from "./Icon";
 import { styles } from "./styles.css";
 
-export interface SidebarToggleProps extends HeadlessToggleProps {
-  disableTooltip?: boolean;
-}
+export type SidebarToggleProps = ButtonProps;
+// tooltip?: React.ReactNode | true;
 
 export function SidebarToggle({
   children = <DefaultToggleIcon />,
-  disableTooltip = false,
   className,
   ...rest
 }: Readonly<SidebarToggleProps>) {
-  const { side, shortkey } = useSidebarInternal();
-
+  const { collapse, state, toggle, side, isMobile, contentId, shortkey } =
+    useSidebarInternal();
+  const keys = useShortkeyDisplay(shortkey);
+  /*
   if (!disableTooltip && shortkey) {
     return (
       <Tooltip
@@ -32,10 +32,35 @@ export function SidebarToggle({
       </Tooltip>
     );
   }
-
+*/
   return (
-    <HeadlessToggle {...rest} className={clsx(styles.toggle, className)}>
+    <Button
+      {...rest}
+      onClick={toggle}
+      isDisabled={collapse === "disable" && !isMobile}
+      className={clsx(styles.toggle, className)}
+      aria-controls={contentId}
+      aria-expanded={state !== "closed"}
+      aria-keyshortcuts={keys ? keys.keyShortcuts : undefined}
+      data-open={state === "expanded"}
+      data-side={side}
+      data-state={state}
+      data-device={isMobile ? "mobile" : "desktop"}
+    >
       {children}
-    </HeadlessToggle>
+    </Button>
+  );
+}
+
+function DefaultToggleIcon() {
+  return (
+    <Fragment>
+      <span className={styles.sidebarIcon}>
+        <AppIcon icon="sidebar" />
+      </span>
+      <span className={styles.arrowIcon}>
+        <AppIcon icon="sidebar-arrow" />
+      </span>
+    </Fragment>
   );
 }
