@@ -104,7 +104,7 @@ describe("Navbar", () => {
 
   it("useNavbar() should throw if used outside of a Navbar context", () => {
     expect(() => renderHook(() => useNavbar())).toThrow(
-      "[WonDesign Navbar] useNavbar() must be used within a Navbar component.",
+      "[WonDesign UI] useNavbar() must be used within a Navbar component.",
     );
   });
 });
