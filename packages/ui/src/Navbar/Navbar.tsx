@@ -1,33 +1,19 @@
 import { useMemo } from "react";
-import { AsChild } from "@wondesign/headless/AsChild";
 import { clsx } from "clsx";
 
 import { NavbarContext } from "./contexts";
 import { styles } from "./styles.css";
 
-type ListProps = Omit<
-  React.HTMLAttributes<HTMLUListElement>,
+export interface NavbarProps extends Omit<
+  React.ComponentProps<"ul">,
   "children" | "role"
-> & {
-  asChild?: false;
-  ref?: React.Ref<HTMLUListElement>;
-};
-
-type AsChildProps = Omit<
-  Omit<React.HTMLAttributes<HTMLElement>, "children" | "role">,
-  "children" | "role"
-> & {
-  asChild: true;
-};
-
-export type NavbarProps = React.AriaAttributes & {
+> {
   children: React.ReactNode;
   vertical?: boolean;
-} & (ListProps | AsChildProps);
+}
 
 export function Navbar({
   children,
-  asChild = false,
   vertical = false,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
@@ -44,30 +30,7 @@ export function Navbar({
     ? "vertical"
     : "horizontal";
 
-  const contextValue = useMemo(
-    () => ({ asChild, orientation }),
-    [asChild, orientation],
-  );
-
-  if (asChild) {
-    return (
-      <NavbarContext.Provider value={contextValue}>
-        <AsChild
-          {...rest}
-          role="navigation"
-          aria-label={ariaLabelledBy ? undefined : ariaLabel}
-          aria-labelledby={ariaLabelledBy}
-          data-orientation={orientation}
-          className={clsx(
-            styles.list({ orientation: vertical ? "vertical" : "horizontal" }),
-            className,
-          )}
-        >
-          {children}
-        </AsChild>
-      </NavbarContext.Provider>
-    );
-  }
+  const contextValue = useMemo(() => ({ orientation }), [orientation]);
 
   return (
     <NavbarContext.Provider value={contextValue}>

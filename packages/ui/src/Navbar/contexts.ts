@@ -2,12 +2,11 @@ import { createContext, useContext } from "react";
 
 type NavbarContextType = {
   orientation: "vertical" | "horizontal";
-  asChild: boolean;
 };
 
 export const NavbarContext = createContext<NavbarContextType | null>(null);
 
-export function useNavbarInternal() {
+export function useNavbar() {
   const context = useContext(NavbarContext);
 
   if (!context) {
@@ -17,10 +16,4 @@ export function useNavbarInternal() {
   }
 
   return context;
-}
-
-export function useNavbar() {
-  const { orientation } = useNavbarInternal();
-
-  return { orientation };
 }
