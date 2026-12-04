@@ -24,6 +24,7 @@ export function SidebarGroupSubitems({
         <ul
           {...rest}
           className={clsx(styles.subitems({ hide: hideSubitems }), className)}
+          aria-hidden={hideSubitems}
         >
           {children}
         </ul>
@@ -35,6 +36,7 @@ export function SidebarGroupSubitems({
     <ul
       {...rest}
       className={clsx(styles.subitems({ hide: hideSubitems }), className)}
+      aria-hidden={hideSubitems}
     >
       {children}
     </ul>
