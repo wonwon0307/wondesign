@@ -1,4 +1,4 @@
-import { keyframes, style } from "@vanilla-extract/css";
+import { style } from "@vanilla-extract/css";
 import { mediaQueries, tokens } from "@wondesign/tokens";
 
 const toggle = style({
@@ -59,49 +59,4 @@ const arrowIcon = style({
   },
 });
 
-const swapContainer = style({
-  display: "grid",
-  placeItems: "center",
-});
-
-const fadeIn = keyframes({
-  from: { opacity: tokens.opacity.hide },
-  to: { opacity: tokens.opacity.normal },
-});
-
-const collapsedIcon = style({
-  gridArea: "1 / 1",
-  opacity: tokens.opacity.normal,
-  transition: "opacity 200ms ease",
-  selectors: {
-    [`${swapContainer}:hover &, ${swapContainer}:focus-within &`]: {
-      opacity: tokens.opacity.hide,
-      pointerEvents: "none",
-    },
-  },
-});
-
-const swapToggle = style({
-  gridArea: "1 / 1",
-  opacity: tokens.opacity.hide,
-  cursor: "pointer",
-  pointerEvents: "none",
-  animation: `${fadeIn} 200ms ease`,
-  animationPlayState: "paused",
-  selectors: {
-    [`${swapContainer}:hover &, ${swapContainer}:focus-within &`]: {
-      opacity: tokens.opacity.normal,
-      pointerEvents: "auto",
-      animationPlayState: "running",
-    },
-  },
-});
-
-export const styles = {
-  toggle,
-  sidebarIcon,
-  arrowIcon,
-  swapContainer,
-  collapsedIcon,
-  swapToggle,
-};
+export const styles = { toggle, sidebarIcon, arrowIcon };
