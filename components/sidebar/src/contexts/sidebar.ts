@@ -20,7 +20,7 @@ export function useSidebarInternal() {
 
   if (!context) {
     throw new Error(
-      `[WonDesign Sidebar] useSidebar() must be used inside the Sidebar wrapper.`,
+      `[WonDesign Sidebar] useSidebar() must be used inside SidebarProvider.`,
     );
   }
 

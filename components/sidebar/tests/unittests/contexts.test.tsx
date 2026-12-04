@@ -10,11 +10,11 @@ import { useIsMobile } from "@/contexts/useIsMobile";
 describe("Sidebar contexts - corner cases", () => {
   it("useSidebar and useInternalSidebar throw when used outside of a SidebarProvider", () => {
     expect(() => renderHook(() => useSidebar())).toThrow(
-      "[WonDesign Sidebar] useSidebar() must be used inside the Sidebar wrapper.",
+      "[WonDesign Sidebar] useSidebar() must be used inside SidebarProvider.",
     );
 
     expect(() => renderHook(() => useSidebarInternal())).toThrow(
-      "[WonDesign Sidebar] useSidebar() must be used inside the Sidebar wrapper.",
+      "[WonDesign Sidebar] useSidebar() must be used inside SidebarProvider.",
     );
   });
 
