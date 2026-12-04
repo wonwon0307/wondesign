@@ -1,18 +1,15 @@
-// batteries included
-export { SidebarItem } from "./Item/Item";
-export type { SidebarItemProps } from "./Item/Item";
-export { SidebarGroup } from "./Group/Group";
-export type { SidebarGroupProps } from "./Group/Group";
-export { SidebarSeparator } from "./Separator/Separator";
-export type { SidebarSeparatorProps } from "./Separator/Separator";
+export { SidebarItem } from "./Item";
+export type { SidebarItemProps } from "./Item";
 
-export { SidebarItemWrapper } from "./fragments/Wrapper";
+// composable components
+export { SidebarItemRoot } from "./Root/Root";
+export type { SidebarItemRootProps } from "./Root/Root";
 
-export { SidebarAnchor } from "./fragments/Anchor";
-export type { SidebarAnchorProps } from "./fragments/Anchor";
+export { SidebarItemHeader } from "./Header/Header";
+export type { SidebarItemHeaderProps } from "./Header/Header";
 
-export { SidebarLink } from "./fragments/Link";
-export type { SidebarLinkProps } from "./fragments/Link";
+export { SidebarItemSubitems } from "./Subitems/Subitems";
+export type { SidebarItemSubitemsProps } from "./Subitems/Subitems";
 
-export { SidebarItemToggle } from "./fragments/Toggle";
-export { type CollapsibleToggleProps as SidebarItemToggleProps } from "@wondesign/headless/Collapsible";
+export { SidebarItemToggle } from "./Toggle/Toggle";
+export type { SidebarItemToggleProps } from "./Toggle/Toggle";

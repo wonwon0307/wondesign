@@ -7,12 +7,7 @@ import {
   tokens,
 } from "@wondesign/tokens";
 
-const wrapper = style({
-  display: "flex",
-  flexDirection: "column",
-});
-
-const item = recipe({
+const header = recipe({
   base: {
     display: "flex",
     alignItems: "center",
@@ -79,14 +74,20 @@ const item = recipe({
   },
 });
 
-const subitemsWrapper = style({
-  display: "grid",
-  gridTemplateRows: "1fr",
-  transition: "grid-template-rows 200ms ease, opacity 200ms ease",
-  opacity: 1,
+const subitems = style({
+  display: "flex",
+  flexDirection: "column",
+  paddingTop: tokens.spacing.md,
+  paddingLeft: tokens.spacing.xl,
+  gap: tokens.spacing.md,
+  height: "auto",
+  overflow: "hidden",
+  interpolateSize: "allow-keywords",
+  transition: "height 200ms ease, padding-top 200ms ease, opacity 200ms ease",
   selectors: {
     "&[data-state='closed']": {
-      gridTemplateRows: "0fr",
+      paddingTop: 0,
+      height: 0,
       opacity: 0,
     },
     "&[hidden]": {
@@ -100,24 +101,4 @@ const subitemsWrapper = style({
   },
 });
 
-const subitems = style({
-  display: "flex",
-  flexDirection: "column",
-  paddingTop: tokens.spacing.md,
-  paddingLeft: tokens.spacing.xl,
-  gap: tokens.spacing.md,
-  overflow: "hidden",
-  transition: "padding-top 200ms ease",
-  selectors: {
-    [`${subitemsWrapper}[data-state='closed'] &`]: {
-      paddingTop: 0,
-    },
-  },
-  "@media": {
-    [mediaQueries.reducedMotion]: {
-      transition: "none",
-    },
-  },
-});
-
-export const styles = { wrapper, item, subitemsWrapper, subitems };
+export const styles = { header, subitems };
