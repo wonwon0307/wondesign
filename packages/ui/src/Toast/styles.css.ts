@@ -8,8 +8,4 @@ const main = style({
   gap: tokens.spacing.sm,
 });
 
-const description = style({
-  color: tokens.colors.textMuted,
-});
-
-export const styles = { main, description };
+export const styles = { main };

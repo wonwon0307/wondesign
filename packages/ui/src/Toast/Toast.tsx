@@ -30,7 +30,7 @@ export function Toast({ toast }: ToastComponentProps) {
         </ToastMessage>
         {toast.description && (
           <ToastDescription asChild>
-            <Description size="small" className={styles.description}>
+            <Description size="small" tone="muted">
               {toast.description}
             </Description>
           </ToastDescription>
