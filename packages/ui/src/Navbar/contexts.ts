@@ -11,7 +11,7 @@ export function useNavbar() {
 
   if (!context) {
     throw new Error(
-      `[WonDesign Navbar] useNavbar() must be used within a Navbar component.`,
+      `[WonDesign UI] useNavbar() must be used within a Navbar component.`,
     );
   }
 
