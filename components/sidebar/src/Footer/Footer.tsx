@@ -4,7 +4,7 @@ import { useSidebarBody } from "@/contexts/body";
 import { useSidebarInternal } from "@/contexts/sidebar";
 import { styles } from "./styles.css";
 
-export interface SidebarHeaderProps extends Omit<
+export interface SidebarFooterProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "children"
 > {
@@ -12,12 +12,12 @@ export interface SidebarHeaderProps extends Omit<
   collapsed?: React.ReactNode;
 }
 
-export function SidebarHeader({
+export function SidebarFooter({
   children,
   collapsed,
   className,
   ...rest
-}: Readonly<SidebarHeaderProps>) {
+}: Readonly<SidebarFooterProps>) {
   useSidebarBody();
   const { state } = useSidebarInternal();
 
@@ -25,7 +25,7 @@ export function SidebarHeader({
     <div
       {...rest}
       className={clsx(
-        styles.section({ variant: "header", collapsed: state === "collapsed" }),
+        styles.section({ collapsed: state === "collapsed" }),
         className,
       )}
       data-state={state}

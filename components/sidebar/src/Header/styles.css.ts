@@ -1,7 +1,7 @@
 import { recipe } from "@vanilla-extract/recipes";
 import { tokens } from "@wondesign/tokens";
 
-const section = recipe({
+const header = recipe({
   base: {
     display: "flex",
     flexShrink: 0,
@@ -10,18 +10,11 @@ const section = recipe({
     padding: `${tokens.spacing.lg} ${tokens.spacing.sm}`,
     overflow: "hidden",
     position: "sticky",
+    top: 0,
     zIndex: 1,
     backgroundColor: tokens.colors.background,
   },
   variants: {
-    variant: {
-      header: {
-        top: 0,
-      },
-      footer: {
-        bottom: 0,
-      },
-    },
     collapsed: {
       true: {
         justifyContent: "center",
@@ -33,4 +26,4 @@ const section = recipe({
   },
 });
 
-export const styles = { section };
+export const styles = { header };
