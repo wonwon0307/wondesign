@@ -1,7 +1,8 @@
-import { render } from "@testing-library/react";
+import { render, renderHook } from "@testing-library/react";
 
-import { Navbar } from "@/Navbar";
-import { NavLink } from "@/NavLink";
+import { useNavbar } from "@/Navbar/contexts";
+import { Navbar } from "@/Navbar/Navbar";
+import { NavLink } from "@/Navbar/NavLink";
 
 describe("Navbar", () => {
   it("should render with default properties correctly", () => {
@@ -85,56 +86,25 @@ describe("Navbar", () => {
     expect(nav.getAttribute("aria-labelledby")).toBe("nav-label");
   });
 
-  it("should support asChild and as props", () => {
-    const { getByTestId } = render(
-      <Navbar asChild aria-label="Test Navigation" data-testid="nav">
-        <div>
-          <NavLink as="button" href="#" isActive data-testid="active-link">
-            Active
-          </NavLink>
-          <NavLink as="button" href="#" isDisabled data-testid="disabled-link">
-            Disabled
-          </NavLink>
-        </div>
+  it("should warn in console if neither aria-label nor aria-labelledby is provided", () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    render(
+      <Navbar data-testid="nav">
+        <NavLink href="#" data-testid="link">
+          Home
+        </NavLink>
       </Navbar>,
     );
 
-    const navbar = getByTestId("nav");
-    expect(navbar.tagName).toBe("DIV");
-    expect(navbar.getAttribute("aria-label")).toBe("Test Navigation");
-    expect(navbar.dataset.orientation).toBe("horizontal");
-
-    const activeLink = getByTestId("active-link");
-    expect(activeLink.tagName).toBe("BUTTON");
-    expect(activeLink.getAttribute("aria-current")).toBe("page");
-    expect(activeLink.dataset.orientation).toBe("horizontal");
-    expect(activeLink.dataset.active).toBe("true");
-
-    const disabledLink = getByTestId("disabled-link");
-    expect(disabledLink.getAttribute("aria-disabled")).toBe("true");
-    expect(disabledLink.dataset.disabled).toBe("true");
+    expect(console.warn).toHaveBeenCalledWith(
+      "[WonDesign Navbar] It is strongly recommended to provide either an aria-label or aria-labelledby for the navigation element.",
+    );
   });
 
-  it("should respects vertical and handle label correctly in asChild mode", () => {
-    const { getByRole } = render(
-      <Navbar
-        asChild
-        vertical
-        aria-label="Test Navigation"
-        aria-labelledby="nav-label"
-        data-testid="nav"
-      >
-        <div>
-          <NavLink href="#" data-testid="link">
-            Home
-          </NavLink>
-        </div>
-      </Navbar>,
+  it("useNavbar() should throw if used outside of a Navbar context", () => {
+    expect(() => renderHook(() => useNavbar())).toThrow(
+      "[WonDesign Navbar] useNavbar() must be used within a Navbar component.",
     );
-
-    const nav = getByRole("navigation");
-    expect(nav.getAttribute("aria-label")).toBeNull();
-    expect(nav.getAttribute("aria-labelledby")).toBe("nav-label");
-    expect(nav.dataset.orientation).toBe("vertical");
   });
 });
