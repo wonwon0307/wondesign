@@ -2,11 +2,11 @@ import { type BindableShortkey } from "@wondesign/interactions/shortkey";
 
 import { SidebarProvider } from "@/contexts/Provider";
 import { SidebarBody } from "@/Body/Body";
+import { SidebarHeader } from "@/Header/Header";
 import { SidebarNav } from "@/Nav/Nav";
-import { SidebarHeader } from "@/Section/Header";
-import { SidebarFooter } from "@/Section/Footer";
-import { SidebarGroup } from "@/Item/Group/Group";
-import { SidebarItem } from "@/Item/Item/Item";
+import { SidebarFooter } from "@/Footer/Footer";
+import { SidebarGroup } from "@/Group/Group";
+import { SidebarItem } from "@/Item/Item";
 import { SidebarToggle } from "@/Toggle/Toggle";
 
 export function TestComponent({
@@ -32,61 +32,51 @@ export function TestComponent({
       <SidebarBody keepMounted={keepMounted} data-testid="body">
         <SidebarHeader>Header</SidebarHeader>
         <SidebarNav>
-          <SidebarGroup label="Test Group" data-testid="test-group">
+          <SidebarGroup
+            label="Collapsible Group (hide)"
+            subitemsOnCollapse="hide"
+            data-testid="test-group"
+          >
             <SidebarItem
-              href="/grouped-item-1"
-              label="Grouped Item 1"
+              href="/group1/i1"
+              label="Group 1 Item 1"
               icon="test-icon"
               isActive
             />
             <SidebarItem
-              href="/grouped-item-2"
-              label="Grouped Item 2"
+              href="/group1/i2"
+              label="Group 1 Item 2"
               icon="test-icon"
             />
           </SidebarGroup>
           <SidebarGroup
-            label="Another Test Group"
-            collapsedBehavior="flatten"
+            label="Collapsible Group (flatten)"
             data-testid="another-test-group"
           >
             <SidebarItem
-              href="/another-grouped-item-1"
-              label="Another Grouped Item 1"
+              href="/group2/i1"
+              label="Group 2 Item 1"
               icon="test-icon"
             />
             <SidebarItem
-              href="/another-grouped-item-2"
-              label="Another Grouped Item 2"
+              href="/group2/i2"
+              label="Group 2 Item 2"
               icon="test-icon"
             />
           </SidebarGroup>
-          <SidebarItem href="/test-item" label="Test Item" icon="test-icon">
-            <SidebarItem
-              href="/nested-item-1"
-              label="Nested Item 1"
-              icon="test-icon"
-            />
-            <SidebarItem
-              href="/nested-item-2"
-              label="Nested Item 2"
-              icon="test-icon"
-            />
-          </SidebarItem>
           <SidebarItem
-            href="/test-item-2"
-            label="Test Item 2"
+            href="/igroup1"
+            label="Item Group (collapsible)"
             icon="test-icon"
-            collapsedBehavior="flatten"
           >
             <SidebarItem
-              href="/nested-item-3"
-              label="Nested Item 3"
+              href="/igroup1/i1"
+              label="IGroup 1 Item 1"
               icon="test-icon"
             />
             <SidebarItem
-              href="/nested-item-4"
-              label="Nested Item 4"
+              href="/igroup1/i2"
+              label="IGroup 1 Item 2"
               icon="test-icon"
             />
           </SidebarItem>

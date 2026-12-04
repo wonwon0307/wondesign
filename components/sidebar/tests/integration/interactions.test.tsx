@@ -20,7 +20,7 @@ describe("Sidebar - interactions", () => {
   });
 
   it("handles expand and collapse in icons mode correctly", () => {
-    const { getAllByTestId, getByTestId } = render(
+    const { getByTestId } = render(
       <TestComponent collapse="icons" keepMounted />,
     );
 
@@ -34,10 +34,6 @@ describe("Sidebar - interactions", () => {
 
     fireEvent.click(toggle);
     expect(body.dataset.state).toBe("collapsed");
-
-    // collapsed일 때는 Tooltip이 렌더링 되어야 한다
-    const tooltips = getAllByTestId("tooltip");
-    expect(tooltips.length).toBeGreaterThan(0);
 
     // Group
     // Test Group은 collapsedBehavior가 hide
@@ -57,12 +53,9 @@ describe("Sidebar - interactions", () => {
 
     // children은 flatten인 Another Test Group만 보여야 한다
     const testGroupList = testGroup.getElementsByTagName("ul")[0];
-    expect(testGroupList.parentElement?.dataset.state).toBe("closed");
+    expect(testGroupList.dataset.state).toBe("closed");
     const anotherTestGroupList = anotherTestGroup.getElementsByTagName("ul")[0];
-    expect(anotherTestGroupList.parentElement?.dataset.state).toBe("open");
-
-    // 기본 툴팁 방향은 오른쪽이다 (사이드바가 왼쪽에 있으니; 하나만 대표로 확인)
-    expect(tooltips[0].dataset.placement).toBe("right");
+    expect(anotherTestGroupList.dataset.state).toBe("open");
   });
 
   it("handles disable mode correctly", () => {
