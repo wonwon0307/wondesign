@@ -6,6 +6,7 @@ import { AppIcon } from "@wondesign/icons";
 import { clsx } from "clsx";
 
 import { useSidebarItem } from "@/contexts/item";
+import { useSidebarInternal } from "@/contexts/sidebar";
 import { styles } from "./styles.css";
 
 export type SidebarItemToggleProps = CollapsibleToggleProps;
@@ -15,6 +16,7 @@ export function SidebarItemToggle({
   className,
   ...rest
 }: Readonly<SidebarItemToggleProps>) {
+  const { state } = useSidebarInternal();
   const { label, hasSubitems } = useSidebarItem();
 
   if (!hasSubitems) {
@@ -25,6 +27,7 @@ export function SidebarItemToggle({
     <CollapsibleToggle
       aria-label={`Toggle ${label} item`}
       {...rest}
+      isDisabled={state !== "expanded"}
       className={clsx(styles.toggle, className)}
     >
       {children}

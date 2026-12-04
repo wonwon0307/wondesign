@@ -5,6 +5,7 @@ import {
 import { clsx } from "clsx";
 
 import { useSidebarGroup } from "@/contexts/group";
+import { useSidebarInternal } from "@/contexts/sidebar";
 import { styles } from "./styles.css";
 
 export interface SidebarGroupToggleProps extends CollapsibleToggleProps {
@@ -16,11 +17,13 @@ export function SidebarGroupToggle({
   className,
   ...rest
 }: Readonly<SidebarGroupToggleProps>) {
+  const { state } = useSidebarInternal();
   useSidebarGroup();
 
   return (
     <CollapsibleToggle
       {...rest}
+      isDisabled={state !== "expanded"}
       className={clsx(styles.toggle({ overlay }), className)}
     />
   );
