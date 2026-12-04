@@ -18,7 +18,11 @@ export function SidebarGroupToggle({
   ...rest
 }: Readonly<SidebarGroupToggleProps>) {
   const { state } = useSidebarInternal();
-  useSidebarGroup();
+  const { variant } = useSidebarGroup();
+
+  if (variant !== "collapsible") {
+    return null;
+  }
 
   return (
     <CollapsibleToggle

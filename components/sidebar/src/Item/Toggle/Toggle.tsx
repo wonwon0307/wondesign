@@ -17,9 +17,9 @@ export function SidebarItemToggle({
   ...rest
 }: Readonly<SidebarItemToggleProps>) {
   const { state } = useSidebarInternal();
-  const { label, hasSubitems } = useSidebarItem();
+  const { label, variant, hasSubitems } = useSidebarItem();
 
-  if (!hasSubitems) {
+  if (!hasSubitems || variant !== "collapsible") {
     return null;
   }
 
