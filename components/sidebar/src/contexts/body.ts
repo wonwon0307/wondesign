@@ -7,7 +7,7 @@ export function useSidebarBody() {
 
   if (!context) {
     throw new Error(
-      `[WonDesign Sidebar] useSidebarBody() must be used inside SidebarBody.`,
+      `[WonDesign Sidebar] SidebarNav, SidebarHeader and SidebarFooter must be used inside SidebarBody.`,
     );
   }
 

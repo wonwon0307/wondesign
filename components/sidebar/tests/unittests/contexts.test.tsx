@@ -20,7 +20,7 @@ describe("Sidebar contexts - corner cases", () => {
 
   it("useSidebarBody throws an error when used outside of SidebarBody", () => {
     expect(() => renderHook(() => useSidebarBody())).toThrow(
-      "[WonDesign Sidebar] useSidebarBody() must be used inside SidebarBody.",
+      "[WonDesign Sidebar] SidebarNav, SidebarHeader and SidebarFooter must be used inside SidebarBody.",
     );
   });
 
