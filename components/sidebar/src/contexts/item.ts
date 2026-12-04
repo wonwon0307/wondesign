@@ -4,7 +4,7 @@ interface ItemContextValue {
   label: string;
   hasSubitems: boolean;
   variant: "flat" | "collapsible"; // menu
-  subitemsOnCollapse: "flatten"; // menu
+  subitemsOnCollapse: "flatten" | "hide"; // menu
 }
 
 export const ItemContext = createContext<ItemContextValue | undefined>(
