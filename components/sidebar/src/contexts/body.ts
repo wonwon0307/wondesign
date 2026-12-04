@@ -21,9 +21,11 @@ export function useSidebarNav() {
 
   if (!context) {
     throw new Error(
-      `[WonDesign Sidebar] SidebarItem components must be used inside SidebarNav.`,
+      `[WonDesign Sidebar] SidebarItem and SidebarGroup must be used inside SidebarNav.`,
     );
   }
 
   return context;
 }
+
+export const SidebarNavItemContext = createContext<boolean>(false);
