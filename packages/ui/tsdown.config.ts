@@ -4,6 +4,7 @@ import { vanillaExtractPlugin } from "@vanilla-extract/rollup-plugin";
 const clientComponentPaths = new Set([
   "CodeBlock/index.mjs",
   "Keyboard/index.mjs",
+  "Navbar/index.mjs",
   "Toast/index.mjs",
 ]);
 
