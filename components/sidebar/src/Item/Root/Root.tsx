@@ -10,11 +10,11 @@ import { styles } from "./styles.css";
 export type SidebarItemRootProps = React.HTMLAttributes<HTMLElement> & {
   children: React.ReactNode;
   label: string;
-  subitemsOnCollapse?: "flatten"; // "menu"
+  subitemsOnCollapse?: "flatten" | "hide"; // "menu"
   hasSubitems?: boolean;
 } & ( // | { variant: "menu"; defaultOpen?: never }
     | { variant: "flat"; defaultOpen?: never }
-    | { variant: "collapsible"; defaultOpen?: boolean }
+    | { variant?: "collapsible"; defaultOpen?: boolean }
   );
 
 export function SidebarItemRoot({

@@ -12,7 +12,7 @@ export type SidebarGroupRootProps = React.HTMLAttributes<HTMLElement> & {
   subitemsOnCollapse?: "hide" | "flatten";
 } & (
     | { variant: "flat"; defaultOpen?: never }
-    | { variant: "collapsible"; defaultOpen?: boolean }
+    | { variant?: "collapsible"; defaultOpen?: boolean }
   );
 
 export function SidebarGroupRoot({
