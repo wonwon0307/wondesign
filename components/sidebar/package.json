@@ -29,21 +29,18 @@
   },
   "dependencies": {
     "@vanilla-extract/recipes": "catalog:",
-    "@wondesign/code": "workspace:*",
     "@wondesign/headless": "workspace:*",
     "@wondesign/icons": "workspace:*",
     "@wondesign/interactions": "workspace:*",
-    "@wondesign/separators": "workspace:*",
-    "@wondesign/tooltip": "workspace:*",
     "clsx": "catalog:"
   },
   "devDependencies": {
     "@vanilla-extract/css": "catalog:",
     "@vanilla-extract/rollup-plugin": "catalog:",
-    "@wondesign/tokens": "workspace:*"
+    "@wondesign/tokens": "workspace:*",
+    "react-dom": "catalog:"
   },
   "peerDependencies": {
-    "react": "^19",
-    "react-dom": "^19"
+    "react": "^19.2"
   }
 }
