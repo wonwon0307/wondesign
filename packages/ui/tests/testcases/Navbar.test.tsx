@@ -98,7 +98,7 @@ describe("Navbar", () => {
     );
 
     expect(console.warn).toHaveBeenCalledWith(
-      "[WonDesign Navbar] It is strongly recommended to provide either an aria-label or aria-labelledby for the navigation element.",
+      "[WonDesign UI] It is strongly recommended to provide either an aria-label or aria-labelledby for the navigation element.",
     );
   });
 
