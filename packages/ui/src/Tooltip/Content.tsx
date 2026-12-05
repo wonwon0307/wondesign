@@ -5,15 +5,15 @@ import {
 } from "@wondesign/headless/Tooltip";
 import { clsx } from "clsx";
 
-import { styles } from "./styles.css";
+import { styles, vars } from "./styles.css";
 
-export function TooltipContent({
+function TooltipContent({
   children,
   className,
   style,
   ...rest
 }: Readonly<TooltipContentProps>) {
-  const { content: contentPosition } = useTooltip();
+  const { content } = useTooltip();
 
   return (
     <Content
@@ -21,10 +21,13 @@ export function TooltipContent({
       className={clsx(styles.baseContent, className)}
       style={{
         ...style,
-        transform: `translate3d(${contentPosition.x}px, ${contentPosition.y}px, 0)`,
+        [vars.contentX]: `${content.x}px`,
+        [vars.contentY]: `${content.y}px`,
       }}
     >
       {children}
     </Content>
   );
 }
+
+export { TooltipContent, type TooltipContentProps };

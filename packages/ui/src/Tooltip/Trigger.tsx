@@ -6,7 +6,7 @@ import { clsx } from "clsx";
 
 import { styles } from "./styles.css";
 
-export function TooltipTrigger({
+function TooltipTrigger({
   children,
   className,
   ...rest
@@ -17,3 +17,5 @@ export function TooltipTrigger({
     </Trigger>
   );
 }
+
+export { TooltipTrigger, type TooltipTriggerProps };
