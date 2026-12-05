@@ -7,17 +7,17 @@ type TagOptions = Pick<
   "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
 >;
 
-type HeadingVariants = 1 | 2 | 3 | 4 | 5 | 6;
+export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
 export interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
-  level: HeadingVariants;
+  level: HeadingLevel;
   children: React.ReactNode;
   size?: "smaller" | "normal" | "larger";
   maxNumLines?: number;
   ref?: React.Ref<HTMLHeadingElement>;
 }
 
-const tagMap: Record<HeadingVariants, keyof TagOptions> = {
+const tagMap: Record<HeadingLevel, keyof TagOptions> = {
   1: "h1",
   2: "h2",
   3: "h3",
@@ -40,8 +40,8 @@ export function Heading({
   const clamped = maxNumLines > 0;
 
   const finalLevel = () => {
-    if (size === "smaller") return Math.min(level + 1, 6) as HeadingVariants;
-    if (size === "larger") return Math.max(level - 1, 1) as HeadingVariants;
+    if (size === "smaller") return Math.min(level + 1, 6) as HeadingLevel;
+    if (size === "larger") return Math.max(level - 1, 1) as HeadingLevel;
     return level;
   };
 
