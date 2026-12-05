@@ -11,6 +11,9 @@
   "dependencies": {
     "@vanilla-extract/css": "catalog:",
     "@vanilla-extract/recipes": "catalog:",
+    "@wondesign/reset-css": "workspace:*",
+    "@wondesign/theme": "workspace:*",
+    "@wondesign/tokens": "workspace:*",
     "@wondesign/ui": "workspace:*",
     "@wondocs/core": "0.1.0",
     "clsx": "catalog:",
