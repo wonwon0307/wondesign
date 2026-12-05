@@ -1,8 +1,8 @@
 "use client";
 
-import { showAlert, showConfirm } from "@wondesign/ui/alert";
-import { Button } from "@wondesign/ui/buttons";
-import type { IconName } from "@wondesign/ui/icons";
+import { showAlert, showConfirm } from "@wondesign/ui/Alert";
+import { type IconName } from "@wondesign/ui/AppIcon";
+import { Button } from "@wondesign/ui/Button";
 
 interface Props {
   type: "alert" | "confirm";
