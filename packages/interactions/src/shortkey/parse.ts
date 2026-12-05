@@ -69,7 +69,7 @@ export function parseBindableShortkey(
   );
   if (invalidModifier !== undefined) {
     console.warn(
-      `[WonDesign Key-Events] Invalid shortkey "${shortkey}": "${invalidModifier}" is not a supported modifier.`,
+      `[WonDesign Interactions] Invalid shortkey "${shortkey}": "${invalidModifier}" is not a supported modifier.`,
     );
 
     return null;
@@ -83,7 +83,7 @@ export function parseBindableShortkey(
   const targetKeyCode = BASE_KEY_MAP[targetKey as BindableBaseKey];
   if (!targetKeyCode) {
     console.warn(
-      `[WonDesign Key-Events] Invalid shortkey "${shortkey}": "${targetKey}" is not a supported key.`,
+      `[WonDesign Interactions] Invalid shortkey "${shortkey}": "${targetKey}" is not a supported key.`,
     );
 
     return null;

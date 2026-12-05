@@ -83,7 +83,7 @@ describe("useShortkey - corner cases", () => {
     fireEvent.keyDown(document, { code: "KeyK", ctrlKey: true });
     expect(callback).not.toHaveBeenCalled();
     expect(console.warn).toHaveBeenCalledWith(
-      '[WonDesign Key-Events] Invalid shortkey "Invalid+K": "Invalid" is not a supported modifier.',
+      '[WonDesign Interactions] Invalid shortkey "Invalid+K": "Invalid" is not a supported modifier.',
     );
   });
 
@@ -95,7 +95,7 @@ describe("useShortkey - corner cases", () => {
     fireEvent.keyDown(document, { code: "KeyK" });
     expect(callback).not.toHaveBeenCalled();
     expect(console.warn).toHaveBeenCalledWith(
-      '[WonDesign Key-Events] Invalid shortkey "+K": "" is not a supported modifier.',
+      '[WonDesign Interactions] Invalid shortkey "+K": "" is not a supported modifier.',
     );
   });
 
@@ -107,7 +107,7 @@ describe("useShortkey - corner cases", () => {
     fireEvent.keyDown(document, { code: "KeyK", ctrlKey: true });
     expect(callback).not.toHaveBeenCalled();
     expect(console.warn).toHaveBeenCalledWith(
-      '[WonDesign Key-Events] Invalid shortkey "Ctrl+Enter": "Enter" is not a supported key.',
+      '[WonDesign Interactions] Invalid shortkey "Ctrl+Enter": "Enter" is not a supported key.',
     );
   });
 });
