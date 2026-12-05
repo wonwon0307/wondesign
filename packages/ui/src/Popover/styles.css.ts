@@ -1,4 +1,3 @@
-import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { tokens } from "@wondesign/tokens";
 
@@ -9,7 +8,7 @@ export const vars = {
   arrowY: "--wondesign-popover-arrow-y",
 };
 
-const contentPosition = recipe({
+const content = recipe({
   base: {
     position: "fixed",
     left: 0,
@@ -27,18 +26,20 @@ const contentPosition = recipe({
         visibility: "hidden",
       },
     },
+    reset: {
+      true: {},
+      false: {
+        display: "flex",
+        flexDirection: "column",
+        padding: tokens.spacing.md,
+        gap: tokens.spacing.md,
+        backgroundColor: tokens.colors.surface,
+        boxShadow: tokens.elevation.lv2,
+        borderRadius: tokens.radius.md,
+        border: `1px solid ${tokens.colors.border}`,
+      },
+    },
   },
-});
-
-const content = style({
-  display: "flex",
-  flexDirection: "column",
-  padding: tokens.spacing.md,
-  gap: tokens.spacing.md,
-  backgroundColor: tokens.colors.surface,
-  boxShadow: tokens.elevation.lv2,
-  borderRadius: tokens.radius.md,
-  border: `1px solid ${tokens.colors.border}`,
 });
 
 const arrow = recipe({
@@ -47,13 +48,13 @@ const arrow = recipe({
     top: 0,
     left: 0,
     transform: `translate3d(var(${vars.arrowX}), var(${vars.arrowY}), 0)`,
+    backgroundColor: "inherit",
   },
   variants: {
     defaultArrow: {
       true: {
         width: 8,
         height: 8,
-        backgroundColor: "inherit",
         borderTop: `1px solid ${tokens.colors.border}`,
         borderLeft: `1px solid ${tokens.colors.border}`,
         selectors: {
@@ -75,8 +76,4 @@ const arrow = recipe({
   },
 });
 
-const button = style({
-  cursor: "pointer",
-});
-
-export const styles = { contentPosition, content, arrow, button };
+export const styles = { content, arrow };

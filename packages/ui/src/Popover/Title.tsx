@@ -1,25 +1,31 @@
-import { PopoverTitle as Title } from "@wondesign/headless/Popover";
-
 import {
-  Heading,
-  type HeadingProps,
-  type HeadingLevel,
-} from "@/Heading/Heading";
+  PopoverTitle as Title,
+  type PopoverTitleProps as Props,
+} from "@wondesign/headless/Popover";
 
-export interface PopoverTitleProps extends Omit<HeadingProps, "id" | "level"> {
-  level?: HeadingLevel;
-  asChild?: boolean;
+import { Heading } from "@/Heading/Heading";
+
+export interface PopoverTitleProps extends Omit<Props, "id" | "level"> {
+  level?: 2 | 3 | 4 | 5 | 6;
+  size?: "smaller" | "normal" | "larger";
 }
 
 export function PopoverTitle({
   children,
-  level = 4,
   asChild = false,
+  level = 4,
+  size = "normal",
   ...rest
 }: Readonly<PopoverTitleProps>) {
   return (
     <Title {...rest} asChild>
-      {asChild ? children : <Heading level={level}>{children}</Heading>}
+      {asChild ? (
+        children
+      ) : (
+        <Heading level={level} size={size} maxNumLines={1}>
+          {children}
+        </Heading>
+      )}
     </Title>
   );
 }

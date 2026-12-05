@@ -2,17 +2,21 @@ import { fireEvent, render } from "@testing-library/react";
 import { PopoverProvider } from "@wondesign/headless/Popover";
 
 import { PopoverArrow } from "@/Popover/Arrow";
-import { PopoverCard } from "@/Popover/Card";
+import { PopoverClose } from "@/Popover/Close";
+import { PopoverContent } from "@/Popover/Content";
 import { PopoverTitle } from "@/Popover/Title";
 import { PopoverTrigger } from "@/Popover/Trigger";
 
-describe("PopoverCard", () => {
-  it("renders with shortcut props correctly", () => {
+describe("Popover", () => {
+  it("renders with popover correctly", () => {
     const { getByText, queryByText } = render(
       <PopoverProvider>
-        <PopoverCard title="Title" arrow>
+        <PopoverContent>
+          <PopoverTitle>Title</PopoverTitle>
           Content
-        </PopoverCard>
+          <PopoverClose>Close</PopoverClose>
+          <PopoverArrow />
+        </PopoverContent>
         <PopoverTrigger>Trigger</PopoverTrigger>
       </PopoverProvider>,
     );
@@ -26,29 +30,30 @@ describe("PopoverCard", () => {
     expect(getByText("Content")).toBeTruthy();
   });
 
-  it("renders without shortcut props correctly", () => {
-    const { getByTestId, getByText, queryByText } = render(
+  it("renders with custom components and styles correctly", () => {
+    const { getByText, queryByText } = render(
       <PopoverProvider>
-        <PopoverCard>
-          <PopoverTitle asChild>
-            <span>Custom Title</span>
-          </PopoverTitle>
-          <div>Content</div>
-          <PopoverArrow>
-            <div data-testid="custom-arrow" />
-          </PopoverArrow>
-        </PopoverCard>
-        <PopoverTrigger>Trigger</PopoverTrigger>
+        <PopoverContent reset asChild>
+          <section>
+            <PopoverTitle asChild>
+              <span>Title</span>
+            </PopoverTitle>
+            Content
+            <PopoverClose reset>Close</PopoverClose>
+            <PopoverArrow>
+              <span>Arrow</span>
+            </PopoverArrow>
+          </section>
+        </PopoverContent>
+        <PopoverTrigger reset>Trigger</PopoverTrigger>
       </PopoverProvider>,
     );
 
-    // not visible until triggered
-    expect(queryByText("Custom Title")).toBeNull();
+    expect(queryByText("Title")).toBeNull();
     expect(queryByText("Content")).toBeNull();
 
     fireEvent.click(getByText("Trigger"));
-    expect(getByText("Custom Title")).toBeTruthy();
+    expect(getByText("Title")).toBeTruthy();
     expect(getByText("Content")).toBeTruthy();
-    expect(getByTestId("custom-arrow")).toBeTruthy();
   });
 });

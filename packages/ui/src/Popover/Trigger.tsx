@@ -1,21 +1,23 @@
 import {
   PopoverTrigger as Trigger,
-  type PopoverTriggerProps,
+  type PopoverTriggerProps as Props,
 } from "@wondesign/headless/Popover";
-import { clsx } from "clsx";
 
-import { styles } from "./styles.css";
+import { Pressable } from "@/Pressable/Pressable";
 
-function PopoverTrigger({
+export interface PopoverTriggerProps extends Props {
+  reset?: boolean;
+}
+
+export function PopoverTrigger({
   children,
-  className,
+  asChild = false,
+  reset = false,
   ...rest
 }: Readonly<PopoverTriggerProps>) {
   return (
-    <Trigger {...rest} className={clsx(styles.button, className)}>
-      {children}
+    <Trigger {...rest} asChild={!reset || asChild}>
+      {reset ? children : <Pressable>{children}</Pressable>}
     </Trigger>
   );
 }
-
-export { PopoverTrigger, type PopoverTriggerProps };
