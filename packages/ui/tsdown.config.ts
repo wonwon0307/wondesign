@@ -6,6 +6,7 @@ const clientComponentPaths = new Set([
   "Keyboard/index.mjs",
   "Navbar/index.mjs",
   "Toast/index.mjs",
+  "Tooltip/index.mjs",
 ]);
 
 export default defineConfig([
