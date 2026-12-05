@@ -52,20 +52,16 @@ const arrow = recipe({
         borderLeft: `1px solid ${tokens.colors.borderInverted}`,
         selectors: {
           "&[data-placement='bottom']": {
-            transform:
-              "translate3d(var(${vars.arrowX}), var(${vars.arrowY}), 0) rotate(45deg)",
+            transform: `translate3d(var(${vars.arrowX}), var(${vars.arrowY}), 0) rotate(45deg)`,
           },
           "&[data-placement='top']": {
-            transform:
-              "translate3d(var(${vars.arrowX}), var(${vars.arrowY}), 0) rotate(225deg)",
+            transform: `translate3d(var(${vars.arrowX}), var(${vars.arrowY}), 0) rotate(225deg)`,
           },
           "&[data-placement='left']": {
-            transform:
-              "translate3d(var(${vars.arrowX}), var(${vars.arrowY}), 0) rotate(135deg)",
+            transform: `translate3d(var(${vars.arrowX}), var(${vars.arrowY}), 0) rotate(135deg)`,
           },
           "&[data-placement='right']": {
-            transform:
-              "translate3d(var(${vars.arrowX}), var(${vars.arrowY}), 0) rotate(315deg)",
+            transform: `translate3d(var(${vars.arrowX}), var(${vars.arrowY}), 0) rotate(315deg)`,
           },
         },
       },
