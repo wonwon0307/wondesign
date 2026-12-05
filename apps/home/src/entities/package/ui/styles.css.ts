@@ -1,5 +1,5 @@
 import { style } from "@vanilla-extract/css";
-import { tokens } from "@wondesign/ui/tokens";
+import { tokens } from "@wondesign/tokens";
 
 const callout = style({
   marginTop: tokens.spacing.layoutMedium,
