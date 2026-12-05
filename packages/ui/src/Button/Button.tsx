@@ -4,9 +4,11 @@ import { Pressable, type PressableProps } from "@/Pressable/Pressable";
 import { Spinner } from "@/Spinner/Spinner";
 import { styles } from "./styles.css";
 
+export type ButtonVariant = "primary" | "secondary" | "destructive";
+
 export interface ButtonProps extends Omit<PressableProps, "children"> {
   children: React.ReactNode;
-  variant?: "primary" | "secondary" | "destructive";
+  variant?: ButtonVariant;
   size?: "small" | "medium" | "large";
   outlined?: boolean;
   stretch?: boolean;
