@@ -15,7 +15,7 @@ export interface PromptOptions {
   placeholder?: string;
 }
 
-interface AlertItem {
+export interface AlertItem {
   type: "alert";
   id: number;
   isOpen: boolean;
@@ -26,7 +26,7 @@ interface AlertItem {
   remove: () => void;
 }
 
-interface ConfirmItem {
+export interface ConfirmItem {
   type: "confirm";
   id: number;
   isOpen: boolean;
@@ -38,7 +38,7 @@ interface ConfirmItem {
   remove: (result?: boolean) => void;
 }
 
-interface PromptItem {
+export interface PromptItem {
   type: "prompt";
   id: number;
   isOpen: boolean;
@@ -54,14 +54,14 @@ interface PromptItem {
 
 export type AlerterItem = AlertItem | ConfirmItem | PromptItem;
 
-export interface AlertComponentProps {
-  alert: AlertItem;
+export interface AlertComponentProps<T extends AlertItem = AlertItem> {
+  alert: T;
 }
 
-export interface ConfirmComponentProps {
-  confirm: ConfirmItem;
+export interface ConfirmComponentProps<T extends ConfirmItem = ConfirmItem> {
+  confirm: T;
 }
 
-export interface PromptComponentProps {
-  prompt: PromptItem;
+export interface PromptComponentProps<T extends PromptItem = PromptItem> {
+  prompt: T;
 }
