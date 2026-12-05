@@ -1,4 +1,4 @@
-import { SidebarGroup } from "@wondesign/ui/sidebar";
+import { SidebarGroup } from "@wondesign/ui/Sidebar";
 import { type DocsItem } from "@wondocs/core/sidebar";
 
 import { DocumentLink } from "@/entities/document";

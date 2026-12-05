@@ -1,7 +1,8 @@
-import { AppIcon } from "@wondesign/ui/icons";
-import { IconLink } from "@wondesign/ui/links";
-import { Callout, Heading } from "@wondesign/ui/texts";
-import { Tooltip } from "@wondesign/ui/tooltip";
+import { AppIcon } from "@wondesign/ui/AppIcon";
+import { Callout } from "@wondesign/ui/Callout";
+import { Heading } from "@wondesign/ui/Heading";
+import { IconLink } from "@wondesign/ui/IconLink";
+import { TextTooltip } from "@wondesign/ui/Tooltip";
 
 import { GithubLogo, NpmLogo } from "@/shared/ui/Logos";
 import { styles } from "./styles.css";
@@ -30,7 +31,7 @@ function Header({ name, relPath }: Readonly<Pick<Props, "name" | "relPath">>) {
     <div className={styles.header}>
       <Heading level={4}>{name}</Heading>
       <div className={styles.right}>
-        <Tooltip
+        <TextTooltip
           text="View the package on npm"
           left={<AppIcon icon="external-link" />}
           asChild
@@ -42,8 +43,8 @@ function Header({ name, relPath }: Readonly<Pick<Props, "name" | "relPath">>) {
           >
             <NpmLogo />
           </IconLink>
-        </Tooltip>
-        <Tooltip
+        </TextTooltip>
+        <TextTooltip
           text="View the source code on GitHub"
           left={<AppIcon icon="external-link" />}
           asChild
@@ -55,8 +56,8 @@ function Header({ name, relPath }: Readonly<Pick<Props, "name" | "relPath">>) {
           >
             <GithubLogo />
           </IconLink>
-        </Tooltip>
-        <Tooltip
+        </TextTooltip>
+        <TextTooltip
           text="Report an issue"
           left={<AppIcon icon="external-link" />}
           asChild
@@ -69,7 +70,7 @@ function Header({ name, relPath }: Readonly<Pick<Props, "name" | "relPath">>) {
             size={24}
             className={styles.report}
           />
-        </Tooltip>
+        </TextTooltip>
       </div>
     </div>
   );

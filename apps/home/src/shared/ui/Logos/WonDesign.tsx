@@ -1,4 +1,4 @@
-import { type IconProps } from "@wondesign/ui/icons";
+import { type IconProps } from "@wondesign/ui/AppIcon";
 
 export function WonDesignLogo({ size = 24, ...rest }: Readonly<IconProps>) {
   return (

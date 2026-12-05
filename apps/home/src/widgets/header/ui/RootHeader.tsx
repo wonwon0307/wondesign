@@ -1,10 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { AppIcon } from "@wondesign/ui/icons";
-import { Anchor, IconLink } from "@wondesign/ui/links";
-import { Navbar, NavLink } from "@wondesign/ui/navbar";
-import { Tooltip } from "@wondesign/ui/tooltip";
+import { Anchor } from "@wondesign/ui/Anchor";
+import { AppIcon } from "@wondesign/ui/AppIcon";
+import { IconLink } from "@wondesign/ui/IconLink";
+import { Navbar, NavLink } from "@wondesign/ui/Navbar";
+import { TextTooltip } from "@wondesign/ui/Tooltip";
 
 import { WonDesignLogo, GithubLogo } from "@/shared/ui/Logos";
 import { styles } from "./styles.css";
@@ -29,10 +30,10 @@ export function RootHeader() {
           </NavLink>
         </Navbar>
         <div className={styles.links}>
-          <Tooltip
+          <TextTooltip
             text="View the source code on GitHub"
             left={<AppIcon icon="external-link" />}
-            keepMounted
+            asChild
           >
             <IconLink
               href="https://github.com/wonwon0307/wondesign"
@@ -41,7 +42,7 @@ export function RootHeader() {
             >
               <GithubLogo />
             </IconLink>
-          </Tooltip>
+          </TextTooltip>
         </div>
       </div>
     </header>
