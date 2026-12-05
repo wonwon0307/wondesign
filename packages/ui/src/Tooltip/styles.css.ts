@@ -1,4 +1,3 @@
-import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { tokens } from "@wondesign/tokens";
 
@@ -9,30 +8,40 @@ export const vars = {
   arrowY: "--wondesign-tooltip-arrow-y",
 };
 
-const trigger = style({
-  cursor: "pointer",
-});
-
-const baseContent = style({
-  position: "fixed",
-  left: 0,
-  top: 0,
-  selectors: { "&[data-state='closed']": { display: "none" } },
-  transform: `translate3d(var(${vars.contentX}), var(${vars.contentY}), 0)`,
-  zIndex: tokens.zIndex.tooltip,
-});
-
-const content = style({
-  display: "inline-flex",
-  padding: `${tokens.spacing.sm} ${tokens.spacing.md}`,
-  gap: tokens.spacing.sm,
-  width: "max-content",
-  textAlign: "center",
-  fontSize: tokens.typography.fontSize.bodySmall,
-  color: tokens.colors.textInverted,
-  backgroundColor: tokens.colors.backgroundInverted,
-  border: `1px solid ${tokens.colors.borderInverted}`,
-  borderRadius: tokens.radius.sm,
+const content = recipe({
+  base: {
+    position: "fixed",
+    left: 0,
+    top: 0,
+    selectors: { "&[data-state='closed']": { display: "none" } },
+    transform: `translate3d(var(${vars.contentX}), var(${vars.contentY}), 0)`,
+    zIndex: tokens.zIndex.tooltip,
+  },
+  variants: {
+    isPositioned: {
+      true: {
+        visibility: "visible",
+      },
+      false: {
+        visibility: "hidden",
+      },
+    },
+    reset: {
+      true: {},
+      false: {
+        display: "inline-flex",
+        padding: `${tokens.spacing.sm} ${tokens.spacing.md}`,
+        gap: tokens.spacing.sm,
+        width: "max-content",
+        textAlign: "center",
+        fontSize: tokens.typography.fontSize.bodySmall,
+        color: tokens.colors.textInverted,
+        backgroundColor: tokens.colors.backgroundInverted,
+        border: `1px solid ${tokens.colors.borderInverted}`,
+        borderRadius: tokens.radius.sm,
+      },
+    },
+  },
 });
 
 const arrow = recipe({
@@ -41,13 +50,13 @@ const arrow = recipe({
     top: 0,
     left: 0,
     transform: `translate3d(var(${vars.arrowX}), var(${vars.arrowY}), 0)`,
+    backgroundColor: "inherit",
   },
   variants: {
     defaultArrow: {
       true: {
         width: 8,
         height: 8,
-        backgroundColor: "inherit",
         borderTop: `1px solid ${tokens.colors.borderInverted}`,
         borderLeft: `1px solid ${tokens.colors.borderInverted}`,
         selectors: {
@@ -69,4 +78,4 @@ const arrow = recipe({
   },
 });
 
-export const styles = { trigger, baseContent, content, arrow };
+export const styles = { content, arrow };

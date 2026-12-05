@@ -1,21 +1,23 @@
 import {
   TooltipTrigger as Trigger,
-  type TooltipTriggerProps,
+  type TooltipTriggerProps as Props,
 } from "@wondesign/headless/Tooltip";
-import { clsx } from "clsx";
 
-import { styles } from "./styles.css";
+import { Pressable } from "@/Pressable/Pressable";
 
-function TooltipTrigger({
+export interface TooltipTriggerProps extends Props {
+  reset?: boolean;
+}
+
+export function TooltipTrigger({
   children,
-  className,
+  asChild = false,
+  reset = false,
   ...rest
 }: Readonly<TooltipTriggerProps>) {
   return (
-    <Trigger {...rest} className={clsx(styles.trigger, className)}>
-      {children}
+    <Trigger {...rest} asChild={!reset || asChild}>
+      {reset ? children : <Pressable>{children}</Pressable>}
     </Trigger>
   );
 }
-
-export { TooltipTrigger, type TooltipTriggerProps };

@@ -1,24 +1,29 @@
 import {
   TooltipContent as Content,
   useTooltip,
-  type TooltipContentProps,
+  type TooltipContentProps as Props,
 } from "@wondesign/headless/Tooltip";
 import { clsx } from "clsx";
 
 import { styles, vars } from "./styles.css";
 
-function TooltipContent({
+export interface TooltipContentProps extends Props {
+  reset?: boolean;
+}
+
+export function TooltipContent({
   children,
+  reset = false,
   className,
   style,
   ...rest
 }: Readonly<TooltipContentProps>) {
-  const { content } = useTooltip();
+  const { content, isPositioned } = useTooltip();
 
   return (
     <Content
       {...rest}
-      className={clsx(styles.baseContent, className)}
+      className={clsx(styles.content({ isPositioned, reset }), className)}
       style={{
         ...style,
         [vars.contentX]: `${content.x}px`,
@@ -29,5 +34,3 @@ function TooltipContent({
     </Content>
   );
 }
-
-export { TooltipContent, type TooltipContentProps };

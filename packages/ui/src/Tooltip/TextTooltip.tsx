@@ -7,7 +7,6 @@ import { Description } from "@/Description/Description";
 import { TooltipContent } from "./Content";
 import { TooltipArrow } from "./Arrow";
 import { TooltipTrigger } from "./Trigger";
-import { styles } from "./styles.css";
 
 export interface TextTooltipProps extends Props {
   text: React.ReactNode;
@@ -30,10 +29,15 @@ export function TextTooltip({
 }: Readonly<TextTooltipProps>) {
   return (
     <TooltipProvider {...rest}>
-      <TooltipTrigger asChild={asChild} className={className} style={style}>
+      <TooltipTrigger
+        asChild={asChild}
+        reset={asChild}
+        className={className}
+        style={style}
+      >
         {children}
       </TooltipTrigger>
-      <TooltipContent className={styles.content}>
+      <TooltipContent>
         {left}
         <Description size="small" maxNumLines={1} tone="inverted">
           {text}
