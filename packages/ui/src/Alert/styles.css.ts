@@ -45,8 +45,7 @@ const alert = recipe({
       false: {
         display: "flex",
         flexDirection: "column",
-        maxWidth: "360px",
-        width: "100%",
+        maxWidth: "24rem",
         position: "fixed",
         top: "35%",
         left: "50%",
@@ -69,14 +68,6 @@ const alert = recipe({
                 animation: "none",
               },
             },
-          },
-        },
-        "@media": {
-          [mediaQueries.breakpoints.small]: {
-            width: "90%",
-          },
-          [mediaQueries.breakpoints.notSmall]: {
-            width: "50%",
           },
         },
       },

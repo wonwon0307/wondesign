@@ -25,7 +25,7 @@ const main = style({
   maxWidth: "360px",
   width: "100%",
   position: "fixed",
-  top: "35%",
+  top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
   backgroundColor: tokens.colors.surface,
