@@ -1,13 +1,13 @@
 "use client";
 
-import { Button } from "@wondesign/ui/buttons";
+import { Button } from "@wondesign/ui/Button";
 import {
   clearToasts,
   toast,
   type ToastOptions,
   type ToastPosition,
   type ToastType,
-} from "@wondesign/ui/toast";
+} from "@wondesign/ui/Toast";
 
 interface Props {
   label: string;

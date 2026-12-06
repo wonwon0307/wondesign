@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 
 import { IconPreview } from "@/widgets/preview";
 
-vi.mock("@wondesign/ui/icons", () => ({
+vi.mock("@wondesign/ui/AppIcon", () => ({
   AppIcon: () => <div>AppIcon</div>,
 }));
 
