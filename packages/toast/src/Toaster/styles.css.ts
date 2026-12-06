@@ -1,4 +1,4 @@
-import { style, keyframes } from "@vanilla-extract/css";
+import { keyframes, style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { colorWithOpacity, mediaQueries, tokens } from "@wondesign/tokens";
 
@@ -7,7 +7,6 @@ const group = recipe({
     display: "flex",
     gap: tokens.spacing.md,
     position: "fixed",
-    zIndex: tokens.zIndex.toast,
   },
   variants: {
     position: {
@@ -77,6 +76,7 @@ const toast = recipe({
     boxShadow: tokens.elevation.lv1,
     backdropFilter: "blur(12px) saturate(1.5)",
     transition: "background-color 0.2s ease",
+    zIndex: tokens.zIndex.toast,
     "@media": {
       [mediaQueries.reducedMotion]: {
         transition: "none",
