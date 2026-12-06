@@ -1,12 +1,56 @@
 import { render } from "@testing-library/react";
 import { headers } from "next/headers";
 import * as Navigation from "next/navigation";
+import * as LightDark from "@wondesign/theme/light-dark";
 
 import { RootLayout } from "@/app/RootLayout";
 import { NotFound } from "@/pages/not-found";
 
+vi.mock(import("@wondesign/theme/light-dark"), async (importOriginal) => {
+  const actual = await importOriginal();
+
+  return {
+    ...actual,
+    useLightDark: vi.fn().mockReturnValue({ colorScheme: "light" }),
+  };
+});
+vi.mock("@wondesign/ui/AppIcon", () => ({
+  AppIcon: ({ icon }: { icon: string }) => <div>{icon}-icon</div>,
+}));
+
 describe("RootLayout", () => {
   it("renders header, main and footer correctly", async () => {
+    const { getByRole, getByText } = render(
+      await RootLayout({ children: <div>Main Content</div> }),
+    );
+
+    // header
+    expect(getByRole("banner")).toBeTruthy();
+    expect(getByText("WonDesign")).toBeTruthy();
+    expect(getByText("Documentation")).toBeTruthy();
+
+    expect(getByRole("main")).toBeTruthy(); // main
+    expect(getByText("Main Content")).toBeTruthy();
+    expect(getByRole("contentinfo")).toBeTruthy(); // footer
+
+    // sun icon by default
+    expect(getByText("sun-icon")).toBeTruthy();
+  });
+
+  it("renders the moon icon in dark mode", async () => {
+    vi.spyOn(LightDark, "useLightDark").mockReturnValue({
+      mode: "dark",
+      themes: { light: ["light"], dark: ["dark"] },
+      disableSystem: false,
+      colorScheme: "dark",
+      theme: "dark",
+      lightTheme: "light",
+      darkTheme: "dark",
+      selectDarkTheme: vi.fn(),
+      selectLightTheme: vi.fn(),
+      selectMode: vi.fn(),
+    });
+
     const { getByRole, getByText } = render(
       await RootLayout({ children: <div>Main Content</div> }),
     );
