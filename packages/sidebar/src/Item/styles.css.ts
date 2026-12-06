@@ -9,10 +9,11 @@ import {
 
 const header = recipe({
   base: {
-    display: "flex",
+    display: "grid",
+    gridTemplateColumns: "24px 1fr auto",
     alignItems: "center",
     padding: `${tokens.spacing.sm} ${tokens.spacing.md}`,
-    gap: tokens.spacing.md,
+    gap: tokens.spacing.lg,
     borderRadius: tokens.radius.sm,
     position: "relative",
     fontSize: tokens.typography.fontSize.bodySmall,
