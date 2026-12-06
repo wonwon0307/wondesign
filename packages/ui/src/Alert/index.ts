@@ -20,6 +20,7 @@ export type {
 
 export { AlertProvider } from "@wondesign/headless/Alert";
 export type { AlertProps } from "@wondesign/headless/Alert";
+export { useAlert } from "@wondesign/headless/Alert";
 
 export { AlertBackdrop } from "./Backdrop";
 export type { AlertBackdropProps } from "./Backdrop";
