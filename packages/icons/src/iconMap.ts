@@ -22,10 +22,12 @@ import { LoadingBubble } from "./components/LoadingBubble";
 import { LoadingLine } from "./components/LoadingLine";
 import { LoadingTail } from "./components/LoadingTail";
 import { Loading } from "./components/Loading";
+import { Moon } from "./components/Moon";
 import { Package } from "./components/Package";
 import { Palette } from "./components/Palette";
 import { SidebarArrow } from "./components/SidebarArrow";
 import { Sidebar } from "./components/Sidebar";
+import { Sun } from "./components/Sun";
 import { Upload } from "./components/Upload";
 import { Warning } from "./components/Warning";
 
@@ -51,10 +53,12 @@ export type IconName =
   | "loading-line"
   | "loading-tail"
   | "loading"
+  | "moon"
   | "package"
   | "palette"
   | "sidebar-arrow"
   | "sidebar"
+  | "sun"
   | "upload"
   | "warning";
 
@@ -80,10 +84,12 @@ export const iconMap: Record<IconName, ComponentType<IconProps>> = {
   "loading-line": LoadingLine,
   "loading-tail": LoadingTail,
   loading: Loading,
+  moon: Moon,
   package: Package,
   palette: Palette,
   "sidebar-arrow": SidebarArrow,
   sidebar: Sidebar,
+  sun: Sun,
   upload: Upload,
   warning: Warning,
 };
