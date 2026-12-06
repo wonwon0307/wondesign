@@ -1,44 +1,47 @@
 import { useEffect } from "react";
-import {
-  Toast as T,
-  ToastClose,
-  ToastMessage,
-  ToastDescription,
-  useToast,
-} from "@wondesign/headless/Toast";
-import type { ToastComponentProps } from "@wondesign/toast";
+import { useToast } from "@wondesign/headless/Toast";
+import { AppIcon, type IconName } from "@wondesign/icons";
+import type { ToastComponentProps, ToastType } from "@wondesign/toast";
 
-import { Description } from "@/Description/Description";
-import { Heading } from "@/Heading/Heading";
-import { ToastIcon } from "./ToastIcon";
+import { ToastClose } from "./Close";
+import { ToastDescription } from "./Description";
+import { ToastMessage } from "./Message";
+import { ToastRoot } from "./Root";
 import { styles } from "./styles.css";
+import type { ToastItem } from "./types";
 
-export function Toast({ toast }: ToastComponentProps) {
+export function Toast({ toast }: ToastComponentProps<ToastItem>) {
   return (
-    <T
+    <ToastRoot
       duration={toast.duration}
       isOpen={toast.isOpen}
       onOpenChange={toast.dismiss}
       keepMounted
+      className={styles.defaultToast({ type: toast.type })}
     >
-      <ToastIcon variant={toast.type} icon={toast.icon} />
+      <AppIcon icon={getIconName(toast.type)} size={24} />
       <div className={styles.main}>
-        <ToastMessage asChild>
-          <Heading level={3} size="smaller" maxNumLines={0}>
-            {toast.message}
-          </Heading>
+        <ToastMessage level={3} size="smaller" maxNumLines={1}>
+          {toast.message}
         </ToastMessage>
         {toast.description && (
-          <ToastDescription asChild>
-            <Description size="small" tone="muted">
-              {toast.description}
-            </Description>
+          <ToastDescription size="small" tone="muted">
+            {toast.description}
           </ToastDescription>
         )}
       </div>
-      {toast.action && <ToastClose asChild>{toast.action}</ToastClose>}
+      {toast.action && (
+        <ToastClose
+          variant={toast.action.variant ?? "secondary"}
+          onClick={toast.action.onClick}
+          size="small"
+          outlined
+        >
+          {toast.action.label}
+        </ToastClose>
+      )}
       <RemoveControl remove={toast.remove} />
-    </T>
+    </ToastRoot>
   );
 }
 
@@ -52,4 +55,19 @@ function RemoveControl({ remove }: { remove: () => void }) {
   }, [status, remove]);
 
   return null;
+}
+
+function getIconName(type: ToastType): IconName {
+  switch (type) {
+    case "success":
+      return "check-circle";
+    case "error":
+      return "error-circle";
+    case "info":
+      return "info";
+    case "warning":
+      return "warning";
+    default:
+      return "bell";
+  }
 }
