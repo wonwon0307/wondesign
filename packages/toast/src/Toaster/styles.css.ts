@@ -171,11 +171,6 @@ const toast = recipe({
             },
           },
         },
-        "@media": {
-          [mediaQueries.reducedMotion]: {
-            animation: "none",
-          },
-        },
       },
     },
   },
