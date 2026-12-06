@@ -10,7 +10,6 @@ export interface ToasterProps<T extends ToastItem = ToastItem> extends Omit<
   ToastAreaProps,
   "children" | "asChild"
 > {
-  children?: React.ReactNode;
   ToastComponent?: React.ComponentType<ToastComponentProps<T>>;
   defaultPosition?: ToastPosition;
   maxPerPosition?: number;
@@ -28,7 +27,6 @@ const positions = [
 ] as ToastPosition[];
 
 export function Toaster<T extends ToastItem>({
-  children,
   ToastComponent = DefaultToast,
   defaultPosition = "top-right",
   maxPerPosition = 5,
@@ -80,8 +78,6 @@ export function Toaster<T extends ToastItem>({
 
     return null;
   }
-
-  if (children) return children;
 
   return (
     <ToastArea {...rest}>
