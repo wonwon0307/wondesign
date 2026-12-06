@@ -276,6 +276,15 @@ importers:
       '@vanilla-extract/recipes':
         specifier: 'catalog:'
         version: 0.5.7(@vanilla-extract/css@1.21.3)
+      '@wondesign/reset-css':
+        specifier: workspace:*
+        version: link:../../packages/reset-css
+      '@wondesign/theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
+      '@wondesign/tokens':
+        specifier: workspace:*
+        version: link:../../packages/tokens
       '@wondesign/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -305,264 +314,6 @@ importers:
         specifier: 1.0.0
         version: 1.0.0
 
-  components/alert:
-    dependencies:
-      '@vanilla-extract/recipes':
-        specifier: 'catalog:'
-        version: 0.5.7(@vanilla-extract/css@1.21.3)
-      '@wondesign/buttons':
-        specifier: workspace:*
-        version: link:../buttons
-      '@wondesign/headless':
-        specifier: workspace:*
-        version: link:../../packages/headless
-      '@wondesign/icons':
-        specifier: workspace:*
-        version: link:../icons
-      '@wondesign/texts':
-        specifier: workspace:*
-        version: link:../texts
-      react:
-        specifier: ^19.2
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.2
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@vanilla-extract/css':
-        specifier: 'catalog:'
-        version: 1.21.3
-      '@vanilla-extract/rollup-plugin':
-        specifier: 'catalog:'
-        version: 1.5.4(rollup@4.68.5)(supports-color@8.1.1)
-      '@wondesign/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
-
-  components/buttons:
-    dependencies:
-      '@vanilla-extract/recipes':
-        specifier: 'catalog:'
-        version: 0.5.7(@vanilla-extract/css@1.21.3)
-      '@wondesign/headless':
-        specifier: workspace:*
-        version: link:../../packages/headless
-      '@wondesign/icons':
-        specifier: workspace:*
-        version: link:../icons
-      '@wondesign/loading':
-        specifier: workspace:*
-        version: link:../loading
-      clsx:
-        specifier: 'catalog:'
-        version: 2.1.1
-      react:
-        specifier: ^19.2
-        version: 19.3.1
-    devDependencies:
-      '@vanilla-extract/css':
-        specifier: 'catalog:'
-        version: 1.21.3
-      '@vanilla-extract/rollup-plugin':
-        specifier: 'catalog:'
-        version: 1.5.4(rollup@4.68.5)(supports-color@8.1.1)
-      '@wondesign/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
-
-  components/code:
-    dependencies:
-      '@vanilla-extract/recipes':
-        specifier: 'catalog:'
-        version: 0.5.7(@vanilla-extract/css@1.21.3)
-      '@wondesign/buttons':
-        specifier: workspace:*
-        version: link:../buttons
-      '@wondesign/interactions':
-        specifier: workspace:*
-        version: link:../../packages/interactions
-      clsx:
-        specifier: 'catalog:'
-        version: 2.1.1
-      react:
-        specifier: ^19
-        version: 19.3.1
-      react-dom:
-        specifier: ^19
-        version: 19.3.1(react@19.3.1)
-      shiki:
-        specifier: ^4.6.0
-        version: 4.6.0
-    devDependencies:
-      '@vanilla-extract/css':
-        specifier: 'catalog:'
-        version: 1.21.3
-      '@vanilla-extract/rollup-plugin':
-        specifier: 'catalog:'
-        version: 1.5.4(rollup@4.68.5)(supports-color@8.1.1)
-      '@wondesign/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
-
-  components/icons:
-    dependencies:
-      react:
-        specifier: ^19
-        version: 19.3.1
-      react-dom:
-        specifier: ^19
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@wondesign/svg2tsx':
-        specifier: workspace:*
-        version: link:../../packages/svg2tsx
-
-  components/links:
-    dependencies:
-      '@vanilla-extract/recipes':
-        specifier: 'catalog:'
-        version: 0.5.7(@vanilla-extract/css@1.21.3)
-      '@wondesign/headless':
-        specifier: workspace:*
-        version: link:../../packages/headless
-      '@wondesign/icons':
-        specifier: workspace:*
-        version: link:../icons
-      clsx:
-        specifier: 'catalog:'
-        version: 2.1.1
-      react:
-        specifier: ^19.2
-        version: 19.3.1
-    devDependencies:
-      '@vanilla-extract/css':
-        specifier: 'catalog:'
-        version: 1.21.3
-      '@vanilla-extract/rollup-plugin':
-        specifier: 'catalog:'
-        version: 1.5.4(rollup@4.68.5)(supports-color@8.1.1)
-      '@wondesign/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
-
-  components/loading:
-    dependencies:
-      '@vanilla-extract/recipes':
-        specifier: 'catalog:'
-        version: 0.5.7(@vanilla-extract/css@1.21.3)
-      '@wondesign/icons':
-        specifier: workspace:*
-        version: link:../icons
-      clsx:
-        specifier: 'catalog:'
-        version: 2.1.1
-      react:
-        specifier: ^19
-        version: 19.3.1
-    devDependencies:
-      '@vanilla-extract/css':
-        specifier: 'catalog:'
-        version: 1.21.3
-      '@vanilla-extract/rollup-plugin':
-        specifier: 'catalog:'
-        version: 1.5.4(rollup@4.68.5)(supports-color@8.1.1)
-      '@wondesign/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
-
-  components/navbar:
-    dependencies:
-      '@vanilla-extract/recipes':
-        specifier: 'catalog:'
-        version: 0.5.7(@vanilla-extract/css@1.21.3)
-      '@wondesign/headless':
-        specifier: workspace:*
-        version: link:../../packages/headless
-      clsx:
-        specifier: 'catalog:'
-        version: 2.1.1
-      react:
-        specifier: ^19
-        version: 19.3.1
-      react-dom:
-        specifier: ^19
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@vanilla-extract/css':
-        specifier: 'catalog:'
-        version: 1.21.3
-      '@vanilla-extract/rollup-plugin':
-        specifier: 'catalog:'
-        version: 1.5.4(rollup@4.68.5)(supports-color@8.1.1)
-      '@wondesign/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
-
-  components/separators:
-    dependencies:
-      '@vanilla-extract/recipes':
-        specifier: 'catalog:'
-        version: 0.5.7(@vanilla-extract/css@1.21.3)
-      clsx:
-        specifier: 'catalog:'
-        version: 2.1.1
-      react:
-        specifier: ^19
-        version: 19.3.1
-    devDependencies:
-      '@vanilla-extract/css':
-        specifier: 'catalog:'
-        version: 1.21.3
-      '@vanilla-extract/rollup-plugin':
-        specifier: 'catalog:'
-        version: 1.5.4(rollup@4.68.5)(supports-color@8.1.1)
-      '@wondesign/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
-
-  components/sidebar:
-    dependencies:
-      '@vanilla-extract/recipes':
-        specifier: 'catalog:'
-        version: 0.5.7(@vanilla-extract/css@1.21.3)
-      '@wondesign/code':
-        specifier: workspace:*
-        version: link:../code
-      '@wondesign/headless':
-        specifier: workspace:*
-        version: link:../../packages/headless
-      '@wondesign/icons':
-        specifier: workspace:*
-        version: link:../icons
-      '@wondesign/interactions':
-        specifier: workspace:*
-        version: link:../../packages/interactions
-      '@wondesign/separators':
-        specifier: workspace:*
-        version: link:../separators
-      '@wondesign/tooltip':
-        specifier: workspace:*
-        version: link:../tooltip
-      clsx:
-        specifier: 'catalog:'
-        version: 2.1.1
-      react:
-        specifier: ^19
-        version: 19.3.1
-      react-dom:
-        specifier: ^19
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@vanilla-extract/css':
-        specifier: 'catalog:'
-        version: 1.21.3
-      '@vanilla-extract/rollup-plugin':
-        specifier: 'catalog:'
-        version: 1.5.4(rollup@4.68.5)(supports-color@8.1.1)
-      '@wondesign/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
-
   components/tabs:
     dependencies:
       '@vanilla-extract/recipes':
@@ -573,97 +324,7 @@ importers:
         version: link:../../packages/headless
       '@wondesign/icons':
         specifier: workspace:*
-        version: link:../icons
-      clsx:
-        specifier: 'catalog:'
-        version: 2.1.1
-      react:
-        specifier: ^19
-        version: 19.3.1
-      react-dom:
-        specifier: ^19
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@vanilla-extract/css':
-        specifier: 'catalog:'
-        version: 1.21.3
-      '@vanilla-extract/rollup-plugin':
-        specifier: 'catalog:'
-        version: 1.5.4(rollup@4.68.5)(supports-color@8.1.1)
-      '@wondesign/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
-
-  components/texts:
-    dependencies:
-      '@vanilla-extract/recipes':
-        specifier: 'catalog:'
-        version: 0.5.7(@vanilla-extract/css@1.21.3)
-      '@wondesign/icons':
-        specifier: workspace:*
-        version: link:../icons
-      clsx:
-        specifier: 'catalog:'
-        version: 2.1.1
-      react:
-        specifier: ^19
-        version: 19.3.1
-      react-dom:
-        specifier: ^19
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@vanilla-extract/css':
-        specifier: 'catalog:'
-        version: 1.21.3
-      '@vanilla-extract/rollup-plugin':
-        specifier: 'catalog:'
-        version: 1.5.4(rollup@4.68.5)(supports-color@8.1.1)
-      '@wondesign/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
-
-  components/toast:
-    dependencies:
-      '@vanilla-extract/recipes':
-        specifier: 'catalog:'
-        version: 0.5.7(@vanilla-extract/css@1.21.3)
-      '@wondesign/buttons':
-        specifier: workspace:*
-        version: link:../buttons
-      '@wondesign/headless':
-        specifier: workspace:*
-        version: link:../../packages/headless
-      '@wondesign/icons':
-        specifier: workspace:*
-        version: link:../icons
-      '@wondesign/interactions':
-        specifier: workspace:*
-        version: link:../../packages/interactions
-      '@wondesign/texts':
-        specifier: workspace:*
-        version: link:../texts
-      react:
-        specifier: ^19.2
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.2
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@vanilla-extract/css':
-        specifier: 'catalog:'
-        version: 1.21.3
-      '@vanilla-extract/rollup-plugin':
-        specifier: 'catalog:'
-        version: 1.5.4(rollup@4.68.5)(supports-color@8.1.1)
-      '@wondesign/tokens':
-        specifier: workspace:*
-        version: link:../../packages/tokens
-
-  components/tooltip:
-    dependencies:
-      '@wondesign/headless':
-        specifier: workspace:*
-        version: link:../../packages/headless
+        version: link:../../packages/icons
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
@@ -740,6 +401,31 @@ importers:
         specifier: ^31.0.1
         version: 31.0.1
 
+  packages/alert:
+    dependencies:
+      '@vanilla-extract/recipes':
+        specifier: 'catalog:'
+        version: 0.5.7(@vanilla-extract/css@1.21.3)
+      '@wondesign/headless':
+        specifier: workspace:*
+        version: link:../headless
+      react:
+        specifier: ^19.2
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@vanilla-extract/css':
+        specifier: 'catalog:'
+        version: 1.21.3
+      '@vanilla-extract/rollup-plugin':
+        specifier: 'catalog:'
+        version: 1.5.4(rollup@4.68.5)(supports-color@8.1.1)
+      '@wondesign/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+
   packages/headless:
     dependencies:
       '@wondesign/interactions':
@@ -752,6 +438,16 @@ importers:
         specifier: ^19.2
         version: 19.3.1(react@19.3.1)
 
+  packages/icons:
+    dependencies:
+      react:
+        specifier: ^19
+        version: 19.3.1
+    devDependencies:
+      '@wondesign/svg2tsx':
+        specifier: workspace:*
+        version: link:../svg2tsx
+
   packages/interactions:
     dependencies:
       react:
@@ -763,6 +459,40 @@ importers:
         version: 19.3.1(react@19.3.1)
 
   packages/reset-css: {}
+
+  packages/sidebar:
+    dependencies:
+      '@vanilla-extract/recipes':
+        specifier: 'catalog:'
+        version: 0.5.7(@vanilla-extract/css@1.21.3)
+      '@wondesign/headless':
+        specifier: workspace:*
+        version: link:../headless
+      '@wondesign/icons':
+        specifier: workspace:*
+        version: link:../icons
+      '@wondesign/interactions':
+        specifier: workspace:*
+        version: link:../interactions
+      clsx:
+        specifier: 'catalog:'
+        version: 2.1.1
+      react:
+        specifier: ^19.2
+        version: 19.3.1
+    devDependencies:
+      '@vanilla-extract/css':
+        specifier: 'catalog:'
+        version: 1.21.3
+      '@vanilla-extract/rollup-plugin':
+        specifier: 'catalog:'
+        version: 1.5.4(rollup@4.68.5)(supports-color@8.1.1)
+      '@wondesign/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
 
   packages/svg2tsx:
     dependencies:
@@ -799,58 +529,17 @@ importers:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
 
-  packages/tokens: {}
-
-  packages/ui:
+  packages/toast:
     dependencies:
-      '@wondesign/alert':
-        specifier: workspace:*
-        version: link:../../components/alert
-      '@wondesign/buttons':
-        specifier: workspace:*
-        version: link:../../components/buttons
-      '@wondesign/code':
-        specifier: workspace:*
-        version: link:../../components/code
+      '@vanilla-extract/recipes':
+        specifier: 'catalog:'
+        version: 0.5.7(@vanilla-extract/css@1.21.3)
       '@wondesign/headless':
         specifier: workspace:*
         version: link:../headless
       '@wondesign/icons':
         specifier: workspace:*
-        version: link:../../components/icons
-      '@wondesign/links':
-        specifier: workspace:*
-        version: link:../../components/links
-      '@wondesign/loading':
-        specifier: workspace:*
-        version: link:../../components/loading
-      '@wondesign/navbar':
-        specifier: workspace:*
-        version: link:../../components/navbar
-      '@wondesign/separators':
-        specifier: workspace:*
-        version: link:../../components/separators
-      '@wondesign/sidebar':
-        specifier: workspace:*
-        version: link:../../components/sidebar
-      '@wondesign/tabs':
-        specifier: workspace:*
-        version: link:../../components/tabs
-      '@wondesign/texts':
-        specifier: workspace:*
-        version: link:../../components/texts
-      '@wondesign/theme':
-        specifier: workspace:*
-        version: link:../theme
-      '@wondesign/toast':
-        specifier: workspace:*
-        version: link:../../components/toast
-      '@wondesign/tokens':
-        specifier: workspace:*
-        version: link:../tokens
-      '@wondesign/tooltip':
-        specifier: workspace:*
-        version: link:../../components/tooltip
+        version: link:../icons
       react:
         specifier: ^19.2
         version: 19.3.1
@@ -858,9 +547,63 @@ importers:
         specifier: ^19.2
         version: 19.3.1(react@19.3.1)
     devDependencies:
-      '@wondesign/reset-css':
+      '@vanilla-extract/css':
+        specifier: 'catalog:'
+        version: 1.21.3
+      '@vanilla-extract/rollup-plugin':
+        specifier: 'catalog:'
+        version: 1.5.4(rollup@4.68.5)(supports-color@8.1.1)
+      '@wondesign/tokens':
         specifier: workspace:*
-        version: link:../reset-css
+        version: link:../tokens
+
+  packages/tokens: {}
+
+  packages/ui:
+    dependencies:
+      '@vanilla-extract/recipes':
+        specifier: 'catalog:'
+        version: 0.5.7(@vanilla-extract/css@1.21.3)
+      '@wondesign/alert':
+        specifier: workspace:*
+        version: link:../alert
+      '@wondesign/headless':
+        specifier: workspace:*
+        version: link:../headless
+      '@wondesign/icons':
+        specifier: workspace:*
+        version: link:../icons
+      '@wondesign/interactions':
+        specifier: workspace:*
+        version: link:../interactions
+      '@wondesign/sidebar':
+        specifier: workspace:*
+        version: link:../sidebar
+      '@wondesign/toast':
+        specifier: workspace:*
+        version: link:../toast
+      '@wondesign/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+      clsx:
+        specifier: 'catalog:'
+        version: 2.1.1
+      react:
+        specifier: ^19.2
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2
+        version: 19.3.1(react@19.3.1)
+      shiki:
+        specifier: ^4.6.0
+        version: 4.6.0
+    devDependencies:
+      '@vanilla-extract/css':
+        specifier: 'catalog:'
+        version: 1.21.3
+      '@vanilla-extract/rollup-plugin':
+        specifier: 'catalog:'
+        version: 1.5.4(rollup@4.68.5)(supports-color@8.1.1)
 
 packages:
 
