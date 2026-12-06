@@ -20,7 +20,7 @@ export function DefaultToast({ toast }: Readonly<ToastComponentProps>) {
       isOpen={toast.isOpen}
       onOpenChange={toast.dismiss}
       keepMounted
-      className={styles.toast({ type: toast.type, slideDirection })}
+      className={styles.toast({ slideDirection })}
     >
       <div className={styles.textArea}>
         <ToastMessage className={styles.message}>{toast.message}</ToastMessage>
