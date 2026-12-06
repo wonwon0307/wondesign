@@ -2,9 +2,11 @@ import { defineConfig } from "tsdown";
 import { vanillaExtractPlugin } from "@vanilla-extract/rollup-plugin";
 
 const clientComponentPaths = new Set([
+  "Alert/index.mjs",
   "CodeBlock/index.mjs",
   "Keyboard/index.mjs",
   "Navbar/index.mjs",
+  "Popover/index.mjs",
   "Toast/index.mjs",
   "Tooltip/index.mjs",
 ]);
