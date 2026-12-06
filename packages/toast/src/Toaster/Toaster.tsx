@@ -6,11 +6,12 @@ import { DefaultToast } from "./Toast";
 import { styles } from "./styles.css";
 import type { ToastComponentProps, ToastItem, ToastPosition } from "./types";
 
-export interface ToasterProps extends Omit<
+export interface ToasterProps<T extends ToastItem = ToastItem> extends Omit<
   ToastAreaProps,
   "children" | "asChild"
 > {
-  ToastComponent?: React.ComponentType<ToastComponentProps>;
+  children?: React.ReactNode;
+  ToastComponent?: React.ComponentType<ToastComponentProps<T>>;
   defaultPosition?: ToastPosition;
   maxPerPosition?: number;
 }
@@ -26,16 +27,17 @@ const positions = [
   "bottom-right",
 ] as ToastPosition[];
 
-export function Toaster({
+export function Toaster<T extends ToastItem>({
+  children,
   ToastComponent = DefaultToast,
   defaultPosition = "top-right",
   maxPerPosition = 5,
   ...rest
-}: Readonly<ToasterProps>) {
-  const { toasts, clearToasts } = useToastStore<ToastItem>();
+}: Readonly<ToasterProps<T>>) {
+  const { toasts, clearToasts } = useToastStore<T>();
 
-  const perPosition: Record<ToastPosition, ToastItem[]> = useMemo(() => {
-    const grouped: Record<ToastPosition, ToastItem[]> = {
+  const perPosition: Record<ToastPosition, T[]> = useMemo(() => {
+    const grouped: Record<ToastPosition, T[]> = {
       "top-left": [],
       "top-center": [],
       "top-right": [],
@@ -78,6 +80,8 @@ export function Toaster({
 
     return null;
   }
+
+  if (children) return children;
 
   return (
     <ToastArea {...rest}>
