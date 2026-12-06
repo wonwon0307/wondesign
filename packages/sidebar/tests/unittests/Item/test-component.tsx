@@ -16,6 +16,8 @@ export function TestComponent({
   collapse?: "hide" | "icons" | "disable";
   subitemsOnCollapse?: "flatten" | "hide";
 }>) {
+  const icon = collapse === "icons" ? <span>icon</span> : undefined;
+
   return (
     <SidebarProvider collapse={collapse}>
       <SidebarBody>
@@ -23,7 +25,7 @@ export function TestComponent({
           {children || (
             <>
               <SidebarItemRoot label="No Subitems Item">
-                <SidebarItemHeader href="/i1" />
+                <SidebarItemHeader href="/i1" icon={icon} />
               </SidebarItemRoot>
               <SidebarItemRoot
                 label="Flat Subitems"
@@ -31,7 +33,7 @@ export function TestComponent({
                 variant="flat"
                 subitemsOnCollapse={subitemsOnCollapse}
               >
-                <SidebarItemHeader href="/i2" />
+                <SidebarItemHeader href="/i2" icon={icon} />
                 <SidebarItemSubitems data-testid="flat-subitems">
                   <span>Flat Subitem 1</span>
                   <span>Flat Subitem 2</span>
