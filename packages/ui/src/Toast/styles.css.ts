@@ -33,7 +33,7 @@ const toast = recipe({
         display: "inline-flex",
         padding: `${tokens.spacing.md} ${tokens.spacing.lg}`,
         gap: tokens.spacing.lg,
-        width: "360px",
+        width: "24rem",
         backgroundColor: tokens.colors.surface,
         borderRadius: tokens.radius.md,
         boxShadow: tokens.elevation.lv1,

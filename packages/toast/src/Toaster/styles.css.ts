@@ -1,6 +1,6 @@
 import { keyframes, style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
-import { colorWithOpacity, mediaQueries, tokens } from "@wondesign/tokens";
+import { mediaQueries, tokens } from "@wondesign/tokens";
 
 const group = recipe({
   base: {
@@ -74,7 +74,6 @@ const toast = recipe({
     width: "360px",
     borderRadius: tokens.radius.md,
     boxShadow: tokens.elevation.lv1,
-    backdropFilter: "blur(12px) saturate(1.5)",
     transition: "background-color 0.2s ease",
     zIndex: tokens.zIndex.toast,
     "@media": {
@@ -84,53 +83,6 @@ const toast = recipe({
     },
   },
   variants: {
-    type: {
-      default: {
-        color: tokens.colors.primary,
-        backgroundColor: colorWithOpacity(tokens.colors.primary, 0.2),
-        selectors: {
-          "&[data-paused]": {
-            backgroundColor: colorWithOpacity(tokens.colors.primary, 0.4),
-          },
-        },
-      },
-      info: {
-        color: tokens.colors.text,
-        backgroundColor: colorWithOpacity(tokens.colors.text, 0.2),
-        selectors: {
-          "&[data-paused]": {
-            backgroundColor: colorWithOpacity(tokens.colors.text, 0.4),
-          },
-        },
-      },
-      success: {
-        color: tokens.colors.success,
-        backgroundColor: colorWithOpacity(tokens.colors.success, 0.2),
-        selectors: {
-          "&[data-paused]": {
-            backgroundColor: colorWithOpacity(tokens.colors.success, 0.4),
-          },
-        },
-      },
-      warning: {
-        color: tokens.colors.warning,
-        backgroundColor: colorWithOpacity(tokens.colors.warning, 0.2),
-        selectors: {
-          "&[data-paused]": {
-            backgroundColor: colorWithOpacity(tokens.colors.warning, 0.4),
-          },
-        },
-      },
-      error: {
-        color: tokens.colors.error,
-        backgroundColor: colorWithOpacity(tokens.colors.error, 0.2),
-        selectors: {
-          "&[data-paused]": {
-            backgroundColor: colorWithOpacity(tokens.colors.error, 0.4),
-          },
-        },
-      },
-    },
     slideDirection: {
       up: {
         selectors: {
