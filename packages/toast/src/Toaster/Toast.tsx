@@ -22,7 +22,6 @@ export function DefaultToast({ toast }: Readonly<ToastComponentProps>) {
       keepMounted
       className={styles.toast({ type: toast.type, slideDirection })}
     >
-      {toast.icon}
       <div className={styles.textArea}>
         <ToastMessage className={styles.message}>{toast.message}</ToastMessage>
         {toast.description && (
@@ -31,8 +30,8 @@ export function DefaultToast({ toast }: Readonly<ToastComponentProps>) {
           </ToastDescription>
         )}
       </div>
-      <ToastClose asChild={Boolean(toast.action)}>
-        {toast.action || <AppIcon icon="close" size={24} aria-label="Close" />}
+      <ToastClose>
+        <AppIcon icon="close" size={24} aria-label="Close" />
       </ToastClose>
       <RemoveControl remove={toast.remove} />
     </Toast>

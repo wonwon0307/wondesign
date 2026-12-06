@@ -12,22 +12,14 @@ export type ToastPosition =
 export interface ToastOptions extends BaseToastOptions {
   position?: ToastPosition;
   description?: string;
-  icon?: React.ReactNode;
-  action?: React.ReactNode;
-}
-
-export interface InternalOptions extends ToastOptions {
-  type: ToastType;
 }
 
 export interface ToastItem extends BaseToastItem {
   type: ToastType;
   position: ToastPosition;
   description?: string;
-  icon?: React.ReactNode;
-  action?: React.ReactNode;
 }
 
-export interface ToastComponentProps {
-  toast: ToastItem;
+export interface ToastComponentProps<T extends BaseToastItem = ToastItem> {
+  toast: T;
 }
