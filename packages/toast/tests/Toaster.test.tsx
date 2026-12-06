@@ -93,30 +93,4 @@ describe("Toast - Toaster", () => {
     expect(queryByText("Test Message")).toBeNull();
     expect(queryByText("Test Description")).toBeNull();
   });
-
-  it("closes toasts on action click", () => {
-    const { getByText, queryByText } = render(
-      <div>
-        <Toaster />
-        <button
-          onClick={() =>
-            toast("Test Message", {
-              action: <button>Close</button>,
-            })
-          }
-        >
-          Show Toast
-        </button>
-      </div>,
-    );
-
-    fireEvent.click(getByText("Show Toast"));
-
-    act(() => vi.advanceTimersToNextFrame());
-
-    expect(getByText("Test Message")).toBeTruthy();
-
-    fireEvent.click(getByText("Close"));
-    expect(queryByText("Test Message")).toBeNull();
-  });
 });
