@@ -1,21 +1,14 @@
-import { act, render } from "@testing-library/react";
-import { ToastArea } from "@wondesign/headless/Toast";
-import type { ToastItem } from "@wondesign/toast";
+import { act, fireEvent, render } from "@testing-library/react";
 
-import { Toast } from "@/Toast/Toast";
+import { Toaster } from "@/Toast/Toaster";
+import { toast } from "@/Toast/api";
+import { ToastRoot } from "@/Toast/Root";
+import { ToastClose } from "@/Toast/Close";
+import { ToastDescription } from "@/Toast/Description";
+import { ToastMessage } from "@/Toast/Message";
+import type { ToastItem } from "@/Toast/types";
 
 describe("Toast", () => {
-  const toast: ToastItem = {
-    id: 1,
-    isOpen: true,
-    type: "default",
-    message: "Test toast",
-    position: "top-center",
-    duration: 5000,
-    dismiss: vi.fn(),
-    remove: vi.fn(),
-  };
-
   beforeEach(() => {
     vi.useFakeTimers();
   });
@@ -26,95 +19,100 @@ describe("Toast", () => {
   });
 
   it("should render with only the basic props", () => {
-    const { getByText } = render(
-      <ToastArea>
-        <Toast toast={toast} />
-      </ToastArea>,
-    );
+    const { getByText, queryByText } = render(<Toaster />);
 
     act(() => vi.advanceTimersToNextFrame());
+    act(() => toast("Test Toast"));
 
-    expect(getByText("Test toast")).toBeTruthy();
+    expect(getByText("Test Toast")).toBeTruthy();
     // default icon
     expect(getByText("bell-icon")).toBeTruthy();
 
     act(() => vi.advanceTimersByTime(5000));
-    expect(toast.dismiss).toHaveBeenCalledTimes(1);
+    expect(queryByText("Test toast")).toBeNull();
   });
 
-  it("should remove the toast once it has closed", () => {
-    const { rerender } = render(
-      <ToastArea>
-        <Toast toast={toast} />
-      </ToastArea>,
-    );
+  it("should render with description and action", () => {
+    const { getByText, queryByText } = render(<Toaster />);
 
     act(() => vi.advanceTimersToNextFrame());
-    expect(toast.remove).not.toHaveBeenCalled();
-
-    rerender(
-      <ToastArea>
-        <Toast toast={{ ...toast, isOpen: false }} />
-      </ToastArea>,
-    );
-    expect(toast.remove).toHaveBeenCalledTimes(1);
-  });
-
-  it("should render with icon, description and action", () => {
-    const withOptions: ToastItem = {
-      ...toast,
-      message: "Test toast with icon, description and action",
-      description: "This is a test description",
-      icon: <span>info-icon</span>,
-      action: <button>Undo</button>,
-    };
-
-    const { getByText } = render(
-      <ToastArea>
-        <Toast toast={withOptions} />
-      </ToastArea>,
+    act(() =>
+      toast("Test Toast 2", {
+        description: "This is a test description",
+        action: {
+          label: "Undo",
+        },
+      }),
     );
 
-    act(() => vi.advanceTimersToNextFrame());
-
-    expect(
-      getByText("Test toast with icon, description and action"),
-    ).toBeTruthy();
+    expect(getByText("Test Toast 2")).toBeTruthy();
     expect(getByText("This is a test description")).toBeTruthy();
-    expect(getByText("info-icon")).toBeTruthy();
     expect(getByText("Undo")).toBeTruthy();
 
-    act(() => vi.advanceTimersByTime(5000));
-    expect(withOptions.dismiss).toHaveBeenCalledTimes(1);
+    fireEvent.click(getByText("Undo"));
+    expect(queryByText("Test Toast 2")).toBeNull();
   });
 
   it("should render all types of toasts correctly", () => {
-    const types: ToastItem["type"][] = [
-      "default",
-      "info",
-      "success",
-      "warning",
-      "error",
-    ];
-    const toasts = types.map((type, index) => ({
-      ...toast,
-      id: index + 1,
-      type,
-      message: `Test ${type} toast`,
-    }));
+    const { getByText, queryByText } = render(<Toaster />);
 
-    const { getByText } = render(
-      <ToastArea>
-        {toasts.map((t) => (
-          <Toast key={t.id} toast={t} />
-        ))}
-      </ToastArea>,
+    act(() => vi.advanceTimersToNextFrame());
+    act(() => {
+      toast.info("Test info toast");
+      toast.success("Test success toast");
+      toast.warning("Test warning toast");
+      toast.error("Test error toast");
+    });
+
+    expect(getByText("Test info toast")).toBeTruthy();
+    expect(getByText("Test success toast")).toBeTruthy();
+    expect(getByText("Test warning toast")).toBeTruthy();
+    expect(getByText("Test error toast")).toBeTruthy();
+
+    act(() => vi.advanceTimersByTime(5000));
+    expect(queryByText("Test info toast")).toBeNull();
+    expect(queryByText("Test success toast")).toBeNull();
+    expect(queryByText("Test warning toast")).toBeNull();
+    expect(queryByText("Test error toast")).toBeNull();
+  });
+
+  it("renders custom toast correctly", () => {
+    const customToast = ({ toast }: { toast: ToastItem }) => (
+      <ToastRoot
+        duration={toast.duration}
+        isOpen={toast.isOpen}
+        onOpenChange={toast.dismiss}
+        reset
+      >
+        <ToastMessage asChild>
+          <h4>{toast.message}</h4>
+        </ToastMessage>
+        <ToastDescription asChild>
+          <span>{toast.description}</span>
+        </ToastDescription>
+        {toast.action && <ToastClose reset>{toast.action.label}</ToastClose>}
+      </ToastRoot>
+    );
+
+    const { getByText, queryByText } = render(
+      <Toaster ToastComponent={customToast} />,
     );
 
     act(() => vi.advanceTimersToNextFrame());
+    act(() =>
+      toast("Custom Toast", {
+        description: "Custom description",
+        action: {
+          label: "Custom Action",
+        },
+      }),
+    );
 
-    types.forEach((type) => {
-      expect(getByText(`Test ${type} toast`)).toBeTruthy();
-    });
+    expect(getByText("Custom Toast")).toBeTruthy();
+    expect(getByText("Custom description")).toBeTruthy();
+    expect(getByText("Custom Action")).toBeTruthy();
+
+    fireEvent.click(getByText("Custom Action"));
+    expect(queryByText("Custom Toast")).toBeNull();
   });
 });
