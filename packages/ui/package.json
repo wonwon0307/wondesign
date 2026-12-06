@@ -31,13 +31,13 @@
     "@wondesign/interactions": "workspace:*",
     "@wondesign/sidebar": "workspace:*",
     "@wondesign/toast": "workspace:*",
+    "@wondesign/tokens": "workspace:*",
     "clsx": "catalog:",
     "shiki": "^4.6.0"
   },
   "devDependencies": {
     "@vanilla-extract/css": "catalog:",
-    "@vanilla-extract/rollup-plugin": "catalog:",
-    "@wondesign/tokens": "workspace:*"
+    "@vanilla-extract/rollup-plugin": "catalog:"
   },
   "peerDependencies": {
     "react": "^19.2",
