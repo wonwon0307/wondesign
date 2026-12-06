@@ -1,5 +1,5 @@
 export { Toaster } from "./Toaster";
-export { toast } from "./api";
+export { createToastApi, toast } from "./api";
 
 export { clearToasts } from "@/store/store";
 
