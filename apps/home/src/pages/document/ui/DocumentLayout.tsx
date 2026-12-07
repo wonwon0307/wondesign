@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import {
   SidebarProvider,
   SidebarBody,
@@ -10,10 +11,17 @@ import { styles } from "./styles.css";
 
 interface Props {
   children: React.ReactNode;
+  params: Promise<{ collection: string }>;
 }
 
-export function DocumentLayout({ children }: Readonly<Props>) {
-  const sidebarItems = getSidebar();
+export async function DocumentLayout({ children, params }: Readonly<Props>) {
+  const { collection } = await params;
+
+  if (!collection || (collection !== "foundations" && collection !== "ui")) {
+    notFound();
+  }
+
+  const sidebarItems = getSidebar(collection);
 
   return (
     <SidebarProvider shortkey="Mod+B" defaultOpen mobileBreakpoint={1024}>
