@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
 
 import { getPageData } from "@/entities/document";
+import { capitalize } from "@/shared/lib/capitalize";
 
 interface Props {
-  params: Promise<{ slug: string[] }>;
+  params: Promise<{ collection: string; slug: string[] }>;
 }
 
 export async function generateMetadata({
   params,
 }: Readonly<Props>): Promise<Metadata> {
-  const { slug } = await params;
+  const { collection, slug } = await params;
 
-  const path = `/${slug.join("/")}`;
+  const path = `/${collection}/${slug.join("/")}`;
   const data = getPageData(path);
 
   if (!data?.meta) {
     return {
-      title: "WonDesign",
-      description: "WonDesign documentation",
+      title: `${capitalize(collection)} | WonDesign`,
+      description: `WonDesign ${capitalize(collection)} Documentation`,
     };
   }
 
@@ -26,7 +27,7 @@ export async function generateMetadata({
   const title = meta.metaTitle ?? meta.title;
 
   return {
-    title: `${title} | WonDesign`,
+    title: `${title} | ${capitalize(collection)} | WonDesign`,
     description: meta.description,
   };
 }
