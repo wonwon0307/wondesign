@@ -15,12 +15,14 @@ export interface SidebarItemProps {
   openInNewTab?: boolean;
   children?: React.ReactNode;
   defaultOpen?: boolean;
+  containsActive?: boolean;
   subitemsOnCollapse?: "flatten"; // "menu"
 }
 
 export function SidebarItem({
   children,
   defaultOpen = false,
+  containsActive = false,
   subitemsOnCollapse = "flatten",
   href,
   label,
@@ -43,6 +45,7 @@ export function SidebarItem({
       variant="collapsible"
       hasSubitems={Boolean(children)}
       defaultOpen={defaultOpen}
+      containsActive={containsActive}
       subitemsOnCollapse={subitemsOnCollapse}
     >
       <SidebarItemHeader
