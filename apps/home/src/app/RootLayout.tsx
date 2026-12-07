@@ -20,6 +20,7 @@ const googleSans = Google_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   fallback: ["system-ui"],
+  adjustFontFallback: false,
 });
 
 const jetBrainsMono = JetBrains_Mono({
