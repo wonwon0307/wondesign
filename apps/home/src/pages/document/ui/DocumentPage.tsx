@@ -8,13 +8,13 @@ import { mdxComponents } from "./mdx";
 import { styles } from "./styles.css";
 
 interface Props {
-  params: Promise<{ slug: string[] }>;
+  params: Promise<{ collection: string; slug: string[] }>;
 }
 
 export async function DocumentPage({ params }: Readonly<Props>) {
-  const { slug } = await params;
+  const { collection, slug } = await params;
 
-  const path = `/${slug.join("/")}`;
+  const path = `/${collection}/${slug.join("/")}`;
   const data = getPageData(path);
 
   if (!data) {
