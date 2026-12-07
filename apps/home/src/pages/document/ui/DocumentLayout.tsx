@@ -2,7 +2,7 @@ import {
   SidebarProvider,
   SidebarBody,
   SidebarNav,
-} from "@wondesign/ui/sidebar";
+} from "@wondesign/ui/Sidebar";
 import { getSidebar } from "@wondocs/core/sidebar";
 
 import { SidebarItem } from "@/widgets/sidebar";

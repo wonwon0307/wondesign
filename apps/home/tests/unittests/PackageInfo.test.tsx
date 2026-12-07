@@ -2,8 +2,8 @@ import { render } from "@testing-library/react";
 
 import { PackageInfo } from "@/entities/package";
 
-vi.mock("@wondesign/ui/tooltip", () => ({
-  Tooltip: ({
+vi.mock("@wondesign/ui/Tooltip", () => ({
+  TextTooltip: ({
     children,
     text,
   }: {

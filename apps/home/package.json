@@ -11,10 +11,13 @@
   "dependencies": {
     "@vanilla-extract/css": "catalog:",
     "@vanilla-extract/recipes": "catalog:",
+    "@wondesign/reset-css": "workspace:*",
+    "@wondesign/theme": "workspace:*",
+    "@wondesign/tokens": "workspace:*",
     "@wondesign/ui": "workspace:*",
     "@wondocs/core": "0.1.0",
     "clsx": "catalog:",
-    "next": "^16.4.6",
+    "next": "^16.5.0",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

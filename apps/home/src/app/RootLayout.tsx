@@ -5,16 +5,16 @@ import {
   Roboto_Slab,
 } from "next/font/google";
 import { headers } from "next/headers";
-import { Alerter } from "@wondesign/ui/alert";
-import { LightDarkScript } from "@wondesign/ui/server";
-import { Toaster } from "@wondesign/ui/toast";
-import { LightDarkProvider } from "@wondesign/ui/theme";
-import { wondesignTokenVariables } from "@wondesign/ui/tokens";
+import { LightDarkProvider } from "@wondesign/theme/light-dark";
+import { LightDarkScript } from "@wondesign/theme/light-dark/server";
+import { wondesignTokenVariables } from "@wondesign/tokens";
+import { Alerter } from "@wondesign/ui/Alert";
+import { Toaster } from "@wondesign/ui/Toast";
 import { clsx } from "clsx";
 
 import { RootHeader } from "@/widgets/header";
 import { styles } from "./styles.css";
-import "@wondesign/ui/styles.css";
+import "@wondesign/reset-css";
 
 const googleSans = Google_Sans({
   subsets: ["latin"],

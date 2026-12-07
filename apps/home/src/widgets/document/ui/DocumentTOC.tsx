@@ -1,7 +1,7 @@
 "use client";
 
-import { Hyperlink } from "@wondesign/ui/links";
-import { Heading } from "@wondesign/ui/texts";
+import { Heading } from "@wondesign/ui/Heading";
+import { Hyperlink } from "@wondesign/ui/Hyperlink";
 import type { DocsTocEntry } from "@wondocs/core/pages";
 
 import { useActiveHeading } from "../lib/useActiveHeading";

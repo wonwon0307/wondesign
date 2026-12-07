@@ -1,7 +1,10 @@
-import { CodeBlock, CopyCodeButton, InlineCode } from "@wondesign/ui/code";
-import { Hyperlink } from "@wondesign/ui/links";
-import { Divider } from "@wondesign/ui/separators";
-import { Callout, Heading, Paragraph } from "@wondesign/ui/texts";
+import { Callout } from "@wondesign/ui/Callout";
+import { CodeBlock, CopyCodeButton } from "@wondesign/ui/CodeBlock";
+import { Divider } from "@wondesign/ui/Divider";
+import { Heading } from "@wondesign/ui/Heading";
+import { Hyperlink } from "@wondesign/ui/Hyperlink";
+import { InlineCode } from "@wondesign/ui/InlineCode";
+import { Paragraph } from "@wondesign/ui/Paragraph";
 
 import { styles } from "./styles.css";
 

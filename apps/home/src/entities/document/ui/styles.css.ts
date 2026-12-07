@@ -1,11 +1,5 @@
 import { style } from "@vanilla-extract/css";
-import { mediaQueries, tokens } from "@wondesign/ui/tokens";
-
-const item = style({
-  display: "grid",
-  gridTemplateColumns: "24px 1fr auto",
-  gap: tokens.spacing.lg,
-});
+import { mediaQueries, tokens } from "@wondesign/tokens";
 
 const toggle = style({
   display: "flex",
@@ -41,4 +35,4 @@ const toggleIcon = style({
   },
 });
 
-export const styles = { item, toggle, toggleIcon };
+export const styles = { toggle, toggleIcon };

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { SidebarItem, SidebarItemToggle } from "@wondesign/ui/sidebar";
+import { SidebarItem, SidebarItemToggle } from "@wondesign/ui/Sidebar";
 import { type DocsLink } from "@wondocs/core/sidebar";
 
 import { styles } from "./styles.css";
@@ -36,7 +36,6 @@ export function DocumentLink({ link, children }: Readonly<Props>) {
           <div />
         )
       }
-      className={styles.item}
     >
       {children}
     </SidebarItem>

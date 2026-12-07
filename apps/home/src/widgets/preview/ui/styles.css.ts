@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
-import { tokens } from "@wondesign/ui/tokens";
+import { tokens } from "@wondesign/tokens";
 
 const preview = recipe({
   base: {

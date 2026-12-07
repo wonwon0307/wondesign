@@ -1,5 +1,5 @@
-import { InlineCode } from "@wondesign/ui/code";
-import { AppIcon, type IconName } from "@wondesign/ui/icons";
+import { AppIcon, type IconName } from "@wondesign/ui/AppIcon";
+import { InlineCode } from "@wondesign/ui/InlineCode";
 
 import { styles } from "./styles.css";
 

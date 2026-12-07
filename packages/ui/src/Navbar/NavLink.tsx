@@ -1,0 +1,33 @@
+import { clsx } from "clsx";
+
+import { Anchor, type AnchorProps } from "@/Anchor/Anchor";
+import { useNavbar } from "./contexts";
+import { styles } from "./styles.css";
+
+export interface NavLinkProps extends Omit<AnchorProps, "aria-current"> {
+  children: React.ReactNode;
+  isActive?: boolean;
+}
+
+export function NavLink({
+  children,
+  isActive = false,
+  className,
+  ...rest
+}: Readonly<NavLinkProps>) {
+  const { orientation } = useNavbar();
+
+  return (
+    <li>
+      <Anchor
+        {...rest}
+        aria-current={isActive ? "page" : undefined}
+        data-active={isActive || undefined}
+        data-orientation={orientation}
+        className={clsx(styles.link({ isActive }), className)}
+      >
+        {children}
+      </Anchor>
+    </li>
+  );
+}

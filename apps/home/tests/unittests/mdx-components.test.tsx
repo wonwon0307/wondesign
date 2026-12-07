@@ -2,10 +2,12 @@ import { render } from "@testing-library/react";
 
 import { mdxComponents } from "@/pages/document/ui/mdx";
 
-vi.mock("@wondesign/ui/code", () => ({
+vi.mock("@wondesign/ui/InlineCode", () => ({
   InlineCode: ({ children }: { children: React.ReactNode }) => (
     <code>{children}</code>
   ),
+}));
+vi.mock("@wondesign/ui/CodeBlock", () => ({
   CodeBlock: ({
     children,
     code,

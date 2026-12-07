@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
-import { mediaQueries, tokens } from "@wondesign/ui/tokens";
+import { mediaQueries, tokens } from "@wondesign/tokens";
 
 const toc = style({
   flex: 1,

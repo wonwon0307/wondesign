@@ -1,5 +1,5 @@
 import { style } from "@vanilla-extract/css";
-import { mediaQueries, tokens } from "@wondesign/ui/tokens";
+import { mediaQueries, tokens } from "@wondesign/tokens";
 
 const layout = style({
   flex: 1,

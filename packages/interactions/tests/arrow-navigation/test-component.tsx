@@ -8,7 +8,9 @@ export function TestComponent({
   orientation,
   loop,
   enabled,
-}: Partial<UseArrowNavigationOptions & { children?: React.ReactNode }>) {
+}: Readonly<
+  Partial<UseArrowNavigationOptions & { children?: React.ReactNode }>
+>) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useArrowNavigation(containerRef, {

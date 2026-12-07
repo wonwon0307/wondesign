@@ -1,5 +1,6 @@
 import { notFound, redirect, RedirectType } from "next/navigation";
-import { Heading, Description } from "@wondesign/ui/texts";
+import { Description } from "@wondesign/ui/Description";
+import { Heading } from "@wondesign/ui/Heading";
 
 import { DocumentTabs, DocumentTOC } from "@/widgets/document";
 import { getPageData } from "@/entities/document";

@@ -25,6 +25,7 @@ export interface ToastProps extends Omit<
   isOpen?: boolean;
   onOpenChange?: (isOpen: boolean) => void;
   defaultOpen?: boolean;
+  keepMounted?: boolean;
   asChild?: boolean;
 }
 
@@ -34,6 +35,7 @@ export function Toast({
   isOpen: controlledOpen,
   onOpenChange,
   defaultOpen = false,
+  keepMounted = false,
   asChild = false,
   inert,
   ref,
@@ -90,7 +92,7 @@ export function Toast({
     ],
   );
 
-  if (!isReady || !isPresent) return null;
+  if (!isReady || (!isPresent && !keepMounted)) return null;
 
   const handleMouseEnter = () => {
     isHoveredRef.current = true;
@@ -117,6 +119,7 @@ export function Toast({
       <Component
         {...rest}
         ref={mergedRef}
+        hidden={!isPresent}
         inert={status === "closing" || inert}
         aria-atomic="true"
         onMouseEnter={handleMouseEnter}
