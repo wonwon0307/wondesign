@@ -80,7 +80,7 @@ describe("MDX Components", () => {
     const { getByText } = render(
       <>
         <mdxComponents.p>Paragraph text</mdxComponents.p>
-        <mdxComponents.a>Link text</mdxComponents.a>
+        <mdxComponents.a href="#">Link text</mdxComponents.a>
         <mdxComponents.code>const x = 1;</mdxComponents.code>
       </>,
     );

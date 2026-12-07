@@ -2,10 +2,10 @@ import { Callout } from "@wondesign/ui/Callout";
 import { CodeBlock, CopyCodeButton } from "@wondesign/ui/CodeBlock";
 import { Divider } from "@wondesign/ui/Divider";
 import { Heading } from "@wondesign/ui/Heading";
-import { Hyperlink } from "@wondesign/ui/Hyperlink";
 import { InlineCode } from "@wondesign/ui/InlineCode";
 import { Paragraph } from "@wondesign/ui/Paragraph";
 
+import { Hyperlink, type LinkProps } from "./Hyperlink";
 import { styles } from "./styles.css";
 
 interface Props {
@@ -60,7 +60,7 @@ export const mdxComponents = {
   },
   hr: (props: Props) => <Divider {...props} className={styles.separator} />,
   p: (props: Props) => <Paragraph {...props} />,
-  a: (props: Props) => <Hyperlink {...props} appearance="primary" />,
+  a: (props: LinkProps) => <Hyperlink {...props} />,
   code: (props: Props) => <InlineCode {...props} />,
   pre: ({ children, ...rest }: PreProps) => {
     const code = children.props.children.replace(/\n$/, "");
