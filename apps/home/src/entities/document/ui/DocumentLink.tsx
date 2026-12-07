@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SidebarItem, SidebarItemToggle } from "@wondesign/ui/Sidebar";
 import { type DocsLink } from "@wondocs/core/sidebar";
@@ -21,7 +22,8 @@ export function DocumentLink({ link, children }: Readonly<Props>) {
 
   return (
     <SidebarItem
-      defaultOpen={startsWithUrl}
+      as={Link}
+      containsActive={startsWithUrl}
       isActive={isActive}
       isDisabled={link.disabled}
       label={link.label}

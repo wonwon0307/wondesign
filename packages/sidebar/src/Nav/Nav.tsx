@@ -8,10 +8,12 @@ export interface SidebarNavProps
     Omit<React.HTMLAttributes<HTMLElement>, "children">,
     React.RefAttributes<HTMLElement> {
   children: React.ReactNode;
+  reset?: boolean;
 }
 
 export function SidebarNav({
   children,
+  reset = false,
   "aria-label": ariaLabel = "Sidebar Navigation",
   className,
   ...rest
@@ -22,7 +24,7 @@ export function SidebarNav({
     <SidebarNavContext.Provider value={true}>
       <nav
         {...rest}
-        className={clsx(styles.nav, className)}
+        className={clsx(styles.nav({ reset }), className)}
         aria-label={ariaLabel}
         data-orientation="vertical"
       >

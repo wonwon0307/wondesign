@@ -13,13 +13,18 @@ export type SidebarItemRootProps = React.HTMLAttributes<HTMLElement> & {
   subitemsOnCollapse?: "flatten" | "hide"; // "menu"
   hasSubitems?: boolean;
 } & ( // | { variant: "menu"; defaultOpen?: never }
-    | { variant: "flat"; defaultOpen?: never }
-    | { variant?: "collapsible"; defaultOpen?: boolean }
+    | { variant: "flat"; defaultOpen?: never; containsActive?: never }
+    | {
+        variant?: "collapsible";
+        defaultOpen?: boolean;
+        containsActive?: boolean;
+      }
   );
 
 export function SidebarItemRoot({
   children,
   label,
+  containsActive = false,
   subitemsOnCollapse = "flatten",
   hasSubitems = false,
   variant = "collapsible",
@@ -42,6 +47,7 @@ export function SidebarItemRoot({
         <ItemContext.Provider value={value}>
           <CollapsibleRoot
             defaultOpen={defaultOpen}
+            containsActive={containsActive}
             subitemsOnCollapse={subitemsOnCollapse}
           >
             <Component {...rest} className={clsx(styles.item, className)}>
@@ -67,18 +73,29 @@ export function SidebarItemRoot({
 interface CollapsibleRootProps {
   children: React.ReactNode;
   defaultOpen: boolean;
+  containsActive: boolean;
   subitemsOnCollapse: "hide" | "flatten";
 }
 
 function CollapsibleRoot({
   children,
   defaultOpen,
+  containsActive,
   subitemsOnCollapse,
 }: Readonly<CollapsibleRootProps>) {
-  const [userOpen, setUserOpen] = useState<boolean>(defaultOpen);
+  const [userOpen, setUserOpen] = useState<boolean>(
+    defaultOpen || containsActive,
+  );
+  const [prevContainsActive, setPrevContainsActive] =
+    useState<boolean>(containsActive);
   const { state } = useSidebarInternal();
   const isOpen =
     state === "expanded" ? userOpen : subitemsOnCollapse === "flatten";
+
+  if (containsActive !== prevContainsActive) {
+    setPrevContainsActive(containsActive);
+    if (containsActive) setUserOpen(true);
+  }
 
   return (
     <CollapsibleProvider isOpen={isOpen} onOpenChange={setUserOpen} keepMounted>

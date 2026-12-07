@@ -10,7 +10,7 @@ interface Props {
 export function SidebarItem({ item }: Readonly<Props>) {
   if (item.type === "group") {
     return (
-      <SidebarGroup label={item.label}>
+      <SidebarGroup label={item.label} defaultOpen>
         {item.items?.map((item, idx) => (
           <SidebarItem key={`${item.type}-${idx}`} item={item} />
         ))}
