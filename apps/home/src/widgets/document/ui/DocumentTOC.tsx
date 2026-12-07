@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Heading } from "@wondesign/ui/Heading";
 import { Hyperlink } from "@wondesign/ui/Hyperlink";
 import type { DocsTocEntry } from "@wondocs/core/pages";
@@ -23,6 +24,7 @@ export function DocumentTOC({ items }: Readonly<Props>) {
         {items.map((item) => (
           <li key={item.href} data-depth={item.depth}>
             <Hyperlink
+              as={Link}
               href={item.href}
               appearance="muted"
               className={styles.link({ depth: item.depth })}
