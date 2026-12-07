@@ -14,9 +14,8 @@ import { styles } from "./styles.css";
 
 export function RootHeader() {
   const { colorScheme } = useLightDark();
+
   const pathname = usePathname();
-  const isDocsActive =
-    pathname && pathname !== "/" && !pathname.startsWith("/colors");
 
   return (
     <header role="banner" className={styles.header}>
@@ -28,8 +27,14 @@ export function RootHeader() {
       </div>
       <div className={styles.headerRight}>
         <Navbar aria-label="Main Tab Navigation" className={styles.tabs}>
-          <NavLink href="/introduction" isActive={isDocsActive || false}>
-            Documentation
+          <NavLink
+            href="/foundations"
+            isActive={pathname?.startsWith("/foundations")}
+          >
+            Foundations
+          </NavLink>
+          <NavLink href="/ui" isActive={pathname?.startsWith("/ui")}>
+            UI
           </NavLink>
         </Navbar>
         <div className={styles.links}>
