@@ -1,0 +1,122 @@
+# AsChild
+
+Every headless component renders a default element. With `asChild`, you swap it for your own element and keep all of the
+component's behavior.
+
+```tsx
+import Link from "next/link";
+import { Button } from "@wondesign/headless/Button";
+
+<Button asChild>
+  <Link href="/pricing">See pricing</Link>
+</Button>;
+```
+
+The `AsChild` component gives your own reusable components the same prop:
+
+```tsx
+import { AsChild } from "@wondesign/headless/AsChild";
+
+function Card({ asChild, ...props }: CardProps) {
+  const Component = asChild ? AsChild : "div";
+
+  return <Component {...props} />;
+}
+```
+
+See [Usage](/foundations/headless/as-child/usage) for the details of both, what your
+child needs, and where to put your props.
+
+---
+
+## Key Features
+
+- ✅ **Keep the Behavior**: Your element gets the component's ARIA attributes, state and handlers
+- ✅ **Bring Any Element**: Native elements, router links, or your own components
+- ✅ **Nothing Gets Lost**: Classes, styles, event handlers and refs from both sides are combined
+
+---
+
+## How It Works
+
+When the component and your element both set the same prop:
+
+- 🔹 **`className`**: both are kept
+- 🔹 **`style`**: both are merged, and yours wins on conflicts
+- 🔹 **`ref`**: both are attached
+- 🔹 **Event handlers**: both run — yours first, then the component's
+- 🔹 **Anything else**: the component's wins, if it sets one
+
+```tsx
+<Tooltip.Trigger
+  asChild
+  className="trigger"
+  style={{ color: "gray", padding: 4 }}
+  onClick={trackTrigger}
+>
+  <button
+    ref={ref}
+    type="submit"
+    className="icon-button"
+    style={{ color: "blue" }}
+    onClick={trackButton}
+  >
+    Help
+  </button>
+</Tooltip.Trigger>
+
+// className → "trigger icon-button"
+// style     → { color: "blue", padding: 4 }
+// ref       → the trigger's own, and `ref`
+// onClick   → trackButton, then trackTrigger
+// type      → "button", the trigger's own, so "submit" is ignored
+```
+
+---
+
+## Watch Out
+
+- ⚠️ **One element only**: The child must be a single element. Text or several
+  children **render nothing**, with a warning in development.
+
+  ```tsx
+  // ✅ good
+  <Button asChild>
+    <a href="/pricing">See pricing</a>
+  </Button>
+
+  // ❌ bad - two children, so nothing renders
+  <Button asChild>
+    <Icon />
+    <span>See pricing</span>
+  </Button>
+  ```
+
+  The single element can be your own component too. See
+  [Adding Behavior](/foundations/headless/as-child/usage#adding-behavior) in Usage for what it needs.
+
+- ⚠️ **Handlers on the child aren't blocked**: When a component blocks
+  interactions, like a disabled [Button](/foundations/headless/button/overview#watch-out),
+  it only blocks the handlers passed to it. Handlers written on the child still
+  run. Pass them to the component instead, as described in the
+  [Usage](/foundations/headless/as-child/usage#the-aschild-prop).
+
+---
+
+## Used By
+
+- 🔘 **[Button](/foundations/headless/button)**
+- 🧩 **[Alert](/foundations/headless/alert)**: `Alert.Trigger`, `Alert.Content`,
+  `Alert.Title`, `Alert.Message`, `Alert.Close`
+- 🧩 **[Collapsible](/foundations/headless/collapsible)**: `Collapsible.Toggle`,
+  `Collapsible.Content`
+- 🧩 **[Popover](/foundations/headless/popover)**: `Popover.Trigger`,
+  `Popover.Content`, `Popover.Title`, `Popover.Close`
+- 🧩 **[Tabs](/foundations/headless/tabs)**: `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`
+- 🧩 **[Toast](/foundations/headless/toast)**: `ToastArea`, `Toast`,
+  `ToastMessage`, `ToastDescription`, `ToastClose`
+- 🧩 **[Tooltip](/foundations/headless/tooltip)**: `Tooltip.Trigger`,
+  `Tooltip.Content`
+
+`Anchor`, and every component built on it, take an `as` prop instead, for rendering a router
+link. For details, refer to [Anchor](/foundations/headless/anchor/usage#router-links).
