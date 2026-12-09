@@ -1,0 +1,39 @@
+---
+title: Tokens
+description: A semantic set of design tokens — colors, typography, spacing and more — delivered as a typed JavaScript object backed by CSS variables, with the tools to build your own.
+---
+
+import { PackageInfo } from "@/entities/package";
+
+<PackageInfo name="@wondesign/tokens" relPath="foundations/tokens">
+  `@wondesign/tokens` is a token foundation for design systems. It defines a
+  fixed, semantic vocabulary (`colors.primary`, `spacing.md`, `radius.lg`, …) as a
+  typed `tokens` object for styles written in JavaScript, backs every token with
+  a CSS variable and a built-in fallback, and turns your own values into a
+  stylesheet. Just typed objects and plain strings — no dependencies, no React.
+</PackageInfo>
+
+---
+
+## Installation
+
+```bash
+pnpm add @wondesign/tokens
+```
+
+---
+
+## Key Features
+
+- ✅ **Design Tokens**: Semantic colors, typography, spacing and more, ready to use with safe fallbacks
+- ✅ **Media Queries**: Ready-made breakpoint, hover and reduced motion queries
+- ✅ **Color Helpers**: Lighter or see-through shades of any color, including a token
+- ✅ **Customizable**: Your own token values and queries, for the whole app or just a part of it
+- ✅ **Framework Agnostic**: Plain strings, for any framework and any way of writing styles
+
+---
+
+## Upcoming Features
+
+- 🔜 **Extendable Tokens**: Add your own tokens to any category of the `tokens` object
+- 🔜 **Lint**: Flag hard-coded values where a token should be used instead

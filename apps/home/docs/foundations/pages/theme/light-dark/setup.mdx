@@ -1,0 +1,267 @@
+# Setup
+
+Setting up Light Dark takes three pieces, all at the root of your app:
+
+- 🔵 **Provider** — `LightDarkProvider`. The React context that the hook
+  reads, and that keeps `<html>` in sync when the theme changes.
+- 🔵 **Script** — `LightDarkScript`. An inline script in the `<head>` that
+  applies the saved theme before the first paint.
+- 🔵 **CSS** — your colors, built with `light-dark()` or keyed on
+  `data-theme` / `data-color-scheme`.
+
+---
+
+## Configuration
+
+Light and dark without `themes` is the simplest setup, with one theme for
+each side.
+
+Colors from the
+[`@wondesign/tokens` preset](/foundations/tokens/design-tokens/setup#quick-start)
+already follow the switch. Otherwise, write your own with CSS's
+[`light-dark()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark):
+
+```tsx
+import { LightDarkProvider } from "@wondesign/theme/light-dark";
+import { LightDarkScript } from "@wondesign/theme/light-dark/server";
+
+<LightDarkScript />
+<LightDarkProvider>{children}</LightDarkProvider>
+```
+
+```css
+/* light-dark(<light value>, <dark value>) */
+:root {
+  --background: light-dark(#ffffff, #1c1c1e);
+  --text: light-dark(#1c1c1e, #f5f5f7);
+}
+
+/* use them anywhere, and they switch with the theme */
+body {
+  background: var(--background);
+  color: var(--text);
+}
+```
+
+The provider sets `color-scheme` on `<html>` itself, so you don't need to
+declare `color-scheme: light dark` on `:root`, unless your framework rewrites
+`light-dark()`, as in
+[Watch Out](/foundations/theme/light-dark/overview#watch-out).
+
+### Themes per Side
+
+For more than one theme per side, pass `themes` to both. The user picks
+light, dark or system, and a theme each for light and dark. The first theme of
+each side is its default. Style the extra themes with `data-theme` selectors:
+
+```tsx
+const themes = {
+  light: ["light", "paper"], // first item "light" is the default
+  dark: ["dark", "midnight"], // first item "dark" is the default
+} as const;
+
+<LightDarkScript themes={themes} />
+<LightDarkProvider themes={themes}>{children}</LightDarkProvider>
+```
+
+```css
+/* the default themes */
+[data-theme="light"] {
+  --background: #ffffff;
+  --text: #1c1c1e;
+}
+
+[data-theme="dark"] {
+  --background: #1c1c1e;
+  --text: #f5f5f7;
+}
+
+/* the extra themes */
+[data-theme="paper"] {
+  --background: #fbf8f1;
+  --text: #2b2118;
+}
+
+/* [data-theme="midnight"] { ... } */
+
+body {
+  background: var(--background);
+  color: var(--text);
+}
+```
+
+Theme names must be unique across both sides. **A duplicate name only warns
+in the console**:
+
+```ts
+// ❌ duplicate within a side
+const duplicateWithin = { light: ["light", "light"], dark: ["dark"] };
+
+// ❌ duplicate across sides
+const duplicateAcross = {
+  light: ["light", "colorful"],
+  dark: ["dark", "colorful"],
+};
+```
+
+### Without System
+
+Pass `disableSystem` to remove `"system"`, so the OS setting is never
+consulted, and first-time visitors get light mode instead of following their
+OS.
+
+The script doesn't know about `disableSystem`, and it defaults to system mode.
+Give both a default mode, or **first-time visitors see their OS theme flash
+before light mode applies**:
+
+```tsx
+<LightDarkScript defaultMode="light" />
+<LightDarkProvider disableSystem defaultMode="light">
+  {children}
+</LightDarkProvider>
+```
+
+### Content Security Policy
+
+The script is inline. If your Content-Security-Policy only allows inline
+scripts that carry a nonce, the browser blocks it, and **the page falls back
+to the flash**. Pass the nonce your server generated for the request:
+
+```tsx
+<LightDarkScript nonce={nonce} />
+```
+
+The nonce has to be generated per request, so the page can't be statically
+rendered.
+
+---
+
+## Examples
+
+Complete setups for three common kinds of app. Where the provider and the
+script go depends on your framework. Each example uses one theme per side;
+add `themes` to both for more.
+
+### NextJS (App Router)
+
+The script sets attributes on `<html>` before React hydrates, so
+`suppressHydrationWarning` on `<html>` **is required**, or React logs a
+hydration mismatch. The provider is a client component, so a server layout
+can render it. NextJS rewrites `light-dark()` for older browsers, so
+**`light-dark()` colors may ignore the theme**. Refer to
+[Watch Out](/foundations/theme/light-dark/overview#watch-out) for the fix:
+
+```tsx
+// app/layout.tsx
+import { LightDarkProvider } from "@wondesign/theme/light-dark";
+import { LightDarkScript } from "@wondesign/theme/light-dark/server";
+import "./globals.css";
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <LightDarkScript />
+      </head>
+      <body>
+        <LightDarkProvider>{children}</LightDarkProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+### React Router (Framework Mode)
+
+Render the script in the root `Layout`, before `<Meta />` and `<Links />`. As
+with NextJS, **`suppressHydrationWarning` on `<html>` is required**:
+
+```tsx
+// app/root.tsx
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { LightDarkProvider } from "@wondesign/theme/light-dark";
+import { LightDarkScript } from "@wondesign/theme/light-dark/server";
+import "./app.css";
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <LightDarkScript />
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        <LightDarkProvider>{children}</LightDarkProvider>
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+export default function App() {
+  return <Outlet />;
+}
+```
+
+### Client-only Apps
+
+Client-only apps (Vite, Rsbuild, Parcel, etc.) have no server to render the
+script, so render it once at build time, into the `<head>` of your
+`index.html`. Since the script is baked into a static file, it can't carry a
+per-request nonce. With a nonce-based CSP, allow it by its hash instead. With
+Vite:
+
+```ts
+// vite.config.ts
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { LightDarkScript } from "@wondesign/theme/light-dark/server";
+
+const themeScript = renderToStaticMarkup(createElement(LightDarkScript));
+
+export default defineConfig({
+  plugins: [
+    react(),
+    {
+      name: "theme-script",
+      transformIndexHtml: (html) =>
+        html.replace("<head>", `<head>${themeScript}`),
+    },
+  ],
+});
+```
+
+Then render the provider at the root, as usual:
+
+```tsx
+// main.tsx
+import { createRoot } from "react-dom/client";
+import { LightDarkProvider } from "@wondesign/theme/light-dark";
+
+createRoot(document.getElementById("root")!).render(
+  <LightDarkProvider>
+    <App />
+  </LightDarkProvider>,
+);
+```
+
+---
+
+## Watch Out
+
+- ⚠️ **Pass the same options to the script and the provider**: Both resolve
+  the theme on their own, so if their options differ, **the page flashes 
+  on load**. Pass the same themes, default mode and storage key:
+
+  ```tsx
+  <LightDarkScript themes={themes} defaultMode="dark" />
+  <LightDarkProvider themes={themes} defaultMode="dark">{children}</LightDarkProvider>
+  ```

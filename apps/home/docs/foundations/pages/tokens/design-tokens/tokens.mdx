@@ -1,14 +1,7 @@
----
-metaTitle: Tokens | Tokens
-title: Tokens
-description: Every token in @wondesign/tokens, by category — its key on the tokens object, its CSS variable, and its default value.
----
-
 # Tokens
 
 Every token in `@wondesign/tokens`, by category. Each category shows its type,
-with every token's CSS variable and default value in a comment, followed by an
-example from the `tokens` object.
+with every token's CSS variable and default value in a comment.
 
 The default is the fallback built into `tokens`. The WonDesign preset loads
 the same values, except for colors and font families, explained in their
@@ -20,9 +13,9 @@ sections.
 
 `tokens.colors` — 18 semantic color roles.
 
-Each one falls back to the `wondesignLight` value;
-`wondesignTokenVariables` loads both palettes as `light-dark()` pairs,
-so the dark value applies whenever the page's `color-scheme` is dark.
+Each one falls back to the `wondesignLight` value. The WonDesign preset loads
+both palettes as `light-dark()` pairs, which need a color scheme. Refer to
+[Watch Out](/foundations/tokens/design-tokens/overview#watch-out).
 
 Each comment ends with the dark value, after the `/`.
 
@@ -58,14 +51,6 @@ interface ColorTokens {
 }
 ```
 
-Use them from the `tokens` object:
-
-```ts
-import { tokens } from "@wondesign/tokens";
-
-tokens.colors.primary; // "var(--color-primary, #1647E8)"
-```
-
 ---
 
 ## Elevation
@@ -92,14 +77,6 @@ interface ElevationTokens {
 }
 ```
 
-Use them from the `tokens` object:
-
-```ts
-import { tokens } from "@wondesign/tokens";
-
-tokens.elevation.lv1; // "var(--elevation-lv1, 0px 1px 3px rgba(127, 127, 127, 0.2))"
-```
-
 ---
 
 ## Opacity
@@ -117,14 +94,6 @@ interface OpacityTokens {
 }
 ```
 
-Use them from the `tokens` object:
-
-```ts
-import { tokens } from "@wondesign/tokens";
-
-tokens.opacity.disabled; // "var(--opacity-disabled, 0.5)"
-```
-
 ---
 
 ## Radius
@@ -140,14 +109,6 @@ interface RadiusTokens {
   xl: string; // "var(--radius-xl, 16px)"
   full: string; // "var(--radius-full, 9999px)"
 }
-```
-
-Use them from the `tokens` object:
-
-```ts
-import { tokens } from "@wondesign/tokens";
-
-tokens.radius.md; // "var(--radius-md, 8px)"
 ```
 
 ---
@@ -171,14 +132,6 @@ interface SpacingTokens {
 }
 ```
 
-Use them from the `tokens` object:
-
-```ts
-import { tokens } from "@wondesign/tokens";
-
-tokens.spacing.md; // "var(--spacing-md, 8px)"
-```
-
 ---
 
 ## Typography
@@ -186,14 +139,6 @@ tokens.spacing.md; // "var(--spacing-md, 8px)"
 `tokens.typography` — the individual axes of type, in four groups: font
 size, line height, font weight and font family. Combine them to build your
 own text styles.
-
-Use them from the `tokens` object:
-
-```ts
-import { tokens } from "@wondesign/tokens";
-
-tokens.typography.fontSize.bodyMedium; // "var(--font-size-body-md, 1rem)"
-```
 
 ### Font Size
 
@@ -268,7 +213,7 @@ interface TypographyTokens {
 The WonDesign preset sets these to its own web fonts instead: Kalam, Google
 Sans, JetBrains Mono and Roboto Slab. **The fonts aren't bundled**, so load
 them yourself. See
-[The Preset](/styling/tokens/setup#the-preset).
+[Watch Out](/foundations/tokens/design-tokens/overview#watch-out).
 
 ---
 
@@ -290,12 +235,4 @@ interface ZIndexTokens {
   toast: string; // "var(--z-index-toast, 900)"
   alert: string; // "var(--z-index-alert, 1000)"
 }
-```
-
-Use them from the `tokens` object:
-
-```ts
-import { tokens } from "@wondesign/tokens";
-
-tokens.zIndex.modal; // "var(--z-index-modal, 800)"
 ```

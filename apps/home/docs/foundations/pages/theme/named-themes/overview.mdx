@@ -1,0 +1,35 @@
+# Named Themes
+
+`@wondesign/theme` provides a flat list of themes, none tied to light or
+dark, with `ThemeProvider` and `useTheme`. Set it up once at the root of your
+app, and it handles the rest for you: remembering the user's choice, syncing
+every open tab, and applying the right theme before the first paint.
+
+To set it up, refer to [Setup](/foundations/theme/named-themes/setup). To
+switch the theme from your own UI, refer to
+[Usage](/foundations/theme/named-themes/usage). For every prop and return
+value, refer to [API](/foundations/theme/named-themes/api).
+
+```tsx
+import { ThemeProvider, useTheme } from "@wondesign/theme";
+import { ThemeScript } from "@wondesign/theme/server";
+```
+
+---
+
+## Key Features
+
+- ✅ **Any Number of Themes**: Offer as many themes as you like, with names of your own
+- ✅ **Plain CSS Hooks**: Style each theme with plain CSS, with no runtime styling
+- ✅ **Persistence and Sync**: The user's choice is saved, and applied in every open tab
+- ✅ **No First-Paint Flash**: The saved theme applies before the first paint
+- ✅ **Hydration-Safe**: Works with server rendering, without hydration mismatch errors
+
+---
+
+## Watch Out
+
+- ⚠️ **Apps on the same origin share the user's choice**: The user's choice
+  is saved under the same `storageKey` by default, so **apps on the same
+  origin overwrite each other's choice**. Give each app its own `storageKey`
+  to keep them apart.

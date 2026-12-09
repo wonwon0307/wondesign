@@ -1,0 +1,54 @@
+# Color Helpers
+
+`@wondesign/tokens` provides two color helpers, `colorWithFade` and
+`colorWithOpacity`, that derive lighter or see-through shades from any color,
+including a token.
+
+To use the helpers in your styles, or change what they mix with, refer to
+[Usage](/foundations/tokens/color-helpers/usage). For every function and its
+options, refer to [API](/foundations/tokens/color-helpers/api).
+
+```ts
+import { colorWithFade, tokens } from "@wondesign/tokens";
+
+colorWithFade(tokens.colors.primary, 0.2); // a 20% tint of the primary color
+```
+
+---
+
+## Key Features
+
+- ✅ **Shades on Demand**: Derive hover backgrounds and subtle surfaces from the colors you have
+- ✅ **Smaller Palette**: No extra color for every shade
+- ✅ **Follows the Color Scheme**: Fades lighten in light mode and darken in dark mode
+- ✅ **Works with Tokens**: Shades follow your token values when they change
+- ✅ **Plain Strings**: Work with any styling library, and in inline styles
+
+---
+
+## Helpers
+
+Both helpers return plain `color-mix()` strings, and differ in what the color
+is mixed with:
+
+- 🔹 **Fade** — mixes the color toward white in light mode and black in dark
+  mode. **The result is opaque**.
+- 🔹 **Opacity** — mixes the color toward `transparent`. **The result lets
+  what's behind it show through.**
+
+```ts
+colorWithFade("#1647E8", 0.2);
+// "color-mix(in srgb, #1647E8 20%, light-dark(#ffffff, #000000))"
+
+colorWithOpacity("#1647E8", 0.2);
+// "color-mix(in srgb, #1647E8 20%, transparent)"
+```
+
+- 💡 To fade toward a color of your own, or mix in another color space, refer
+  to [Options](/foundations/tokens/color-helpers/usage#options).
+
+---
+
+## Watch Out
+
+- ⚠️ **The light-dark() issue carries over to colorWithFade**: By default, `colorWithFade` fades toward a `light-dark()` color, so the `light-dark()` issue in some frameworks carries over: its colors may not show, or fall back to an unexpected color. Refer to [Light Dark](/foundations/theme/light-dark/overview#watch-out) for the fix

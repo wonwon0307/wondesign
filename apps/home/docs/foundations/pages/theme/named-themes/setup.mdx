@@ -1,0 +1,206 @@
+# Setup
+
+Setting up Named Themes takes three pieces, all at the root of your app:
+
+- 🔵 **Provider** — `ThemeProvider`. The React context that the hook reads,
+  and that keeps `<html>` in sync when the theme changes.
+- 🔵 **Script** — `ThemeScript`. An inline script in the `<head>` that
+  applies the saved theme before the first paint.
+- 🔵 **CSS** — your colors, keyed on `data-theme`.
+
+---
+
+## Configuration
+
+Pass your theme names to `ThemeProvider`, and the default to both. If you
+leave `defaultTheme` out of the provider, the first theme is the default.
+Style each theme with `data-theme` selectors:
+
+```tsx
+import { ThemeProvider } from "@wondesign/theme";
+import { ThemeScript } from "@wondesign/theme/server";
+
+const themes = ["ocean", "forest", "sunset"] as const;
+
+<ThemeScript defaultTheme="ocean" />
+<ThemeProvider themes={themes} defaultTheme="ocean">{children}</ThemeProvider>
+```
+
+```css
+/* a set of variables for each theme */
+[data-theme="ocean"] {
+  --background: #f0f7ff;
+  --text: #0b2545;
+}
+
+/* [data-theme="forest"] { ... } */
+/* [data-theme="sunset"] { ... } */
+
+/* use them anywhere, and they switch with the theme */
+body {
+  background: var(--background);
+  color: var(--text);
+}
+```
+
+- ❌ Theme names must be unique. **A duplicate name only warns in the
+  console**.
+
+### Content Security Policy
+
+The script is inline. If your Content-Security-Policy only allows inline
+scripts that carry a nonce, the browser blocks it, and **the page falls back
+to the flash**. Pass the nonce your server generated for the request:
+
+```tsx
+<ThemeScript defaultTheme="ocean" nonce={nonce} />
+```
+
+The nonce has to be generated per request, so the page can't be statically
+rendered.
+
+---
+
+## Examples
+
+Complete setups for three common kinds of app. Where the provider and the
+script go depends on your framework. Each example imports `themes` from a
+module of its own:
+
+```ts
+// src/themes.ts
+export const themes = ["ocean", "forest", "sunset"] as const;
+```
+
+### NextJS (App Router)
+
+The script sets attributes on `<html>` before React hydrates, so
+**`suppressHydrationWarning` on `<html>` is required**, or React logs a
+hydration mismatch. The provider is a client component, so a server layout
+can render it:
+
+```tsx
+// app/layout.tsx
+import { ThemeProvider } from "@wondesign/theme";
+import { ThemeScript } from "@wondesign/theme/server";
+import { themes } from "@/themes";
+import "./globals.css";
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript defaultTheme="ocean" />
+      </head>
+      <body>
+        <ThemeProvider themes={themes} defaultTheme="ocean">
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+### React Router (Framework Mode)
+
+Render the script in the root `Layout`, before `<Meta />` and `<Links />`. As
+with NextJS, **`suppressHydrationWarning` on `<html>` is required**:
+
+```tsx
+// app/root.tsx
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { ThemeProvider } from "@wondesign/theme";
+import { ThemeScript } from "@wondesign/theme/server";
+import { themes } from "./themes";
+import "./app.css";
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <ThemeScript defaultTheme="ocean" />
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        <ThemeProvider themes={themes} defaultTheme="ocean">
+          {children}
+        </ThemeProvider>
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+export default function App() {
+  return <Outlet />;
+}
+```
+
+### Client-only Apps
+
+Client-only apps (Vite, Rsbuild, Parcel, etc.) have no server to render the
+script, so render it once at build time, into the `<head>` of your
+`index.html`. Since the script is baked into a static file, it can't carry a
+per-request nonce. With a nonce-based CSP, allow it by its hash instead. With
+Vite:
+
+```ts
+// vite.config.ts
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { ThemeScript } from "@wondesign/theme/server";
+
+const themeScript = renderToStaticMarkup(
+  createElement(ThemeScript, { defaultTheme: "ocean" }),
+);
+
+export default defineConfig({
+  plugins: [
+    react(),
+    {
+      name: "theme-script",
+      transformIndexHtml: (html) =>
+        html.replace("<head>", `<head>${themeScript}`),
+    },
+  ],
+});
+```
+
+Then render the provider at the root, as usual:
+
+```tsx
+// main.tsx
+import { createRoot } from "react-dom/client";
+import { ThemeProvider } from "@wondesign/theme";
+import { themes } from "./themes";
+
+createRoot(document.getElementById("root")!).render(
+  <ThemeProvider themes={themes} defaultTheme="ocean">
+    <App />
+  </ThemeProvider>,
+);
+```
+
+---
+
+## Watch Out
+
+- ⚠️ **Pass the same options to the script and the provider**: Both resolve
+  the theme on their own, so if their options differ, **the page flashes on
+  load**. Pass the same default theme and storage key. The script doesn't get
+  the list of themes, so a user whose theme you removed may see it briefly on
+  their next visit:
+
+  ```tsx
+  <ThemeScript defaultTheme="ocean" />
+  <ThemeProvider themes={themes} defaultTheme="ocean">{children}</ThemeProvider>
+  ```

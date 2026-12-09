@@ -1,25 +1,10 @@
----
-metaTitle: API | Theme
-title: API
-description: The providers, scripts and hooks of @wondesign/theme, with their props and return values.
----
-
 # API
-
-Light-Dark is imported from `@wondesign/theme/light-dark`, and Named Themes
-from `@wondesign/theme`. Their scripts come from the `/server` entry next to
-each. Every hook throws when it's used outside its provider.
-
----
-
-## Light-Dark
 
 ```tsx
 import {
   LightDarkProvider,
   useLightDark,
   type LightDarkProps,
-  type LightDarkOptions,
   type ColorScheme,
   type Mode,
   type Preference,
@@ -30,6 +15,12 @@ import {
   type LightDarkScriptProps,
 } from "@wondesign/theme/light-dark/server";
 ```
+
+---
+
+## Props
+
+The props of the provider and the script.
 
 ### LightDarkProvider
 
@@ -72,10 +63,22 @@ interface LightDarkScriptProps {
 }
 ```
 
+---
+
+## Hooks
+
+The hook that reads and changes the theme.
+
 ### useLightDark
+
+Throws when it's used outside `LightDarkProvider`.
 
 ```ts
 function useLightDark(): {
+  // whether hydration has finished. until then, the values below are your
+  // defaults. always `true` in client-only apps.
+  isReady: boolean;
+
   // what the user picked.
   mode: Mode;
 
@@ -101,10 +104,12 @@ function useLightDark(): {
 };
 ```
 
-Before hydration, it returns `defaultMode`, with `"system"` resolved to
+Before `isReady`, it returns `defaultMode`, with `"system"` resolved to
 `"light"`, and the first theme of each side.
 
-### Types
+---
+
+## Types
 
 ```ts
 // the side that's applied.
@@ -126,62 +131,3 @@ type Preference = {
   darkTheme: string;
 };
 ```
-
----
-
-## Named Themes
-
-```tsx
-import { ThemeProvider, useTheme, type ThemeProps } from "@wondesign/theme";
-import { ThemeScript, type ThemeScriptProps } from "@wondesign/theme/server";
-```
-
-### ThemeProvider
-
-`children` and `themes` are required:
-
-```ts
-interface ThemeProps {
-  children: React.ReactNode;
-
-  // the themes to pick from, like `["ocean", "forest", "sunset"]`.
-  themes: readonly [string, ...string[]];
-
-  // the theme before the user picks one. defaults to the first of `themes`.
-  defaultTheme?: string;
-
-  // where the user's choice is saved. defaults to `"wondesign-theme"`.
-  storageKey?: string;
-}
-```
-
-### ThemeScript
-
-`defaultTheme` is required. Pass the same `defaultTheme` and `storageKey` as
-the provider:
-
-```ts
-interface ThemeScriptProps {
-  defaultTheme: string;
-  storageKey?: string;
-
-  // the nonce for a nonce-based Content Security Policy.
-  nonce?: string;
-}
-```
-
-### useTheme
-
-```ts
-function useTheme(): {
-  // the applied theme.
-  theme: string;
-
-  // the provider's `themes`.
-  themes: readonly [string, ...string[]];
-
-  selectTheme: (theme: string) => void;
-};
-```
-
-Before hydration, it returns `defaultTheme`.

@@ -1,0 +1,114 @@
+# API
+
+```ts
+import {
+  // values
+  mediaQueries,
+  // functions
+  createSimpleBreakpointQueries,
+  createBreakpointQueries,
+  // types
+  type BreakpointTokens,
+  type SimpleBreakpointQueries,
+  type BreakpointQueries,
+} from "@wondesign/tokens";
+```
+
+- 🔹 `mediaQueries` — the default queries. See
+  [Queries](/foundations/tokens/media-queries/overview#queries).
+
+---
+
+## Functions
+
+The functions that build breakpoint queries from your own widths. They return
+the shapes in [Types](#types).
+
+### createSimpleBreakpointQueries
+
+Builds three ranges, `small`, `medium` and `large`, at two widths.
+`mediaQueries.breakpoints` is built with its default widths.
+
+```ts
+function createSimpleBreakpointQueries(widths?: {
+  sm?: string; // defaults to "768px"
+  lg?: string; // defaults to "1280px"
+}): SimpleBreakpointQueries;
+```
+
+### createBreakpointQueries
+
+Builds six ranges for devices and their orientation, at five widths.
+
+```ts
+function createBreakpointQueries(widths?: {
+  xs?: string; // defaults to "480px"
+  sm?: string; // defaults to "768px"
+  md?: string; // defaults to "1024px"
+  lg?: string; // defaults to "1280px"
+  xl?: string; // defaults to "1440px"
+}): BreakpointQueries;
+```
+
+---
+
+## Types
+
+Each query is shown at the default widths.
+
+```ts
+type BreakpointTokens = {
+  xs: string;
+  sm: string;
+  md: string;
+  lg: string;
+  xl: string;
+};
+```
+
+```ts
+type SimpleBreakpointQueries = {
+  small: string; // "screen and (width < 768px)"
+  medium: string; // "screen and (768px <= width < 1280px)"
+  large: string; // "screen and (width >= 1280px)"
+  notSmall: string; // "screen and (width >= 768px)"
+  notLarge: string; // "screen and (width < 1280px)"
+};
+```
+
+```ts
+type BreakpointQueries = {
+  // the two ends of the screen only have `only`
+  mobilePortrait: {
+    only: string; // "screen and (width < 480px)"
+  };
+
+  mobileLandscape: {
+    only: string; // "screen and (480px <= width < 768px)"
+    andSmaller: string; // "screen and (width < 768px)"
+    andLarger: string; // "screen and (width >= 480px)"
+  };
+
+  tabletPortrait: {
+    only: string; // "screen and (768px <= width < 1024px)"
+    andSmaller: string; // "screen and (width < 1024px)"
+    andLarger: string; // "screen and (width >= 768px)"
+  };
+
+  tabletLandscape: {
+    only: string; // "screen and (1024px <= width < 1280px)"
+    andSmaller: string; // "screen and (width < 1280px)"
+    andLarger: string; // "screen and (width >= 1024px)"
+  };
+
+  laptop: {
+    only: string; // "screen and (1280px <= width < 1440px)"
+    andSmaller: string; // "screen and (width < 1440px)"
+    andLarger: string; // "screen and (width >= 1280px)"
+  };
+
+  desktop: {
+    only: string; // "screen and (width >= 1440px)"
+  };
+};
+```
