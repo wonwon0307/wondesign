@@ -6,11 +6,14 @@ description: Converting an icon set with the default config.
 
 import { Callout } from "@wondesign/ui/Callout";
 
-# Basic Usage
+# Quick Start
 
-`@wondesign/svg2tsx` provides you a default configuration that generates icons that fit
-the general purpose of icon components in React based apps. Here is what gets generated
-when using its default configuration.
+`@wondesign/svg2tsx` works without any config. Drop your SVG files into a
+folder, run one command, and get a typed React component for each icon, ready
+to size with a single prop and color with CSS.
+
+This page converts a small icon set with the defaults, and shows what gets
+generated.
 
 ---
 
@@ -106,10 +109,3 @@ import type { IconProps } from "@wondesign/svg2tsx";
 
 type MyIconProps = IconProps & { variant?: "filled" | "outline" };
 ```
-
----
-
-## Next Steps
-
-- 👉 **[Customization](/svg2tsx/customization)** — changing what `svg2tsx`
-  generates.
