@@ -1,0 +1,73 @@
+---
+title: Introduction
+description: The low-level infrastructure that WonDesign, or a design system of your own, is built on.
+---
+
+import { Callout } from "@wondesign/ui/Callout";
+
+# WonDesign Foundations
+
+**WonDesign Foundations** is the **low-level infrastructure** behind WonDesign.
+It covers the groundwork every interface needs: a CSS reset, design tokens,
+theming, interaction hooks and headless components. Together they form a
+**skeleton for design systems**, with the structure and behavior in place and
+the look left to you.
+
+Use Foundations to set up your app's styling, or as the base for a design
+system of your own. For ready-made components with the WonDesign look, use
+[UI](/ui/introduction) instead.
+
+<Callout variant="warning" title="Requires React 19.2">
+  WonDesign Foundations needs React 19.2 or later. Each package page lists its
+  exact requirement.
+</Callout>
+
+---
+
+## Philosophy
+
+Most projects start by rebuilding the same groundwork: a CSS reset, a set of
+tokens, focus and keyboard handling. Foundations does that work **once**, in
+small, focused packages, to **minimize time wasted on design** and leave more
+time for the business logic that makes your product work.
+
+**Every package stands on its own.** Install only what you need, and it works,
+with no other WonDesign package to install or set up first, not even the
+tokens.
+
+---
+
+## Packages
+
+WonDesign Foundations currently provides 6 packages, grouped by what they're
+for.
+
+### Styling
+
+The base of your app's look. Most apps need these, whether or not they use UI.
+To set up all three at once, follow
+[Getting Started](/ui/getting-started).
+
+- ⭐ **[Reset CSS](/foundations/reset-css)** — a minimal reset that clears
+  browser default styles, so every browser starts from the same baseline.
+- ⭐ **[Tokens](/foundations/tokens)** — semantic design tokens for colors,
+  typography, spacing and more, backed by CSS variables.
+- ⭐ **[Theme](/foundations/theme)** — light, dark and system modes, or named
+  themes, saved and applied without a first-paint flash.
+
+### Behavior
+
+The groundwork for building your own components, with behavior and
+accessibility handled and no styles attached.
+
+- ⭐ **[Interactions](/foundations/interactions)** — React hooks for focus,
+  keyboard, pointer and positioning.
+- ⭐ **[Headless Components](/foundations/headless)** — accessible components
+  with state, keyboard support, focus and ARIA built in.
+
+### Tools
+
+Utilities for building and maintaining a design system, run outside your app.
+
+- ⭐ **[SVG2TSX](/foundations/svg2tsx)** — a CLI that turns SVG icons into React
+  components.

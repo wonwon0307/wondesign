@@ -1,0 +1,155 @@
+{
+  "sidebar": [
+    "[Introduction](/introduction)",
+    {
+      "type": "group",
+      "label": "Styling",
+      "items": [
+        "[Reset CSS](/reset-css)",
+        {
+          "type": "link",
+          "label": "Tokens",
+          "url": "/tokens",
+          "items": [
+            "[Design Tokens](/tokens/design-tokens)",
+            "[Media Queries](/tokens/media-queries)",
+            "[Color Helpers](/tokens/color-helpers)"
+          ]
+        },
+        {
+          "type": "link",
+          "label": "Theme",
+          "url": "/theme",
+          "items": [
+            "[Light Dark](/theme/light-dark)",
+            "[Named Themes](/theme/named-themes)"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": "Behavior",
+      "items": [
+        {
+          "type": "link",
+          "label": "Interactions",
+          "url": "/interactions",
+          "items": [
+            {
+              "type": "group",
+              "label": "Disclosure",
+              "items": [
+                "[Open State](/interactions/open-state)",
+                "[Presence](/interactions/presence)",
+                "[Scroll Lock](/interactions/scroll-lock)"
+              ]
+            },
+            {
+              "type": "group",
+              "label": "Focus",
+              "items": [
+                "[Arrow Navigation](/interactions/arrow-navigation)",
+                "[Auto Focus](/interactions/auto-focus)",
+                "[Focus Trap](/interactions/focus-trap)",
+                "[Background Inert](/interactions/background-inert)"
+              ]
+            },
+            {
+              "type": "group",
+              "label": "Key Events",
+              "items": [
+                "[Escape Key](/interactions/escape-key)",
+                "[Shortkey](/interactions/shortkey)"
+              ]
+            },
+            {
+              "type": "group",
+              "label": "Pointer",
+              "items": [
+                "[Click Outside](/interactions/click-outside)",
+                "[Long Press](/interactions/long-press)"
+              ]
+            },
+            {
+              "type": "group",
+              "label": "Position",
+              "items": ["[Floating Position](/interactions/floating-position)"]
+            }
+          ]
+        },
+        {
+          "type": "link",
+          "label": "Headless",
+          "url": "/headless",
+          "items": [
+            {
+              "type": "group",
+              "label": "Elements",
+              "items": [
+                "[Button](/headless/button)",
+                "[Anchor](/headless/anchor)"
+              ]
+            },
+            {
+              "type": "group",
+              "label": "Patterns",
+              "items": [
+                "[Alert](/headless/alert)",
+                "[Collapsible](/headless/collapsible)",
+                "[Modal](/headless/modal)",
+                "[Popover](/headless/popover)",
+                "[Tabs](/headless/tabs)",
+                "[Toast](/headless/toast)",
+                "[Tooltip](/headless/tooltip)"
+              ]
+            },
+            {
+              "type": "group",
+              "label": "Utilities",
+              "items": [
+                "[AsChild](/headless/as-child)",
+                "[Portal](/headless/portal)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": "Tools",
+      "items": [
+        {
+          "type": "link",
+          "label": "SVG2TSX",
+          "url": "/svg2tsx",
+          "items": [
+            {
+              "type": "group",
+              "label": "Guides",
+              "items": [
+                "[Quick Start](/svg2tsx/quick-start)",
+                {
+                  "type": "link",
+                  "label": "Customization",
+                  "url": "/svg2tsx/customization",
+                  "items": [
+                    "[The Facade Component](/svg2tsx/customization/facade)",
+                    "[Multiple Families](/svg2tsx/customization/family)"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "label": "Reference",
+              "items": ["[CLI](/svg2tsx/cli)", "[Config](/svg2tsx/config)"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "baseUrl": "/foundations"
+}
