@@ -1,0 +1,89 @@
+---
+metaTitle: Interactions
+title: Interactions
+description: React hooks for open state, focus, keyboard, pointer and positioning — the behavior behind interactive components, with no markup or styles.
+---
+
+import { Callout } from "@wondesign/ui/Callout";
+import { PackageInfo } from "@/entities/package";
+
+<PackageInfo name="@wondesign/interactions" relPath="packages/interactions">
+  `@wondesign/interactions` is a set of React hooks for the behavior behind
+  interactive components like alerts, popovers and tabs: open state, focus,
+  keyboard, pointer and positioning. They hold no markup and no styles, so you
+  attach them to your own elements, whatever your brand or styling approach.
+</PackageInfo>
+
+---
+
+## Installation
+
+```bash
+pnpm add @wondesign/interactions
+```
+
+<Callout variant="warning" title="Requires React 19.2">
+  `@wondesign/interactions` needs React 19.2 or later.
+</Callout>
+
+---
+
+## Key Features
+
+- ✅ **Behavior Only**: No markup and no styles, so the hooks fit any design system
+- ✅ **One Import per Hook**: Import only the hooks you use, and nothing else ends up in your bundle
+- ✅ **Accessible Patterns**: Focus goes where keyboard and screen reader users expect, and never gets lost
+- ✅ **Every Input**: Mouse, touch, pen and keyboard, on every platform
+- ✅ **Composable**: Combine the hooks to build menus, dialogs, tooltips and more
+
+---
+
+## Hooks
+
+The hooks are grouped by the kind of behavior they handle.
+
+### Disclosure
+
+- ⭐ **[Open State](/foundations/interactions/open-state)** — tracks whether
+  something is open, with `show`, `hide` and `toggle`.
+- ⭐ **[Presence](/foundations/interactions/presence)** — keeps closed content
+  on the page until its closing animation ends.
+- ⭐ **[Scroll Lock](/foundations/interactions/scroll-lock)** — stops the
+  background, or one element, from scrolling while something is open.
+
+### Focus
+
+- ⭐ **[Arrow Navigation](/foundations/interactions/arrow-navigation)** — moves
+  focus between items in a group with the arrow keys.
+- ⭐ **[Auto Focus](/foundations/interactions/auto-focus)** — moves focus in
+  when something opens, and back out when it closes.
+- ⭐ **[Focus Trap](/foundations/interactions/focus-trap)** — keeps Tab and
+  Shift+Tab inside an element while it's open.
+- ⭐ **[Background Inert](/foundations/interactions/background-inert)** — makes
+  everything outside an element inert while it's open.
+
+### Key Events
+
+- ⭐ **[Escape Key](/foundations/interactions/escape-key)** — runs a callback
+  when the user presses Escape.
+- ⭐ **[Shortkey](/foundations/interactions/shortkey)** — runs a callback on a
+  shortkey like Mod+K, and displays it for the user's platform.
+
+### Pointer
+
+- ⭐ **[Click Outside](/foundations/interactions/click-outside)** — runs a
+  callback when the user clicks or taps outside an element.
+- ⭐ **[Long Press](/foundations/interactions/long-press)** — runs a callback
+  when the user holds a finger on an element, as a touch stand-in for hover.
+
+### Position
+
+- ⭐ **[Floating Position](/foundations/interactions/floating-position)** — places floating
+  content next to its trigger, and keeps it on screen.
+
+---
+
+## Upcoming Features
+
+- 🔜 **Swipe**: Run a callback when the user swipes across an element, like to close a drawer
+- 🔜 **Hover Without Touch**: Run callbacks on hover, ignoring the fake hover a tap triggers on touch screens
