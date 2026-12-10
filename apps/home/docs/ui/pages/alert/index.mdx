@@ -35,7 +35,7 @@ pnpm add @wondesign/alert
 - ✅ **Ready to Use**: Show an alert, a confirm or a prompt with one function call
 - ✅ **Awaitable**: Await the user's answer, like the browser's own confirm
 - ✅ **One at a Time**: Alerts shown while another is open wait their turn
-- ✅ **Your Own Look**: Render alerts with your own components, and keep the same functions
+- ✅ **Your Own Look**: Render alerts with your own components
 - ✅ **Your Own Alerter**: Or build one on the store, with options of your own
 - ✅ **Accessible by Default**: Announced as an alert dialog, with focus moved in and kept inside
 
@@ -50,11 +50,17 @@ a destructive action. For messages that don't need an answer, **use a
 The package comes with two modules. Use [Alerter](/ui/alert/alerter) for
 alerts as they are, or with
 [your own components](/ui/alert/alerter/setup#building-your-own-components)
-for a look of your own. For options of your own, like more buttons or a new
-type, build your own alerter with the [Store](/ui/alert/store).
+for a look of your own. For options of your own, like a tone or more buttons,
+build your own alerter with the [Store](/ui/alert/store).
 
 - ⭐ **[Alerter](/ui/alert/alerter)** — Ready-made alerts, confirms and prompts. Start here.
 - ⭐ **[Store](/ui/alert/store)** — The store behind every alerter, for an alerter with options of your own.
 
 - ⚠️ **Use one or the other in an app, not both.** Both share the same
   alerts, so every alert shows up in each alerter.
+
+---
+
+## Upcoming Features
+
+- 🔜 **Priority**: Show an urgent alert before the ones already waiting
