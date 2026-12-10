@@ -5,7 +5,7 @@ description: A semantic set of design tokens — colors, typography, spacing and
 
 import { PackageInfo } from "@/entities/package";
 
-<PackageInfo name="@wondesign/tokens" relPath="foundations/tokens">
+<PackageInfo name="@wondesign/tokens" relPath="packages/tokens">
   `@wondesign/tokens` is a token foundation for design systems. It defines a
   fixed, semantic vocabulary (`colors.primary`, `spacing.md`, `radius.lg`, …) as a
   typed `tokens` object for styles written in JavaScript, backs every token with
@@ -30,6 +30,15 @@ pnpm add @wondesign/tokens
 - ✅ **Color Helpers**: Lighter or see-through shades of any color, including a token
 - ✅ **Customizable**: Your own token values and queries, for the whole app or just a part of it
 - ✅ **Framework Agnostic**: Plain strings, for any framework and any way of writing styles
+
+---
+
+## Watch Out
+
+- ⚠️ **Modern browsers only**: The tokens rely on `light-dark()`,
+  `color-mix()` and range media queries, supported from Chrome / Edge 123,
+  Firefox 120 and Safari 17.5. **In older browsers, colors, tints and
+  responsive styles may not apply.**
 
 ---
 
