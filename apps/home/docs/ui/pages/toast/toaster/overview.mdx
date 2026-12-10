@@ -1,0 +1,42 @@
+# Toaster
+
+`Toaster` shows short messages from a single `toast` call, from anywhere in
+your app, like "Saved" or "Link copied". Toasts close on their own. The
+default component is built on [Headless Toast](/foundations/headless/toast),
+so timing, pausing and screen readers are already handled.
+
+For a layout of your own, like your own positions or limits, build your own
+toaster with the [Store](/ui/toast/store) instead. For messages the user has
+to answer before they carry on, use an [Alert](/ui/alert) instead.
+
+```tsx
+import { Toaster, toast } from "@wondesign/toast";
+```
+
+---
+
+## Key Features
+
+- ✅ **Ready to Use**: Show a toast with one function call
+- ✅ **Call From Anywhere**: Show a toast from any code in the browser, even outside React
+- ✅ **Status Types**: Show info, success, warning and error toasts, each with its own look
+- ✅ **Closes on Its Own**: Closes after a set time, or stays until it's closed
+- ✅ **Pauses for the User**: The timer pauses while a toast is hovered or focused
+- ✅ **Six Positions**: Show toasts at the top or bottom, on the left, center or right
+- ✅ **Many at Once**: Show several toasts together, up to a limit you set
+- ✅ **Your Own Toasts**: Render toasts with your own component and options
+- ✅ **Accessible by Default**: Announced to screen readers without moving focus
+
+To place `Toaster` in your app, or render toasts with your own component and
+options, refer to [Setup](/ui/toast/toaster/setup). To show toasts, refer to
+[Usage](/ui/toast/toaster/usage). For every function, prop and type, refer
+to [API](/ui/toast/toaster/api).
+
+---
+
+## Known Issues
+
+- 🐞 **Inherited from Headless Toast**: The default component is built on
+  [Headless Toast](/foundations/headless/toast), so it shares its
+  [known issues](/foundations/headless/toast#known-issues), like focus moving
+  to the start of the page when a focused toast closes.

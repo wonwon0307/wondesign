@@ -1,0 +1,101 @@
+# Usage
+
+This page explains how to show toasts with `toast`, and what each of its
+options does.
+
+To remove every toast at once, call `clearToasts`, as shown in
+[Clearing Toasts](#clearing-toasts). Every example assumes `Toaster` is
+[set up](/ui/toast/toaster/setup).
+
+---
+
+## Showing Toasts
+
+Call `toast` from anywhere in your app, like an event handler, to show a
+toast. Pass the message as the first argument, and the options as the
+second. Every
+option works the same with `toast`, `toast.success` and the rest. **On the
+server, it shows nothing**, and only logs a warning in development.
+
+### Default Toasts
+
+`toast` shows a message, and closes it on its own after a few seconds:
+
+```tsx
+import { toast } from "@wondesign/toast";
+
+const handleCopy = async () => {
+  await navigator.clipboard.writeText(url);
+  toast("Link copied.");
+};
+```
+
+### Status Toasts
+
+Call `toast.info`, `toast.success`, `toast.warning` or `toast.error` to show
+the toast's status. Each status has its own look:
+
+```tsx
+toast.info("A new version is available.");
+toast.success("Your changes are saved.");
+toast.warning("You're almost out of storage.");
+toast.error("Couldn't save your changes.");
+```
+
+---
+
+## Description
+
+Pass `description` to show more detail under the message:
+
+```tsx
+toast.success("Invite sent", {
+  description: "Alex will get an email shortly.",
+});
+```
+
+---
+
+## Duration
+
+Pass `duration`, in milliseconds, to change how long the toast stays. The
+default is `5000`. Pass `0` to keep it until the user closes it:
+
+```tsx
+toast("Copied.", { duration: 1000 });
+
+toast.warning("You're offline.", { duration: 0 });
+```
+
+- 📌 **A negative `duration` shows nothing.** It logs a warning in
+  development, and nothing at all in production.
+
+---
+
+## Position
+
+Pass `position` to choose where the toast shows: `"top-left"`,
+`"top-center"`, `"top-right"`, `"bottom-left"`, `"bottom-center"` or
+`"bottom-right"`. The default is `Toaster`'s `defaultPosition`. At the top,
+newer toasts show above older ones, and at the bottom, below them:
+
+```tsx
+toast("Message sent.", { position: "bottom-center" });
+```
+
+---
+
+## Clearing Toasts
+
+Call `clearToasts` to remove every toast at once, including the waiting
+ones, like when the user logs out. They disappear right away, without their
+closing animations:
+
+```tsx
+import { clearToasts } from "@wondesign/toast";
+
+async function logOut() {
+  clearToasts();
+  await signOut();
+}
+```

@@ -1,0 +1,163 @@
+# Usage
+
+The store comes with an imperative API, `addToast`, and a hook to read what
+it adds. Building your own toaster on them takes the six steps below. For
+every function, hook and type, refer to [API](/ui/toast/store/api).
+
+---
+
+## 1. Declare Your Types
+
+Declare the options your toasts take by extending `BaseToastOptions`, and
+pass them to `addToast` as the second argument. They're passed on to the
+toast as they are, so your toasts are `BaseToastItem` with your options
+added:
+
+```ts
+import {
+  type BaseToastItem,
+  type BaseToastOptions,
+} from "@wondesign/toast/store";
+
+export interface MyToastOptions extends BaseToastOptions {
+  tone?: "neutral" | "danger";
+}
+
+export type MyToastItem = BaseToastItem & MyToastOptions;
+```
+
+---
+
+## 2. Declare Your APIs
+
+Wrap `addToast` once, so the rest of your app calls a typed API of your own.
+Pass your options type to `addToast`: without it, **the options aren't
+type-checked correctly**, and a misspelled option still compiles, and is
+passed on to your toaster as it is:
+
+```ts
+import { addToast } from "@wondesign/toast/store";
+
+export function myToast(message: string, options?: MyToastOptions) {
+  // pass the type, or misspelled options still compile
+  addToast<MyToastOptions>(message, options);
+}
+```
+
+---
+
+## 3. Build Your Components
+
+Your options only take effect in components of your own. Building them with
+[Headless Toast](/foundations/headless/toast) is strongly recommended, since
+it handles timing, pausing and screen readers for you. If you build yours
+with it too, read its docs carefully first.
+
+Each toast comes with two functions. `dismiss` starts closing the toast, but
+keeps it in place while it animates out. `remove` takes it away. Call
+`remove` once the closing animation ends:
+
+```tsx
+import { useEffect } from "react";
+import {
+  Toast,
+  ToastClose,
+  ToastMessage,
+  useToast,
+} from "@wondesign/headless/Toast";
+
+function MyToast({ toast }: { toast: MyToastItem }) {
+  return (
+    <Toast
+      isOpen={toast.isOpen}
+      duration={toast.duration}
+      // called when the time is up, by `ToastClose` and Esc
+      onOpenChange={toast.dismiss}
+      keepMounted
+      className={toast.tone}
+    >
+      <ToastMessage>{toast.message}</ToastMessage>
+      <ToastClose>Close</ToastClose>
+      <RemoveOnClose remove={toast.remove} />
+    </Toast>
+  );
+}
+
+// removes the toast once its closing animation ends
+function RemoveOnClose({ remove }: { remove: () => void }) {
+  const { status } = useToast();
+
+  useEffect(() => {
+    if (status === "closed") remove();
+  }, [status, remove]);
+
+  return null;
+}
+```
+
+- 📌 **Make sure your components always call `remove`.** A toast that's never
+  removed stays in the store, and keeps its place in your toaster.
+
+---
+
+## 4. Build Your Toaster
+
+`useToastStore` gives the toaster every toast in the store, in the order
+they were shown, so limiting and positioning them is up to your toaster.
+Render them inside one `ToastArea` that stays in the page, so each toast is
+announced as it appears:
+
+```tsx
+import { useEffect } from "react";
+import { ToastArea } from "@wondesign/headless/Toast";
+import { useToastStore } from "@wondesign/toast/store";
+
+export function MyToaster() {
+  const { toasts, clearToasts } = useToastStore<MyToastItem>();
+
+  // clears every toast on unmount, so old ones don't show up again on remount
+  useEffect(() => clearToasts, [clearToasts]);
+
+  return (
+    <ToastArea className="area">
+      {/* shows up to 3 at once; the rest wait their turn */}
+      {toasts.slice(0, 3).map((toast) => (
+        <MyToast key={toast.id} toast={toast} />
+      ))}
+    </ToastArea>
+  );
+}
+```
+
+---
+
+## 5. Place Your Toaster
+
+Place your toaster once, where it stays in the page, like the root layout.
+For examples per framework, refer to
+[Placing the Toaster](/ui/toast/toaster/setup#placing-the-toaster):
+
+```tsx
+<body>
+  {children}
+  <MyToaster />
+</body>
+```
+
+---
+
+## 6. Call Your APIs
+
+Your APIs aren't hooks, so they can be called from any code that runs in the
+browser, like an event handler, an effect, or a function outside React
+altogether. **On the server, they add nothing**, and only log a warning in
+development:
+
+```ts
+import { myToast } from "./myToast";
+
+export async function saveDraft(draft: Draft) {
+  await api.save(draft);
+  myToast("Draft saved.", { tone: "neutral" });
+}
+```

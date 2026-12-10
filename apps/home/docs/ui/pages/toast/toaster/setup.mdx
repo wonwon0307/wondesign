@@ -1,0 +1,228 @@
+# Setup
+
+This page explains how to set up `Toaster`, and what each of its props does.
+
+---
+
+## Placing the Toaster
+
+Place `Toaster` once, where it stays in the page, like the root layout. It
+renders nothing until a toast is shown. Where the root layout lives depends
+on your framework.
+
+- ⚠️ **Place `Toaster` exactly once**, and not next to a toaster built with
+  the [Store](/ui/toast/store). Every toaster reads the same toasts, so
+  **every toast shows up in each of them**.
+- ⚠️ **Keep `Toaster` in the page at all times.** When it unmounts, **every
+  toast is removed**, including the waiting ones.
+
+### NextJS (App Router)
+
+`Toaster` is a client component, so a server layout can render it:
+
+```tsx
+// app/layout.tsx
+import { Toaster } from "@wondesign/toast";
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Toaster />
+      </body>
+    </html>
+  );
+}
+```
+
+### React Router (Framework Mode)
+
+Render `Toaster` in the root `Layout`, next to the routes:
+
+```tsx
+// app/root.tsx
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Toaster } from "@wondesign/toast";
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        {children}
+        <Toaster />
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+export default function App() {
+  return <Outlet />;
+}
+```
+
+### Client-only Apps
+
+In client-only apps (Vite, Rsbuild, Parcel, etc.), render `Toaster` next to
+your app at the root. With Vite:
+
+```tsx
+// main.tsx
+import { createRoot } from "react-dom/client";
+import { Toaster } from "@wondesign/toast";
+
+createRoot(document.getElementById("root")!).render(
+  <>
+    <App />
+    <Toaster />
+  </>,
+);
+```
+
+---
+
+## Customization
+
+`Toaster` comes with props for setting the default position and the limit
+per position, and for rendering toasts with your own component and options.
+
+### Default Position
+
+Pass `defaultPosition` to choose where a toast shows when it's called
+without its own `position`. The default is `"top-right"`:
+
+```tsx
+<Toaster defaultPosition="bottom-center" />
+```
+
+- 📌 **A `position` passed to `toast` always wins** over the one on
+  `Toaster`. For details, refer to
+  [Usage](/ui/toast/toaster/usage#position).
+
+### Limit per Position
+
+Unlike [alerts](/ui/alert), toasts don't wait for one another. Up to
+`maxPerPosition` show at once, and the default is `5`. **The limit counts
+each position on its own**: with the default, five toasts can show at the
+top right and another five at the bottom center at the same time. Toasts
+over the limit **wait until an earlier one in the same position closes**, in
+the order they were called:
+
+```tsx
+<Toaster maxPerPosition={3} />
+```
+
+- 📌 **A `maxPerPosition` of `0` or less shows nothing.** It logs a warning
+  in development, and nothing at all in production.
+
+### Building Your Own Toasts
+
+Pass your own component to `Toaster` as `ToastComponent`, and it renders
+every toast in place of the default one. `Toaster` handles the `ToastArea`
+and the positions, so you don't have to set them up yourself.
+
+The example below builds it with
+[Headless Toast](/foundations/headless/toast), which is strongly recommended,
+since it handles timing, pausing and screen readers for you. If you build
+yours with it too, read its docs carefully first: its rules, like how it
+handles `duration`, apply to your toasts too.
+
+Each toast comes with two functions. `dismiss` starts closing the toast, but
+keeps it in place while it animates out. `remove` takes it away, so a
+waiting toast can show. Call `remove` once the closing animation ends:
+
+```tsx
+import { useEffect } from "react";
+import { Toaster, type ToastComponentProps } from "@wondesign/toast";
+import {
+  Toast,
+  ToastClose,
+  ToastDescription,
+  ToastMessage,
+  useToast,
+} from "@wondesign/headless/Toast";
+
+function MyToast({ toast }: ToastComponentProps) {
+  return (
+    <Toast
+      isOpen={toast.isOpen}
+      duration={toast.duration}
+      // called when the time is up, by `ToastClose` and Esc
+      onOpenChange={toast.dismiss}
+      keepMounted
+      // style the toast by `toast.type`: "default", "info", "success", "warning" or "error"
+      className={toast.type}
+    >
+      <ToastMessage>{toast.message}</ToastMessage>
+      {toast.description && (
+        <ToastDescription>{toast.description}</ToastDescription>
+      )}
+      <ToastClose>Close</ToastClose>
+      <RemoveOnClose remove={toast.remove} />
+    </Toast>
+  );
+}
+
+// removes the toast once its closing animation ends
+function RemoveOnClose({ remove }: { remove: () => void }) {
+  const { status } = useToast();
+
+  useEffect(() => {
+    if (status === "closed") remove();
+  }, [status, remove]);
+
+  return null;
+}
+
+// renders every toast with `MyToast`, in place of the default component
+<Toaster ToastComponent={MyToast} />;
+```
+
+- 📌 **Include a `ToastClose`.** Without one, a toast with `duration: 0`
+  can only be closed with Esc while it's focused.
+- 📌 **Make sure your component always calls `remove`.** A toast that's never
+  removed keeps its place, so toasts over the limit wait behind it forever.
+
+### Adding Your Own Options
+
+To pass options of your own, like a tone or an icon, create your own `toast`
+(the imperative API) with `createToastApi`, passing your options type as its
+type argument, and read the options in your own component. Your options are
+passed on to the toast as they are:
+
+```tsx
+import {
+  Toaster,
+  createToastApi,
+  type ToastComponentProps,
+  type ToastItem,
+  type ToastOptions,
+} from "@wondesign/toast";
+
+interface MyToastOptions extends ToastOptions {
+  tone?: "neutral" | "brand";
+}
+
+type MyToastItem = ToastItem & MyToastOptions;
+
+// pass the type, or misspelled options still compile
+// use this `toast` across your app, in place of the one from the package
+export const toast = createToastApi<MyToastOptions>();
+
+function MyToast({ toast }: ToastComponentProps<MyToastItem>) {
+  // ...render it like above, and style it by `toast.tone`
+}
+
+<Toaster ToastComponent={MyToast} />;
+```
+
+For everything your component receives, refer to
+[API](/ui/toast/toaster/api#component-props).
