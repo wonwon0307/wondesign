@@ -2,7 +2,7 @@ import { AsChild } from "@/AsChild/AsChild";
 
 export interface ButtonProps extends Omit<
   React.ComponentProps<"button">,
-  "disabled" | "aria-disabled" | "aria-busy"
+  "disabled" | "aria-disabled"
 > {
   isDisabled?: boolean;
   isLoading?: boolean;
@@ -50,7 +50,6 @@ export function Button({
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       aria-disabled={disableEvents || undefined}
-      aria-busy={isLoading || undefined}
       data-disabled={isDisabled || undefined}
       data-loading={isLoading || undefined}
     >

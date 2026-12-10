@@ -73,9 +73,8 @@ describe("Button - asChild", () => {
     expect(button).toBeTruthy();
     expect(button.textContent).toBe("Click me");
 
-    // aria-disabled, aria-busy, data-disabled, data-loading 속성 확인
+    // aria-disabled, data-disabled, data-loading 속성 확인
     expect(button.getAttribute("aria-disabled")).toBe("true");
-    expect(button.getAttribute("aria-busy")).toBe("true");
     expect(button.dataset.disabled).toBe("true");
     expect(button.dataset.loading).toBe("true");
 
