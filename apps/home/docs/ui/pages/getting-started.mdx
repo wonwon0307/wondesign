@@ -1,0 +1,83 @@
+---
+title: Getting Started
+description: Set up your app for WonDesign UI with a CSS reset, design tokens and light / dark switching.
+---
+
+# Setting Up WonDesign UI
+
+WonDesign UI is built on [WonDesign Foundations](/foundations/introduction).
+Install `@wondesign/ui` alone, and every component works out of the box, with
+the default styles.
+
+To get the most out of it, **set up the three Styling packages alongside it**:
+a CSS reset for a consistent baseline, the tokens to make the look your own,
+and the theme to switch between light and dark, or between named themes of your
+own. This page sets up all three in your app.
+
+---
+
+## Installation
+
+```bash
+pnpm add @wondesign/ui @wondesign/reset-css @wondesign/tokens @wondesign/theme
+```
+
+---
+
+## Setting Up Your App
+
+Set these up just once, at the root of your app, and every page and component
+picks them up. The reset clears the browser's defaults, the tokens
+load as CSS variables, and the theme is applied before the first paint, so
+your app starts from a consistent look with no flash.
+
+The example below uses the WonDesign preset and light / dark mode. For more
+details about each package, refer to [Reset CSS](/foundations/reset-css),
+[Tokens](/foundations/tokens) and [Theme](/foundations/theme). They cover much
+more, like your own token values, named themes, and setups for other
+frameworks.
+
+### Example
+
+A root layout in NextJS (App Router):
+
+```tsx
+// app/layout.tsx
+import "@wondesign/reset-css";
+import { wondesignTokenVariables } from "@wondesign/tokens";
+import { LightDarkProvider } from "@wondesign/theme/light-dark";
+import { LightDarkScript } from "@wondesign/theme/light-dark/server";
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    // Required: LightDarkScript sets attributes on <html> before React hydrates
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: wondesignTokenVariables }} />
+        <LightDarkScript />
+      </head>
+      <body>
+        <LightDarkProvider>{children}</LightDarkProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+- 🔹 **Reset CSS** clears browser default styles.
+- 🔹 **The `<style>` tag** loads the tokens as CSS variables, with the
+  WonDesign preset values.
+- 🔹 **`LightDarkScript`** applies the saved light or dark mode before the first
+  paint, so the page doesn't flash.
+- 🔹 **`LightDarkProvider`** lets your components read and switch the mode.
+
+---
+
+## Watch Out
+
+- ⚠️ **light-dark() colors in some frameworks**: Some frameworks (like NextJS)
+  rewrite `light-dark()` for older browsers, which **can show unexpected
+  colors**. Refer to
+  [Light Dark](/foundations/theme/light-dark/overview#watch-out) for the fix.
