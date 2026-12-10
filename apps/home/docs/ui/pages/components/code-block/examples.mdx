@@ -24,12 +24,12 @@ supported languages, refer to Shiki's
     border-radius: 8px;
 }`}
   />
-  <CodeBlock lang="bash" code="pnpm add @wondesign/code" />
+  <CodeBlock lang="bash" code="pnpm add @wondesign/ui" />
 </Preview>
 
 ```tsx
 <CodeBlock code={css} lang="css" />
-<CodeBlock code="pnpm add @wondesign/code" lang="bash" />
+<CodeBlock code="pnpm add @wondesign/ui" lang="bash" />
 ```
 
 - 📌 **An unsupported language shows plain text without a warning**. Check
@@ -123,9 +123,9 @@ are applied, including the positioning:
 
 <Preview orientation="vertical">
   <div style={{ position: "relative", alignSelf: "stretch" }}>
-    <CodeBlock lang="bash" code="pnpm add @wondesign/code" />
+    <CodeBlock lang="bash" code="pnpm add @wondesign/ui" />
     <CopyCodeButton
-      code="pnpm add @wondesign/code"
+      code="pnpm add @wondesign/ui"
       style={{
         position: "absolute",
         top: "var(--spacing-md)",
@@ -152,7 +152,7 @@ label. To style the copied state, use `[data-state="copied"]`, which is
 `"idle"` otherwise:
 
 <Preview orientation="vertical">
-  <CopyCodeButton code="pnpm add @wondesign/code">{"Copy"}</CopyCodeButton>
+  <CopyCodeButton code="pnpm add @wondesign/ui">{"Copy"}</CopyCodeButton>
 </Preview>
 
 ```tsx

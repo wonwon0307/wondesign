@@ -22,7 +22,7 @@ import { CodeBlock, CopyCodeButton } from "@wondesign/ui/CodeBlock";
 - ✅ **Max Lines**: Show a set number of lines, and scroll for the rest
 - ✅ **Line Numbers**: Number each line, without the numbers ending up in copied code
 - ✅ **Copy Button**: Copies the code in one click, and shows a check once it's copied
-- ✅ **Ref Forwarding**: Your `ref` reaches the rendered element
+- ✅ **Ref Forwarding**: Your ref reaches the rendered element
 
 ---
 
@@ -66,19 +66,11 @@ const code = `function add(a: number, b: number) {
 </div>;
 ```
 
+To change a code block's look beyond its props, pass `className` or
+`style`. For details, refer to [Styling](/ui/styling).
 For every prop, refer to the [API tab](/ui/components/code-block/api).
 
 - 📌 Pass the code as `code`, since **`children` are ignored**.
-
----
-
-## Styling
-
-`CodeBlock` relies on the WonDesign tokens, especially the code font. To
-change the look of every code block across your app, redeclare those tokens.
-For their names, refer to
-[Design Tokens](/foundations/tokens/design-tokens/tokens#font-family). To change a
-single code block's look beyond its props, pass `className` or `style`.
 
 ---
 

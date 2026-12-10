@@ -1,7 +1,11 @@
 # API
 
 ```ts
-import { Button, type ButtonProps } from "@wondesign/ui/Button";
+import {
+  Button,
+  type ButtonProps,
+  type ButtonVariant,
+} from "@wondesign/ui/Button";
 ```
 
 ---
@@ -15,7 +19,7 @@ the [Examples tab](/ui/components/button/examples).
 ```ts
 interface ButtonProps {
   children: React.ReactNode;
-  variant?: "primary" | "secondary" | "destructive"; // defaults to `"primary"`
+  variant?: ButtonVariant; // defaults to `"primary"`
   size?: "small" | "medium" | "large"; // defaults to `"medium"`
   outlined?: boolean; // defaults to `false`
   stretch?: boolean; // defaults to `false`
@@ -37,4 +41,19 @@ interface ButtonProps {
 ```ts
 "data-disabled": "true" | undefined; // present when disabled
 "data-loading": "true" | undefined; // present when loading
+```
+
+---
+
+## Types
+
+The types to use with `Button` in your own components.
+
+### ButtonVariant
+
+The variants `Button` takes, like for passing a variant through your own
+component.
+
+```ts
+type ButtonVariant = "primary" | "secondary" | "destructive";
 ```

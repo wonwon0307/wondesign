@@ -20,8 +20,8 @@ import { Heading } from "@wondesign/ui/Heading";
 
 - ✅ **Six Levels**: Each level renders its own heading element, at its own size
 - ✅ **Custom Styles**: Apply your own styles to any level
-- ✅ **Single Line by Default**: Long titles are cut off with an ellipsis, or after as many lines as you like
-- ✅ **Ref Forwarding**: Your `ref` reaches the rendered element
+- ✅ **Single Line**: Long titles are cut off after one line, or as many as you like
+- ✅ **Ref Forwarding**: Your ref reaches the rendered element
 
 ---
 
@@ -45,16 +45,9 @@ what each prop does, refer to the
 <Heading level={4}>Billing</Heading>
 ```
 
+To change a heading's look beyond its props, pass `className` or `style`. For
+details, refer to [Styling](/ui/styling).
 For every prop, refer to the [API tab](/ui/components/heading/api).
-
----
-
-## Styling
-
-`Heading` relies mostly on the WonDesign typography tokens. To change the
-look of every heading across your app, redeclare those tokens. For their
-names, refer to [Design Tokens](/foundations/tokens/design-tokens/tokens#typography). To
-change a single heading's look beyond its props, pass `className` or `style`.
 
 ---
 

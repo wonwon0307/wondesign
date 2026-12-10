@@ -20,9 +20,9 @@ import { Keyboard } from "@wondesign/ui/Keyboard";
 
 ## Key Features
 
-- ✅ **Your Own Keys**: Shows any key exactly as you write it, like `Enter` or `⌘`
-- ✅ **Shortkeys**: Shows a shortcut from the same shortkey you bind with `useShortkey`
-- ✅ **Platform-Aware**: Shows `⌘ K` on a Mac, and `Ctrl K` everywhere else
+- ✅ **Your Own Keys**: Shows any key exactly as you write it
+- ✅ **Shortkeys**: Shows the same shortkey you bind with Shortkey
+- ✅ **Platform-Aware**: Shows each shortcut the way the user's platform writes it
 - ✅ **Familiar Order**: Shows modifiers in each platform's usual order
 - ✅ **Screen Reader Support**: Reads a shortcut's key names, handled for you
 - ✅ **Three Sizes**: Small, medium and large, to match the text around it
@@ -51,6 +51,8 @@ what each prop does, refer to the
 <Keyboard shortkey="Mod+K" />
 ```
 
+To change a key's look beyond its props, pass `className` or `style`. For
+details, refer to [Styling](/ui/styling).
 For every prop, refer to the [API tab](/ui/components/keyboard/api).
 
 - 📌 Pass either `children` or `shortkey`. Passing both is a type error.
@@ -75,16 +77,6 @@ useShortkey(SEARCH_SHORTKEY, openSearch);
   Search <Keyboard shortkey={SEARCH_SHORTKEY} />
 </button>;
 ```
-
----
-
-## Styling
-
-`Keyboard` relies on the WonDesign tokens, especially the code font. To
-change the look of every key across your app, redeclare those tokens. For
-their names, refer to
-[Design Tokens](/foundations/tokens/design-tokens/tokens#font-family). To change a
-single key's look beyond its props, pass `className` or `style`.
 
 ---
 

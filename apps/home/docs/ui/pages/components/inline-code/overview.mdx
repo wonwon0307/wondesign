@@ -21,7 +21,7 @@ import { InlineCode } from "@wondesign/ui/InlineCode";
 - ✅ **Three Sizes**: Small, medium and large, to match the text around it
 - ✅ **Fits the Text**: Takes the color of the text around it
 - ✅ **Wraps Long Code**: Long paths and URLs wrap, instead of running past the edge
-- ✅ **Ref Forwarding**: Your `ref` reaches the rendered element
+- ✅ **Ref Forwarding**: Your ref reaches the rendered element
 
 ---
 
@@ -34,30 +34,22 @@ does, refer to the [Examples tab](/ui/components/inline-code/examples).
 <Preview orientation="vertical">
   <p>
     {"Run "}
-    <InlineCode>{"pnpm add @wondesign/code"}</InlineCode>
+    <InlineCode>{"pnpm add @wondesign/ui"}</InlineCode>
     {" to install the package."}
   </p>
 </Preview>
 
 ```tsx
-<InlineCode>pnpm add @wondesign/code</InlineCode>
+<InlineCode>pnpm add @wondesign/ui</InlineCode>
 ```
 
+To change an inline code's look beyond its props, pass `className` or
+`style`. For details, refer to [Styling](/ui/styling).
 For every prop, refer to the [API tab](/ui/components/inline-code/api).
 
 - ⚠️ **Keep inline code short.** Long code, like a file path or a URL, wraps
   as one block inside its own background, **instead of flowing with the
   sentence**.
-
----
-
-## Styling
-
-`InlineCode` relies on the WonDesign tokens, especially the code font. To
-change the look of every inline code across your app, redeclare those
-tokens. For their names, refer to
-[Design Tokens](/foundations/tokens/design-tokens/tokens#font-family). To change a
-single inline code's look beyond its props, pass `className` or `style`.
 
 ---
 

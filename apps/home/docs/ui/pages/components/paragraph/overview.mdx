@@ -20,9 +20,9 @@ import { Paragraph } from "@wondesign/ui/Paragraph";
 
 - ✅ **Three Sizes**: Small, medium and large, on the type scale
 - ✅ **Two Tones**: Default and muted colors
-- ✅ **Selectable Element**: Render it as a `<p>`, `<div>` or `<span>`
+- ✅ **Fitting Element**: Renders the element that fits where it's used, like inline text
 - ✅ **Line Clamping**: Cut long text off after as many lines as you like
-- ✅ **Ref Forwarding**: Your `ref` reaches the rendered element
+- ✅ **Ref Forwarding**: Your ref reaches the rendered element
 
 ---
 
@@ -49,17 +49,9 @@ what each prop does, refer to the
 <Paragraph>Each step takes only a few minutes.</Paragraph>
 ```
 
+To change a paragraph's look beyond its props, pass `className` or `style`.
+For details, refer to [Styling](/ui/styling).
 For every prop, refer to the [API tab](/ui/components/paragraph/api).
-
----
-
-## Styling
-
-`Paragraph` relies mostly on the WonDesign typography tokens. To change the
-look of every paragraph across your app, redeclare those tokens. For their
-names, refer to [Design Tokens](/foundations/tokens/design-tokens/tokens#typography). To
-change a single paragraph's look beyond its props, pass `className` or
-`style`.
 
 ---
 

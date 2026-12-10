@@ -15,7 +15,7 @@ Pick the font size with `size`, and the color with `tone`.
 
 ### Sizes
 
-The `size` property sets the font size. It's `"medium"` by default:
+The `size` property sets the font size. The default is `"medium"`:
 
 <Preview orientation="vertical">
   <Description size="large">
@@ -37,7 +37,7 @@ The `size` property sets the font size. It's `"medium"` by default:
 
 ### Tones
 
-The `tone` property sets the color, with four options. Without it, the
+The `tone` property sets the color, with five options. Without it, the
 description uses `"default"`, the same color as body text, for a description
 that's read like any other text, like a page summary:
 
@@ -65,6 +65,29 @@ metadata:
 <Heading level={4}>Quarterly Report</Heading>
 <Description size="small" tone="muted">
   Last edited 3 days ago by Alex
+</Description>
+```
+
+`"inverted"` uses the inverted text color, for text on an inverted surface,
+like a tooltip or a dark banner:
+
+<Preview orientation="vertical">
+  <div
+    style={{
+      padding: "var(--spacing-md)",
+      borderRadius: "var(--radius-sm)",
+      backgroundColor: "var(--color-background-inverted)",
+    }}
+  >
+    <Description size="small" tone="inverted">
+      {"Only you can see this draft."}
+    </Description>
+  </div>
+</Preview>
+
+```tsx
+<Description size="small" tone="inverted">
+  Only you can see this draft.
 </Description>
 ```
 
@@ -114,9 +137,9 @@ that went right or wrong, like a field check:
 
 ## Element
 
-Pass `as` to render the element that fits where it's used. It renders a
-`<p>` by default, and the other options are `"span"`, `"div"`, `"figcaption"`
-and `"dd"`:
+Pass `as` to render the element that fits where it's used. The default is
+`"p"`, and the other options are `"span"`, `"div"`, `"figcaption"` and
+`"dd"`:
 
 <Preview orientation="vertical">
   <dl
@@ -216,7 +239,7 @@ characters, or `"full"` to run the full width of the container:
 
 The `wrap` property sets
 [the CSS `text-wrap` property](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap),
-and it's `"pretty"` by default. Each description below has the same text and
+and the default is `"pretty"`. Each description below has the same text and
 line length:
 
 <Preview orientation="vertical">

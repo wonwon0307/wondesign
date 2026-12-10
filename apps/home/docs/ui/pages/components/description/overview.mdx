@@ -19,11 +19,11 @@ import { Description } from "@wondesign/ui/Description";
 ## Key Features
 
 - ✅ **Three Sizes**: Small, medium and large, on the type scale
-- ✅ **Four Tones**: Default, muted, danger and success colors
+- ✅ **Five Tones**: Default, muted, inverted, danger and success colors
 - ✅ **Readable Lines**: Long text wraps at about 60 characters by default, or at the length you set
-- ✅ **Selectable Element**: Render it as a `<p>`, `<span>`, `<div>`, `<figcaption>` or `<dd>`
+- ✅ **Fitting Element**: Renders the element that fits where it's used, like a caption
 - ✅ **Line Clamping**: Cut long text off after as many lines as you like
-- ✅ **Ref Forwarding**: Your `ref` reaches the rendered element
+- ✅ **Ref Forwarding**: Your ref reaches the rendered element
 
 ---
 
@@ -49,17 +49,9 @@ each prop does, refer to the
 </Description>
 ```
 
+To change a description's look beyond its props, pass `className` or
+`style`. For details, refer to [Styling](/ui/styling).
 For every prop, refer to the [API tab](/ui/components/description/api).
-
----
-
-## Styling
-
-`Description` relies mostly on the WonDesign typography tokens. To change the
-look of every description across your app, redeclare those tokens. For their
-names, refer to [Design Tokens](/foundations/tokens/design-tokens/tokens#typography). To
-change a single description's look beyond its props, pass `className` or
-`style`.
 
 ---
 
