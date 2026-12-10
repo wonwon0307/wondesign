@@ -1,0 +1,39 @@
+# Store
+
+`@wondesign/alert/store` is the store behind every alerter, with functions to
+add alerts, confirms and prompts, and a React hook to read them. Use it to
+build an alerter with options of your own, like a tone or more buttons. The
+store only holds the items, so rendering and answering them is up to your
+alerter.
+
+If the default options are enough, use [Alerter](/ui/alert/alerter) instead,
+with your own components for a look of your own.
+
+```tsx
+import {
+  addAlert,
+  addConfirm,
+  addPrompt,
+  useAlertStore,
+} from "@wondesign/alert/store";
+```
+
+---
+
+## Key Features
+
+- ✅ **Your Own Alerter**: Render items in your own layout
+- ✅ **Your Own Options**: Every option you pass reaches your alerter, fully typed
+- ✅ **Awaitable**: Await the answer your alerter gives back
+- ✅ **One at a Time**: Items added while another is open wait their turn, in order
+- ✅ **Safe on the Server**: Reads as empty on the server, and adds nothing there
+
+To build your own alerter, refer to [Usage](/ui/alert/store/usage). For every
+function, hook and type, refer to [API](/ui/alert/store/api).
+
+---
+
+## Watch Out
+
+- ⚠️ **Render your alerter exactly once**, and not next to `Alerter`. Every
+  alerter reads the same store, so **every item shows up in each of them**.

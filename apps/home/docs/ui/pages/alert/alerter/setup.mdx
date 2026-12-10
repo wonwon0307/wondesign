@@ -1,0 +1,185 @@
+# Setup
+
+This page explains how to set up `Alerter`, and what each of its props does.
+
+---
+
+## Placing the Alerter
+
+Place `Alerter` once, where it stays in the page, like the root layout. It
+renders nothing until an item is shown. Where the root layout lives depends on
+your framework.
+
+- ⚠️ **Place `Alerter` exactly once**, and not next to an alerter built with
+  the [Store](/ui/alert/store). Every alerter reads the same items, so
+  **every item shows up in each of them**.
+- ⚠️ **Keep `Alerter` in the page at all times.** When it unmounts, **every
+  item is removed**, including the waiting ones, and each resolves as if it
+  was cancelled.
+
+### NextJS (App Router)
+
+`Alerter` is a client component, so a server layout can render it:
+
+```tsx
+// app/layout.tsx
+import { Alerter } from "@wondesign/alert";
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Alerter />
+      </body>
+    </html>
+  );
+}
+```
+
+### React Router (Framework Mode)
+
+Render `Alerter` in the root `Layout`, next to the routes:
+
+```tsx
+// app/root.tsx
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Alerter } from "@wondesign/alert";
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        {children}
+        <Alerter />
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+export default function App() {
+  return <Outlet />;
+}
+```
+
+### Client-only Apps
+
+In client-only apps (Vite, Rsbuild, Parcel, etc.), render `Alerter` next to
+your app at the root. With Vite:
+
+```tsx
+// main.tsx
+import { createRoot } from "react-dom/client";
+import { Alerter } from "@wondesign/alert";
+
+createRoot(document.getElementById("root")!).render(
+  <>
+    <App />
+    <Alerter />
+  </>,
+);
+```
+
+---
+
+## Customization
+
+`Alerter` comes with props for setting the default labels, and for rendering
+items with your own components.
+
+### Default Labels
+
+The buttons read "Close" on an alert, and "Confirm" and "Cancel" on a
+confirm and a prompt. Pass `closeLabel`, `confirmLabel` and `cancelLabel` to
+change the labels used whenever a function is called without its own:
+
+```tsx
+<Alerter closeLabel="Back" confirmLabel="OK" cancelLabel="Go back" />
+```
+
+- 📌 **A label passed to `showAlert`, `showConfirm` or `showPrompt` always
+  wins** over the one on `Alerter`. For details, refer to
+  [Usage](/ui/alert/alerter/usage#labels).
+
+### Building Your Own Components
+
+Pass your own components to `Alerter` as `AlertComponent`,
+`ConfirmComponent` and `PromptComponent`, and each renders every item of its
+type in place of the default one. Pass only the ones you want to change.
+
+The example below builds a confirm with
+[Headless Alert](/foundations/headless/alert), which is strongly recommended:
+it handles focus, the page behind and screen readers for you. If you build
+yours with it too, read its docs carefully first.
+
+Each item comes with two functions. `dismiss` answers the item and starts
+closing it, but keeps it in place while it animates out. `remove` takes it
+away, so the next item can show. Call `remove` once the closing animation
+ends:
+
+```tsx
+import { useEffect } from "react";
+import { Alerter, type ConfirmComponentProps } from "@wondesign/alert";
+import {
+  AlertProvider,
+  AlertBackdrop,
+  AlertContent,
+  AlertTitle,
+  AlertMessage,
+  AlertClose,
+  useAlert,
+} from "@wondesign/headless/Alert";
+
+function MyConfirm({ confirm }: ConfirmComponentProps) {
+  // called by "Cancel" and Esc, so both answer `false`
+  const onOpenChange = (newOpen: boolean) => {
+    if (!newOpen) confirm.dismiss(false);
+  };
+
+  return (
+    <AlertProvider isOpen={confirm.isOpen} onOpenChange={onOpenChange}>
+      <AlertBackdrop className="backdrop" />
+      <AlertContent className="content">
+        <AlertTitle>{confirm.title}</AlertTitle>
+        <AlertMessage>{confirm.message}</AlertMessage>
+        <AlertClose>{confirm.cancelLabel}</AlertClose>
+        {/* answers `true` before the close runs */}
+        <AlertClose onClick={() => confirm.dismiss(true)}>
+          {confirm.confirmLabel}
+        </AlertClose>
+      </AlertContent>
+      <RemoveOnClose remove={confirm.remove} />
+    </AlertProvider>
+  );
+}
+
+// removes the item once its closing animation ends
+function RemoveOnClose({ remove }: { remove: () => void }) {
+  const { status } = useAlert();
+
+  useEffect(() => {
+    if (status === "closed") remove();
+  }, [status, remove]);
+
+  return null;
+}
+
+// renders every confirm with `MyConfirm`, and alerts and prompts as they are
+<Alerter ConfirmComponent={MyConfirm} />;
+```
+
+- 📌 Only the first answer counts. Once an item is dismissed, later calls to
+  `dismiss` or `remove` don't change the result.
+- 📌 **An item that's never removed blocks the ones waiting behind it**, even
+  after it's dismissed, so make sure your component always calls `remove`.
+
+For everything your components receive, refer to
+[API](/ui/alert/alerter/api#component-props).

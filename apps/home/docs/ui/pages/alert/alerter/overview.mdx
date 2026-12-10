@@ -1,0 +1,49 @@
+# Alerter
+
+`Alerter` shows alerts, confirms and prompts from a single `showAlert`,
+`showConfirm` or `showPrompt` call, from anywhere in your app, and lets you
+await the user's answer. The default components are built on
+[Headless Alert](/foundations/headless/alert), so focus, the page behind and
+screen readers are already handled.
+
+For options of your own, like a tone or more buttons, build your own
+alerter with the [Store](/ui/alert/store) instead. For messages that don't
+need an answer, use a [Toast](/ui/toast) instead.
+
+```tsx
+import { Alerter, showAlert, showConfirm, showPrompt } from "@wondesign/alert";
+```
+
+---
+
+## Key Features
+
+- ✅ **Ready to Use**: Show an alert, a confirm or a prompt with one function call
+- ✅ **Call From Anywhere**: Show an item from any code in the browser, even outside React
+- ✅ **Awaitable**: Await the user's answer, like the browser's own confirm and prompt
+- ✅ **One at a Time**: Items shown while another is open wait their turn, in order
+- ✅ **Closes on Esc**: Esc closes an alert, and cancels a confirm or a prompt
+- ✅ **No Accidental Closes**: Clicking outside the item leaves it open
+- ✅ **App-Wide Labels**: Set the default button labels once, like for another language
+- ✅ **Your Own Look**: Render each type with your own component
+- ✅ **Accessible by Default**: Announced as an alert dialog, with focus moved in and kept inside
+
+To place `Alerter` in your app, or render items with your own components,
+refer to [Setup](/ui/alert/alerter/setup). To show items and await the
+answer, refer to [Usage](/ui/alert/alerter/usage). For every function, prop
+and type, refer to [API](/ui/alert/alerter/api).
+
+---
+
+## Known Issues
+
+- 🐞 **Inherited from Headless Alert**: The default components are built on
+  [Headless Alert](/foundations/headless/alert), so they share its
+  [known issues](/foundations/headless/alert#known-issues), like the page
+  shifting sideways while an item is open.
+
+---
+
+## Upcoming Features
+
+- 🔜 **Priority**: Show an urgent item before the ones already waiting
