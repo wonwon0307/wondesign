@@ -1,0 +1,23 @@
+# API
+
+```ts
+import { Heading, type HeadingProps } from "@wondesign/ui/Heading";
+```
+
+---
+
+## Props
+
+Renders an `<h1>`–`<h6>`, and accepts all of its props. For what each prop
+does, refer to the [Examples tab](/ui/components/heading/examples).
+
+```ts
+interface HeadingProps {
+  children: React.ReactNode;
+  level: 1 | 2 | 3 | 4 | 5 | 6;
+  size?: "smaller" | "normal" | "larger"; // defaults to `"normal"`
+  maxNumLines?: number; // defaults to `1`
+  ref?: React.Ref<HTMLHeadingElement>;
+  // ...
+}
+```

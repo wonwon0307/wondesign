@@ -1,0 +1,71 @@
+import { IconLink } from "@wondesign/ui/IconLink";
+import { Preview } from "@/widgets/preview";
+
+# IconLink
+
+`IconLink` is a compact link with a single icon, like a link to GitHub or a
+download. It builds on [Anchor](/ui/components/anchor).
+
+For an action that stays on the page, like copying, use
+[IconButton](/ui/components/icon-button) instead.
+
+```tsx
+import { IconLink } from "@wondesign/ui/IconLink";
+```
+
+---
+
+## Key Features
+
+- ✅ **Built-in Icons**: Pass an icon name, and the icon is rendered for you
+- ✅ **Your Own Content**: Or pass any content, like a logo
+- ✅ **Three Appearances**: Filled, outlined or ghost, for how much the link stands out
+- ✅ **Any Size**: Follows the text around it, or takes the size you set
+- ✅ **Rounded or Spacious**: Make the link a circle, or give the icon more room
+
+---
+
+## Usage
+
+`IconLink` helps you render an icon-only link quickly, using its props. Pass
+an icon name from [`@wondesign/icons`](/ui/icons/app-icon/overview#icon-list)
+as `icon` and the destination as `href`, and set the look with props like `appearance`
+and `rounded`. `children` also accepts your own content in place of `icon`, like
+a logo. Below, clicking a link takes you to the top of the page. For what
+each prop does, refer to the
+[Examples tab](/ui/components/icon-link/examples).
+
+<Preview>
+  <IconLink icon="download" href="#" aria-label="Download" />
+  <IconLink
+    icon="package"
+    appearance="filled"
+    rounded
+    href="#"
+    aria-label="Packages"
+  />
+  <IconLink icon="info" appearance="ghost" href="#" aria-label="Help" />
+</Preview>
+
+```tsx
+<IconLink icon="download" href="#" aria-label="Download" />
+<IconLink icon="package" appearance="filled" rounded href="#" aria-label="Packages" />
+<IconLink icon="info" appearance="ghost" href="#" aria-label="Help" />
+```
+
+- 📌 Give every icon link an `aria-label` that says where it goes, like
+  "Help". Without one, **the link has no name**, and screen readers may read
+  out its URL instead.
+
+To change an icon link's look beyond its props, pass `className` or `style`.
+For details, refer to
+[Styling](/ui/styling).
+For every prop and data attribute, refer to the
+[API tab](/ui/components/icon-link/api).
+
+---
+
+## Upcoming Features
+
+- 🔜 **Color**: Set the color of the link, like the brand color of the site it goes to
+- 🔜 **Built-in Tooltip**: Show the label on hover, so everyone can tell where the link goes

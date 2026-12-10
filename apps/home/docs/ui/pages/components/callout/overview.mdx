@@ -1,0 +1,68 @@
+import { Callout } from "@wondesign/ui/Callout";
+import { Preview } from "@/widgets/preview";
+
+# Callout
+
+`Callout` is a highlighted note that stands out from the text around it, with
+an icon and an optional title. Use it for a note that belongs with the page,
+like how billing works, a setting with side effects, or an expired card.
+
+For a short message that appears above most other components and closes on
+its own, like "Changes saved", use [Toast](/ui/components/toast) instead.
+
+```tsx
+import { Callout } from "@wondesign/ui/Callout";
+```
+
+---
+
+## Key Features
+
+- ✅ **Four Variants**: Info, warning, error and success, each with its own color and icon
+- ✅ **Three Sizes**: Small, medium and large, for the icon, the title and the message together
+- ✅ **Optional Title**: Add a title above the message, or leave it out for a short note
+- ✅ **Custom Icons**: Use any icon from [`@wondesign/icons`](/ui/icons/app-icon/overview#icon-list), or your own
+- ✅ **Consistent Text**: A text title and message render as a `Heading` and a `Paragraph`
+
+---
+
+## Usage
+
+`Callout` helps you add a note quickly, using its props. Pass the message as
+`children`, and set its look with props like `variant` and `title`. Each
+variant comes with its own color and icon. For what each prop does, refer to
+the [Examples tab](/ui/components/callout/examples).
+
+<Preview orientation="vertical">
+  <Callout variant="success" title="Domain verified">
+    {"Emails from your workspace are now sent from @acme.com."}
+  </Callout>
+  <Callout variant="warning">
+    {"Changing your username also changes your profile URL."}
+  </Callout>
+</Preview>
+
+```tsx
+<Callout variant="success" title="Domain verified">
+  Emails from your workspace are now sent from @acme.com.
+</Callout>
+<Callout variant="warning">
+  Changing your username also changes your profile URL.
+</Callout>
+```
+
+To change a callout's look beyond its props, pass `className` or `style`. For
+details, refer to [Styling](/ui/styling).
+For every prop, refer to the [API tab](/ui/components/callout/api).
+
+- 📌 **`className` and `style` apply to the callout's box only.** To style the
+  title, the message or the icon, pass them as your own components, as shown
+  in [Your Own Content](/ui/components/callout/examples#your-own-content).
+
+---
+
+## Known Issues
+
+- 🐞 **A hidden icon still takes space**: With `icon={null}`, **the gap
+  where the icon would be stays**, so the text doesn't line up with the
+  callout's edge.

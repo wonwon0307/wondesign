@@ -1,0 +1,58 @@
+import { LinkButton } from "@wondesign/ui/LinkButton";
+import { Preview } from "@/widgets/preview";
+
+# LinkButton
+
+`LinkButton` is a button that looks like a link, for actions within a
+sentence, like "Show more" or "Undo". It builds on
+[Pressable](/ui/components/pressable).
+
+For a real link that goes to another page, use
+[Hyperlink](/ui/components/hyperlink) instead. For an action that stands on
+its own, like "Save", use [Button](/ui/components/button) instead.
+
+```tsx
+import { LinkButton } from "@wondesign/ui/LinkButton";
+```
+
+---
+
+## Key Features
+
+- ✅ **Looks Like a Link**: Sits within a sentence, in the primary color, and is underlined on hover
+- ✅ **Acts Like a Button**: Screen readers announce it as a button, since it runs an action
+- ✅ **Disabled and Loading States**: Presses are blocked, and the button stays focusable
+
+---
+
+## Usage
+
+`LinkButton` helps you add an action within a sentence. Pass the label as
+`children`, and place it inside your text. Its label stays on one line, so
+it never breaks across two. For what each prop does, refer to the
+[Examples tab](/ui/components/link-button/examples).
+
+<Preview orientation="vertical">
+  <p>
+    {"Your changes were saved. "}
+    <LinkButton>{"Undo"}</LinkButton>
+  </p>
+</Preview>
+
+```tsx
+<p>
+  Your changes were saved. <LinkButton onClick={undo}>Undo</LinkButton>
+</p>
+```
+
+To change a link button's look beyond its props, pass `className` or
+`style`. For details, refer to
+[Styling](/ui/styling).
+For every prop and data attribute, refer to the
+[API tab](/ui/components/link-button/api).
+
+---
+
+## Upcoming Features
+
+- 🔜 **Appearances**: Pick a different look, like [Hyperlink](/ui/components/hyperlink) does
