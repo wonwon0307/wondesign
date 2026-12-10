@@ -1,0 +1,39 @@
+# API
+
+```ts
+import { AppIcon, type IconName, type IconProps } from "@wondesign/icons";
+// or from @wondesign/ui/AppIcon
+```
+
+---
+
+## IconName
+
+A union of every icon name in the set, in kebab-case. Use it to type your own
+props or data that hold an icon name, so only real names are accepted. For
+every name, refer to the [Icon List](/ui/icons/app-icon/overview#icon-list).
+
+```ts
+type IconName; // "alert" | "bell" | "check-circle" | ...
+```
+
+---
+
+## Props
+
+Renders an `<svg>`, and accepts all of its props. `icon` is required, and
+takes an `IconName`. The other props are `IconProps` (re-exported from
+[`@wondesign/svg2tsx`](/foundations/svg2tsx)). For what each prop does, refer
+to [Examples](/ui/icons/app-icon/examples).
+
+```ts
+interface IconProps {
+  size?: number | string; // defaults to `"1em"`
+  color?: string; // defaults to `"currentColor"`
+  "aria-label"?: string;
+  // ...
+}
+```
+
+- 📌 **An unknown name renders nothing**, with a warning in the console. The
+  types catch it, unless the name comes from untyped data.

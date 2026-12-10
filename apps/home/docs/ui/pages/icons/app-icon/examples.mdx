@@ -26,12 +26,14 @@ around it:
 <AppIcon icon="bell" size="2rem" />
 ```
 
+- 📌 **A width or height set in your CSS takes priority over `size`**.
+
 ---
 
 ## Color
 
-The `color` property sets the color, as any CSS color. Without it, the icon
-takes the color of the text around it:
+The `color` property sets the color, as any CSS color. The default is
+`currentColor`, the color of the text around it:
 
 <Preview>
   <AppIcon icon="palette" size={24} />
@@ -43,4 +45,22 @@ takes the color of the text around it:
 <AppIcon icon="palette" size={24} />
 <AppIcon icon="palette" size={24} color="var(--color-primary)" />
 <AppIcon icon="palette" size={24} color="purple" />
+```
+
+- 📌 **A color set in your CSS takes priority over `color`**.
+
+---
+
+## Label
+
+The `aria-label` property names the icon for screen readers. By default, the
+icon is decorative, and screen readers skip it. Pass a label when the icon
+carries meaning on its own, like a status with no text beside it:
+
+<Preview>
+  <AppIcon icon="check-circle" size={24} aria-label="Saved" />
+</Preview>
+
+```tsx
+<AppIcon icon="check-circle" size={24} aria-label="Saved" />
 ```

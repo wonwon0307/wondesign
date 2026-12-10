@@ -6,10 +6,18 @@ import { IconPreview, Preview } from "@/widgets/preview";
 `AppIcon` renders any icon in the WonDesign icon set by its name, as an
 `<svg>`.
 
+Since every icon goes through one component, the icon can be chosen at
+runtime, like from data or a prop, and TypeScript still checks that the name
+exists.
+
+Use it next to text, like in buttons, links or labels. For an icon that's a
+button on its own, use [IconButton](/ui/components/buttons/icon-button)
+instead.
+
 ```tsx
 import { AppIcon } from "@wondesign/icons";
 // or
-import { AppIcon } from "@wondesign/ui/icons";
+import { AppIcon } from "@wondesign/ui/AppIcon";
 ```
 
 ---
@@ -25,11 +33,10 @@ import { AppIcon } from "@wondesign/ui/icons";
 
 ## Usage
 
-`AppIcon` takes `size` and `color`, so you can quickly style an icon without
-CSS. Pass an icon name from the Icon List below as `icon`. Without `size` and
-`color`, the icon takes the size and color of the text around it. For what
-each prop does, refer to the
-[Examples tab](/components/icons/app-icon/examples).
+`AppIcon` helps you render an icon quickly, using its props. Pass a name from
+the Icon List below as `icon`, and set its look with props like `size` and
+`color`. For what each prop does, refer to
+[Examples](/ui/icons/app-icon/examples).
 
 <Preview>
   <AppIcon icon="check-circle" />
@@ -43,13 +50,8 @@ each prop does, refer to the
 <AppIcon icon="palette" size={32} color="purple" />
 ```
 
-- 📌 Styling it with `className` or `style` still works, and **your CSS takes
-  priority over `size` and `color`**.
-- 📌 An icon is decorative by default, so screen readers skip it. If it
-  carries meaning on its own, like a status with no text beside it, pass
-  `aria-label` to have it announced.
-
-For every prop, refer to the [API tab](/components/icons/app-icon/api).
+To change an icon's look beyond its props, pass `className` or `style`. For
+every prop, refer to [API](/ui/icons/app-icon/api).
 
 ---
 

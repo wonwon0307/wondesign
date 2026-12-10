@@ -6,7 +6,7 @@ description: The WonDesign icon set as React components, rendered by name with o
 import { Callout } from "@wondesign/ui/Callout";
 import { PackageInfo } from "@/entities/package";
 
-<PackageInfo name="@wondesign/icons" relPath="components/icons">
+<PackageInfo name="@wondesign/icons" relPath="packages/icons">
   `@wondesign/icons` comes with a single component that renders any WonDesign
   icon by its name. Each icon takes the size and color of the text around it.
 </PackageInfo>
@@ -27,7 +27,6 @@ pnpm add @wondesign/icons
 
 ## Key Features
 
-- ✅ **Built with svg2tsx**: Generated from SVG files by [`@wondesign/svg2tsx`](/svg2tsx), as a facade component
 - ✅ **One Component**: Render any icon by its name
 - ✅ **Type-Safe Names**: Only real icon names are accepted
 - ✅ **Fits the Text**: Icons take the size and color of the text around them
@@ -37,8 +36,11 @@ pnpm add @wondesign/icons
 
 ## Components
 
-- ⭐ **[AppIcon](/components/icons/app-icon)** — renders any icon in the set
+- ⭐ **[AppIcon](/ui/icons/app-icon)** — renders any icon in the set
   by its name.
+
+👉 To build a set like this from your own SVGs, refer to
+[SVG2TSX](/foundations/svg2tsx).
 
 ---
 
