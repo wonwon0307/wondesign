@@ -55,7 +55,10 @@ export function AlertProvider({
     returnRef: returnFocusRef ?? triggerRef,
     initialRef: initialFocusRef,
   });
-  useEscapeKey(closeAlert, { enabled: isOpen && !disableEscapeKey });
+  useEscapeKey(closeAlert, {
+    enabled: isOpen && !disableEscapeKey,
+    scopeRef: wrapperRef,
+  });
   useFocusTrap(wrapperRef, { enabled: isOpen });
   useScrollLock({ enabled: isOpen });
 
