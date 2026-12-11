@@ -9,15 +9,14 @@ import { Pressable, type PressableProps } from "@wondesign/ui/Pressable";
 ## Props
 
 Renders a `<button>`, and accepts all props of the headless
-[Button](/foundations/headless/button/api). For what each prop does, refer to the
-[Examples tab](/ui/components/pressable/examples).
+[Button](/foundations/headless/button/api) except `asChild`. For what each
+prop does, refer to the [Examples tab](/ui/components/pressable/examples).
 
 ```ts
 interface PressableProps {
   children?: React.ReactNode;
   isDisabled?: boolean; // defaults to `false`
   isLoading?: boolean; // defaults to `false`
-  asChild?: boolean; // defaults to `false`
   type?: "button" | "submit" | "reset"; // defaults to `"button"`
   ref?: React.Ref<HTMLButtonElement>;
   // ...

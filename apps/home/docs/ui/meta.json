@@ -34,8 +34,8 @@
               "type": "group",
               "label": "Buttons",
               "items": [
-                "[Button](/components/button)",
                 "[Pressable](/components/pressable)",
+                "[Button](/components/button)",
                 "[IconButton](/components/icon-button)",
                 "[LinkButton](/components/link-button)"
               ]

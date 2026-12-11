@@ -2,6 +2,8 @@ import { style } from "@vanilla-extract/css";
 import { tokens } from "@wondesign/tokens";
 
 const anchor = style({
+  color: "inherit",
+  textDecoration: "none",
   cursor: "pointer",
   selectors: {
     "&[data-disabled]": {

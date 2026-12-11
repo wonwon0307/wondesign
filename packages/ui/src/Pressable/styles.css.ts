@@ -2,6 +2,12 @@ import { style } from "@vanilla-extract/css";
 import { mediaQueries, tokens } from "@wondesign/tokens";
 
 const pressable = style({
+  margin: 0,
+  padding: 0,
+  color: "inherit",
+  font: "inherit",
+  background: "none",
+  border: "none",
   selectors: {
     "&[data-disabled]": {
       cursor: "not-allowed",
