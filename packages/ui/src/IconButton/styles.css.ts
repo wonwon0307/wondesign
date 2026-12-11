@@ -2,6 +2,10 @@ import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { mediaQueries, tokens } from "@wondesign/tokens";
 
+export const vars = {
+  color: "--wondesign-icon-button-color",
+};
+
 const iconButton = recipe({
   base: {
     flexShrink: 0,
@@ -31,8 +35,8 @@ const iconButton = recipe({
     appearance: {
       filled: {
         color: tokens.colors.onPrimary,
-        backgroundColor: tokens.colors.primary,
-        border: `1px solid ${tokens.colors.primary}`,
+        backgroundColor: `var(${vars.color}, ${tokens.colors.primary})`,
+        border: `1px solid var(${vars.color}, ${tokens.colors.primary})`,
         "@media": {
           [mediaQueries.hoverable]: {
             selectors: {
@@ -44,9 +48,9 @@ const iconButton = recipe({
         },
       },
       outlined: {
-        color: tokens.colors.textMuted,
+        color: `var(${vars.color}, ${tokens.colors.textMuted})`,
         backgroundColor: "transparent",
-        border: `1px solid ${tokens.colors.border}`,
+        border: `1px solid var(${vars.color}, ${tokens.colors.border})`,
         "@media": {
           [mediaQueries.hoverable]: {
             selectors: {
@@ -58,7 +62,7 @@ const iconButton = recipe({
         },
       },
       ghost: {
-        color: tokens.colors.text,
+        color: `var(${vars.color}, ${tokens.colors.text})`,
         backgroundColor: "transparent",
         border: `1px solid transparent`,
         "@media": {
