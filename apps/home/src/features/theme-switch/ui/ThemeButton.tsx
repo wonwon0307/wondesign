@@ -7,7 +7,7 @@ import { Skeleton } from "@wondesign/ui/Skeleton";
 export function ThemeButton() {
   const { colorScheme, isReady } = useLightDark();
 
-  if (!isReady) return <Skeleton width={24} height={24} />;
+  if (!isReady) return <Skeleton width={28} height={28} />;
 
   return (
     <IconButton
