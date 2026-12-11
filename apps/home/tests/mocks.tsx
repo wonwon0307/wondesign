@@ -40,6 +40,15 @@ vi.mock("@wondocs/core/sidebar", () => ({
 vi.mock("@wondesign/ui/AppIcon", () => ({
   AppIcon: ({ icon }: { icon: string }) => <div>{icon}-icon</div>,
 }));
+vi.mock("@wondesign/ui/IconButton", () => ({
+  IconButton: ({
+    children,
+    icon,
+  }: {
+    children?: React.ReactNode;
+    icon?: string;
+  }) => <div>{children || icon}-icon-button</div>,
+}));
 
 Object.defineProperty(window, "matchMedia", {
   writable: true,

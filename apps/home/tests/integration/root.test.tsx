@@ -11,7 +11,9 @@ vi.mock(import("@wondesign/theme/light-dark"), async (importOriginal) => {
 
   return {
     ...actual,
-    useLightDark: vi.fn().mockReturnValue({ colorScheme: "light" }),
+    useLightDark: vi
+      .fn()
+      .mockReturnValue({ colorScheme: "light", isReady: true }),
   };
 });
 
@@ -32,13 +34,14 @@ describe("RootLayout", () => {
     expect(getByRole("contentinfo")).toBeTruthy(); // footer
 
     // sun icon by default
-    expect(getByText("sun-icon")).toBeTruthy();
+    expect(getByText("sun-icon-button")).toBeTruthy();
   });
 
   it("renders the moon icon in dark mode", async () => {
     vi.spyOn(LightDark, "useLightDark").mockReturnValue({
       mode: "dark",
       themes: { light: ["light"], dark: ["dark"] },
+      isReady: true,
       disableSystem: false,
       colorScheme: "dark",
       theme: "dark",
@@ -53,7 +56,7 @@ describe("RootLayout", () => {
       await RootLayout({ children: <div>Main Content</div> }),
     );
 
-    expect(getByText("moon-icon")).toBeTruthy();
+    expect(getByText("moon-icon-button")).toBeTruthy();
   });
 
   it("marks documentation link as active when on a document page", async () => {
