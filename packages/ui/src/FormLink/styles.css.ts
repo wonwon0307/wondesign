@@ -11,7 +11,7 @@ const formLink = recipe({
     fontWeight: tokens.typography.fontWeight.medium,
     fontFamily: tokens.typography.fontFamily.normal,
     borderRadius: tokens.radius.sm,
-    textDecoration: "none",
+    whiteSpace: "nowrap",
     transition: "opacity 0.3s ease",
     selectors: {
       "&[data-disabled]": {
@@ -26,6 +26,9 @@ const formLink = recipe({
           },
         },
       },
+      [mediaQueries.reducedMotion]: {
+        transition: "none",
+      },
     },
   },
   variants: {
@@ -35,7 +38,7 @@ const formLink = recipe({
         fontSize: tokens.typography.fontSize.bodySmall,
       },
       medium: {
-        padding: `${tokens.spacing.sm} ${tokens.spacing.lg}`,
+        padding: `${tokens.spacing.xs} ${tokens.spacing.lg}`,
         fontSize: tokens.typography.fontSize.bodyMedium,
       },
       large: {
@@ -57,7 +60,7 @@ const formLink = recipe({
       "secondary-outlined": {
         color: tokens.colors.textMuted,
         backgroundColor: "transparent",
-        border: `1px solid ${tokens.colors.textMuted}`,
+        border: `1px solid ${tokens.colors.border}`,
       },
       "secondary-filled": {
         color: tokens.colors.text,
