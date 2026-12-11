@@ -9,9 +9,16 @@ const iconlink = recipe({
     justifyContent: "center",
     padding: tokens.spacing.sm,
     borderRadius: tokens.radius.sm,
+    transition:
+      "opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease",
     selectors: {
       "&[data-disabled]": {
         opacity: tokens.opacity.disabled,
+      },
+    },
+    "@media": {
+      [mediaQueries.reducedMotion]: {
+        transition: "none",
       },
     },
   },
@@ -21,7 +28,6 @@ const iconlink = recipe({
         color: tokens.colors.onPrimary,
         backgroundColor: tokens.colors.primary,
         border: `1px solid ${tokens.colors.primary}`,
-        transition: "opacity 0.15s ease",
         "@media": {
           [mediaQueries.hoverable]: {
             selectors: {
@@ -36,7 +42,6 @@ const iconlink = recipe({
         color: tokens.colors.textMuted,
         backgroundColor: "transparent",
         border: `1px solid ${tokens.colors.border}`,
-        transition: "background-color 0.15s ease",
         "@media": {
           [mediaQueries.hoverable]: {
             selectors: {
@@ -51,7 +56,6 @@ const iconlink = recipe({
         color: tokens.colors.text,
         backgroundColor: "transparent",
         border: `1px solid transparent`,
-        transition: "background-color 0.15s ease, color 0.15s ease",
         "@media": {
           [mediaQueries.hoverable]: {
             selectors: {
