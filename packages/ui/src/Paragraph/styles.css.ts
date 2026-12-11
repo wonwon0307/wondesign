@@ -19,6 +19,7 @@ const paragraph = recipe({
     tone: {
       default: { color: tokens.colors.text },
       muted: { color: tokens.colors.textMuted },
+      inverted: { color: tokens.colors.textInverted },
     },
     clamped: {
       true: {

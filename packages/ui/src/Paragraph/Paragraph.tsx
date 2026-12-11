@@ -9,7 +9,7 @@ export interface ParagraphProps extends React.HTMLAttributes<HTMLElement> {
   as?: keyof TagOptions;
   ref?: React.Ref<HTMLElement>;
   size?: "small" | "medium" | "large";
-  tone?: "default" | "muted";
+  tone?: "default" | "muted" | "inverted";
   maxNumLines?: number;
 }
 
