@@ -3,7 +3,7 @@ import { clsx } from "clsx";
 
 import { styles } from "./styles.css";
 
-export type PressableProps = ButtonProps;
+export type PressableProps = Omit<ButtonProps, "asChild">;
 
 export function Pressable({
   children,
