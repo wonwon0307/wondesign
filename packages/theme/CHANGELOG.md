@@ -1,5 +1,12 @@
 # @wondesign/theme
 
+## 0.2.1
+
+### Patch Changes
+
+- [#175](https://github.com/wonwon0307/wondesign/pull/175) [`c471ff9`](https://github.com/wonwon0307/wondesign/commit/c471ff94e1d5ec26640a1ad3614b02ad7913aef0) Thanks [@wonwon0307](https://github.com/wonwon0307)! - - Add `isReady` to `useLightDark` and `useTheme`, which turns `true` once hydration has finished. Until then, the hook returns the defaults.
+  - Remove the `LightDarkOptions` type export from `@wondesign/theme/light-dark`.
+
 ## 0.2.0
 
 ### Minor Changes
