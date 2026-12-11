@@ -6,6 +6,7 @@ import { testPageData } from "@/tests/testdata";
 describe("document metadata", () => {
   const params = Promise.resolve({
     slug: ["test-slug"],
+    collection: "foundations",
   });
 
   it("generates metadata correctly", async () => {
@@ -13,7 +14,20 @@ describe("document metadata", () => {
       params,
     });
 
-    expect(metadata.title).toBe("Example Page Title | WonDesign");
+    expect(metadata.title).toBe("Example Page Title | Foundations | WonDesign");
+    expect(metadata.description).toBe("Example Page Description");
+  });
+
+  it("generates metadata for UI collection correctly", async () => {
+    const uiParams = Promise.resolve({
+      slug: ["test-slug"],
+      collection: "ui",
+    });
+    const metadata = await generateMetadata({
+      params: uiParams,
+    });
+
+    expect(metadata.title).toBe("Example Page Title | UI | WonDesign");
     expect(metadata.description).toBe("Example Page Description");
   });
 
@@ -24,7 +38,7 @@ describe("document metadata", () => {
       params,
     });
 
-    expect(metadata.title).toBe("WonDesign");
-    expect(metadata.description).toBe("WonDesign documentation");
+    expect(metadata.title).toBe("Foundations | WonDesign");
+    expect(metadata.description).toBe("WonDesign Foundations Documentation");
   });
 });
