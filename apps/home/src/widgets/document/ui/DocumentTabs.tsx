@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Navbar, NavLink } from "@wondesign/ui/Navbar";
 
-import type { TabEntry } from "@/entities/document";
+import { type TabEntry } from "@/entities/document";
 import { capitalize } from "@/shared/lib/capitalize";
 
 interface Props {
@@ -40,7 +40,7 @@ export function DocumentTabs({ tabs }: Readonly<Props>) {
 }
 
 function compareTabs(a: TabEntry, b: TabEntry) {
-  const order = ["overview", "usage", "examples", "api"];
+  const order = ["overview", "setup", "usage", "examples", "tokens", "api"];
   const indexA = order.indexOf(a.slug);
   const indexB = order.indexOf(b.slug);
 
