@@ -1,0 +1,67 @@
+import { Badge } from "@wondesign/ui/Badge";
+import { Pressable } from "@wondesign/ui/Pressable";
+import { Preview } from "@/widgets/preview";
+
+# Pressable
+
+`Pressable` makes anything inside it clickable, like a card or an image, by
+wrapping it in a `<button>`. It builds on
+[Headless Button](/foundations/headless/button).
+
+Use it to make anything clickable when none of
+[Button](/ui/components/button),
+[IconButton](/ui/components/icon-button) and
+[LinkButton](/ui/components/link-button) fits. It adds only a pointer
+cursor and a focus outline, so your content looks the same.
+
+```tsx
+import { Pressable } from "@wondesign/ui/Pressable";
+```
+
+---
+
+## Key Features
+
+- ✅ **No Default Look**: Your content keeps its own look
+- ✅ **Disabled and Loading States**: Presses are blocked, and the button stays focusable
+- ✅ **Safe in Forms**: Doesn't submit a form unless you ask it to
+- ✅ **Ref Forwarding**: Your ref reaches the rendered element
+
+---
+
+## Usage
+
+`Pressable` helps you make your own content clickable, without changing how
+it looks. Wrap the content in it, and pass `onClick`. For what each prop
+does, refer to the [Examples tab](/ui/components/pressable/examples).
+
+<Preview>
+  <Badge label="Static" />
+  <Pressable>
+    <Badge label="Pressable" />
+  </Pressable>
+</Preview>
+
+```tsx
+// without Pressable
+<Badge label="Static" />
+
+// with Pressable
+<Pressable onClick={toggle}>
+  <Badge label="Pressable" />
+</Pressable>
+```
+
+To change a pressable's look beyond its props, pass `className` or `style`.
+For details, refer to
+[Styling](/ui/styling).
+For every prop and data attribute, refer to the
+[API tab](/ui/components/pressable/api).
+
+---
+
+## Watch Out
+
+- ⚠️ **Rounded content**: The focus outline follows the corners of the
+  `Pressable`, not of your content, so **it has square corners around rounded
+  content**. Set a matching `border-radius` on the `Pressable`.

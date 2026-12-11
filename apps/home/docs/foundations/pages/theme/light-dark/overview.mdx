@@ -1,0 +1,73 @@
+# Light Dark
+
+`@wondesign/theme` provides a light / dark / system switch with
+`LightDarkProvider` and `useLightDark`. Set it up once at the root of your
+app, and it handles the rest for you: following the OS setting, remembering
+the user's choice, syncing every open tab, and applying the right theme before
+the first paint.
+
+To set it up, refer to [Setup](/foundations/theme/light-dark/setup). To switch
+the theme from your own UI, refer to
+[Usage](/foundations/theme/light-dark/usage). For every prop and return value,
+refer to [API](/foundations/theme/light-dark/api).
+
+```tsx
+import { LightDarkProvider, useLightDark } from "@wondesign/theme/light-dark";
+import { LightDarkScript } from "@wondesign/theme/light-dark/server";
+```
+
+---
+
+## Key Features
+
+- ✅ **Light, Dark and System**: Let users pick a side, or follow their OS
+- ✅ **Themes per Side**: Offer more than one theme for light and for dark
+- ✅ **Works with light-dark()**: Colors built with `light-dark()` follow the switch, with no extra CSS
+- ✅ **Follows the OS**: In system mode, switches with the OS setting, even when it changes
+- ✅ **Persistence and Sync**: The user's choice is saved, and applied in every open tab
+- ✅ **No First-Paint Flash**: The saved theme applies before the first paint
+
+---
+
+## Watch Out
+
+- ⚠️ **light-dark() colors in some frameworks**: Some frameworks (like NextJS)
+  rewrite `light-dark()` for older browsers. The rewritten colors only work
+  where `color-scheme` is declared in your CSS, so without it, **they don't
+  show, or fall back to an unexpected color**. The `color-scheme` the provider
+  sets on `<html>` isn't enough, so declare it on the root as well:
+
+  ```css
+  /* follow the OS until the provider sets a side */
+  :root {
+    color-scheme: light dark;
+  }
+
+  /* follow the side the user picked */
+  :root[data-color-scheme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-color-scheme="dark"] {
+    color-scheme: dark;
+  }
+  ```
+
+  Or, if your app only supports browsers with `light-dark()`, stop the
+  rewrite by setting `browserslist` in your `package.json`:
+
+  ```json
+  {
+    "browserslist": [
+      "chrome >= 123",
+      "edge >= 123",
+      "firefox >= 120",
+      "safari >= 17.5"
+    ]
+  }
+  ```
+
+- ⚠️ **Apps on the same origin share the user's choice**: The user's choice
+  is saved under the same `storageKey` by default, so **apps on the same
+  origin overwrite each other's choice**. Give each app its own `storageKey`
+  to keep them apart.

@@ -1,0 +1,94 @@
+# API
+
+```ts
+import {
+  // imperative APIs
+  addToast,
+  clearToasts,
+  // hook
+  useToastStore,
+  // types
+  type BaseToastOptions,
+  type BaseToastItem,
+  type UseToastStoreResult,
+} from "@wondesign/toast/store";
+```
+
+---
+
+## Imperative APIs
+
+Functions that add toasts to the store or clear it. They aren't hooks, so
+they can be called from any code that runs in the browser.
+
+### addToast
+
+Adds a toast to the store. **A negative `duration` adds nothing**, and only
+logs a warning in development.
+
+```ts
+function addToast<T extends BaseToastOptions>(
+  message: string,
+  options?: T,
+): void;
+```
+
+### clearToasts
+
+Removes every toast right away, without their closing animations.
+
+```ts
+function clearToasts(): void;
+```
+
+---
+
+## Hooks
+
+The hook your toaster reads the store with.
+
+### useToastStore
+
+Returns every toast in the store, in the order they were shown, and
+`clearToasts`.
+
+```ts
+function useToastStore<T extends BaseToastItem>(): UseToastStoreResult<T>;
+
+type UseToastStoreResult<T extends BaseToastItem> = {
+  toasts: T[];
+  clearToasts: () => void;
+};
+```
+
+---
+
+## Types
+
+The types your own options and toasts build on.
+
+### BaseToastOptions
+
+The options every toast takes. Your own options extend it.
+
+```ts
+type BaseToastOptions = {
+  duration?: number; // defaults to `5000`
+};
+```
+
+### BaseToastItem
+
+A toast in the store. The options passed to `addToast` are added to it as
+they are.
+
+```ts
+type BaseToastItem = {
+  id: number;
+  isOpen: boolean;
+  message: string;
+  duration: number;
+  dismiss: () => void;
+  remove: () => void;
+};
+```

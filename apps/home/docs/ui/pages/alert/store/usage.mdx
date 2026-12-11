@@ -1,0 +1,194 @@
+# Usage
+
+The store comes with imperative APIs, `addAlert`, `addConfirm` and
+`addPrompt`, and a hook to read what they add. Building your own alerter on
+them takes the six steps below. For every function, hook and type, refer to
+[API](/ui/alert/store/api).
+
+---
+
+## 1. Declare Your Types
+
+Declare the options your items take, and pass them to the add functions as
+the third argument. They're passed on to the item as they are, so your items
+are `AlertRecord` with your options added:
+
+```ts
+import { type AlertRecord } from "@wondesign/alert/store";
+
+export interface MyConfirmOptions {
+  tone?: "neutral" | "danger";
+  confirmLabel?: string;
+}
+
+export type MyItem = AlertRecord & MyConfirmOptions;
+```
+
+---
+
+## 2. Declare Your APIs
+
+Wrap the add functions once, so the rest of your app calls a typed API of
+your own. Pass your options type to the add function: without it, **the
+options aren't type-checked correctly**, and a misspelled option still
+compiles, and is passed on to your alerter as it is:
+
+```ts
+import { addConfirm } from "@wondesign/alert/store";
+
+export function myConfirm(
+  title: string,
+  message: string,
+  options?: MyConfirmOptions,
+) {
+  // pass the type, or misspelled options still compile
+  return addConfirm<MyConfirmOptions>(title, message, options);
+}
+```
+
+---
+
+## 3. Build Your Components
+
+Your options only take effect in components of your own. Building them with
+[Headless Alert](/foundations/headless/alert) is strongly recommended, since
+it follows the
+[WAI-ARIA Alert Dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/)
+for you, with focus, the page behind and screen readers handled. If you
+build yours with it too, read its docs carefully first.
+
+Each item comes with two functions. `dismiss` answers the item and starts
+closing it, but keeps it in place while it animates out. `remove` takes it
+away, so the next item can show. Call `remove` once the closing animation
+ends:
+
+```tsx
+import { useEffect } from "react";
+import {
+  AlertProvider,
+  AlertBackdrop,
+  AlertContent,
+  AlertTitle,
+  AlertMessage,
+  AlertClose,
+  useAlert,
+} from "@wondesign/headless/Alert";
+
+function MyConfirm({
+  confirm,
+}: {
+  confirm: Extract<MyItem, { type: "confirm" }>;
+}) {
+  // called by "Cancel" and Esc, so both answer `false`
+  const onOpenChange = (newOpen: boolean) => {
+    if (!newOpen) confirm.dismiss(false);
+  };
+
+  return (
+    <AlertProvider isOpen={confirm.isOpen} onOpenChange={onOpenChange}>
+      <AlertBackdrop className="backdrop" />
+      <AlertContent className="content">
+        <AlertTitle>{confirm.title}</AlertTitle>
+        <AlertMessage>{confirm.message}</AlertMessage>
+        <AlertClose>Cancel</AlertClose>
+        {/* answers `true` before the close runs */}
+        <AlertClose
+          className={confirm.tone}
+          onClick={() => confirm.dismiss(true)}
+        >
+          {/* nothing fills in the labels, so fall back to your own */}
+          {confirm.confirmLabel ?? "Confirm"}
+        </AlertClose>
+      </AlertContent>
+      <RemoveOnClose remove={confirm.remove} />
+    </AlertProvider>
+  );
+}
+
+// removes the item once its closing animation ends
+function RemoveOnClose({ remove }: { remove: () => void }) {
+  const { status } = useAlert();
+
+  useEffect(() => {
+    if (status === "closed") remove();
+  }, [status, remove]);
+
+  return null;
+}
+```
+
+- 📌 Only the first answer counts. Once an item is dismissed, later calls to
+  `dismiss` or `remove` don't change the result.
+- 📌 **Make sure your components always call `remove`.** An item that's never
+  removed blocks the ones waiting behind it, even after it's dismissed.
+
+---
+
+## 4. Build Your Alerter
+
+`useAlertStore` gives the alerter only the first item in the store, so the
+rest wait their turn. Render it by its `type`, with a `key`, so every item
+starts with fresh state:
+
+```tsx
+import { useEffect } from "react";
+import { useAlertStore } from "@wondesign/alert/store";
+
+export function MyAlerter() {
+  const { item, clearAlerts } = useAlertStore<MyItem>();
+
+  // clears every item on unmount, so old ones don't show up again on remount
+  useEffect(() => clearAlerts, [clearAlerts]);
+
+  if (!item) return null;
+
+  if (item.type === "alert") {
+    return <MyAlert key={item.id} alert={item} />;
+  }
+
+  if (item.type === "confirm") {
+    return <MyConfirm key={item.id} confirm={item} />;
+  }
+
+  return <MyPrompt key={item.id} prompt={item} />;
+}
+```
+
+---
+
+## 5. Place Your Alerter
+
+Place your alerter once, where it stays in the page, like the root layout.
+For examples per framework, refer to
+[Placing the Alerter](/ui/alert/alerter/setup#placing-the-alerter):
+
+```tsx
+<body>
+  {children}
+  <MyAlerter />
+</body>
+```
+
+---
+
+## 6. Call Your APIs
+
+Your APIs aren't hooks, so they can be called from any code that runs in the
+browser, like an event handler, an effect, or a function outside React
+altogether. Each returns a promise of the answer. **On the server, they add
+nothing, and resolve right away as if cancelled**, and only log a warning in
+development:
+
+```ts
+import { myConfirm } from "./myConfirm";
+
+export async function deleteDraft(draft: Draft) {
+  const confirmed = await myConfirm(
+    "Delete this draft?",
+    "This can't be undone.",
+    { tone: "danger" },
+  );
+
+  if (confirmed) await api.delete(draft);
+}
+```

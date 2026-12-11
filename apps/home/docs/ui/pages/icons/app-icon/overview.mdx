@@ -1,0 +1,60 @@
+import { AppIcon } from "@wondesign/ui/AppIcon";
+import { IconPreview, Preview } from "@/widgets/preview";
+
+# AppIcon
+
+`AppIcon` renders any icon in the WonDesign icon set by its name, as an
+`<svg>`.
+
+Since every icon goes through one component, the icon can be chosen at
+runtime, like from data or a prop, and TypeScript still checks that the name
+exists.
+
+Use it next to text, like in buttons, links or labels. For an icon that's a
+button on its own, use [IconButton](/ui/components/icon-button)
+instead.
+
+```tsx
+import { AppIcon } from "@wondesign/icons";
+```
+
+---
+
+## Key Features
+
+- ✅ **Any Icon by Name**: Pass a name, and the icon is rendered for you
+- ✅ **Type-Safe Names**: Only real icon names are accepted
+- ✅ **Fits the Text**: Takes the size and color of the text around it
+- ✅ **Hidden When Decorative**: Screen readers skip it unless you give it a label
+
+---
+
+## Usage
+
+`AppIcon` helps you render an icon quickly, using its props. Pass a name from
+the Icon List below as `icon`, and set its look with props like `size` and
+`color`. For what each prop does, refer to
+[Examples](/ui/icons/app-icon/examples).
+
+<Preview>
+  <AppIcon icon="check-circle" />
+  <AppIcon icon="warning" size={24} />
+  <AppIcon icon="palette" size={32} color="purple" />
+</Preview>
+
+```tsx
+<AppIcon icon="check-circle" />
+<AppIcon icon="warning" size={24} />
+<AppIcon icon="palette" size={32} color="purple" />
+```
+
+To change an icon's look beyond its props, pass `className` or `style`. For
+every prop, refer to [API](/ui/icons/app-icon/api).
+
+---
+
+## Icon List
+
+Every icon in the set, with the name to pass as `icon`:
+
+<IconPreview />

@@ -1,0 +1,61 @@
+---
+title: Styling
+description: Restyle WonDesign UI for your whole app with design tokens, or a single use with your own styles.
+---
+
+# Styling WonDesign UI
+
+WonDesign UI ships components as plain, ready-built CSS, so it doesn't tie
+you to a CSS library. Style them with whatever you already use, like
+Tailwind, CSS Modules or plain CSS, for your whole app or for one use at a
+time.
+
+This page explains how to change the look of every component at once with
+design tokens, and how to style a single use on top of its defaults.
+
+---
+
+## App-Wide
+
+Every package in WonDesign UI is styled with
+[`@wondesign/tokens`](/foundations/tokens). Change a token's value to change
+everything that uses it, across every package. Below, every component with
+medium corners gets rounder, and every component with medium spacing gets
+roomier:
+
+```ts
+import { buildCssVariables } from "@wondesign/tokens";
+
+const customValues = buildCssVariables({
+  radius: { md: "12px", ... }, // originally 8px
+  spacing: { md: "10px", ... }, // originally 8px
+});
+
+// apply in the root layout
+```
+
+For every token and its default value, refer to
+[Tokens](/foundations/tokens/design-tokens/tokens). For how to build and
+apply your own values, refer to
+[Customization](/foundations/tokens/design-tokens/setup#customization).
+
+---
+
+## Per Component
+
+To change a single use, like adding space above one button, pass `className`
+or `style` as you would on any element. Your styles apply on top of the
+component's own, so its default look stays:
+
+```tsx
+import { Button } from "@wondesign/ui/Button";
+import { tokens } from "@wondesign/tokens";
+
+<Button style={{ marginTop: tokens.spacing.lg }}>Checkout</Button>;
+```
+
+Use token values over hard-coded ones, like `tokens.spacing.lg` above, so
+your styles stay consistent with the rest of the app.
+
+- 📌 **Some components don't take `className` or `style`.** Check each
+  component's API tab before styling it.

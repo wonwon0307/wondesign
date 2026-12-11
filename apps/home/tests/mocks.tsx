@@ -37,6 +37,10 @@ vi.mock("@wondocs/core/sidebar", () => ({
   getSidebar: vi.fn().mockReturnValue(testSidebarItems),
 }));
 
+vi.mock("@wondesign/ui/AppIcon", () => ({
+  AppIcon: ({ icon }: { icon: string }) => <div>{icon}-icon</div>,
+}));
+
 Object.defineProperty(window, "matchMedia", {
   writable: true,
   value: vi.fn().mockImplementation((query) => ({

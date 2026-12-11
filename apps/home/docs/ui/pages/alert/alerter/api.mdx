@@ -1,0 +1,176 @@
+# API
+
+```ts
+import {
+  // component
+  Alerter,
+  // imperative APIs
+  showAlert,
+  showConfirm,
+  showPrompt,
+  clearAlerts,
+  // types
+  type AlerterProps,
+  type AlertOptions,
+  type ConfirmOptions,
+  type PromptOptions,
+  type AlertItem,
+  type ConfirmItem,
+  type PromptItem,
+  type AlerterItem,
+  type AlertComponentProps,
+  type ConfirmComponentProps,
+  type PromptComponentProps,
+} from "@wondesign/alert";
+```
+
+---
+
+## Components
+
+The component that renders the items, one at a time.
+
+### Alerter
+
+Shows the items from `showAlert`, `showConfirm` and `showPrompt`, one at a
+time.
+
+```ts
+type AlerterProps = {
+  AlertComponent?: React.ComponentType<AlertComponentProps>;
+  ConfirmComponent?: React.ComponentType<ConfirmComponentProps>;
+  PromptComponent?: React.ComponentType<PromptComponentProps>;
+  closeLabel?: string; // defaults to `"Close"`
+  confirmLabel?: string; // defaults to `"Confirm"`
+  cancelLabel?: string; // defaults to `"Cancel"`
+};
+```
+
+---
+
+## Imperative APIs
+
+Functions that show items or clear them. They aren't hooks, so they can be
+called from any code that runs in the browser.
+
+### showAlert
+
+Shows an alert. Returns a promise that resolves once the alert closes.
+
+```ts
+function showAlert(
+  title: string,
+  message: string,
+  options?: AlertOptions,
+): Promise<void>;
+
+type AlertOptions = {
+  closeLabel?: string; // defaults to `Alerter`'s `closeLabel`
+};
+```
+
+### showConfirm
+
+Shows a confirm. Returns a promise that resolves to `true` when the user
+confirms, and `false` when they cancel.
+
+```ts
+function showConfirm(
+  title: string,
+  message: string,
+  options?: ConfirmOptions,
+): Promise<boolean>;
+
+type ConfirmOptions = {
+  confirmLabel?: string; // defaults to `Alerter`'s `confirmLabel`
+  cancelLabel?: string; // defaults to `Alerter`'s `cancelLabel`
+};
+```
+
+### showPrompt
+
+Shows a prompt. Returns a promise that resolves to the text the user entered
+when they confirm, and `null` when they cancel.
+
+```ts
+function showPrompt(
+  title: string,
+  message: string,
+  options?: PromptOptions,
+): Promise<string | null>;
+
+type PromptOptions = {
+  confirmLabel?: string; // defaults to `Alerter`'s `confirmLabel`
+  cancelLabel?: string; // defaults to `Alerter`'s `cancelLabel`
+  defaultValue?: string; // defaults to `""`
+  placeholder?: string;
+};
+```
+
+### clearAlerts
+
+Removes every item right away, including the ones waiting. **The open item
+skips its closing animation.** Each resolves as if cancelled: `showAlert`
+resolves, `showConfirm` resolves to `false`, and `showPrompt` to `null`.
+
+```ts
+function clearAlerts(): void;
+```
+
+---
+
+## Types
+
+The types your own components receive.
+
+### Component Props
+
+The components you pass to `Alerter` receive the item, with its labels
+already filled in, and the functions to answer and remove it. For how to use
+them, refer to
+[Building Your Own Components](/ui/alert/alerter/setup#building-your-own-components).
+
+```ts
+type AlertComponentProps = { alert: AlertItem };
+type ConfirmComponentProps = { confirm: ConfirmItem };
+type PromptComponentProps = { prompt: PromptItem };
+
+type AlertItem = {
+  type: "alert";
+  id: number;
+  isOpen: boolean;
+  title: string;
+  message: string;
+  closeLabel: string;
+  dismiss: () => void;
+  remove: () => void;
+};
+
+type ConfirmItem = {
+  type: "confirm";
+  id: number;
+  isOpen: boolean;
+  title: string;
+  message: string;
+  confirmLabel: string;
+  cancelLabel: string;
+  dismiss: (result?: boolean) => void; // `result` defaults to `false`
+  remove: (result?: boolean) => void; // `result` defaults to `false`
+};
+
+type PromptItem = {
+  type: "prompt";
+  id: number;
+  isOpen: boolean;
+  title: string;
+  message: string;
+  confirmLabel: string;
+  cancelLabel: string;
+  defaultValue?: string;
+  placeholder?: string;
+  dismiss: (result?: string | null) => void; // `result` defaults to `null`
+  remove: (result?: string | null) => void; // `result` defaults to `null`
+};
+
+type AlerterItem = AlertItem | ConfirmItem | PromptItem;
+```

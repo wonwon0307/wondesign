@@ -2,7 +2,7 @@ import { render } from "@testing-library/react";
 
 import { DocumentTabs } from "@/widgets/document";
 
-describe("DocumentTabs", () => {
+describe("DocumentTabs - ordering", () => {
   it("sorts tabs correctly", () => {
     // 아무 순서로 집어넣어도 정렬되어 렌더링 되는지 테스트
     const tabs = [

@@ -1,0 +1,69 @@
+---
+title: Introduction
+description: Accessible React components with default styles, for fast development with minimal setup.
+---
+
+import { Callout } from "@wondesign/ui/Callout";
+
+# WonDesign UI
+
+**WonDesign UI** is a set of **accessible React components with default
+styles**, built on [Foundations](/foundations/introduction). Buttons, links,
+text, code, alerts, toasts and more are ready to use out of the box, and
+**adapt to your design**.
+
+Use UI to build your app's interface without defining each component's
+behavior and base styles yourself. For components with no styles at all, use
+[Headless](/foundations/headless) instead.
+
+<Callout variant="warning" title="Requires React 19.2">
+  WonDesign UI needs React 19.2 or later. Each package page lists its exact
+  requirement.
+</Callout>
+
+---
+
+## Philosophy
+
+**Less repetition, more time for your product.** Most apps need the same
+components, and each one needs the same groundwork: keyboard support, focus,
+ARIA and a sensible default look. UI ships that groundwork in place, so you can
+skip defining the base behavior and styles, and spend that time on your
+product instead.
+
+**Styled by default, adjustable throughout.** Every component ships with
+default styles, which you can change with props, design tokens or CSS.
+
+**Adaptable to any styling tool.** The styles ship as plain, ready-built CSS,
+so you can extend them with whatever you already use, like Tailwind, CSS
+Modules or plain CSS.
+
+---
+
+## Packages
+
+WonDesign UI currently provides 5 packages. To set up your app's styling,
+follow [Getting Started](/ui/getting-started).
+
+### Standalone Packages
+
+Each of these covers a single feature, and works on its own for apps that only
+need that feature. Components is built on them, so with Components installed,
+you don't need them separately.
+
+- ⭐ **[Icons](/ui/icons)** — the WonDesign icon set, as a single `AppIcon`
+  component.
+- ⭐ **Sidebar** — a styled app sidebar that collapses, with a shortcut to
+  toggle it.
+- ⭐ **[Alert](/ui/alert)** — alerts and confirms you open from anywhere, and
+  await the answer.
+- ⭐ **[Toast](/ui/toast)** — short messages you show from anywhere with
+  `toast()`.
+
+### All-in-One
+
+The full set of styled components in a single package. Most apps only need
+this one.
+
+- ⭐ **[Components](/ui/components)** — every styled component in one package,
+  each with its own import path.

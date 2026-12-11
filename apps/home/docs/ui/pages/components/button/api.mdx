@@ -1,0 +1,59 @@
+# API
+
+```ts
+import {
+  Button,
+  type ButtonProps,
+  type ButtonVariant,
+} from "@wondesign/ui/Button";
+```
+
+---
+
+## Props
+
+Renders a `<button>`, and accepts all props of
+[Pressable](/ui/components/pressable/api). For what each prop does, refer to
+the [Examples tab](/ui/components/button/examples).
+
+```ts
+interface ButtonProps {
+  children: React.ReactNode;
+  variant?: ButtonVariant; // defaults to `"primary"`
+  size?: "small" | "medium" | "large"; // defaults to `"medium"`
+  outlined?: boolean; // defaults to `false`
+  stretch?: boolean; // defaults to `false`
+  left?: React.ReactNode;
+  right?: React.ReactNode;
+  isDisabled?: boolean; // defaults to `false`
+  isLoading?: boolean; // defaults to `false`
+  fallback?: React.ReactNode; // defaults to a `Spinner`
+  fallbackPosition?: "replace" | "left"; // defaults to `"replace"`
+  type?: "button" | "submit" | "reset"; // defaults to `"button"`
+  // ...
+}
+```
+
+---
+
+## Data Attributes
+
+```ts
+"data-disabled": "true" | undefined; // present when disabled
+"data-loading": "true" | undefined; // present when loading
+```
+
+---
+
+## Types
+
+The types to use with `Button` in your own components.
+
+### ButtonVariant
+
+The variants `Button` takes, like for passing a variant through your own
+component.
+
+```ts
+type ButtonVariant = "primary" | "secondary" | "destructive";
+```

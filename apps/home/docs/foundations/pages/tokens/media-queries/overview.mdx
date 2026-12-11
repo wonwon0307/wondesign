@@ -1,0 +1,56 @@
+# Media Queries
+
+`@wondesign/tokens` provides ready-made media queries through the
+`mediaQueries` object: three breakpoints with their combinations, a query for
+devices that can hover, and a query for users who prefer reduced motion.
+
+To use the queries in your styles, or customize them, refer to [Usage](/foundations/tokens/media-queries/usage). For every
+function and type, refer to [API](/foundations/tokens/media-queries/api).
+
+```ts
+import { mediaQueries } from "@wondesign/tokens";
+
+mediaQueries.hoverable; // "(hover: hover) and (pointer: fine)"
+```
+
+---
+
+## Key Features
+
+- ✅ **Ready-Made Breakpoints**: Small, medium and large screens, with their combinations
+- ✅ **Hover and Reduced Motion**: Target devices that can hover, and users who prefer less motion
+- ✅ **No Gaps or Overlaps**: Every screen width matches exactly one breakpoint
+- ✅ **Customizable**: Add your own queries, or build the breakpoints from your own widths
+- ✅ **Plain Strings**: Work with any styling library, and with `matchMedia`
+- ✅ **Consistent Everywhere**: Use the same queries everywhere, instead of writing them by hand each time
+
+---
+
+## Queries
+
+`mediaQueries` covers the three concerns most apps need to handle well: input,
+motion and screen size.
+
+- 🔹 **Hover** — matches devices with a pointer that can hover, like a mouse.
+- 🔹 **Reduced motion** — matches users who asked their system for less
+  motion.
+- 🔹 **Breakpoints** — small, medium and large screens, plus `notSmall` and
+  `notLarge` for the ranges around them. **Every screen width matches exactly
+  one of small, medium and large**.
+
+```ts
+const mediaQueries: {
+  hoverable: string; // "(hover: hover) and (pointer: fine)"
+  reducedMotion: string; // "(prefers-reduced-motion: reduce)"
+  breakpoints: {
+    small: string; // "screen and (width < 768px)"
+    medium: string; // "screen and (768px <= width < 1280px)"
+    large: string; // "screen and (width >= 1280px)"
+    notSmall: string; // "screen and (width >= 768px)"
+    notLarge: string; // "screen and (width < 1280px)"
+  };
+};
+```
+
+- 💡 To add queries of your own, or move the breakpoints to your own widths,
+  refer to [Customization](/foundations/tokens/media-queries/usage#customization).

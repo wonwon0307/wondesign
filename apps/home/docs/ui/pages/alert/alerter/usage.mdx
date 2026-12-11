@@ -1,0 +1,144 @@
+import { Keyboard } from "@wondesign/ui/Keyboard";
+
+# Usage
+
+This page explains how to show alerts, confirms and prompts with
+`showAlert`, `showConfirm` and `showPrompt`, and what each of their options
+does.
+
+To remove every item at once, call `clearAlerts`, as shown in
+[Clearing Items](#clearing-items). Every example assumes `Alerter` is
+[set up](/ui/alert/alerter/setup).
+
+---
+
+## Showing Items
+
+Call `showAlert`, `showConfirm` or `showPrompt` from anywhere in your app,
+like an event handler, to show an item. Pass the title and the message
+first, and options as the third argument. **On the server, it shows nothing,
+and resolves right away as if cancelled**, and only logs a warning in
+development.
+
+### Alerts
+
+`showAlert` shows an alert, with a single button to close it. Await it to run
+something once the alert closes. {<Keyboard>Esc</Keyboard>} closes it too:
+
+```tsx
+import { showAlert } from "@wondesign/alert";
+
+// just tells the user, with nothing to run afterwards
+const handleUploadError = () => {
+  showAlert("Upload failed", "The file is larger than 10 MB.");
+};
+
+// runs something once the alert closes
+const handleSessionExpired = async () => {
+  await showAlert("Session expired", "Please sign in again.");
+  redirectToSignIn();
+};
+```
+
+### Confirms
+
+`showConfirm` shows a confirm, with a button to confirm and one to cancel. It
+resolves to `true` when the user confirms, and `false` when they cancel.
+{<Keyboard>Esc</Keyboard>} cancels it:
+
+```tsx
+import { showAlert, showConfirm } from "@wondesign/alert";
+
+const handleOrder = async () => {
+  const confirmed = await showConfirm(
+    "Place your order?",
+    "Your card will be charged $24.99.",
+  );
+
+  if (confirmed) {
+    await placeOrder();
+    showAlert("Order placed", "A receipt has been sent to your email.");
+  }
+};
+```
+
+### Prompts
+
+`showPrompt` shows a prompt, with a text field, a button to confirm and one
+to cancel. It resolves to the text the user entered when they confirm, and
+`null` when they cancel. {<Keyboard>Enter</Keyboard>} in the text field
+confirms it, and {<Keyboard>Esc</Keyboard>} cancels it:
+
+```tsx
+import { showPrompt } from "@wondesign/alert";
+
+const handleRename = async () => {
+  const name = await showPrompt("Rename file", "Enter a new name.");
+
+  if (name !== null) rename(name);
+};
+```
+
+- 📌 **A prompt confirmed with an empty field resolves to `""`**, not
+  `null`. Check for both if an empty answer shouldn't count.
+
+---
+
+## Labels
+
+Pass `closeLabel` to `showAlert`, or `confirmLabel` and `cancelLabel` to
+`showConfirm` and `showPrompt`, to change the buttons' labels for one item:
+
+```tsx
+showConfirm("Save changes?", "Your team will see the new version.", {
+  confirmLabel: "Save",
+  cancelLabel: "Not yet",
+});
+```
+
+---
+
+## Prompt Field
+
+A prompt's text field starts empty. The field is labelled by the message, so
+write the message as what to enter.
+
+### Default Value
+
+Pass `defaultValue` to `showPrompt` to fill the text field in advance, like
+with the current value:
+
+```tsx
+showPrompt("Rename file", "New file name", {
+  defaultValue: "report.pdf",
+});
+```
+
+### Placeholder
+
+Pass `placeholder` to `showPrompt` to show a hint while the text field is
+empty:
+
+```tsx
+showPrompt("Add a tag", "Tag name", {
+  placeholder: "e.g. design",
+});
+```
+
+---
+
+## Clearing Items
+
+Call `clearAlerts` to remove every item at once, including the waiting
+ones, like when the user logs out. They disappear right away, without their
+closing animations, and each resolves as if cancelled: `showAlert` resolves,
+`showConfirm` resolves to `false`, and `showPrompt` to `null`:
+
+```tsx
+import { clearAlerts } from "@wondesign/alert";
+
+async function logOut() {
+  clearAlerts();
+  await signOut();
+}
+```

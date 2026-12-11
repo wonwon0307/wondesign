@@ -1,0 +1,57 @@
+import { FormLink } from "@wondesign/ui/FormLink";
+import { Preview } from "@/widgets/preview";
+
+# FormLink
+
+`FormLink` is a link that looks like a [Button](/ui/components/button),
+for going to another page, like "Sign up" or "Back". It builds on
+[Anchor](/ui/components/anchor).
+
+To run an action instead, like "Save" or "Delete", use
+[Button](/ui/components/button) instead.
+
+```tsx
+import { FormLink } from "@wondesign/ui/FormLink";
+```
+
+---
+
+## Key Features
+
+- ✅ **Three Variants**: Primary, secondary and destructive, for the kind of destination
+- ✅ **Filled or Outlined**: A solid background, or a border for less prominent links
+- ✅ **Three Sizes**: Small, medium and large, or as wide as its container
+- ✅ **Looks Like a Button**: The same look as a button, so links and buttons sit side by side
+- ✅ **Disabled State**: Navigation is blocked, and the link stays focusable
+
+---
+
+## Usage
+
+`FormLink` helps you render a link that looks like a form button quickly,
+using its props. Pass the label as `children` and the destination as `href`,
+and set the look with props like `variant` and `outlined`. Below, clicking a
+link takes you to the top of the page. For what each prop does, refer to the
+[Examples tab](/ui/components/form-link/examples).
+
+<Preview>
+  <FormLink href="#">Sign up</FormLink>
+  <FormLink variant="secondary" href="#">
+    {"Back"}
+  </FormLink>
+  <FormLink variant="destructive" outlined href="#">
+    {"Delete account"}
+  </FormLink>
+</Preview>
+
+```tsx
+<FormLink href="/signup">Sign up</FormLink>
+<FormLink variant="secondary" href="/">Back</FormLink>
+<FormLink variant="destructive" outlined href="/account/delete">Delete account</FormLink>
+```
+
+To change a form link's look beyond its props, pass `className` or `style`.
+For details, refer to
+[Styling](/ui/styling).
+For every prop and data attribute, refer to the
+[API tab](/ui/components/form-link/api).

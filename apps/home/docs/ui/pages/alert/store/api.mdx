@@ -1,0 +1,131 @@
+# API
+
+```ts
+import {
+  // imperative APIs
+  addAlert,
+  addConfirm,
+  addPrompt,
+  clearAlerts,
+  // hook
+  useAlertStore,
+  // types
+  type AlertRecord,
+  type AlertType,
+  type UseAlertStoreResult,
+} from "@wondesign/alert/store";
+```
+
+---
+
+## Imperative APIs
+
+Functions that add items to the store or clear it. They aren't hooks, so
+they can be called from any code that runs in the browser.
+
+### addAlert
+
+Adds an alert to the store. Returns a promise that resolves once your
+alerter answers it.
+
+```ts
+function addAlert<T extends object>(
+  title: string,
+  message: string,
+  options?: T,
+): Promise<void>;
+```
+
+### addConfirm
+
+Adds a confirm to the store. Returns a promise of the answer your alerter
+gives back, or `false` if it gives none.
+
+```ts
+function addConfirm<T extends object>(
+  title: string,
+  message: string,
+  options?: T,
+): Promise<boolean>;
+```
+
+### addPrompt
+
+Adds a prompt to the store. Returns a promise of the answer your alerter
+gives back, or `null` if it gives none.
+
+```ts
+function addPrompt<T extends object>(
+  title: string,
+  message: string,
+  options?: T,
+): Promise<string | null>;
+```
+
+### clearAlerts
+
+Removes every item right away, without their closing animations. Each
+unanswered item resolves as if cancelled: an alert resolves, a confirm
+resolves to `false`, and a prompt to `null`.
+
+```ts
+function clearAlerts(): void;
+```
+
+---
+
+## Hooks
+
+The hook your alerter reads the store with.
+
+### useAlertStore
+
+Returns the first item in the store, or `null` when there's none, and
+`clearAlerts`.
+
+```ts
+function useAlertStore<T extends AlertRecord>(): UseAlertStoreResult<T>;
+
+type UseAlertStoreResult<T extends AlertRecord> = {
+  item: T | null;
+  clearAlerts: () => void;
+};
+```
+
+---
+
+## Types
+
+The types your own items build on.
+
+### AlertRecord
+
+An item in the store. The options passed to the add function are added to
+it as they are.
+
+```ts
+type AlertRecord = {
+  id: number;
+  isOpen: boolean;
+  title: string;
+  message: string;
+} & (
+  | {
+      type: "alert";
+      dismiss: () => void;
+      remove: () => void;
+    }
+  | {
+      type: "confirm";
+      dismiss: (result?: boolean) => void; // `result` defaults to `false`
+      remove: (result?: boolean) => void; // `result` defaults to `false`
+    }
+  | {
+      type: "prompt";
+      dismiss: (result?: string | null) => void; // `result` defaults to `null`
+      remove: (result?: string | null) => void; // `result` defaults to `null`
+    }
+);
+
+type AlertType = "alert" | "confirm" | "prompt";
+```

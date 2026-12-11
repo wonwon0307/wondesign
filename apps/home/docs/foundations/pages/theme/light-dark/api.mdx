@@ -1,0 +1,133 @@
+# API
+
+```tsx
+import {
+  LightDarkProvider,
+  useLightDark,
+  type LightDarkProps,
+  type ColorScheme,
+  type Mode,
+  type Preference,
+  type Themes,
+} from "@wondesign/theme/light-dark";
+import {
+  LightDarkScript,
+  type LightDarkScriptProps,
+} from "@wondesign/theme/light-dark/server";
+```
+
+---
+
+## Props
+
+The props of the provider and the script.
+
+### LightDarkProvider
+
+Every prop apart from `children` can be left out:
+
+```ts
+interface LightDarkProps {
+  children: React.ReactNode;
+
+  // the themes for each side. the first of each is its default.
+  // defaults to `{ light: ["light"], dark: ["dark"] }`.
+  themes?: Themes;
+
+  // the mode before the user picks one.
+  // defaults to `"system"`, or `"light"` with `disableSystem`.
+  defaultMode?: Mode;
+
+  // remove `"system"`, so the OS setting is never consulted.
+  // defaults to `false`.
+  disableSystem?: boolean;
+
+  // where the user's choice is saved.
+  // defaults to `"wondesign-light-dark"`.
+  storageKey?: string;
+}
+```
+
+### LightDarkScript
+
+Pass the same `themes`, `defaultMode` and `storageKey` as the provider:
+
+```ts
+interface LightDarkScriptProps {
+  themes?: Themes;
+  defaultMode?: Mode;
+  storageKey?: string;
+
+  // the nonce for a nonce-based Content Security Policy.
+  nonce?: string;
+}
+```
+
+---
+
+## Hooks
+
+The hook that reads and changes the theme.
+
+### useLightDark
+
+Throws when it's used outside `LightDarkProvider`.
+
+```ts
+function useLightDark(): {
+  // whether hydration has finished. until then, the values below are your
+  // defaults. always `true` in client-only apps.
+  isReady: boolean;
+
+  // what the user picked.
+  mode: Mode;
+
+  // what's applied: `mode`, with `"system"` resolved against the OS.
+  colorScheme: ColorScheme;
+
+  // the applied theme: `lightTheme` or `darkTheme`, depending on `colorScheme`.
+  theme: string;
+
+  // the theme used for each side.
+  lightTheme: string;
+  darkTheme: string;
+
+  // the provider's `themes`, without duplicates.
+  themes: Themes;
+
+  // the provider's `disableSystem`.
+  disableSystem: boolean;
+
+  selectMode: (mode: Mode) => void;
+  selectLightTheme: (theme: string) => void;
+  selectDarkTheme: (theme: string) => void;
+};
+```
+
+Before `isReady`, it returns `defaultMode`, with `"system"` resolved to
+`"light"`, and the first theme of each side.
+
+---
+
+## Types
+
+```ts
+// the side that's applied.
+type ColorScheme = "light" | "dark";
+
+// what the user can pick: a side, or following the OS.
+type Mode = ColorScheme | "system";
+
+// the themes for each side. the first of each is its default.
+type Themes = {
+  light: readonly [string, ...string[]];
+  dark: readonly [string, ...string[]];
+};
+
+// the user's choice: their mode, and the theme for each side.
+type Preference = {
+  mode: Mode;
+  lightTheme: string;
+  darkTheme: string;
+};
+```

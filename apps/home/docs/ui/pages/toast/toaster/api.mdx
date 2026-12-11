@@ -1,0 +1,124 @@
+# API
+
+```ts
+import {
+  // component
+  Toaster,
+  // imperative APIs
+  toast,
+  createToastApi,
+  clearToasts,
+  // types
+  type ToasterProps,
+  type ToastOptions,
+  type ToastType,
+  type ToastPosition,
+  type ToastItem,
+  type ToastComponentProps,
+} from "@wondesign/toast";
+```
+
+---
+
+## Components
+
+The component that renders the toasts.
+
+### Toaster
+
+Renders a `ToastArea`, and accepts all props of
+[`ToastArea`](/foundations/headless/toast/api), like `className`.
+
+```ts
+type ToasterProps<T extends ToastItem = ToastItem> = {
+  ToastComponent?: React.ComponentType<ToastComponentProps<T>>;
+  defaultPosition?: ToastPosition; // defaults to `"top-right"`
+  maxPerPosition?: number; // defaults to `5`
+  // ...
+};
+```
+
+---
+
+## Imperative APIs
+
+Functions that show toasts or clear them. They aren't hooks, so they can be
+called from any code that runs in the browser.
+
+### toast
+
+Shows a toast. `toast` shows a default toast, and `toast.info`,
+`toast.success`, `toast.warning` and `toast.error` show one of that type.
+
+```ts
+function toast(message: string, options?: ToastOptions): void;
+
+toast.info(message: string, options?: ToastOptions): void;
+toast.success(message: string, options?: ToastOptions): void;
+toast.warning(message: string, options?: ToastOptions): void;
+toast.error(message: string, options?: ToastOptions): void;
+
+type ToastOptions = {
+  description?: string;
+  duration?: number; // defaults to `5000`
+  position?: ToastPosition; // defaults to `Toaster`'s `defaultPosition`
+};
+
+type ToastPosition =
+  | "top-left"
+  | "top-center"
+  | "top-right"
+  | "bottom-left"
+  | "bottom-center"
+  | "bottom-right";
+```
+
+### createToastApi
+
+Creates a `toast` that takes options of your own. It works like `toast`,
+with your options type in place of `ToastOptions`. For how to use it, refer
+to [Adding Your Own Options](/ui/toast/toaster/setup#adding-your-own-options).
+
+```ts
+function createToastApi<T extends ToastOptions = ToastOptions>(): typeof toast;
+```
+
+### clearToasts
+
+Removes every toast right away, including the ones waiting. **Toasts on
+screen skip their closing animations.**
+
+```ts
+function clearToasts(): void;
+```
+
+---
+
+## Types
+
+The types your own component receives.
+
+### Component Props
+
+The component you pass as `ToastComponent` receives the toast, with its
+position already filled in, and the functions to close and remove it. For
+how to use them, refer to
+[Building Your Own Toasts](/ui/toast/toaster/setup#building-your-own-toasts).
+
+```ts
+type ToastComponentProps<T extends ToastItem = ToastItem> = { toast: T };
+
+type ToastItem = {
+  id: number;
+  isOpen: boolean;
+  type: ToastType;
+  message: string;
+  description?: string;
+  duration: number;
+  position: ToastPosition;
+  dismiss: () => void;
+  remove: () => void;
+};
+
+type ToastType = "default" | "info" | "success" | "warning" | "error";
+```

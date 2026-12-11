@@ -79,7 +79,7 @@ const subitems = style({
   display: "flex",
   flexDirection: "column",
   paddingTop: tokens.spacing.md,
-  paddingLeft: tokens.spacing.xl,
+  paddingLeft: tokens.spacing.md,
   gap: tokens.spacing.md,
   height: "auto",
   overflow: "hidden",

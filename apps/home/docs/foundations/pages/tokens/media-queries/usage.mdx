@@ -1,0 +1,183 @@
+# Usage
+
+This page shows how to use the queries in your styles, and how to build your
+own `mediaQueries`, like breakpoints from your own widths.
+
+---
+
+## Using the Queries
+
+Every media query is a plain query string. Inline styles can't hold media
+queries, so `mediaQueries` doesn't work in React's `style` prop. The sections
+below show how to use them with the other common ways of writing styles.
+
+### CSS-in-JS
+
+In template-literal libraries like styled-components and Emotion, interpolate
+a query after `@media`:
+
+```tsx
+import styled from "styled-components"; // or "@emotion/styled"
+import { mediaQueries, tokens } from "@wondesign/tokens";
+
+const Card = styled.div`
+  padding: ${tokens.spacing.lg};
+
+  @media ${mediaQueries.breakpoints.small} {
+    padding: ${tokens.spacing.md};
+  }
+`;
+```
+
+### Vanilla Extract
+
+In `vanilla-extract`, use queries as keys under `@media`, wrapped in square
+brackets:
+
+```ts
+// card.css.ts
+import { style } from "@vanilla-extract/css";
+import { mediaQueries, tokens } from "@wondesign/tokens";
+
+export const card = style({
+  backgroundColor: tokens.colors.surface,
+  "@media": {
+    [mediaQueries.hoverable]: {
+      selectors: {
+        "&:hover": { backgroundColor: tokens.colors.backgroundHighlight },
+      },
+    },
+  },
+});
+```
+
+### JavaScript
+
+To react to a query in code, pass it to `matchMedia`. For example, a hook that
+stops a video from autoplaying for users who prefer reduced motion:
+
+```tsx
+import { useSyncExternalStore } from "react";
+import { mediaQueries } from "@wondesign/tokens";
+
+function useMediaQuery(query: string) {
+  return useSyncExternalStore(
+    (onChange) => {
+      const list = window.matchMedia(query);
+      list.addEventListener("change", onChange);
+      return () => list.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
+
+function Hero() {
+  const reduceMotion = useMediaQuery(mediaQueries.reducedMotion);
+
+  return <video src="/hero.mp4" autoPlay={!reduceMotion} muted loop />;
+}
+```
+
+---
+
+## Customization
+
+`mediaQueries` is a plain object, so you can add any media query of your own
+to it, like an orientation or a print query. Build your own object once, in a
+module your app shares, and export it:
+
+```ts
+// src/media-queries.ts
+import { mediaQueries as defaultMediaQueries } from "@wondesign/tokens";
+
+export const mediaQueries = {
+  ...defaultMediaQueries,
+  portrait: "(orientation: portrait)",
+  print: "print",
+};
+```
+
+Then import it from there instead of the package, and use it as in
+[Using the Queries](#using-the-queries), anywhere in your app:
+
+```ts
+// card.css.ts
+import { mediaQueries } from "@/media-queries";
+
+export const card = style({
+  "@media": {
+    [mediaQueries.print]: { boxShadow: "none" },
+  },
+});
+```
+
+### Custom Breakpoints
+
+The breakpoints are built from widths, and two functions build them from
+yours. Each takes the widths where one range ends and the next begins, and
+returns every query between them. A width you leave out keeps its default.
+
+#### Simple Breakpoints
+
+`createSimpleBreakpointQueries` takes two widths, `sm` and `lg`, and returns
+the same shape as `mediaQueries.breakpoints`. Use it to move the default
+breakpoints:
+
+```ts
+const breakpoints = createSimpleBreakpointQueries({
+  sm: "640px",
+  lg: "1024px",
+});
+
+breakpoints.small; // "screen and (width < 640px)"
+breakpoints.medium; // "screen and (640px <= width < 1024px)"
+breakpoints.large; // "screen and (width >= 1024px)"
+breakpoints.notSmall; // "screen and (width >= 640px)"
+breakpoints.notLarge; // "screen and (width < 1024px)"
+```
+
+#### Device Breakpoints
+
+`createBreakpointQueries` takes five widths, from `xs` to `xl`, and returns
+six ranges, for apps whose layout changes per device and orientation. Each
+range has three queries: `only` matches the range itself, `andSmaller` adds
+every range below it, and `andLarger` every range above it:
+
+```ts
+const devices = createBreakpointQueries(); // xs 480px, sm 768px, md 1024px, lg 1280px, xl 1440px
+
+devices.mobilePortrait.only; // "screen and (width < 480px)"
+devices.mobileLandscape.only; // "screen and (480px <= width < 768px)"
+devices.tabletPortrait.only; // "screen and (768px <= width < 1024px)"
+devices.tabletPortrait.andSmaller; // "screen and (width < 1024px)"
+devices.tabletPortrait.andLarger; // "screen and (width >= 768px)"
+devices.tabletLandscape.only; // "screen and (1024px <= width < 1280px)"
+devices.laptop.only; // "screen and (1280px <= width < 1440px)"
+devices.desktop.only; // "screen and (width >= 1440px)"
+```
+
+`mobilePortrait` and `desktop` are the two ends of the screen, so they only
+have `only`.
+
+#### Adding Them to Your Queries
+
+Add either result to your own `mediaQueries`, like any other query:
+
+```ts
+// src/media-queries.ts
+import {
+  createBreakpointQueries,
+  createSimpleBreakpointQueries,
+  mediaQueries as defaultMediaQueries,
+} from "@wondesign/tokens";
+
+export const mediaQueries = {
+  ...defaultMediaQueries,
+  breakpoints: createSimpleBreakpointQueries({ sm: "640px", lg: "1024px" }),
+  devices: createBreakpointQueries(),
+};
+```
+
+Refer to [API](/foundations/tokens/media-queries/api#functions) for every
+width and its default.

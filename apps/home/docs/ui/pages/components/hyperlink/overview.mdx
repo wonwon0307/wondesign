@@ -1,0 +1,61 @@
+import { Hyperlink } from "@wondesign/ui/Hyperlink";
+import { Preview } from "@/widgets/preview";
+
+# Hyperlink
+
+`Hyperlink` is a text link, for links within a sentence or a list. It builds
+on [Anchor](/ui/components/anchor).
+
+For an action that stays on the page, like "Undo", use
+[LinkButton](/ui/components/link-button) instead.
+
+```tsx
+import { Hyperlink } from "@wondesign/ui/Hyperlink";
+```
+
+---
+
+## Key Features
+
+- ✅ **Fits Its Sentence**: Takes the font size and family of the text around it
+- ✅ **Four Appearances**: Default, primary, muted, or the color of the text around it
+- ✅ **Underline Control**: Underlined on hover, always or never
+- ✅ **External Links Handled**: Links to other sites open in a new tab, safely
+- ✅ **Router Friendly**: Render your router's link component, with all the same behavior
+
+---
+
+## Usage
+
+`Hyperlink` helps you add a link within your text. Pass the label as
+`children` and the destination as `href`, and place it inside your text. It
+takes the font of the text around it, and you can set its look with props
+like `appearance` and `underline`. Below, clicking the link takes you to the
+top of the page. For what each prop does, refer to the
+[Examples tab](/ui/components/hyperlink/examples).
+
+<Preview orientation="vertical">
+  <p>
+    {"Read the "}
+    <Hyperlink href="#">{"links overview"}</Hyperlink>
+    {" before you start."}
+  </p>
+</Preview>
+
+```tsx
+<p>
+  Read the <Hyperlink href="#">links overview</Hyperlink> before you start.
+</p>
+```
+
+To change a hyperlink's look beyond its props, pass `className` or `style`.
+For details, refer to
+[Styling](/ui/styling).
+For every prop and data attribute, refer to the
+[API tab](/ui/components/hyperlink/api).
+
+---
+
+## Upcoming Features
+
+- 🔜 **New Tab Hint**: Tell screen reader users when a link opens in a new tab, in your own wording, with an optional mark of your choice for sighted users

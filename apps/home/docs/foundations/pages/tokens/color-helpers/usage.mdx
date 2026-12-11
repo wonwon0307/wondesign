@@ -1,0 +1,104 @@
+# Usage
+
+This page shows how to use the helpers in your styles, and how to change what
+they mix with.
+
+---
+
+## Using the Helpers
+
+Every helper returns a plain `color-mix()` string, so it works anywhere the
+`tokens` object does. The sections below show how to use them with the common
+ways of writing styles.
+
+### Inline Style
+
+Pass the result to any color property in React's `style` prop:
+
+```tsx
+import { colorWithFade, tokens } from "@wondesign/tokens";
+
+function Banner() {
+  return (
+    <div style={{ backgroundColor: colorWithFade(tokens.colors.primary, 0.2) }}>
+      {"New features are available."}
+    </div>
+  );
+}
+```
+
+### CSS-in-JS
+
+In template-literal libraries like styled-components and Emotion, interpolate
+the result:
+
+```tsx
+import styled from "styled-components"; // or "@emotion/styled"
+import { colorWithOpacity, tokens } from "@wondesign/tokens";
+
+const Highlight = styled.mark`
+  background-color: ${colorWithOpacity(tokens.colors.primary, 0.1)};
+  color: inherit;
+`;
+```
+
+### Vanilla Extract
+
+In `vanilla-extract`, use the result as a value:
+
+```ts
+// row.css.ts
+import { style } from "@vanilla-extract/css";
+import { colorWithFade, tokens } from "@wondesign/tokens";
+
+export const row = style({
+  selectors: {
+    "&:hover": { backgroundColor: colorWithFade(tokens.colors.primary, 0.1) },
+  },
+});
+```
+
+---
+
+## Options
+
+Each helper takes the color, how much of it to keep, and an optional options
+object.
+
+### Ratio and Opacity
+
+`colorWithFade` takes a `ratio`, and `colorWithOpacity` an `opacity`. Both say
+how much of the color to keep, from `0` to `1`, and **values outside that range
+are clamped**:
+
+```ts
+colorWithFade("#1647E8", 0.2);
+// "color-mix(in srgb, #1647E8 20%, light-dark(#ffffff, #000000))"
+
+colorWithOpacity(tokens.colors.primary, 0.1);
+// "color-mix(in srgb, var(--color-primary, #1647E8) 10%, transparent)"
+```
+
+### Base Color
+
+Pass `base` to `colorWithFade` to fade toward a color of your own, instead of
+white or black:
+
+```ts
+colorWithFade("#1647E8", 0.2, { base: "#FFD700" });
+// "color-mix(in srgb, #1647E8 20%, #FFD700)"
+```
+
+### Color Space
+
+Both helpers mix in `srgb` by default. Pass `colorSpace` to mix in another
+color space `color-mix()` accepts, like `oklab` or `oklch`, for a more even
+blend:
+
+```ts
+colorWithOpacity("#1647E8", 0.1, { colorSpace: "oklch" });
+// "color-mix(in oklch, #1647E8 10%, transparent)"
+```
+
+`colorSpace` is written into the CSS as it is, so **an unknown color space
+makes the whole property ignored**.

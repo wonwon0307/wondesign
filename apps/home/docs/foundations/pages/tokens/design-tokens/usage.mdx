@@ -1,0 +1,82 @@
+# Usage
+
+This page shows how to apply the tokens across your app, whichever way you
+write styles.
+
+---
+
+## Using the Tokens
+
+The tokens are used the same way whether you load the WonDesign preset or your
+own values, as in [Setup](/foundations/tokens/design-tokens/setup).
+
+Every token is a plain string, so it works wherever you write styles in
+JavaScript. Every token is also a CSS variable, so it works in CSS files as
+well. The sections below show how to use them with the most common ways of
+writing styles.
+
+### Inline Style
+
+Tokens work as values in React's `style` prop:
+
+```tsx
+import { tokens } from "@wondesign/tokens";
+
+<div
+  style={{
+    padding: tokens.spacing.md,
+    borderRadius: tokens.radius.md,
+    color: tokens.colors.primary,
+  }}
+/>;
+```
+
+### CSS-in-JS
+
+With template-literal libraries like styled-components and Emotion,
+interpolate tokens straight into the CSS. Object-style APIs, such as Emotion's
+`css` prop, take tokens the same way as inline styles:
+
+```tsx
+import styled from "styled-components"; // or "@emotion/styled"
+import { tokens } from "@wondesign/tokens";
+
+const Card = styled.div`
+  padding: ${tokens.spacing.lg};
+  border-radius: ${tokens.radius.md};
+  background-color: ${tokens.colors.surface};
+`;
+```
+
+### Vanilla Extract
+
+`vanilla-extract`, and any zero-runtime library that takes style objects at
+build time, takes tokens as style values:
+
+```ts
+// card.css.ts
+import { style } from "@vanilla-extract/css";
+import { tokens } from "@wondesign/tokens";
+
+export const card = style({
+  padding: tokens.spacing.lg,
+  borderRadius: tokens.radius.md,
+  backgroundColor: tokens.colors.surface,
+});
+```
+
+### CSS
+
+In CSS files, including CSS Modules and Sass, use the CSS variables directly:
+
+```css
+.card {
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+```
+
+- ⚠️ Variable names in CSS aren't type-checked like the `tokens` object, so
+  **a misspelled name isn't caught, and the style silently doesn't apply**.
+  Check each name against [Tokens](/foundations/tokens/design-tokens/tokens).

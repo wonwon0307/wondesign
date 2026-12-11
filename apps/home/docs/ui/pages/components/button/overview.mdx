@@ -1,0 +1,71 @@
+import { Button } from "@wondesign/ui/Button";
+import { Preview } from "@/widgets/preview";
+
+# Button
+
+`Button` is a form button: a labelled button for actions on a page or in a
+form, like "Save" or "Delete". It builds on
+[Pressable](/ui/components/pressable), and adds variants, sizes and a
+loading spinner.
+
+To make anything else pressable, like a card or an image, use
+[Pressable](/ui/components/pressable) instead. To go to another page,
+like "Sign up" or "Back", use [FormLink](/ui/components/form-link) instead.
+
+```tsx
+import { Button } from "@wondesign/ui/Button";
+```
+
+---
+
+## Key Features
+
+- ✅ **Three Variants**: Primary, secondary and destructive, for the kind of action
+- ✅ **Filled or Outlined**: A solid background, or a border for less prominent actions
+- ✅ **Three Sizes**: Small, medium and large, or as wide as its container
+- ✅ **Left and Right Slots**: Add an icon or other content on either side of the label
+- ✅ **Loading Spinner**: Shows a spinner while loading, without changing the button's size
+- ✅ **Disabled State**: Presses are blocked, and the button stays focusable
+
+---
+
+## Usage
+
+`Button` helps you render a form button quickly, using its props. Pass the
+label as `children`, and set the look with props like `variant` and
+`outlined`. While an action runs, pass `isLoading` to show a spinner.
+`children` also accepts any elements, for cases where a plain label isn't
+enough. For what each prop does, refer to the
+[Examples tab](/ui/components/button/examples).
+
+<Preview>
+  <Button variant="primary">Save</Button>
+  <Button variant="destructive" outlined>
+    {"Delete"}
+  </Button>
+  <Button isLoading fallbackPosition="left">
+    {"Submit"}
+  </Button>
+</Preview>
+
+```tsx
+<Button variant="primary">Save</Button>
+<Button variant="destructive" outlined>Delete</Button>
+<Button isLoading fallbackPosition="left">Submit</Button>
+```
+
+`Button` is mainly for forms, but the default `type` is `"button"`, so it
+doesn't submit a form by accident. To submit a form, pass `type="submit"`
+yourself:
+
+```tsx
+<form onSubmit={handleSubmit}>
+  {/* … */}
+  <Button type="submit">Send</Button>
+</form>
+```
+
+To change a button's look beyond its props, pass `className` or `style`. For
+details, refer to [Styling](/ui/styling).
+For every prop and data attribute, refer to the
+[API tab](/ui/components/button/api).

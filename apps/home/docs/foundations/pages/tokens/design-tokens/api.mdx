@@ -1,0 +1,71 @@
+# API
+
+```ts
+import {
+  // values
+  tokens,
+  wondesignTokenVariables,
+  // default values
+  wondesignLight,
+  wondesignDark,
+  defaultElevation,
+  defaultOpacity,
+  defaultRadius,
+  defaultSpacing,
+  defaultTypography,
+  defaultZIndex,
+  // functions
+  buildCssVariables,
+  mergeLightDark,
+  // types
+  type DesignTokens,
+  type ThemeInput,
+  type ColorTokens,
+  type ElevationTokens,
+  type OpacityTokens,
+  type RadiusTokens,
+  type SpacingTokens,
+  type TypographyTokens,
+  type ZIndexTokens,
+} from "@wondesign/tokens";
+```
+
+- 🔹 `tokens` — every token as a `var()` string, with fallback.
+  See [Tokens](/foundations/tokens/design-tokens/tokens).
+- 🔹 `wondesignTokenVariables` — the WonDesign preset, as a stylesheet string.
+  See [Quick Start](/foundations/tokens/design-tokens/setup#quick-start).
+- 🔹 `wondesignLight`, `wondesignDark` — the WonDesign color palettes, to
+  spread into your own.
+- 🔹 `defaultElevation`, `defaultOpacity`, `defaultRadius`, `defaultSpacing`,
+  `defaultTypography`, `defaultZIndex` — the defaults of the other categories,
+  to spread into your own.
+
+---
+
+## Functions
+
+The functions that build a stylesheet of your own.
+
+### buildCssVariables
+
+Builds the token stylesheet from your values, with the variables defined on
+`selector`. A category you leave out is written at its defaults.
+
+```ts
+function buildCssVariables<T extends ThemeInput>(
+  theme?: T,
+  selector?: string, // defaults to ":root"
+): string;
+```
+
+### mergeLightDark
+
+Merges a light and a dark palette into `light-dark()` pairs. Both palettes
+must have the same roles.
+
+```ts
+function mergeLightDark<T extends ColorTokens>(
+  lightColors: T,
+  darkColors: T,
+): { [K in keyof T]: string };
+```

@@ -1,0 +1,85 @@
+# Design Tokens
+
+`@wondesign/tokens` provides design tokens through the `tokens` object, across
+seven categories: colors, elevation, opacity, radius, spacing, typography and
+z-index. Every token has a semantic name, like `colors.primary` or
+`spacing.md`, so your styles describe what a value is for, and stay consistent
+across every component and page.
+
+To load the tokens, or use values of your own, refer to
+[Setup](/foundations/tokens/design-tokens/setup). To use them in your styles,
+refer to [Usage](/foundations/tokens/design-tokens/usage). For every token and
+its default value, refer to [Tokens](/foundations/tokens/design-tokens/tokens).
+
+```ts
+import { tokens } from "@wondesign/tokens";
+
+tokens.spacing.md; // "var(--spacing-md, 8px)"
+```
+
+---
+
+## Key Features
+
+- ✅ **Semantic Names**: Tokens named by role, so styles say what a value is for
+- ✅ **Ready-Made Preset**: The WonDesign values, with light and dark colors, in one stylesheet
+- ✅ **Safe Fallbacks**: Every token works at its default, even without a stylesheet
+- ✅ **Customizable**: Your own values, for the whole page or just a part of it
+- ✅ **Type-Safe**: Autocomplete and type checks for every token name
+- ✅ **Plain Strings**: Work with any styling library, in inline styles, and as CSS variables
+
+---
+
+## Tokens
+
+The built-in values cover what most apps need, so you can start styling right
+away and fine-tune the look later, without touching your styles.
+
+Every token reads from a CSS variable, with its default value built in as a
+fallback. Use them from the `tokens` object, by category:
+
+```ts
+tokens.colors.primary; // "var(--color-primary, #1647E8)"
+tokens.elevation.lv1; // "var(--elevation-lv1, 0px 1px 3px rgba(127, 127, 127, 0.2))"
+tokens.opacity.disabled; // "var(--opacity-disabled, 0.5)"
+tokens.radius.md; // "var(--radius-md, 8px)"
+tokens.spacing.md; // "var(--spacing-md, 8px)"
+tokens.typography.fontSize.bodyMedium; // "var(--font-size-body-md, 1rem)"
+tokens.typography.lineHeight.body; // "var(--line-height-body, 1.5)"
+tokens.typography.fontWeight.bold; // "var(--font-weight-bold, 700)"
+tokens.typography.fontFamily.normal; // "var(--font-family-normal, Arial, sans-serif)"
+tokens.zIndex.modal; // "var(--z-index-modal, 800)"
+```
+
+- 💡 For every token and its default value, refer to
+  [Tokens](/foundations/tokens/design-tokens/tokens).
+
+---
+
+## Watch Out
+
+- ⚠️ **light-dark() colors need a color scheme**: Colors in `light-dark()`
+  pairs, like the WonDesign preset's, follow the page's color scheme. **Without
+  a `color-scheme` set on the page, only the light colors are used**. Manage it
+  with [`@wondesign/theme`](/foundations/theme/light-dark), or declare one on `:root` to
+  follow the system setting:
+
+  ```css
+  :root {
+    color-scheme: light dark;
+  }
+  ```
+
+- ⚠️ **Web fonts aren't bundled**: The WonDesign preset names four web fonts
+  as its font families, but doesn't load them. Load each one yourself, under
+  the same name as the token value (using `next/font`, a Google Fonts `<link>`
+  or `@fontsource`). **Without them, the fallbacks apply**. If the fallback
+  fonts are enough for your app, there's nothing to load.
+
+  - 🔤 **[Kalam](https://fonts.google.com/specimen/Kalam)** — `brand`
+  - 🔤 **[Google Sans](https://fonts.google.com/specimen/Google+Sans)** —
+    `normal`
+  - 🔤 **[JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono)** —
+    `code`
+  - 🔤 **[Roboto Slab](https://fonts.google.com/specimen/Roboto+Slab)** —
+    `quote`

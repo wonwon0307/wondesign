@@ -1,0 +1,65 @@
+import { Keyboard } from "@wondesign/ui/Keyboard";
+
+# Button
+
+`Button` is a `<button>` with accessible disabled and loading states, following
+the [WAI-ARIA Button pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
+Unlike the native `disabled` attribute, it **stays focusable** while it can't
+be pressed, so keyboard and screen reader users can still find it.
+
+While loading, it's announced as unavailable too. It also defaults to
+`type="button"`, so it never submits a form by accident.
+
+```tsx
+import { Button } from "@wondesign/headless/Button";
+```
+
+For ready-made styled buttons, use [`@wondesign/ui`](/ui/components). Its
+`Pressable` builds on `Button`, and the other buttons build on it in turn.
+
+---
+
+## Key Features
+
+- ✅ **Stays Focusable When Disabled**: Users can still reach it, but can't press it
+- ✅ **Loading State**: Blocks presses and tells assistive technology it's unavailable
+- ✅ **Safe in Forms**: Doesn't submit a form unless you ask it to
+- ✅ **Composable**: Render your own element with `asChild`
+- ✅ **Ref Forwarding**: Your `ref` reaches the rendered element, even with `asChild`
+
+For what you can configure, refer to the
+[Usage tab](/foundations/headless/button/usage). For every prop, refer to the
+[API tab](/foundations/headless/button/api).
+
+---
+
+## Known Issues
+
+- 🐞 **Only presses are blocked**: While disabled or loading, `onClick` and
+  <Keyboard>Enter</Keyboard> or <Keyboard>Space</Keyboard> in `onKeyDown` are
+  blocked. Other handlers, like `onMouseEnter` or `onTouchStart`, still run.
+
+---
+
+## Watch Out
+
+- ⚠️ **Render a button with asChild**: The child should be a `<button>`, or a
+  component that renders one. Otherwise, keyboard and screen reader support
+  could be **lost silently**.
+- ⚠️ **Handlers on the child aren't blocked**: With `asChild`, handlers written
+  on the child still run while disabled or loading. Pass them to `Button`
+  instead, as described in the
+  [AsChild](/foundations/headless/as-child/usage#the-aschild-prop).
+
+---
+
+## Used By
+
+- 🧩 **[Alert](/foundations/headless/alert)**: `Alert.Trigger`, `Alert.Close`
+- 🧩 **[Collapsible](/foundations/headless/collapsible)**: `Collapsible.Toggle`
+- 🧩 **[Popover](/foundations/headless/popover)**: `Popover.Trigger`, `Popover.Close`
+- 🧩 **[Tabs](/foundations/headless/tabs)**: `Tabs.Tab`
+- 🧩 **[Toast](/foundations/headless/toast)**: `ToastClose`
+- 🧩 **[Tooltip](/foundations/headless/tooltip)**: `Tooltip.Trigger`
+- 🧩 **Pressable** in [`@wondesign/ui`](/ui/components/pressable)
+- 📦 **Sidebar** in `@wondesign/sidebar`

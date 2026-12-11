@@ -1,0 +1,38 @@
+# API
+
+```ts
+import { colorWithFade, colorWithOpacity } from "@wondesign/tokens";
+```
+
+---
+
+## colorWithFade
+
+Mixes a color toward a base color.
+
+```ts
+function colorWithFade(
+  color: string,
+  ratio: number,
+  options?: {
+    base?: string; // defaults to "light-dark(#ffffff, #000000)"
+    colorSpace?: string; // defaults to "srgb"
+  },
+): string;
+```
+
+---
+
+## colorWithOpacity
+
+Mixes a color toward `transparent`.
+
+```ts
+function colorWithOpacity(
+  color: string,
+  opacity: number,
+  options?: {
+    colorSpace?: string; // defaults to "srgb"
+  },
+): string;
+```

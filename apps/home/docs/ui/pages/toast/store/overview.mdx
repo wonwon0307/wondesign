@@ -1,0 +1,32 @@
+# Store
+
+`@wondesign/toast/store` is the store behind every toaster, with a function
+to add toasts and a React hook to read them. Use it to build a toaster with
+a layout of your own, like your own positions, grouping or limits. The store
+only holds the toasts, so rendering, timing and closing them is up to your
+toaster.
+
+If the default layout is enough, use [Toaster](/ui/toast/toaster) instead,
+with your own component and options for toasts of your own.
+
+```tsx
+import { addToast, useToastStore } from "@wondesign/toast/store";
+```
+
+---
+
+## Key Features
+
+- ✅ **Your Own Toaster**: Render toasts in your own layout
+- ✅ **Your Own Options**: Every option you pass reaches your toaster, fully typed
+- ✅ **Safe on the Server**: Reads as empty on the server, and adds nothing there
+
+To build your own toaster, refer to [Usage](/ui/toast/store/usage). For every
+function, hook and type, refer to [API](/ui/toast/store/api).
+
+---
+
+## Watch Out
+
+- ⚠️ **Render your toaster exactly once**, and not next to `Toaster`. Every
+  toaster reads the same store, so **every toast shows up in each of them**.

@@ -1,0 +1,89 @@
+---
+metaTitle: Portal | Headless
+title: Portal
+description: Render content at the top of the page, outside the parent that would clip or cover it.
+---
+
+# Portal
+
+`Portal` lifts content out to the end of `<body>`, so components like Tooltips,
+Popovers, Dialogs and Toasts can float above the page without being clipped or
+covered by their parents.
+
+```tsx
+import { Portal } from "@wondesign/headless/Portal";
+
+<Portal>
+  <div className="toast">Saved!</div>
+</Portal>;
+```
+
+---
+
+## Key Features
+
+- ✅ **Escapes Clipping**: Content isn't cut off by `overflow` or hidden behind other layers
+- ✅ **Still in Your Tree**: Context, state and events work as if the content never moved
+- ✅ **Server Rendering Safe**: Works with SSR without hydration mismatches
+- ✅ **Can Be Turned Off**: Render in place instead with a single prop
+
+---
+
+## Usage
+
+Wrap the content you want lifted out. On the server and the first render in
+the browser, it renders where it is, then moves to the end of `<body>` right
+after:
+
+```tsx
+<div style={{ overflow: "hidden" }}>
+  <button>Open menu</button>
+  <Portal>
+    <div className="menu">…</div>
+  </Portal>
+</div>
+```
+
+The menu shows up at the end of `<body>`, so it isn't clipped by the `<div>`
+around it.
+
+### Rendering in Place
+
+`disable` lets components built on `Portal` offer a way out of it. The pattern
+components in `@wondesign/headless` use it for their `disablePortal` prop.
+Pass `disable` to render the children where they are instead:
+
+```tsx
+function MyMenu({ disablePortal }: { disablePortal?: boolean }) {
+  return (
+    <Portal disable={disablePortal}>
+      <div className="menu">…</div>
+    </Portal>
+  );
+}
+```
+
+---
+
+## Watch Out
+
+- ⚠️ **CSS follows the DOM**: Portaled content no longer sits inside its
+  parent's elements, so styles like `.parent .menu` **won't reach it**. Style it
+  directly.
+- ⚠️ **Events follow React**: Clicks inside portaled content still bubble up to
+  the React parents, even though it lives elsewhere on the page.
+
+---
+
+## Used By
+
+- 🧩 **[Alert](/foundations/headless/alert)**: `Alert.Backdrop` and
+  `Alert.Content`, which can render in place with `disablePortal` on `Alert`
+- 🧩 **[Modal](/foundations/headless/modal)**: `Modal.Backdrop` and `Modal.Content`,
+  which can render in place with `disablePortal` on `Modal`
+- 🧩 **[Popover](/foundations/headless/popover)**: `Popover.Content`, which can
+  render in place with `disablePortal` on `Popover`
+- 🧩 **[Toast](/foundations/headless/toast)**: `ToastArea`, which can render in
+  place with `disablePortal`
+- 🧩 **[Tooltip](/foundations/headless/tooltip)**: `Tooltip.Content`, which can
+  render in place with `disablePortal`

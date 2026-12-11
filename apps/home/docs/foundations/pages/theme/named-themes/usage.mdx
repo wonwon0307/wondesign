@@ -1,0 +1,69 @@
+# Usage
+
+`@wondesign/theme` provides `useTheme` so you can build your own theme
+controls, like a theme picker. It returns the applied theme and the list of
+themes, along with a function to change it, and every change is saved and
+synced across tabs for you. This page shows how to switch the theme, and how
+to style by theme.
+
+---
+
+## Waiting for Hydration
+
+The server doesn't know the user's choice, so until hydration finishes, **the
+hook returns your default**. Check `isReady` before rendering anything that
+depends on the theme, like a badge that shows its name:
+
+```tsx
+const { isReady, theme } = useTheme();
+
+if (!isReady) return <BadgePlaceholder />;
+
+return <ThemeBadge name={theme} />;
+```
+
+For anything visible on first paint, style by theme in CSS instead, as in
+[Styling by Theme](#styling-by-theme). The script has already set the
+attribute on `<html>` before the first paint.
+
+---
+
+## Switching Themes
+
+Call `selectTheme` from `useTheme`:
+
+```tsx
+import { useTheme } from "@wondesign/theme";
+
+export function ThemePicker() {
+  const { themes, theme, selectTheme } = useTheme();
+
+  return (
+    <select value={theme} onChange={(e) => selectTheme(e.target.value)}>
+      {themes.map((name) => (
+        <option key={name}>{name}</option>
+      ))}
+    </select>
+  );
+}
+```
+
+---
+
+## Styling by Theme
+
+The provider also sets the theme as `data-theme` on `<html>`, so you can
+select on it in CSS for images, icons, or anything else your colors can't
+express:
+
+```css
+html:not([data-theme="ocean"]) .wave-pattern {
+  display: none;
+}
+```
+
+Outside React, read it from the dataset:
+
+```ts
+document.documentElement.dataset.theme; // like "ocean"
+```

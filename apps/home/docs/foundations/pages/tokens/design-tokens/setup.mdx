@@ -1,0 +1,235 @@
+# Setup
+
+The tokens work at their defaults without any setup. This page shows how to
+load the WonDesign preset, complete setups for common frameworks, and how to
+build a stylesheet from your own values.
+
+---
+
+## Quick Start
+
+The quickest way to use the tokens is the WonDesign preset,
+`wondesignTokenVariables`. The preset assigns an appropriate value to every
+semantic name. For most tokens, the preset value and the fallback value are
+the same, except color and font family values.
+
+Render the stylesheet as one `<style>` tag in the `<head>`, so the variables
+are in place before the first paint. In SSR environments, render it on the
+server. In client-only apps, write it into your HTML at build time instead, as
+in [Examples](#examples):
+
+```tsx
+import { wondesignTokenVariables } from "@wondesign/tokens";
+
+<style dangerouslySetInnerHTML={{ __html: wondesignTokenVariables }} />;
+```
+
+- 👉 The preset's colors and fonts depend on your app. Refer to
+  [Watch Out](/foundations/tokens/design-tokens/overview#watch-out) before
+  loading it.
+
+---
+
+## Examples
+
+Complete setups for three common kinds of app. Where the stylesheet goes
+depends on your framework.
+
+The NextJS example loads the WonDesign preset. The other two load a stylesheet
+built from your own values, as in [Customization](#customization), imported as
+`tokenVariables` from a module that builds it once:
+
+```ts
+// src/tokens.ts
+import { buildCssVariables, mergeLightDark } from "@wondesign/tokens";
+
+export const tokenVariables = buildCssVariables({
+  colors: mergeLightDark(
+    { primary: "#7C3AED", ... },
+    { primary: "#A78BFA", ... },
+  ),
+  spacing: { md: "10px", ... },
+});
+```
+
+### NextJS (App Router)
+
+Render the stylesheet in the root layout's `<head>`. NextJS rewrites
+`light-dark()` for older browsers, so **`light-dark()` colors may ignore the
+color scheme**. Refer to
+[Light Dark](/foundations/theme/light-dark/overview#watch-out) for the fix:
+
+```tsx
+// app/layout.tsx
+import { wondesignTokenVariables } from "@wondesign/tokens";
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: wondesignTokenVariables }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
+```
+
+### React Router (Framework Mode)
+
+Render the stylesheet in the root `Layout`'s `<head>`, before `<Meta />` and
+`<Links />`:
+
+```tsx
+// app/root.tsx
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { tokenVariables } from "./tokens";
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <style dangerouslySetInnerHTML={{ __html: tokenVariables }} />
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        {children}
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+export default function App() {
+  return <Outlet />;
+}
+```
+
+### Client-only Apps
+
+Client-only apps (Vite, Rsbuild, Parcel, etc.) have no server to render the
+stylesheet, so a small plugin writes it into `index.html`. The config runs in
+Node, so **keep the module that builds your values free of browser-only
+code**. With Vite:
+
+```ts
+// vite.config.ts
+import { defineConfig, type Plugin } from "vite";
+import react from "@vitejs/plugin-react";
+import { tokenVariables } from "./src/tokens";
+
+function tokens(): Plugin {
+  return {
+    name: "tokens",
+    transformIndexHtml: () => [
+      {
+        tag: "style",
+        children: tokenVariables,
+        injectTo: "head-prepend",
+      },
+    ],
+  };
+}
+
+export default defineConfig({
+  plugins: [react(), tokens()],
+});
+```
+
+---
+
+## Customization
+
+`@wondesign/tokens` provides `buildCssVariables` to build the token stylesheet
+from your own values, in place of the preset. Render the result as a `<style>`
+tag in the `<head>`, as in [Examples](#examples).
+
+Your styles keep using the same `tokens` object, and your values apply to
+every token.
+
+### Custom Values
+
+Pass only the categories you change, and **the rest are written at their
+defaults**. Every default is exported, so spread it and override what you
+need. Refer to [Tokens](/foundations/tokens/design-tokens/tokens) for every
+key.
+
+```ts
+import {
+  buildCssVariables,
+  defaultSpacing,
+  defaultTypography,
+} from "@wondesign/tokens";
+
+const customValues = buildCssVariables({
+  spacing: { ...defaultSpacing, md: "10px" },
+  typography: {
+    ...defaultTypography,
+    fontFamily: {
+      ...defaultTypography.fontFamily,
+      normal: "Inter, sans-serif",
+    },
+  },
+});
+
+// apply in the root layout
+```
+
+- ❗ **Each category takes its full set of keys**: Spread its default, and
+  override only what you need. Typography is nested into groups, so **spread
+  the group you change as well**, or the rest of that group is lost.
+
+### Scoped Themes
+
+Pass a selector as the second argument to give part of the page its own look.
+**Load the result after the `:root` stylesheet**:
+
+```ts
+const marketingValues = buildCssVariables(
+  { ...myValues, colors: { ...myValues.colors, primary: "#E11D48" } },
+  '[data-theme-scope="marketing"]',
+);
+
+// apply in the root layout, after the :root stylesheet
+```
+
+```tsx
+<section data-theme-scope="marketing">
+  {/* components in here use the marketing primary color */}
+</section>
+```
+
+- ⚠️ **Scopes reset what you leave out**: A scoped stylesheet writes every
+  category, not only the ones you pass. **Inside the scope, any category you
+  leave out goes back to its default**, instead of keeping your `:root` value.
+  Pass the scope all of your values, and change only what it needs, as above.
+
+### Light-Dark
+
+`@wondesign/tokens` also provides `mergeLightDark` to merge a light and a dark
+palette into `light-dark()` pairs, like the preset's, so you don't have to
+write `light-dark()` for every color. The palettes stay plain objects, so you
+can also use the light or dark colors on their own elsewhere in your app. Both
+palettes must have the same roles:
+
+```ts
+const lightColors = { primary: "#7C3AED", ... };
+const darkColors = { primary: "#A78BFA", ... };
+
+const customValues = buildCssVariables({
+  colors: mergeLightDark(lightColors, darkColors),
+}); // --color-primary: light-dark(#7c3aed, #a78bfa);
+
+// apply in the root layout
+```
+
+- ❗ **The pairs don't switch on their own.** They follow the page's color scheme,
+  so set one with [`@wondesign/theme`](/foundations/theme/light-dark) or a CSS
+  `color-scheme`. Refer to
+  [Watch Out](/foundations/tokens/design-tokens/overview#watch-out) for details.

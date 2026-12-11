@@ -69,9 +69,8 @@ describe("Button - basic usages", () => {
     const button = getByTestId("button");
     expect(button).toBeTruthy();
 
-    // aria-busy와 data-loading 속성 확인
+    // aria-disabled와 data-loading 속성 확인
     expect(button.getAttribute("aria-disabled")).toBe("true");
-    expect(button.getAttribute("aria-busy")).toBe("true");
     expect(button.dataset.loading).toBe("true");
 
     // 클릭 이벤트가 발생하지 않는지 확인

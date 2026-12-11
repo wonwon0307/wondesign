@@ -1,0 +1,82 @@
+---
+title: Components
+description: Accessible React components with default styles, from buttons and links to code blocks and loading states, each imported on its own.
+---
+
+import { Callout } from "@wondesign/ui/Callout";
+import { PackageInfo } from "@/entities/package";
+
+<PackageInfo name="@wondesign/ui" relPath="packages/ui">
+  `@wondesign/ui` is the full set of WonDesign's styled components in one
+  package. Each component comes with default styles and accessible behavior, and
+  is imported from its own path, so only what you use ends up in your bundle.
+</PackageInfo>
+
+---
+
+## Installation
+
+```bash
+pnpm add @wondesign/ui
+```
+
+<Callout variant="warning" title="Requires React 19.2">
+  `@wondesign/ui` needs React 19.2 or later.
+</Callout>
+
+To set up your app's styling alongside it, follow
+[Getting Started](/ui/getting-started).
+
+---
+
+## Key Features
+
+- ✅ **Ready to Use**: Every component is styled and ready out of the box
+- ✅ **Tree-Shakeable**: Only the components you import end up in your bundle
+- ✅ **Accessible by Default**: Keyboard support, focus and ARIA are handled for you
+- ✅ **Styled With Tokens**: Shared design tokens keep every component consistent
+- ✅ **Any Styling Tool**: Add your own styles with Tailwind, CSS Modules or plain CSS
+
+---
+
+## Components
+
+The components are grouped by what they're for.
+
+### Buttons
+
+- ⭐ **[Button](/ui/components/button)** — A labelled button for actions on a page or in a form.
+- ⭐ **[Pressable](/ui/components/pressable)** — A button with no look of its own, to make your own content clickable.
+- ⭐ **[IconButton](/ui/components/icon-button)** — A compact button with a single icon.
+- ⭐ **[LinkButton](/ui/components/link-button)** — A button that looks like a link, for actions within a sentence.
+
+### Links
+
+- ⭐ **[Anchor](/ui/components/anchor)** — A link with no look of its own, to turn your own content into a link.
+- ⭐ **[Hyperlink](/ui/components/hyperlink)** — A text link, for links within a sentence or a list.
+- ⭐ **[FormLink](/ui/components/form-link)** — A link that looks like a button, for going to another page.
+- ⭐ **[IconLink](/ui/components/icon-link)** — A compact link with a single icon.
+
+### Typography
+
+- ⭐ **[Heading](/ui/components/heading)** — A page or section title, from h1 to h6.
+- ⭐ **[Description](/ui/components/description)** — Supporting text, like a page summary, a field hint or a caption.
+- ⭐ **[Paragraph](/ui/components/paragraph)** — The main body text of a page, a section or a card.
+
+### Code
+
+- ⭐ **[InlineCode](/ui/components/inline-code)** — A short piece of code within a sentence.
+- ⭐ **[CodeBlock](/ui/components/code-block)** — A framed block of syntax-highlighted code, with a copy button.
+- ⭐ **[Keyboard](/ui/components/keyboard)** — A key or a shortcut, shown the way the user's platform writes it.
+
+### Content Display
+
+- ⭐ **[Callout](/ui/components/callout)** — A highlighted note with an icon and an optional title.
+- ⭐ **[Badge](/ui/components/badge)** — A short label in a colored pill, like a status or a count.
+- ⭐ **[Divider](/ui/components/divider)** — A decorative line between pieces of content, with an optional label.
+- ⭐ **[ThemeBreak](/ui/components/theme-break)** — A line that marks a real change of topic.
+
+### Feedback
+
+- ⭐ **[Spinner](/ui/components/spinner)** — A spinning icon for an action in progress.
+- ⭐ **[Skeleton](/ui/components/skeleton)** — A placeholder in the shape of the content that's loading.

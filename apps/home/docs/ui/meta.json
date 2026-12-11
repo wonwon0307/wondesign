@@ -1,0 +1,95 @@
+{
+  "sidebar": [
+    "[Introduction](/introduction)",
+    "[Getting Started](/getting-started)",
+    "[Styling](/styling)",
+    {
+      "type": "group",
+      "label": "Packages",
+      "items": [
+        {
+          "type": "link",
+          "label": "Icons",
+          "url": "/icons",
+          "items": ["[AppIcon](/icons/app-icon)"]
+        },
+        {
+          "type": "link",
+          "label": "Alert",
+          "url": "/alert",
+          "items": ["[Alerter](/alert/alerter)", "[Store](/alert/store)"]
+        },
+        {
+          "type": "link",
+          "label": "Toast",
+          "url": "/toast",
+          "items": ["[Toaster](/toast/toaster)", "[Store](/toast/store)"]
+        },
+        {
+          "type": "link",
+          "label": "Components",
+          "url": "/components",
+          "items": [
+            {
+              "type": "group",
+              "label": "Buttons",
+              "items": [
+                "[Button](/components/button)",
+                "[Pressable](/components/pressable)",
+                "[IconButton](/components/icon-button)",
+                "[LinkButton](/components/link-button)"
+              ]
+            },
+            {
+              "type": "group",
+              "label": "Links",
+              "items": [
+                "[Anchor](/components/anchor)",
+                "[Hyperlink](/components/hyperlink)",
+                "[FormLink](/components/form-link)",
+                "[IconLink](/components/icon-link)"
+              ]
+            },
+            {
+              "type": "group",
+              "label": "Typography",
+              "items": [
+                "[Heading](/components/heading)",
+                "[Description](/components/description)",
+                "[Paragraph](/components/paragraph)"
+              ]
+            },
+            {
+              "type": "group",
+              "label": "Code",
+              "items": [
+                "[InlineCode](/components/inline-code)",
+                "[CodeBlock](/components/code-block)",
+                "[Keyboard](/components/keyboard)"
+              ]
+            },
+            {
+              "type": "group",
+              "label": "Content Display",
+              "items": [
+                "[Callout](/components/callout)",
+                "[Badge](/components/badge)",
+                "[Divider](/components/divider)",
+                "[ThemeBreak](/components/theme-break)"
+              ]
+            },
+            {
+              "type": "group",
+              "label": "Feedback",
+              "items": [
+                "[Spinner](/components/spinner)",
+                "[Skeleton](/components/skeleton)"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "baseUrl": "/ui"
+}

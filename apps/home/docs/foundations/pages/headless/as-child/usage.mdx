@@ -1,0 +1,127 @@
+# Usage
+
+There are two ways to use it. Pass the `asChild` prop to a headless component
+to change what it renders, or use the `AsChild` component to give your own
+reusable components the same prop.
+
+---
+
+## The asChild Prop
+
+Headless components that render an element take an `asChild` prop. Pass it, and
+wrap the element you want rendered instead. Below are the most common ways
+to use the `asChild` prop.
+
+- 📌 **Pass props to the headless component, not the child**: The props a
+  component controls itself, like `role`, ARIA attributes and the handlers it
+  relies on, are left out of its types, so TypeScript catches a clash before
+  it happens. The child has no such guard, and the same props on it are
+  **ignored silently**, because the component's win:
+
+  ```tsx
+  // ✅ caught - a type error, since Tooltip.Trigger sets aria-describedby itself
+  <Tooltip.Trigger asChild aria-describedby="custom-hint">
+    <button>Help</button>
+  </Tooltip.Trigger>
+
+  // ❌ missed - ignored silently, since the tooltip's aria-describedby wins
+  <Tooltip.Trigger asChild>
+    <button aria-describedby="custom-hint">Help</button>
+  </Tooltip.Trigger>
+  ```
+
+### Changing the Element
+
+Use `asChild` when the default element isn't the right one for the job, for example a
+`<section>` instead of a `<div>`:
+
+```tsx
+<Tabs.Panel tabName="account" asChild>
+  <section>…</section>
+</Tabs.Panel>
+```
+
+To make the component a link, pass an [`Anchor`](/foundations/headless/anchor) (or a component built on it) as
+the child. The link keeps its own behavior, and gains the component's on top:
+
+```tsx
+import { Anchor } from "@wondesign/headless/Anchor";
+import { Tooltip } from "@wondesign/headless/Tooltip";
+
+<Tooltip>
+  <Tooltip.Trigger asChild>
+    <Anchor href="https://github.com/wonwon0307" aria-label="GitHub">
+      <GithubLogo />
+    </Anchor>
+  </Tooltip.Trigger>
+  <Tooltip.Content>Visit my GitHub</Tooltip.Content>
+</Tooltip>;
+```
+
+### Adding Behavior
+
+The child doesn't have to be a DOM element. Wrap a component you've already
+styled, and it takes on the headless component's behavior — here, the
+collapsible's toggling and ARIA wiring:
+
+```tsx
+import { Collapsible } from "@wondesign/headless/Collapsible";
+import { TextButton } from "@/components/TextButton";
+
+<Collapsible>
+  <Collapsible.Toggle asChild>
+    <TextButton>Show details</TextButton>
+  </Collapsible.Toggle>
+  <Collapsible.Content>…</Collapsible.Content>
+</Collapsible>;
+```
+
+- ⚠️ **Spread the props onto your element**: A component used as the child has
+  to spread the props it receives (`{...props}`) onto the element it renders.
+  Otherwise the parent's behavior and accessibility are **silently lost**:
+
+  ```tsx
+  // ✅ good
+  function MyLink(props: Readonly<React.ComponentProps<"a">>) {
+    // spread every prop, so the Button's behavior reaches the <a>
+    return <a {...props} />;
+  }
+
+  // ❌ bad - only href and children reach the <a>, the rest is dropped
+  function BrokenLink({ href, children }: Readonly<React.ComponentProps<"a">>) {
+    return <a href={href}>{children}</a>;
+  }
+  ```
+
+---
+
+## Custom Components
+
+`AsChild` is what powers the `asChild` prop. Use it to give your own reusable
+components the same prop: render `AsChild` in place of your default element
+when `asChild` is set, and pass your props to it as usual.
+
+```tsx
+import { AsChild } from "@wondesign/headless/AsChild";
+
+interface CardProps extends React.ComponentProps<"div"> {
+  asChild?: boolean;
+}
+
+export function Card({ asChild, ...props }: Readonly<CardProps>) {
+  const Component = asChild ? AsChild : "div";
+
+  return <Component {...props} data-card />;
+}
+```
+
+Whoever renders `Card` can now swap the `<div>` for their own element:
+
+```tsx
+<Card asChild>
+  <article>…</article>
+</Card>
+```
+
+Everything you pass to `AsChild` — here, `data-card` and the caller's props —
+ends up on that element.

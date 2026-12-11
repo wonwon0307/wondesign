@@ -1,0 +1,61 @@
+import { Description } from "@wondesign/ui/Description";
+import { Heading } from "@wondesign/ui/Heading";
+import { Preview } from "@/widgets/preview";
+
+# Description
+
+`Description` is supporting text, like a summary of the whole page right
+below its `Heading`, a field hint, a caption or a metadata value.
+
+For the main body text of a page, use
+[Paragraph](/ui/components/paragraph) instead.
+
+```tsx
+import { Description } from "@wondesign/ui/Description";
+```
+
+---
+
+## Key Features
+
+- ✅ **Three Sizes**: Small, medium and large, on the type scale
+- ✅ **Five Tones**: Default, muted, inverted, danger and success colors
+- ✅ **Readable Lines**: Long text wraps at about 60 characters by default, or at the length you set
+- ✅ **Fitting Element**: Renders the element that fits where it's used, like a caption
+- ✅ **Line Clamping**: Cut long text off after as many lines as you like
+- ✅ **Ref Forwarding**: Your ref reaches the rendered element
+
+---
+
+## Usage
+
+`Description` helps you add supporting text quickly, using its props. Pass
+the text as `children`, and set its look with props like `size` and `tone`.
+It renders a `<p>` by default, and `as` renders another element. For what
+each prop does, refer to the
+[Examples tab](/ui/components/description/examples).
+
+<Preview orientation="vertical">
+  <Heading level={3}>{"Billing"}</Heading>
+  <Description tone="muted">
+    {"Manage your plan, payment methods and invoices."}
+  </Description>
+</Preview>
+
+```tsx
+<Heading level={3}>Billing</Heading>
+<Description tone="muted">
+  Manage your plan, payment methods and invoices.
+</Description>
+```
+
+To change a description's look beyond its props, pass `className` or
+`style`. For details, refer to [Styling](/ui/styling).
+For every prop, refer to the [API tab](/ui/components/description/api).
+
+---
+
+## Upcoming Features
+
+- 🔜 **Field Hints**: Link a description to a form field, so screen readers read it with the field
+- 🔜 **Tone Announcements**: Let screen readers tell a danger or success description apart from the default

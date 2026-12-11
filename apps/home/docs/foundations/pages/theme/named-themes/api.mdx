@@ -1,0 +1,74 @@
+# API
+
+```tsx
+import { ThemeProvider, useTheme, type ThemeProps } from "@wondesign/theme";
+import { ThemeScript, type ThemeScriptProps } from "@wondesign/theme/server";
+```
+
+---
+
+## Props
+
+The props of the provider and the script.
+
+### ThemeProvider
+
+`children` and `themes` are required:
+
+```ts
+interface ThemeProps {
+  children: React.ReactNode;
+
+  // the themes to pick from, like `["ocean", "forest", "sunset"]`.
+  themes: readonly [string, ...string[]];
+
+  // the theme before the user picks one. defaults to the first of `themes`.
+  defaultTheme?: string;
+
+  // where the user's choice is saved. defaults to `"wondesign-theme"`.
+  storageKey?: string;
+}
+```
+
+### ThemeScript
+
+`defaultTheme` is required. Pass the same `defaultTheme` and `storageKey` as
+the provider:
+
+```ts
+interface ThemeScriptProps {
+  defaultTheme: string;
+  storageKey?: string;
+
+  // the nonce for a nonce-based Content Security Policy.
+  nonce?: string;
+}
+```
+
+---
+
+## Hooks
+
+The hook that reads and changes the theme.
+
+### useTheme
+
+Throws when it's used outside `ThemeProvider`.
+
+```ts
+function useTheme(): {
+  // whether hydration has finished. until then, `theme` is your default.
+  // always `true` in client-only apps.
+  isReady: boolean;
+
+  // the applied theme.
+  theme: string;
+
+  // the provider's `themes`.
+  themes: readonly [string, ...string[]];
+
+  selectTheme: (theme: string) => void;
+};
+```
+
+Before `isReady`, it returns `defaultTheme`.

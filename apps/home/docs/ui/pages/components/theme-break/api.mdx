@@ -1,0 +1,22 @@
+# API
+
+```ts
+import { ThemeBreak, type ThemeBreakProps } from "@wondesign/ui/ThemeBreak";
+```
+
+---
+
+## Props
+
+Renders an `<hr>`, and accepts all of its props except `children`. For what
+each prop does, refer to the
+[Examples tab](/ui/components/theme-break/examples).
+
+```ts
+interface ThemeBreakProps {
+  appearance?: "solid" | "dashed" | "dotted"; // defaults to `"solid"`
+  color?: string; // defaults to `tokens.colors.border`
+  bold?: boolean; // defaults to `false`
+  // ...
+}
+```
