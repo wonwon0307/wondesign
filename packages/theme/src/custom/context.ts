@@ -2,6 +2,7 @@ import { createContext, useContext } from "react";
 
 interface ThemeContextValue {
   themes: readonly [string, ...string[]];
+  isReady: boolean;
   theme: string;
   selectTheme: (theme: string) => void;
 }

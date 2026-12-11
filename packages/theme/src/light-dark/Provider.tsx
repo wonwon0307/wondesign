@@ -111,6 +111,7 @@ export function LightDarkProvider({
     () => ({
       themes: config.themes,
       disableSystem: config.disableSystem,
+      isReady: hydrated,
       mode: preference.mode,
       colorScheme,
       theme,
@@ -122,6 +123,7 @@ export function LightDarkProvider({
     }),
     [
       config,
+      hydrated,
       preference,
       colorScheme,
       theme,

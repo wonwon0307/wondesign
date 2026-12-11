@@ -7,6 +7,7 @@ interface ThemeContextValue {
   themes: Themes;
   disableSystem: boolean;
   // 상태
+  isReady: boolean;
   mode: Mode;
   colorScheme: ColorScheme;
   theme: string;
