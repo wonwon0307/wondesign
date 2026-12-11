@@ -13,12 +13,14 @@ import {
 describe("Document", () => {
   const params = Promise.resolve({
     slug: ["test-slug"],
+    collection: "foundations",
   });
   const tabParams = Promise.resolve({
     slug: ["test-slug", "overview"],
+    collection: "foundations",
   });
   vi.spyOn(DocsPages, "getPage").mockImplementation((path) => {
-    if (path === "/test-slug") {
+    if (path === "/foundations/test-slug") {
       return testPageData.withTabs;
     }
     return testPageData.tab;
@@ -26,10 +28,9 @@ describe("Document", () => {
 
   it("loads and renders document page correctly", async () => {
     vi.spyOn(DocsPages, "getPage").mockReturnValueOnce(testPageData.normal);
-    const jsx = await DocumentPage({ params });
-    const { getByTestId, getByText } = render(
-      <DocumentLayout>{jsx}</DocumentLayout>,
-    );
+    const page = await DocumentPage({ params });
+    const layout = await DocumentLayout({ children: page, params });
+    const { getByTestId, getByText } = render(layout);
 
     expect(getByText("Example Page Title")).toBeTruthy();
     expect(getByText("Example Page Description")).toBeTruthy();
@@ -48,8 +49,9 @@ describe("Document", () => {
       ...testSidebarItems,
       { type: "separator" },
     ] as WondocsSidebar.DocsItem[]);
-    const jsx = await DocumentPage({ params });
-    render(<DocumentLayout>{jsx}</DocumentLayout>);
+    const page = await DocumentPage({ params });
+    const layout = await DocumentLayout({ children: page, params });
+    render(layout);
 
     expect(console.warn).toHaveBeenCalledWith(
       expect.stringContaining("Unknown sidebar item"),
@@ -64,8 +66,9 @@ describe("Document", () => {
       { type: "separator" },
     ] as WondocsSidebar.DocsItem[]);
     vi.stubEnv("NODE_ENV", "production");
-    const jsx = await DocumentPage({ params });
-    render(<DocumentLayout>{jsx}</DocumentLayout>);
+    const page = await DocumentPage({ params });
+    const layout = await DocumentLayout({ children: page, params });
+    render(layout);
 
     expect(console.warn).not.toHaveBeenCalled();
     vi.unstubAllEnvs();
@@ -73,7 +76,7 @@ describe("Document", () => {
 
   describe("tabs", () => {
     vi.spyOn(DocsPages, "getPage").mockImplementation((path) => {
-      if (path === "/test-slug") {
+      if (path === "/foundations/test-slug") {
         return testPageData.withTabs;
       }
       return testPageData.tab;
@@ -82,6 +85,7 @@ describe("Document", () => {
     it("renders a page with tabs correctly", async () => {
       const tabParams = Promise.resolve({
         slug: ["test-slug", "overview"],
+        collection: "foundations",
       });
 
       const jsx = await DocumentPage({
@@ -93,9 +97,13 @@ describe("Document", () => {
       expect(getByText("Overview")).toBeTruthy();
       expect(getByText("API")).toBeTruthy();
 
-      expect(DocsPages.getPage).toHaveBeenCalledWith("/test-slug/overview");
-      expect(DocsPages.getPage).toHaveBeenCalledWith("/test-slug");
-      expect(DocsPages.getPageChildren).toHaveBeenCalledWith("/test-slug");
+      expect(DocsPages.getPage).toHaveBeenCalledWith(
+        "/foundations/test-slug/overview",
+      );
+      expect(DocsPages.getPage).toHaveBeenCalledWith("/foundations/test-slug");
+      expect(DocsPages.getPageChildren).toHaveBeenCalledWith(
+        "/foundations/test-slug",
+      );
     });
 
     it("redirects to the overview tab when landing on a tabs index page", async () => {
@@ -104,17 +112,19 @@ describe("Document", () => {
       });
 
       expect(Navigation.redirect).toHaveBeenCalledWith(
-        "/test-slug/overview",
+        "/foundations/test-slug/overview",
         "replace",
       );
-      expect(DocsPages.getPage).toHaveBeenCalledWith("/test-slug");
-      expect(DocsPages.getPageChildren).toHaveBeenCalledWith("/test-slug");
+      expect(DocsPages.getPage).toHaveBeenCalledWith("/foundations/test-slug");
+      expect(DocsPages.getPageChildren).toHaveBeenCalledWith(
+        "/foundations/test-slug",
+      );
     });
 
     it("redirects to the first tab when landing on a tabs index page, and overview doesn't exist", async () => {
       vi.spyOn(DocsPages, "getPageChildren").mockReturnValue([
         {
-          url: "/test-slug/test-tab",
+          url: "/foundations/test-slug/test-tab",
           component: testPageComponent,
           meta: null,
           toc: [],
@@ -125,11 +135,13 @@ describe("Document", () => {
       });
 
       expect(Navigation.redirect).toHaveBeenCalledWith(
-        "/test-slug/test-tab",
+        "/foundations/test-slug/test-tab",
         "replace",
       );
-      expect(DocsPages.getPage).toHaveBeenCalledWith("/test-slug");
-      expect(DocsPages.getPageChildren).toHaveBeenCalledWith("/test-slug");
+      expect(DocsPages.getPage).toHaveBeenCalledWith("/foundations/test-slug");
+      expect(DocsPages.getPageChildren).toHaveBeenCalledWith(
+        "/foundations/test-slug",
+      );
     });
   });
 
@@ -162,7 +174,7 @@ describe("Document", () => {
       expect(Navigation.notFound).toHaveBeenCalledOnce();
       expect(console.warn).toHaveBeenCalledWith(
         expect.stringContaining(
-          `No children documents found for a tabs page "/test-slug".`,
+          `No children documents found for a tabs page "/foundations/test-slug".`,
         ),
       );
     });
@@ -181,7 +193,7 @@ describe("Document", () => {
 
     it("redirects to 404 and warns on console when metadata is not available", async () => {
       vi.spyOn(DocsPages, "getPage").mockImplementation((path) => {
-        if (path === "/test-slug") {
+        if (path === "/foundations/test-slug") {
           throw new Error("Page does not exist");
         }
         return testPageData.tab;
@@ -191,13 +203,15 @@ describe("Document", () => {
 
       expect(Navigation.notFound).toHaveBeenCalledOnce();
       expect(console.warn).toHaveBeenCalledWith(
-        expect.stringContaining(`No meta found for "/test-slug/overview".`),
+        expect.stringContaining(
+          `No meta found for "/foundations/test-slug/overview".`,
+        ),
       );
     });
 
     it("does not warn on console in production environment when metadata is not available", async () => {
       vi.spyOn(DocsPages, "getPage").mockImplementation((path) => {
-        if (path === "/test-slug") {
+        if (path === "/foundations/test-slug") {
           throw new Error("Page does not exist");
         }
         return testPageData.tab;

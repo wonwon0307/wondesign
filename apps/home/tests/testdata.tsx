@@ -52,13 +52,13 @@ export const testPageData = {
 
 export const testPageChildrenData = [
   {
-    url: "/test-slug/overview",
+    url: "/foundations/test-slug/overview",
     component: testPageComponent,
     meta: null,
     toc: testTOC,
   },
   {
-    url: "/test-slug/api",
+    url: "/foundations/test-slug/api",
     component: testPageComponent,
     meta: null,
     toc: testTOC,
