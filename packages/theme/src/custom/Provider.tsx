@@ -38,8 +38,8 @@ export function ThemeProvider({
   }, [hydrated, theme]);
 
   const ctxValue = useMemo(
-    () => ({ theme, selectTheme: store.save, themes }),
-    [theme, store, themes],
+    () => ({ theme, isReady: hydrated, selectTheme: store.save, themes }),
+    [theme, hydrated, store, themes],
   );
 
   return (
