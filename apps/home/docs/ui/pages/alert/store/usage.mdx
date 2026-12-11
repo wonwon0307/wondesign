@@ -74,7 +74,11 @@ import {
   useAlert,
 } from "@wondesign/headless/Alert";
 
-function MyConfirm({ confirm }: { confirm: Extract<MyItem, { type: "confirm" }> }) {
+function MyConfirm({
+  confirm,
+}: {
+  confirm: Extract<MyItem, { type: "confirm" }>;
+}) {
   // called by "Cancel" and Esc, so both answer `false`
   const onOpenChange = (newOpen: boolean) => {
     if (!newOpen) confirm.dismiss(false);

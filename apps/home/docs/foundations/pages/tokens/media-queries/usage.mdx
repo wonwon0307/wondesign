@@ -125,7 +125,10 @@ the same shape as `mediaQueries.breakpoints`. Use it to move the default
 breakpoints:
 
 ```ts
-const breakpoints = createSimpleBreakpointQueries({ sm: "640px", lg: "1024px" });
+const breakpoints = createSimpleBreakpointQueries({
+  sm: "640px",
+  lg: "1024px",
+});
 
 breakpoints.small; // "screen and (width < 640px)"
 breakpoints.medium; // "screen and (640px <= width < 1024px)"
