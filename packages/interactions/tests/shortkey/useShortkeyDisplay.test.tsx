@@ -73,7 +73,7 @@ describe("useShortkeyDisplay", () => {
 
     expect(result.current).toEqual({
       keys: ["⌥", "↑"],
-      label: "Option ↑",
+      label: "Option Up Arrow",
       keyShortcuts: "Alt+ArrowUp",
     });
   });
