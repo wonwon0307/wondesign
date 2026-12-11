@@ -1,20 +1,17 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useLightDark } from "@wondesign/theme/light-dark";
 import { Anchor } from "@wondesign/ui/Anchor";
 import { AppIcon } from "@wondesign/ui/AppIcon";
-import { IconButton } from "@wondesign/ui/IconButton";
 import { IconLink } from "@wondesign/ui/IconLink";
 import { Navbar, NavLink } from "@wondesign/ui/Navbar";
 import { TextTooltip } from "@wondesign/ui/Tooltip";
 
+import { ThemeButton } from "@/features/theme-switch";
 import { WonDesignLogo, GithubLogo } from "@/shared/ui/Logos";
 import { styles } from "./styles.css";
 
 export function RootHeader() {
-  const { colorScheme } = useLightDark();
-
   const pathname = usePathname();
 
   return (
@@ -38,12 +35,7 @@ export function RootHeader() {
           </NavLink>
         </Navbar>
         <div className={styles.links}>
-          <IconButton appearance="ghost" aria-label="Theme Settings">
-            <AppIcon
-              icon={colorScheme === "light" ? "sun" : "moon"}
-              size={24}
-            />
-          </IconButton>
+          <ThemeButton />
           <TextTooltip
             text="View the source code on GitHub"
             left={<AppIcon icon="external-link" />}
