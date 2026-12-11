@@ -14,11 +14,12 @@ export async function generateMetadata({
 
   const path = `/${collection}/${slug.join("/")}`;
   const data = getPageData(path);
+  const collectionText = collection === "ui" ? "UI" : capitalize(collection);
 
   if (!data?.meta) {
     return {
-      title: `${capitalize(collection)} | WonDesign`,
-      description: `WonDesign ${capitalize(collection)} Documentation`,
+      title: `${collectionText} | WonDesign`,
+      description: `WonDesign ${collectionText} Documentation`,
     };
   }
 
@@ -27,7 +28,7 @@ export async function generateMetadata({
   const title = meta.metaTitle ?? meta.title;
 
   return {
-    title: `${title} | ${capitalize(collection)} | WonDesign`,
+    title: `${title} | ${collectionText} | WonDesign`,
     description: meta.description,
   };
 }
