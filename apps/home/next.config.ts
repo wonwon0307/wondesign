@@ -17,12 +17,12 @@ const nextConfig: NextConfig = {
   redirects: () => [
     {
       source: "/foundations",
-      destination: "/foundations/getting-started",
+      destination: "/foundations/introduction",
       permanent: false,
     },
     {
       source: "/ui",
-      destination: "/ui/getting-started",
+      destination: "/ui/introduction",
       permanent: false,
     },
   ],
