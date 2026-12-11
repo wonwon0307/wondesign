@@ -14,9 +14,6 @@ vi.mock(import("@wondesign/theme/light-dark"), async (importOriginal) => {
     useLightDark: vi.fn().mockReturnValue({ colorScheme: "light" }),
   };
 });
-vi.mock("@wondesign/ui/AppIcon", () => ({
-  AppIcon: ({ icon }: { icon: string }) => <div>{icon}-icon</div>,
-}));
 
 describe("RootLayout", () => {
   it("renders header, main and footer correctly", async () => {
@@ -27,7 +24,8 @@ describe("RootLayout", () => {
     // header
     expect(getByRole("banner")).toBeTruthy();
     expect(getByText("WonDesign")).toBeTruthy();
-    expect(getByText("Documentation")).toBeTruthy();
+    expect(getByText("Foundations")).toBeTruthy();
+    expect(getByText("UI")).toBeTruthy();
 
     expect(getByRole("main")).toBeTruthy(); // main
     expect(getByText("Main Content")).toBeTruthy();
@@ -51,40 +49,27 @@ describe("RootLayout", () => {
       selectMode: vi.fn(),
     });
 
-    const { getByRole, getByText } = render(
+    const { getByText } = render(
       await RootLayout({ children: <div>Main Content</div> }),
     );
 
-    // header
-    expect(getByRole("banner")).toBeTruthy();
-    expect(getByText("WonDesign")).toBeTruthy();
-    expect(getByText("Documentation")).toBeTruthy();
-
-    expect(getByRole("main")).toBeTruthy(); // main
-    expect(getByText("Main Content")).toBeTruthy();
-    expect(getByRole("contentinfo")).toBeTruthy(); // footer
+    expect(getByText("moon-icon")).toBeTruthy();
   });
 
   it("marks documentation link as active when on a document page", async () => {
-    vi.spyOn(Navigation, "usePathname").mockReturnValue("/test-slug/overview");
+    vi.spyOn(Navigation, "usePathname").mockReturnValue(
+      "/foundations/test-slug/overview",
+    );
 
     const { getByText } = render(
       await RootLayout({ children: <div>Main Content</div> }),
     );
 
-    const link = getByText("Documentation");
-    expect(link.dataset.active).toBe("true");
-  });
+    const foundationsLink = getByText("Foundations");
+    expect(foundationsLink.dataset.active).toBe("true");
 
-  it("does not mark documentation link as active when not on a document page", async () => {
-    vi.spyOn(Navigation, "usePathname").mockReturnValue("/");
-
-    const { getByText } = render(
-      await RootLayout({ children: <div>Main Content</div> }),
-    );
-
-    const link = getByText("Documentation");
-    expect(link.dataset.active).toBeFalsy();
+    const uiLink = getByText("UI");
+    expect(uiLink.dataset.active).toBeFalsy();
   });
 
   it("passes the request nonce to the inline style and script", async () => {
