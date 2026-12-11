@@ -3,8 +3,7 @@ import { tokens } from "@wondesign/tokens";
 
 const inlineCode = recipe({
   base: {
-    display: "inline-block",
-    margin: `${tokens.spacing.sm} 0`,
+    display: "inline",
     fontWeight: tokens.typography.fontWeight.medium,
     fontFamily: tokens.typography.fontFamily.code,
     lineHeight: tokens.typography.lineHeight.single,
@@ -19,18 +18,15 @@ const inlineCode = recipe({
   variants: {
     size: {
       small: {
-        padding: tokens.spacing.xs,
-        paddingBottom: 0,
+        padding: `${tokens.spacing.xs} ${tokens.spacing.xs} 0 ${tokens.spacing.xs}`,
         fontSize: tokens.typography.fontSize.bodyExtraSmall,
       },
       medium: {
-        padding: tokens.spacing.sm,
-        paddingBottom: tokens.spacing.xs,
+        padding: `${tokens.spacing.xs} ${tokens.spacing.sm} 0 ${tokens.spacing.sm}`,
         fontSize: tokens.typography.fontSize.bodySmall,
       },
       large: {
-        padding: tokens.spacing.md,
-        paddingBottom: tokens.spacing.sm,
+        padding: `${tokens.spacing.xs} ${tokens.spacing.md} 0 ${tokens.spacing.md}`,
         fontSize: tokens.typography.fontSize.bodyMedium,
       },
     },
