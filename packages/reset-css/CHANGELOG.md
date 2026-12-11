@@ -1,5 +1,11 @@
 # @wondesign/reset-css
 
+## 0.1.1
+
+### Patch Changes
+
+- [#178](https://github.com/wonwon0307/wondesign/pull/178) [`ec8aaaa`](https://github.com/wonwon0307/wondesign/commit/ec8aaaa9165e64e8911dfa61bda5770805a94353) Thanks [@wonwon0307](https://github.com/wonwon0307)! - - Buttons and form fields now inherit the page's font family, instead of the browser's default font.
+
 ## 0.1.0
 
 ### Minor Changes
