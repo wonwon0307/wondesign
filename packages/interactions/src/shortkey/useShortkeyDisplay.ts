@@ -13,6 +13,25 @@ const ARIA_KEY_NAMES: Partial<Record<BaseKey, string>> = {
   "→": "ArrowRight",
 };
 
+const LABEL_KEY_NAMES: Partial<Record<BaseKey, string>> = {
+  "`": "Backtick",
+  "-": "Minus",
+  "=": "Equals",
+  "[": "Left Bracket",
+  "]": "Right Bracket",
+  "\\": "Backslash",
+  ";": "Semicolon",
+  "'": "Quote",
+  ",": "Comma",
+  ".": "Period",
+  "/": "Slash",
+  CapsLock: "Caps Lock",
+  "↑": "Up Arrow",
+  "↓": "Down Arrow",
+  "←": "Left Arrow",
+  "→": "Right Arrow",
+};
+
 export interface ShortkeyDisplay {
   keys: string[];
   label: string;
@@ -60,7 +79,10 @@ export function useShortkeyDisplay(
 
     return {
       keys: [...parts.map((part) => part.glyph), targetKey],
-      label: [...parts.map((part) => part.label), targetKey].join(" "),
+      label: [
+        ...parts.map((part) => part.label),
+        LABEL_KEY_NAMES[targetKey] ?? targetKey,
+      ].join(" "),
       keyShortcuts: ariaParts.join("+"),
     };
   }, [shortkey, isApple]);
