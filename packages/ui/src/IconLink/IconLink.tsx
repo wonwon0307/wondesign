@@ -2,11 +2,12 @@ import { AppIcon, type IconName } from "@wondesign/icons";
 import { clsx } from "clsx";
 
 import { Anchor, type AnchorProps } from "@/Anchor/Anchor";
-import { styles } from "./styles.css";
+import { styles, vars } from "./styles.css";
 
 export type IconLinkProps = Omit<AnchorProps, "children"> & {
   appearance?: "filled" | "outlined" | "ghost";
   size?: string | number;
+  color?: string;
   rounded?: boolean;
   spacious?: boolean;
 } & (
@@ -27,7 +28,9 @@ export function IconLink({
   rounded = false,
   spacious = false,
   size = "1em",
+  color,
   className,
+  style,
   ...rest
 }: Readonly<IconLinkProps>) {
   return (
@@ -37,6 +40,7 @@ export function IconLink({
         styles.iconlink({ appearance, rounded, spacious }),
         className,
       )}
+      style={{ ...style, [vars.color]: color }}
     >
       {icon ? <AppIcon icon={icon} size={size} /> : children}
     </Anchor>

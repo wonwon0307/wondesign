@@ -39,7 +39,8 @@ error:
 ## Appearance
 
 The `appearance` property sets how much the button stands out, from a solid
-background to none until hovered. The default is `"outlined"`:
+background to none until hovered. Each appearance comes with default colors
+of its own. The default is `"outlined"`:
 
 <Preview>
   <IconButton icon="copy" size={20} appearance="filled" aria-label="Copy" />
@@ -51,6 +52,45 @@ background to none until hovered. The default is `"outlined"`:
 <IconButton icon="copy" appearance="filled" aria-label="Copy" />
 <IconButton icon="copy" appearance="outlined" aria-label="Copy" />
 <IconButton icon="copy" appearance="ghost" aria-label="Copy" />
+```
+
+### Color
+
+The `color` property sets the button's color, as any CSS color, including a
+token, in place of the appearance's default colors. It fills the background
+with `"filled"`, colors the icon and the border with `"outlined"`, and colors
+the icon with `"ghost"`:
+
+<Preview>
+  <IconButton
+    icon="close"
+    size={20}
+    appearance="filled"
+    color="var(--color-error)"
+    aria-label="Remove"
+  />
+  <IconButton
+    icon="close"
+    size={20}
+    appearance="outlined"
+    color="var(--color-error)"
+    aria-label="Remove"
+  />
+  <IconButton
+    icon="close"
+    size={20}
+    appearance="ghost"
+    color="var(--color-error)"
+    aria-label="Remove"
+  />
+</Preview>
+
+```tsx
+import { tokens } from "@wondesign/tokens";
+
+<IconButton icon="close" appearance="filled" color={tokens.colors.error} aria-label="Remove" />
+<IconButton icon="close" appearance="outlined" color={tokens.colors.error} aria-label="Remove" />
+<IconButton icon="close" appearance="ghost" color={tokens.colors.error} aria-label="Remove" />
 ```
 
 ### Rounded

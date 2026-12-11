@@ -3,12 +3,13 @@ import { clsx } from "clsx";
 
 import { Pressable, type PressableProps } from "@/Pressable/Pressable";
 import { Spinner } from "@/Spinner/Spinner";
-import { styles } from "./styles.css";
+import { styles, vars } from "./styles.css";
 
 export type IconButtonProps = Omit<PressableProps, "children"> & {
   fallback?: React.ReactNode;
   appearance?: "filled" | "outlined" | "ghost";
   size?: string | number;
+  color?: string;
   rounded?: boolean;
   spacious?: boolean;
 } & (
@@ -30,8 +31,10 @@ export function IconButton({
   rounded = false,
   spacious = false,
   size = "1em",
+  color,
   isLoading = false,
   className,
+  style,
   ...rest
 }: Readonly<IconButtonProps>) {
   const content = icon ? <AppIcon icon={icon} size={size} /> : children;
@@ -44,6 +47,7 @@ export function IconButton({
         styles.iconButton({ appearance, rounded, spacious }),
         className,
       )}
+      style={{ ...style, [vars.color]: color }}
     >
       {isLoading ? (
         <>

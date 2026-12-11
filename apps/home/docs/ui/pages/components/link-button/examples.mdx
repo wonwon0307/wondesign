@@ -8,6 +8,93 @@ the rendered result, followed by its code.
 
 ---
 
+## Appearance
+
+The `appearance` property sets the color, with the same four options as
+[Hyperlink](/ui/components/hyperlink/examples#appearance). Without it, the
+button uses `"default"`.
+
+`"default"` uses the classic blue link color. `"primary"` uses your primary
+color. `"muted"` uses the muted text color, for less important actions:
+
+<Preview orientation="vertical">
+  <p>
+    {"Your changes were saved. "}
+    <LinkButton>{"Undo"}</LinkButton>
+  </p>
+  <p>
+    {"3 more replies. "}
+    <LinkButton appearance="primary">{"Show more"}</LinkButton>
+  </p>
+  <p>
+    {"Not interested? "}
+    <LinkButton appearance="muted">{"Hide this"}</LinkButton>
+  </p>
+</Preview>
+
+```tsx
+<LinkButton>Undo</LinkButton>
+<LinkButton appearance="primary">Show more</LinkButton>
+<LinkButton appearance="muted">Hide this</LinkButton>
+```
+
+The fourth option, `"inherit"`, takes the color of the text around it, for
+colored surfaces like an error banner. It's always underlined, since the
+underline is the only thing that shows it's pressable:
+
+<Preview orientation="vertical">
+  <p
+    style={{
+      padding: "var(--spacing-md)",
+      borderRadius: "var(--radius-sm)",
+      color: "var(--color-text-inverted)",
+      backgroundColor: "var(--color-error)",
+    }}
+  >
+    {"Couldn't send your message. "}
+    <LinkButton appearance="inherit">{"Try again"}</LinkButton>
+  </p>
+</Preview>
+
+```tsx
+<p className="error-banner">
+  Couldn't send your message.{" "}
+  <LinkButton appearance="inherit">Try again</LinkButton>
+</p>
+```
+
+- 📌 **`underline` is ignored with `"inherit"`.**
+
+---
+
+## Underline
+
+The `underline` property sets when the button is underlined: while hovered,
+always, or never. The default is `"hover"`:
+
+<Preview orientation="vertical">
+  <p>
+    {"Your changes were saved. "}
+    <LinkButton>{"Undo"}</LinkButton>
+  </p>
+  <p>
+    {"Your changes were saved. "}
+    <LinkButton underline="always">{"Undo"}</LinkButton>
+  </p>
+  <p>
+    {"Your changes were saved. "}
+    <LinkButton underline="none">{"Undo"}</LinkButton>
+  </p>
+</Preview>
+
+```tsx
+<LinkButton>Undo</LinkButton>
+<LinkButton underline="always">Undo</LinkButton>
+<LinkButton underline="none">Undo</LinkButton>
+```
+
+---
+
 ## Disabled
 
 Pass `isDisabled` to block presses. The button fades, and isn't underlined

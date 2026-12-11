@@ -117,7 +117,9 @@ they line up with a stretched [Button](/ui/components/button):
 ## Content
 
 `children` also accepts your own elements alongside the label, like an icon
-on either side. They sit in a row, with space between them:
+on either side. Unlike [Button](/ui/components/button), `FormLink` has no
+`left` or `right` props, so pass them in the order they appear. They sit in a
+row, with space between them:
 
 <Preview>
   <FormLink variant="secondary" outlined href="#">

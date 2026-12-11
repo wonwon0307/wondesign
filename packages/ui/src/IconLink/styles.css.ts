@@ -1,6 +1,10 @@
 import { recipe } from "@vanilla-extract/recipes";
 import { mediaQueries, tokens } from "@wondesign/tokens";
 
+export const vars = {
+  color: "--wondesign-icon-link-color",
+};
+
 const iconlink = recipe({
   base: {
     flexShrink: 0,
@@ -9,9 +13,16 @@ const iconlink = recipe({
     justifyContent: "center",
     padding: tokens.spacing.sm,
     borderRadius: tokens.radius.sm,
+    transition:
+      "opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease",
     selectors: {
       "&[data-disabled]": {
         opacity: tokens.opacity.disabled,
+      },
+    },
+    "@media": {
+      [mediaQueries.reducedMotion]: {
+        transition: "none",
       },
     },
   },
@@ -19,9 +30,8 @@ const iconlink = recipe({
     appearance: {
       filled: {
         color: tokens.colors.onPrimary,
-        backgroundColor: tokens.colors.primary,
-        border: `1px solid ${tokens.colors.primary}`,
-        transition: "opacity 0.15s ease",
+        backgroundColor: `var(${vars.color}, ${tokens.colors.primary})`,
+        border: `1px solid var(${vars.color}, ${tokens.colors.primary})`,
         "@media": {
           [mediaQueries.hoverable]: {
             selectors: {
@@ -33,10 +43,9 @@ const iconlink = recipe({
         },
       },
       outlined: {
-        color: tokens.colors.textMuted,
+        color: `var(${vars.color}, ${tokens.colors.textMuted})`,
         backgroundColor: "transparent",
-        border: `1px solid ${tokens.colors.border}`,
-        transition: "background-color 0.15s ease",
+        border: `1px solid var(${vars.color}, ${tokens.colors.border})`,
         "@media": {
           [mediaQueries.hoverable]: {
             selectors: {
@@ -48,10 +57,9 @@ const iconlink = recipe({
         },
       },
       ghost: {
-        color: tokens.colors.text,
+        color: `var(${vars.color}, ${tokens.colors.text})`,
         backgroundColor: "transparent",
         border: `1px solid transparent`,
-        transition: "background-color 0.15s ease, color 0.15s ease",
         "@media": {
           [mediaQueries.hoverable]: {
             selectors: {

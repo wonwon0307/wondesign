@@ -14,7 +14,7 @@ const formButton = recipe({
     fontFamily: tokens.typography.fontFamily.normal,
     borderRadius: tokens.radius.sm,
     whiteSpace: "nowrap",
-    transition: "all 0.3s ease",
+    transition: "opacity 0.3s ease",
     selectors: {
       "&[data-disabled]": {
         opacity: tokens.opacity.disabled,

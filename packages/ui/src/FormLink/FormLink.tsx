@@ -1,11 +1,12 @@
 import { clsx } from "clsx";
 
 import { Anchor, type AnchorProps } from "@/Anchor/Anchor";
+import type { ButtonVariant } from "@/Button/Button";
 import { styles } from "./styles.css";
 
 export interface FormLinkProps extends Omit<AnchorProps, "children"> {
   children: React.ReactNode;
-  variant?: "primary" | "secondary" | "destructive";
+  variant?: ButtonVariant;
   size?: "small" | "medium" | "large";
   outlined?: boolean;
   stretch?: boolean;

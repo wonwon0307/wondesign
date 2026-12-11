@@ -39,7 +39,8 @@ error:
 ## Appearance
 
 The `appearance` property sets how much the link stands out, from a solid
-background to none until hovered. The default is `"outlined"`:
+background to none until hovered. Each appearance comes with default colors
+of its own. The default is `"outlined"`:
 
 <Preview>
   <IconLink
@@ -69,6 +70,48 @@ background to none until hovered. The default is `"outlined"`:
 <IconLink icon="download" appearance="filled" href="#" aria-label="Download" />
 <IconLink icon="download" appearance="outlined" href="#" aria-label="Download" />
 <IconLink icon="download" appearance="ghost" href="#" aria-label="Download" />
+```
+
+### Color
+
+The `color` property sets the link's color, as any CSS color, including a
+token, in place of the appearance's default colors. It fills the background
+with `"filled"`, colors the icon and the border with `"outlined"`, and colors
+the icon with `"ghost"`:
+
+<Preview>
+  <IconLink
+    icon="download"
+    size={20}
+    appearance="filled"
+    color="var(--color-success)"
+    href="#"
+    aria-label="Download"
+  />
+  <IconLink
+    icon="download"
+    size={20}
+    appearance="outlined"
+    color="var(--color-success)"
+    href="#"
+    aria-label="Download"
+  />
+  <IconLink
+    icon="download"
+    size={20}
+    appearance="ghost"
+    color="var(--color-success)"
+    href="#"
+    aria-label="Download"
+  />
+</Preview>
+
+```tsx
+import { tokens } from "@wondesign/tokens";
+
+<IconLink icon="download" appearance="filled" color={tokens.colors.success} href="#" aria-label="Download" />
+<IconLink icon="download" appearance="outlined" color={tokens.colors.success} href="#" aria-label="Download" />
+<IconLink icon="download" appearance="ghost" color={tokens.colors.success} href="#" aria-label="Download" />
 ```
 
 ### Rounded

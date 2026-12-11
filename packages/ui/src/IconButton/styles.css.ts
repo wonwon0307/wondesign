@@ -2,6 +2,10 @@ import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { mediaQueries, tokens } from "@wondesign/tokens";
 
+export const vars = {
+  color: "--wondesign-icon-button-color",
+};
+
 const iconButton = recipe({
   base: {
     flexShrink: 0,
@@ -11,6 +15,8 @@ const iconButton = recipe({
     padding: tokens.spacing.sm,
     position: "relative",
     borderRadius: tokens.radius.sm,
+    transition:
+      "opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease",
     selectors: {
       "&[data-disabled]": {
         opacity: tokens.opacity.disabled,
@@ -19,14 +25,18 @@ const iconButton = recipe({
         opacity: tokens.opacity.pending,
       },
     },
+    "@media": {
+      [mediaQueries.reducedMotion]: {
+        transition: "none",
+      },
+    },
   },
   variants: {
     appearance: {
       filled: {
         color: tokens.colors.onPrimary,
-        backgroundColor: tokens.colors.primary,
-        border: `1px solid ${tokens.colors.primary}`,
-        transition: "opacity 0.15s ease",
+        backgroundColor: `var(${vars.color}, ${tokens.colors.primary})`,
+        border: `1px solid var(${vars.color}, ${tokens.colors.primary})`,
         "@media": {
           [mediaQueries.hoverable]: {
             selectors: {
@@ -38,10 +48,9 @@ const iconButton = recipe({
         },
       },
       outlined: {
-        color: tokens.colors.textMuted,
+        color: `var(${vars.color}, ${tokens.colors.textMuted})`,
         backgroundColor: "transparent",
-        border: `1px solid ${tokens.colors.border}`,
-        transition: "background-color 0.15s ease",
+        border: `1px solid var(${vars.color}, ${tokens.colors.border})`,
         "@media": {
           [mediaQueries.hoverable]: {
             selectors: {
@@ -53,10 +62,9 @@ const iconButton = recipe({
         },
       },
       ghost: {
-        color: tokens.colors.text,
+        color: `var(${vars.color}, ${tokens.colors.text})`,
         backgroundColor: "transparent",
         border: `1px solid transparent`,
-        transition: "background-color 0.15s ease, color 0.15s ease",
         "@media": {
           [mediaQueries.hoverable]: {
             selectors: {

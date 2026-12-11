@@ -3,11 +3,8 @@ import { mediaQueries, tokens } from "@wondesign/tokens";
 
 const link = recipe({
   base: {
-    fontSize: "inherit",
-    lineHeight: "inherit",
+    font: "inherit",
     fontWeight: tokens.typography.fontWeight.medium,
-    fontFamily: "inherit",
-    textDecoration: "none",
     selectors: {
       "&[data-disabled]": {
         opacity: tokens.opacity.disabled,
