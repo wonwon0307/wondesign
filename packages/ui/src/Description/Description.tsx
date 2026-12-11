@@ -12,7 +12,7 @@ export interface DescriptionProps extends React.HTMLAttributes<HTMLElement> {
   as?: keyof TagOptions;
   ref?: React.Ref<HTMLElement>;
   size?: "small" | "medium" | "large";
-  tone?: "default" | "muted" | "inverted" | "danger" | "success";
+  tone?: "default" | "muted" | "inverted" | "error" | "success";
   wrap?: "balance" | "pretty";
   maxNumLines?: number;
   lineLength?: number | "full";
