@@ -36,19 +36,19 @@ it looks. Wrap the content in it, and pass `onClick`. For what each prop
 does, refer to the [Examples tab](/ui/components/pressable/examples).
 
 <Preview>
-  <Badge label="Static" />
+  <Badge>{"Static"}</Badge>
   <Pressable>
-    <Badge label="Pressable" />
+    <Badge>{"Pressable"}</Badge>
   </Pressable>
 </Preview>
 
 ```tsx
 // without Pressable
-<Badge label="Static" />
+<Badge>Static</Badge>
 
 // with Pressable
 <Pressable onClick={toggle}>
-  <Badge label="Pressable" />
+  <Badge>Pressable</Badge>
 </Pressable>
 ```
 

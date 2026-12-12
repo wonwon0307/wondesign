@@ -15,19 +15,19 @@ Pass `isDisabled` to block presses. The pointer cursor turns into a
 not-allowed cursor:
 
 <Preview>
-  <Badge label="Static" />
+  <Badge>{"Static"}</Badge>
   <Pressable isDisabled>
-    <Badge label="Disabled" />
+    <Badge>{"Disabled"}</Badge>
   </Pressable>
 </Preview>
 
 ```tsx
 // without Pressable
-<Badge label="Static" />
+<Badge>Static</Badge>
 
 // disabled
 <Pressable isDisabled>
-  <Badge label="Disabled" />
+  <Badge>Disabled</Badge>
 </Pressable>
 ```
 
@@ -42,19 +42,19 @@ Pass `isLoading` while an action is in progress. Presses are blocked, and the
 pointer cursor turns into a progress cursor:
 
 <Preview>
-  <Badge label="Static" />
+  <Badge>{"Static"}</Badge>
   <Pressable isLoading>
-    <Badge label="Loading" />
+    <Badge>{"Loading"}</Badge>
   </Pressable>
 </Preview>
 
 ```tsx
 // without Pressable
-<Badge label="Static" />
+<Badge>Static</Badge>
 
 // loading
 <Pressable isLoading>
-  <Badge label="Loading" />
+  <Badge>Loading</Badge>
 </Pressable>
 ```
 

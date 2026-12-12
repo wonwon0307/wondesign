@@ -19,7 +19,7 @@ badge opens this page in a new tab:
 
 <Preview>
   <Anchor href="/ui/components/anchor/examples" openInNewTab>
-    <Badge label="Examples" />
+    <Badge>{"Examples"}</Badge>
   </Anchor>
 </Preview>
 
@@ -27,7 +27,7 @@ badge opens this page in a new tab:
 import Link from "next/link";
 
 <Anchor as={Link} href="/ui/components/anchor/examples" openInNewTab>
-  <Badge label="Examples" />
+  <Badge>Examples</Badge>
 </Anchor>;
 ```
 
@@ -43,20 +43,20 @@ turns into a not-allowed cursor:
 
 <Preview>
   <Anchor href="#">
-    <Badge label="Available" />
+    <Badge>{"Available"}</Badge>
   </Anchor>
   <Anchor href="#" isDisabled>
-    <Badge label="Disabled" />
+    <Badge>{"Disabled"}</Badge>
   </Anchor>
 </Preview>
 
 ```tsx
 <Anchor href="#">
-  <Badge label="Available" />
+  <Badge>Available</Badge>
 </Anchor>
 
 <Anchor href="#" isDisabled>
-  <Badge label="Disabled" />
+  <Badge>Disabled</Badge>
 </Anchor>
 ```
 
