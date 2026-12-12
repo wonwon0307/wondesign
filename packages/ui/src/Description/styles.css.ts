@@ -1,8 +1,14 @@
 import { recipe } from "@vanilla-extract/recipes";
 import { tokens } from "@wondesign/tokens";
 
+export const vars = {
+  maxWidth: "--wondesign-description-max-width",
+  maxNumLines: "--wondesign-description-max-num-lines",
+};
+
 const description = recipe({
   base: {
+    maxWidth: `var(${vars.maxWidth})`,
     lineHeight: tokens.typography.lineHeight.body,
     fontWeight: tokens.typography.fontWeight.regular,
     fontFamily: tokens.typography.fontFamily.normal,
@@ -16,9 +22,10 @@ const description = recipe({
     clamped: {
       true: {
         display: "-webkit-box",
-        WebkitBoxOrient: "vertical",
-        overflow: "hidden",
         minWidth: 0,
+        WebkitBoxOrient: "vertical",
+        WebkitLineClamp: `var(${vars.maxNumLines})`,
+        overflow: "hidden",
         overflowWrap: "anywhere",
         textOverflow: "ellipsis",
       },
