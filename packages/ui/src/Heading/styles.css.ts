@@ -4,9 +4,9 @@ import { tokens } from "@wondesign/tokens";
 const heading = recipe({
   base: {
     margin: `${tokens.spacing.lg} 0`,
-    color: tokens.colors.text,
     lineHeight: tokens.typography.lineHeight.heading,
     fontFamily: tokens.typography.fontFamily.normal,
+    textWrap: "balance",
   },
   variants: {
     level: {
@@ -33,6 +33,17 @@ const heading = recipe({
       6: {
         fontSize: tokens.typography.fontSize.bodyMedium,
         fontWeight: tokens.typography.fontWeight.semibold,
+      },
+    },
+    tone: {
+      default: {
+        color: tokens.colors.text,
+      },
+      primary: {
+        color: tokens.colors.primary,
+      },
+      inverted: {
+        color: tokens.colors.textInverted,
       },
     },
     clamped: {

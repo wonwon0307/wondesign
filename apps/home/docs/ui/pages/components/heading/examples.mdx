@@ -68,12 +68,57 @@ level below. The default is `"normal"`:
 
 ---
 
+## Tones
+
+The `tone` property sets the color. Without it, the heading uses
+`"default"`, the normal text color, while `"primary"` uses your primary
+color:
+
+<Preview orientation="vertical">
+  <Heading level={4}>{"Saved Cards"}</Heading>
+  <Heading level={4} tone="primary">
+    {"Upgrade to Pro"}
+  </Heading>
+</Preview>
+
+```tsx
+<Heading level={4}>Saved Cards</Heading>
+<Heading level={4} tone="primary">Upgrade to Pro</Heading>
+```
+
+`"inverted"` uses the inverted text color, for a heading on an inverted
+surface, like a dark banner:
+
+<Preview orientation="vertical">
+  <div
+    style={{
+      width: "100%",
+      padding: "0 var(--spacing-lg)",
+      borderRadius: "var(--radius-sm)",
+      backgroundColor: "var(--color-background-inverted)",
+    }}
+  >
+    <Heading level={4} tone="inverted">
+      {"Your trial ends in 3 days"}
+    </Heading>
+  </div>
+</Preview>
+
+```tsx
+<Heading level={4} tone="inverted">
+  Your trial ends in 3 days
+</Heading>
+```
+
+---
+
 ## Line Clamping
 
 A heading is **cut off after one line by default**, with an ellipsis. Pass
 `maxNumLines` to allow more lines, or `0` to show every line. The cut-off text
 is still on the page, so **screen readers read the whole title**, even though
-it isn't shown on screen:
+it isn't shown on screen. A title on more than one line breaks into lines of
+even length, so the last line isn't left with a single word:
 
 <Preview orientation="vertical">
   <Heading level={4}>

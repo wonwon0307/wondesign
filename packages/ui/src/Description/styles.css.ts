@@ -19,8 +19,6 @@ const description = recipe({
         WebkitBoxOrient: "vertical",
         overflow: "hidden",
         minWidth: 0,
-        whiteSpace: "normal",
-        wordBreak: "break-word",
         overflowWrap: "anywhere",
         textOverflow: "ellipsis",
       },
@@ -29,7 +27,7 @@ const description = recipe({
       default: { color: tokens.colors.text },
       muted: { color: tokens.colors.textMuted },
       inverted: { color: tokens.colors.textInverted },
-      danger: { color: tokens.colors.error },
+      error: { color: tokens.colors.error },
       success: { color: tokens.colors.success },
     },
     wrap: {

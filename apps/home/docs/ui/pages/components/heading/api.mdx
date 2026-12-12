@@ -20,6 +20,7 @@ interface HeadingProps {
   children: React.ReactNode;
   level: HeadingLevel;
   size?: "smaller" | "normal" | "larger"; // defaults to `"normal"`
+  tone?: "default" | "primary" | "inverted"; // defaults to `"default"`
   maxNumLines?: number; // defaults to `1`
   ref?: React.Ref<HTMLHeadingElement>;
   // ...

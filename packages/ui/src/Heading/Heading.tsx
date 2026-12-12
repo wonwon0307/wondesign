@@ -13,6 +13,7 @@ export interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
   level: HeadingLevel;
   children: React.ReactNode;
   size?: "smaller" | "normal" | "larger";
+  tone?: "default" | "primary" | "inverted";
   maxNumLines?: number;
   ref?: React.Ref<HTMLHeadingElement>;
 }
@@ -30,6 +31,7 @@ export function Heading({
   level,
   children,
   size = "normal",
+  tone = "default",
   maxNumLines = 1,
   className,
   style,
@@ -50,7 +52,7 @@ export function Heading({
       {...rest}
       ref={ref}
       className={clsx(
-        styles.heading({ level: finalLevel(), clamped }),
+        styles.heading({ level: finalLevel(), tone, clamped }),
         className,
       )}
       style={clamped ? { ...style, WebkitLineClamp: maxNumLines } : style}

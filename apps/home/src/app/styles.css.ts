@@ -9,6 +9,7 @@ const body = style({
   backgroundColor: tokens.colors.background,
   color: tokens.colors.text,
   fontFamily: tokens.typography.fontFamily.normal,
+  lineHeight: tokens.typography.lineHeight.body,
   transition: "background-color 0.3s ease, color 0.3s ease",
 
   "@media": {

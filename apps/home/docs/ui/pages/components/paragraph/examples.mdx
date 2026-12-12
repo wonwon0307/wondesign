@@ -68,6 +68,29 @@ The `tone` property sets the color. Without it, the paragraph uses
 </Paragraph>
 ```
 
+`"inverted"` uses the inverted text color, for a paragraph on an inverted
+surface, like a dark banner:
+
+<Preview orientation="vertical">
+  <div
+    style={{
+      padding: "var(--spacing-md)",
+      borderRadius: "var(--radius-sm)",
+      backgroundColor: "var(--color-background-inverted)",
+    }}
+  >
+    <Paragraph tone="inverted">
+      {"Scheduled maintenance starts at 2 AM. Saving may be slow for an hour."}
+    </Paragraph>
+  </div>
+</Preview>
+
+```tsx
+<Paragraph tone="inverted">
+  Scheduled maintenance starts at 2 AM. Saving may be slow for an hour.
+</Paragraph>
+```
+
 ---
 
 ## Element
