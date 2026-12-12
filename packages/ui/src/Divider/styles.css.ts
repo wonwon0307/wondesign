@@ -1,7 +1,9 @@
 import { recipe } from "@vanilla-extract/recipes";
 import { tokens } from "@wondesign/tokens";
 
-const line = "var(--wondesign-divider-line)";
+export const vars = {
+  line: "--wondesign-divider-line",
+};
 
 const horizontal = recipe({
   base: {
@@ -23,12 +25,12 @@ const horizontal = recipe({
           "&::before, &::after": {
             content: '""',
             flex: 1,
-            borderTop: line,
+            borderTop: `var(${vars.line})`,
           },
         },
       },
       false: {
-        borderTop: line,
+        borderTop: `var(${vars.line})`,
       },
     },
     labelAlign: {
@@ -60,12 +62,12 @@ const vertical = recipe({
           "&::before, &::after": {
             content: '""',
             flex: 1,
-            borderLeft: line,
+            borderLeft: `var(${vars.line})`,
           },
         },
       },
       false: {
-        borderLeft: line,
+        borderLeft: `var(${vars.line})`,
       },
     },
     labelAlign: {
