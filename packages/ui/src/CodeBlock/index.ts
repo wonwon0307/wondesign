@@ -1,5 +1,5 @@
 export { CodeBlock } from "./CodeBlock";
 export type { CodeBlockProps } from "./CodeBlock";
 
-export { CopyCodeButton } from "./CopyCode";
-export type { CopyCodeButtonProps } from "./CopyCode";
+export { CodeBlockPre } from "./Pre";
+export type { CodeBlockPreProps } from "./Pre";
