@@ -1,18 +1,24 @@
 import { clsx } from "clsx";
 
-import { styles } from "./styles.css";
+import { styles, vars } from "./styles.css";
 
 type SkeletonAnimation = "pulse" | "wave" | "none";
 
-export interface SkeletonProps
-  extends
-    Omit<React.HTMLAttributes<HTMLDivElement>, "aria-hidden">,
-    React.RefAttributes<HTMLDivElement> {
-  circle?: boolean;
+export type SkeletonProps = Omit<React.ComponentProps<"div">, "aria-hidden"> & {
   animation?: SkeletonAnimation;
-  lines?: number;
   width?: string | number;
   height?: string | number;
+} & (
+    | {
+        circle?: false;
+        lines?: number;
+        radius?: "none" | "small" | "medium" | "large";
+      }
+    | { circle: true; lines?: never; radius?: never }
+  );
+
+function toLength(value?: string | number) {
+  return typeof value === "number" ? `${value}px` : value;
 }
 
 export function Skeleton({
@@ -21,29 +27,26 @@ export function Skeleton({
   lines = 1,
   width,
   height,
+  radius = circle ? "none" : "medium",
   className,
   style,
   ...rest
 }: Readonly<SkeletonProps>) {
-  const { width: styleWidth, height: styleHeight, ...restStyle } = style ?? {};
-  const finalWidth = width ?? styleWidth;
-  const finalHeight = height ?? styleHeight;
-
   if (lines > 1) {
     return (
       <div
         {...rest}
         aria-hidden="true"
         className={clsx(styles.lines, className)}
-        style={{ ...restStyle, width: finalWidth }}
+        style={{ ...style, [vars.lineWidth]: toLength(width) }}
       >
         {Array.from({ length: lines }).map((_, i) => (
           <div
-            key={i}
-            className={styles.skeleton({ animation })}
+            key={i} // NOSONAR: safe to use index
+            className={styles.skeleton({ animation, circle: false, radius })}
             style={{
-              width: i === lines - 1 ? "60%" : "100%",
-              height: finalHeight,
+              [vars.width]: i === lines - 1 ? "60%" : "100%",
+              [vars.height]: toLength(height),
             }}
           />
         ))}
@@ -55,11 +58,14 @@ export function Skeleton({
     <div
       {...rest}
       aria-hidden="true"
-      className={clsx(styles.skeleton({ animation, circle }), className)}
+      className={clsx(
+        styles.skeleton({ animation, circle, radius }),
+        className,
+      )}
       style={{
-        ...restStyle,
-        width: finalWidth,
-        height: circle ? finalWidth : finalHeight,
+        ...style,
+        [vars.width]: toLength(width),
+        [vars.height]: toLength(height),
       }}
     />
   );

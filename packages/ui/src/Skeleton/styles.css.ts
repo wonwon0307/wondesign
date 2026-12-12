@@ -2,6 +2,12 @@ import { keyframes, style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { mediaQueries, tokens } from "@wondesign/tokens";
 
+export const vars = {
+  lineWidth: "--wondesign-skeleton-line-width",
+  width: "--wondesign-skeleton-width",
+  height: "--wondesign-skeleton-height",
+};
+
 const pulse = keyframes({
   "0%, 100%": { opacity: 1 },
   "50%": { opacity: 0.4 },
@@ -16,27 +22,27 @@ const lines = style({
   display: "flex",
   flexDirection: "column",
   gap: tokens.spacing.sm,
-  width: "100%",
+  width: `var(${vars.lineWidth}, 100%)`,
 });
 
 const skeleton = recipe({
   base: {
     display: "block",
-    width: "100%",
-    height: "1em",
-    borderRadius: tokens.radius.md,
     backgroundColor: tokens.colors.border,
   },
   variants: {
     circle: {
       true: {
         flexShrink: 0,
-        width: "40px",
-        height: "40px",
+        width: `var(${vars.width}, 40px)`,
+        height: "auto",
         aspectRatio: "1 / 1",
         borderRadius: tokens.radius.full,
       },
-      false: {},
+      false: {
+        width: `var(${vars.width}, 100%)`,
+        height: `var(${vars.height}, 1em)`,
+      },
     },
     animation: {
       pulse: {
@@ -73,6 +79,12 @@ const skeleton = recipe({
         },
       },
       none: {},
+    },
+    radius: {
+      none: {},
+      small: { borderRadius: tokens.radius.sm },
+      medium: { borderRadius: tokens.radius.md },
+      large: { borderRadius: tokens.radius.lg },
     },
   },
 });
