@@ -83,17 +83,6 @@ const separator = style({
   marginTop: tokens.spacing.xl,
 });
 
-const codeBlock = style({
-  margin: `${tokens.spacing.md} 0`,
-  position: "relative",
-});
-
-const copyButton = style({
-  position: "absolute",
-  top: tokens.spacing.md,
-  right: tokens.spacing.md,
-});
-
 const callout = style({
   margin: `${tokens.spacing.md} 0`,
 });
@@ -121,8 +110,6 @@ export const styles = {
   h1,
   heading,
   separator,
-  codeBlock,
-  copyButton,
   callout,
   list,
   listItem,
