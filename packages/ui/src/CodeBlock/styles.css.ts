@@ -1,23 +1,36 @@
+import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { tokens } from "@wondesign/tokens";
 
-const pre = recipe({
+export const vars = {
+  numLines: "--wondesign-codeblock-numlines",
+};
+
+const wrapper = style({
+  display: "flex",
+  flexDirection: "column",
+  margin: `${tokens.spacing.md} 0`,
+  position: "relative",
+  borderRadius: tokens.radius.sm,
+  border: `1px solid ${tokens.colors.border}`,
+  boxShadow: tokens.elevation.lv1,
+  overflow: "hidden",
+});
+
+const header = style({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  padding: `${tokens.spacing.sm} ${tokens.spacing.lg}`,
+  gap: tokens.spacing.md,
+  backgroundColor: tokens.colors.background,
+  borderBottom: `1px solid ${tokens.colors.borderMuted}`,
+});
+
+const title = recipe({
   base: {
-    boxSizing: "content-box",
-    margin: 0,
-    padding: `${tokens.spacing.md} ${tokens.spacing.lg}`,
-    backgroundColor: tokens.colors.backgroundMuted,
-    borderRadius: tokens.radius.sm,
-    border: `1px solid ${tokens.colors.borderMuted}`,
-    boxShadow: tokens.elevation.lv1,
-    tabSize: 2,
-    lineHeight: tokens.typography.lineHeight.body,
-    fontWeight: tokens.typography.fontWeight.medium,
+    flex: 1,
     fontFamily: tokens.typography.fontFamily.code,
-    whiteSpace: "pre",
-    overflowX: "auto",
-    overflowY: "hidden",
-    scrollbarWidth: "thin",
   },
   variants: {
     size: {
@@ -31,19 +44,63 @@ const pre = recipe({
         fontSize: tokens.typography.fontSize.bodyMedium,
       },
     },
+  },
+});
+
+const codeBlock = recipe({
+  variants: {
+    size: {
+      small: {
+        fontSize: tokens.typography.fontSize.bodyExtraSmall,
+      },
+      medium: {
+        fontSize: tokens.typography.fontSize.bodySmall,
+      },
+      large: {
+        fontSize: tokens.typography.fontSize.bodyMedium,
+      },
+    },
     vertical: {
-      auto: {},
+      hidden: {
+        overflowY: "hidden",
+      },
       scroll: {
-        overflowY: "auto",
+        maxHeight: `calc(var(${vars.numLines}) * 1lh)`,
+        overflowY: "scroll",
+      },
+    },
+  },
+});
+
+const pre = recipe({
+  base: {
+    margin: 0,
+    whiteSpace: "pre",
+    fontFamily: tokens.typography.fontFamily.code,
+  },
+  variants: {
+    reset: {
+      true: {},
+      false: {
+        boxSizing: "content-box",
+        padding: `${tokens.spacing.md} ${tokens.spacing.lg}`,
+        lineHeight: tokens.typography.lineHeight.body,
+        backgroundColor: tokens.colors.backgroundMuted,
+        tabSize: 2,
+        overflowX: "auto",
+        scrollbarWidth: "thin",
+        selectors: {
+          "&:focus-visible": {
+            outline: `2px solid ${tokens.colors.primary}`,
+            outlineOffset: "-2px",
+          },
+        },
       },
     },
   },
 });
 
 const code = recipe({
-  base: {
-    fontFamily: tokens.typography.fontFamily.code,
-  },
   variants: {
     showLineNumbers: {
       true: {
@@ -76,4 +133,27 @@ const line = recipe({
   },
 });
 
-export const styles = { pre, code, line };
+const copy = recipe({
+  variants: {
+    floating: {
+      true: {
+        position: "absolute",
+        top: tokens.spacing.md,
+        right: tokens.spacing.md,
+        transform: "translate(10%, -10%)",
+      },
+      false: {},
+    },
+  },
+});
+
+export const styles = {
+  wrapper,
+  header,
+  title,
+  codeBlock,
+  pre,
+  code,
+  line,
+  copy,
+};

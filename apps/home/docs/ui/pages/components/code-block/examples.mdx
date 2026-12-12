@@ -1,9 +1,9 @@
-import { CodeBlock, CopyCodeButton } from "@wondesign/ui/CodeBlock";
+import { CodeBlock, CodeBlockPre } from "@wondesign/ui/CodeBlock";
 import { Preview } from "@/widgets/preview";
 
 # Examples
 
-This page explains what each prop of `CodeBlock` and `CopyCodeButton` does.
+This page explains what each prop of `CodeBlock` and `CodeBlockPre` does.
 Each example shows the rendered result, followed by its code.
 
 ---
@@ -17,14 +17,16 @@ supported languages, refer to Shiki's
 [web bundle](https://shiki.style/guide/bundles#shiki-bundle-web):
 
 <Preview orientation="vertical">
-  <CodeBlock
-    lang="css"
-    code={`.card {
+  <div style={{ alignSelf: "stretch" }}>
+    <CodeBlock
+      lang="css"
+      code={`.card {
     padding: 16px;
     border-radius: 8px;
 }`}
-  />
-  <CodeBlock lang="bash" code="pnpm add @wondesign/ui" />
+    />
+    <CodeBlock lang="bash" code="pnpm add @wondesign/ui" />
+  </div>
 </Preview>
 
 ```tsx
@@ -32,30 +34,83 @@ supported languages, refer to Shiki's
 <CodeBlock code="pnpm add @wondesign/ui" lang="bash" />
 ```
 
-- 📌 **An unsupported language shows plain text without a warning**. Check
-  the spelling when a block isn't highlighted.
-- 📌 If highlighting fails, the code is still shown as plain text, with an
-  error in the console.
+- 📌 An unsupported language shows plain text, with a warning in the
+  console during development.
+- 📌 Until the code is highlighted, or if highlighting fails, the code is
+  shown as plain text. A failure is also logged in the console.
 - 📌 Long lines aren't wrapped. They stay on one line, and the block scrolls
   sideways.
 
 ---
 
-## Sizes
+## Title and Icon
 
-The `size` property sets the font size of the code. The options are
-`"small"`, `"medium"` and `"large"`, and the default is `"medium"`:
+Pass a `title` to name the code, like the file it comes from, and an `icon`
+name from [`@wondesign/icons`](/ui/icons/app-icon/overview#icon-list) to
+show before it. With either one, the block gets a header, and the copy
+button moves into it. Without them, the copy button floats in the code's
+top-right corner, as in the last block:
 
 <Preview orientation="vertical">
-  <CodeBlock size="large" lang="ts" code={`const size = "large";`} />
-  <CodeBlock size="medium" lang="ts" code={`const size = "medium";`} />
-  <CodeBlock size="small" lang="ts" code={`const size = "small";`} />
+  <div style={{ alignSelf: "stretch" }}>
+    <CodeBlock
+      title="app/styles.css"
+      lang="css"
+      code={`.card {
+    padding: 16px;
+}`}
+    />
+    <CodeBlock
+      icon="package"
+      title="Install"
+      lang="bash"
+      code="pnpm add @wondesign/ui"
+    />
+    <CodeBlock lang="bash" code="pnpm add @wondesign/ui" />
+  </div>
 </Preview>
 
 ```tsx
-<CodeBlock code={code} lang="ts" size="large" />
-<CodeBlock code={code} lang="ts" />
-<CodeBlock code={code} lang="ts" size="small" />
+<CodeBlock title="app/styles.css" code={css} lang="css" />
+<CodeBlock icon="package" title="Install" code="pnpm add @wondesign/ui" lang="bash" />
+<CodeBlock code="pnpm add @wondesign/ui" lang="bash" />
+```
+
+---
+
+## Sizes
+
+The `size` property sets the font size of the code, along with the title
+and the icon. The options are `"small"`, `"medium"` and `"large"`, and the
+default is `"medium"`:
+
+<Preview orientation="vertical">
+  <div style={{ alignSelf: "stretch" }}>
+    <CodeBlock
+      size="large"
+      title="large.ts"
+      lang="ts"
+      code={`const size = "large";`}
+    />
+    <CodeBlock
+      size="medium"
+      title="medium.ts"
+      lang="ts"
+      code={`const size = "medium";`}
+    />
+    <CodeBlock
+      size="small"
+      title="small.ts"
+      lang="ts"
+      code={`const size = "small";`}
+    />
+  </div>
+</Preview>
+
+```tsx
+<CodeBlock code={code} title="large.ts" lang="ts" size="large" />
+<CodeBlock code={code} title="medium.ts" lang="ts" />
+<CodeBlock code={code} title="small.ts" lang="ts" size="small" />
 ```
 
 ---
@@ -66,10 +121,11 @@ Pass `maxNumLines` to show a set number of lines, and scroll for the rest.
 The default is `0`, which shows every line:
 
 <Preview orientation="vertical">
-  <CodeBlock
-    lang="ts"
-    maxNumLines={4}
-    code={`const colors = {
+  <div style={{ alignSelf: "stretch" }}>
+    <CodeBlock
+      lang="ts"
+      maxNumLines={4}
+      code={`const colors = {
     primary: "blue",
     secondary: "purple",
     success: "green",
@@ -77,16 +133,14 @@ The default is `0`, which shows every line:
     error: "red",
     text: "black",
     background: "white",
-  };`}
-  />
+};`}
+    />
+  </div>
 </Preview>
 
 ```tsx
 <CodeBlock code={code} lang="ts" maxNumLines={4} />
 ```
-
-- 📌 When `maxNumLines` is set, **a `maxHeight` in `style` is replaced** by
-  the height of that many lines. Set one or the other, not both.
 
 ---
 
@@ -96,13 +150,15 @@ Pass `showLineNumbers` to number each line. The numbers can't be selected,
 so copying the code leaves them out:
 
 <Preview orientation="vertical">
-  <CodeBlock
-    lang="ts"
-    showLineNumbers
-    code={`const a = 1;
+  <div style={{ alignSelf: "stretch" }}>
+    <CodeBlock
+      lang="ts"
+      showLineNumbers
+      code={`const a = 1;
 const b = 2;
 const sum = a + b;`}
-  />
+    />
+  </div>
 </Preview>
 
 ```tsx
@@ -113,73 +169,61 @@ const sum = a + b;`}
 
 ## Copy Button
 
-`CopyCodeButton` copies its `code` to the clipboard. By default, it shows a
-copy icon, which turns into a check once the code is copied. Screen readers
-read it as "Copy code", or "Copied" after copying.
+The copy button copies the code to the clipboard, and shows a check once
+it's copied. Screen readers read it as "Copy code", or "Copied" after
+copying. Pass `copyLabel` and `copiedLabel` to change them, like for your
+app's language.
 
-**It doesn't position itself**, so place it yourself. It accepts all props of
-[Pressable](/ui/components/pressable), so your `className` and `style`
-are applied, including the positioning:
-
-<Preview orientation="vertical">
-  <div style={{ position: "relative", alignSelf: "stretch" }}>
-    <CodeBlock lang="bash" code="pnpm add @wondesign/ui" />
-    <CopyCodeButton
-      code="pnpm add @wondesign/ui"
-      style={{
-        position: "absolute",
-        top: "var(--spacing-md)",
-        right: "var(--spacing-md)",
-      }}
-    />
-  </div>
-</Preview>
+The button stays in its copied state for `timeout` milliseconds, and is
+disabled until then. The default is `2000`:
 
 ```tsx
-<div style={{ position: "relative" }}>
-  <CodeBlock code={code} lang="bash" />
-  <CopyCodeButton
-    code={code}
-    style={{ position: "absolute", top: 8, right: 8 }}
-  />
-</div>
-```
-
-### Custom Content
-
-Pass `children` to show your own content instead of the icon, like a text
-label. To style the copied state, use `[data-state="copied"]`, which is
-`"idle"` otherwise:
-
-<Preview orientation="vertical">
-  <CopyCodeButton code="pnpm add @wondesign/ui">{"Copy"}</CopyCodeButton>
-</Preview>
-
-```tsx
-<CopyCodeButton code={code}>Copy</CopyCodeButton>
-```
-
-- 📌 Screen readers still read the button as "Copy code" or "Copied",
-  **instead of your content**.
-
-### Other Props
-
-To respond to the copy, pass `onCopy` and `onCopyFail`. `onCopy` runs after
-the code is copied, and `onCopyFail` runs when copying fails, like when the
-browser blocks the clipboard.
-
-Also, set how long the button stays in its copied state with `timeout`,
-in milliseconds. The button is disabled until then, and the default is `2000`:
-
-```tsx
-<CopyCodeButton
+<CodeBlock
   code={code}
-  // `toast` from @wondesign/toast
-  onCopy={() => toast.success("Copied!")}
-  onCopyFail={() => toast.error("Couldn't copy the code")}
+  lang="ts"
+  copyLabel="코드 복사"
+  copiedLabel="복사됨"
   timeout={3000}
 />
 ```
 
-- 📌 **Without `onCopyFail`, a failed copy shows nothing to the user**, and
-  is only logged in the console.
+- 📌 **A failed copy shows nothing to the user**, like when the browser
+  blocks the clipboard. It's only logged in the console.
+
+---
+
+## Building Your Own
+
+To build your own code block, WonDesign UI also provides `CodeBlockPre`, the
+highlighted code without the title, icon or copy button. Use it for layouts
+like tabs of npm, pnpm and yarn commands, or code beside its output.
+
+It takes `code`, `lang` and `showLineNumbers`, the same way as `CodeBlock`,
+and comes with minimal styles: a background and padding, and sideways
+scrolling for long lines:
+
+<Preview orientation="vertical">
+  <div style={{ alignSelf: "stretch" }}>
+    <CodeBlockPre lang="bash" code="pnpm add @wondesign/ui" />
+  </div>
+</Preview>
+
+```tsx
+<CodeBlockPre code="pnpm add @wondesign/ui" lang="bash" />
+```
+
+### Reset
+
+To use it without the minimal styles, pass `reset`, and style it yourself.
+It keeps the highlighting and line numbers, so **only the look is up to
+you**:
+
+<Preview orientation="vertical">
+  <div style={{ alignSelf: "stretch" }}>
+    <CodeBlockPre reset lang="bash" code="pnpm add @wondesign/ui" />
+  </div>
+</Preview>
+
+```tsx
+<CodeBlockPre code="pnpm add @wondesign/ui" lang="bash" reset />
+```

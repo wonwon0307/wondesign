@@ -20,7 +20,6 @@ vi.mock("@wondesign/ui/CodeBlock", () => ({
       {code}
     </div>
   ),
-  CopyCodeButton: () => <button>Copy</button>,
 }));
 
 describe("MDX Components", () => {

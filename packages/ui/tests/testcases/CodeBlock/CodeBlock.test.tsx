@@ -1,91 +1,100 @@
-import type { Mock } from "vitest";
-import { render } from "@testing-library/react";
-import { codeToTokens } from "shiki/bundle/web";
+import { act, fireEvent, render } from "@testing-library/react";
 
 import { CodeBlock } from "@/CodeBlock/CodeBlock";
 
-function mockTokens(lines: string[][]) {
-  return {
-    tokens: lines.map((line) =>
-      line.map((content, offset) => ({ content, offset, htmlStyle: {} })),
-    ),
-  };
-}
+Object.defineProperty(navigator, "clipboard", {
+  value: { writeText: vi.fn() },
+  configurable: true,
+});
+
+vi.mock("@/CodeBlock/Pre", () => ({
+  CodeBlockPre: ({ className }: { className?: string }) => (
+    <div className={className} data-testid="pre">
+      CodeBlockPre
+    </div>
+  ),
+}));
 
 describe("CodeBlock", () => {
-  it("renders highlighted lines once resolved", async () => {
-    (codeToTokens as Mock).mockResolvedValue(
-      mockTokens([["const a = 1;"], ["const b = 2;"]]),
-    );
-
-    const { findByText } = render(
-      <CodeBlock code={"const a = 1;\nconst b = 2;"} lang="ts" />,
-    );
-
-    expect(await findByText("const a = 1;")).toBeTruthy();
-    expect(await findByText("const b = 2;")).toBeTruthy();
+  beforeEach(() => {
+    vi.useFakeTimers();
   });
 
-  it("renders empty lines as a single space", async () => {
-    (codeToTokens as Mock).mockResolvedValue(mockTokens([["a"], [], ["b"]]));
-
-    const { container, findByText } = render(
-      <CodeBlock code="a\n\nb" lang="py" />,
-    );
-    await findByText("a");
-
-    const lines = container.querySelectorAll("[data-line]");
-    expect(lines).toHaveLength(3);
-    expect(lines[0].textContent).toBe("a");
-    expect(lines[1].textContent).toBe(" ");
-    expect(lines[2].textContent).toBe("b");
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
-  it("numbers lines with data-line starting at 1", async () => {
-    (codeToTokens as Mock).mockResolvedValue(mockTokens([["a"], ["b"]]));
-
-    const { container, findByText } = render(
-      <CodeBlock code="a\nb" lang="py" />,
+  it("renders header, pre and copy button correctly", async () => {
+    const { getByText } = render(
+      <CodeBlock code="a" lang="py" icon="upload" title="Test Title" />,
     );
-    await findByText("a");
 
-    const lines = container.querySelectorAll<HTMLElement>("[data-line]");
-    expect(lines[0].dataset.line).toBe("1");
-    expect(lines[1].dataset.line).toBe("2");
+    expect(getByText("upload-icon")).toBeTruthy(); // icon
+    expect(getByText("Test Title")).toBeTruthy(); // title
+    expect(getByText("CodeBlockPre")).toBeTruthy(); // pre
+    expect(getByText("copy-code-icon")).toBeTruthy(); // copy button
+  });
+
+  it("handles copy correctly", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(navigator.clipboard, "writeText").mockRejectedValueOnce(
+      new Error("copy failed"),
+    );
+    const { getByLabelText, getByText } = render(<CodeBlock code="a" />);
+
+    const button = getByText("copy-code-icon");
+    expect(getByLabelText("Copy code")).toBeTruthy();
+
+    // first click fails
+    await act(async () => {
+      fireEvent.click(button);
+    });
+    expect(console.error).toHaveBeenCalledWith(
+      "[WonDesign UI] CodeBlock: Copy Failed",
+      expect.any(Error),
+    );
+
+    // second click succeeds
+    await act(async () => {
+      fireEvent.click(button);
+    });
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith("a");
+    expect(getByLabelText("Copied")).toBeTruthy();
+
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+
+    expect(getByLabelText("Copy code")).toBeTruthy();
   });
 
   it("respects showLineNumbers, size and maxNumLines props", async () => {
-    (codeToTokens as Mock).mockResolvedValue(mockTokens([["a"], ["b"], ["c"]]));
-
-    const { findByText, getByRole, getByTestId } = render(
+    const { getByTestId, rerender } = render(
       <CodeBlock
         code="a\nb\nc"
         lang="py"
+        icon="upload"
         showLineNumbers
         size="large"
         maxNumLines={2}
-        data-testid="code-block"
       />,
     );
 
-    await findByText("a");
-    const codeBlock = getByTestId("code-block");
-    const code = getByRole("code");
-    expect(codeBlock.className).toContain("large");
-    expect(code.className).toContain("showLineNumbers_true");
-  });
+    const pre = getByTestId("pre");
+    expect(pre.className).toContain("large");
 
-  it("forwards ref to the underlying pre element", async () => {
-    (codeToTokens as Mock).mockResolvedValue(mockTokens([["a"]]));
-    const testRef = vi.fn();
-
-    const { findByText, getByTestId } = render(
-      <CodeBlock code="a" ref={testRef} lang="py" data-testid="code-block" />,
+    rerender(
+      <CodeBlock
+        code="a\nb\nc"
+        lang="py"
+        icon="upload"
+        showLineNumbers
+        size="small"
+        maxNumLines={2}
+      />,
     );
 
-    await findByText("a");
-    const pre = getByTestId("code-block");
-    expect(pre.tagName).toBe("PRE");
-    expect(testRef).toHaveBeenCalledWith(pre);
+    const newPre = getByTestId("pre");
+    expect(newPre.className).toContain("small");
   });
 });

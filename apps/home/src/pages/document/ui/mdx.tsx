@@ -1,5 +1,5 @@
 import { Callout } from "@wondesign/ui/Callout";
-import { CodeBlock, CopyCodeButton } from "@wondesign/ui/CodeBlock";
+import { CodeBlock } from "@wondesign/ui/CodeBlock";
 import { Divider } from "@wondesign/ui/Divider";
 import { Heading } from "@wondesign/ui/Heading";
 import { InlineCode } from "@wondesign/ui/InlineCode";
@@ -66,12 +66,7 @@ export const mdxComponents = {
     const code = children.props.children.replace(/\n$/, "");
     const language = children.props.className?.replace("language-", "");
 
-    return (
-      <div className={styles.codeBlock}>
-        <CodeBlock {...rest} code={code} lang={language} />
-        <CopyCodeButton code={code} className={styles.copyButton} />
-      </div>
-    );
+    return <CodeBlock {...rest} code={code} lang={language} />;
   },
   blockquote: (props: Props) => (
     <Callout {...props} className={styles.callout} />

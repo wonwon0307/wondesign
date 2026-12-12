@@ -14,6 +14,7 @@ function mockTokens(lines: string[][]) {
 
 describe("CodeBlock - corner cases", () => {
   it("resolves an unsupported language to plaintext", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
     (codeToTokens as Mock).mockResolvedValue(mockTokens([["a"]]));
 
     const { findByText } = render(<CodeBlock code="a" lang="not-a-lang" />);
@@ -22,6 +23,9 @@ describe("CodeBlock - corner cases", () => {
     expect(codeToTokens).toHaveBeenCalledWith(
       "a",
       expect.objectContaining({ lang: "plaintext" }),
+    );
+    expect(console.warn).toHaveBeenCalledWith(
+      '[WonDesign UI] CodeBlock: Unsupported language "not-a-lang", falling back to plaintext.',
     );
   });
 
