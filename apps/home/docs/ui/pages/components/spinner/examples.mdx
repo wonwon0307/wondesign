@@ -99,13 +99,24 @@ The `color` property sets the color, as any CSS color. The default is
 
 ## Label
 
-The spinner is hidden from screen readers by default. To have it announced,
-like when there's no loading text next to it, pass `aria-label`:
+The spinner is hidden from screen readers by default. To give it a name
+screen readers can find, like when there's no loading text next to it, pass
+`aria-label`:
 
 <Preview>
   <Spinner aria-label="Loading results" />
 </Preview>
 
 ```tsx
-<Spinner aria-label="Loading results" />
+<section aria-busy={isLoading}>
+  {isLoading ? (
+    <Spinner aria-label="Loading results" />
+  ) : (
+    <Results items={items} />
+  )}
+</section>
 ```
+
+- 📌 A label names the spinner, but **doesn't announce it when it appears**.
+  To let screen readers know something is loading, keep `aria-busy` on the
+  section or list that's loading, as above.

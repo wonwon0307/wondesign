@@ -29,7 +29,6 @@ export function Spinner({
       {...rest}
       size={size}
       icon={map[appearance]}
-      aria-hidden="true"
       className={clsx(styles.spinner({ speed }), className)}
     />
   );
