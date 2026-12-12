@@ -81,7 +81,7 @@ export function CodeBlockPre({
       process.env.NODE_ENV !== "production"
     ) {
       console.warn(
-        `[WonDesign UI] Unsupported language "${lang}", falling back to plaintext.`,
+        `[WonDesign UI] CodeBlock: Unsupported language "${lang}", falling back to plaintext.`,
       );
     }
   }, [lang, resolvedLang]);
