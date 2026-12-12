@@ -14,43 +14,39 @@ import { Badge } from "@wondesign/ui/Badge";
 
 ## Key Features
 
-- ✅ **Any Color**: Pass any CSS color or token, and the background is tinted to match
+- ✅ **Three Appearances**: Soft, solid and outlined
+- ✅ **Any Color**: Pass any CSS color or token, and the badge is drawn in it
+- ✅ **Two Shapes**: Rounded corners, or a pill
 - ✅ **Three Sizes**: Small, medium and large, to match the text next to it
 - ✅ **Bold Option**: Make the label bolder, for a badge that should stand out
 - ✅ **Inline**: Sits in a line of text, a table cell or next to a title
-- ✅ **Left and Right Slots**: Add an icon or a count on either side of the label
+- ✅ **Your Own Content**: Add an icon, a status dot or a count next to the label
 
 ---
 
 ## Usage
 
-`Badge` helps you label something quickly, using its props. Pass the text as
-`label`, and set its look with props like `color` and `size`. The background
-follows the `color`. For what each prop does, refer to the
+`Badge` helps you label something quickly, using its props. Pass the label
+as `children`, and set its look with props like `appearance` and `color`.
+For what each prop does, refer to the
 [Examples tab](/ui/components/badge/examples).
 
 <Preview>
-  <Badge label="Draft" />
-  <Badge label="Active" color="var(--color-success)" />
-  <Badge label="Failed" color="var(--color-error)" size="small" />
+  <Badge>{"New"}</Badge>
+  <Badge color="var(--color-success)" appearance="solid">
+    {"Active"}
+  </Badge>
+  <Badge color="var(--color-error)" appearance="outlined">
+    {"Failed"}
+  </Badge>
 </Preview>
 
 ```tsx
-<Badge label="Draft" />
-<Badge label="Active" color={tokens.colors.success} />
-<Badge label="Failed" color={tokens.colors.error} size="small" />
+<Badge>New</Badge>
+<Badge color={tokens.colors.success} appearance="solid">Active</Badge>
+<Badge color={tokens.colors.error} appearance="outlined">Failed</Badge>
 ```
 
 To change a badge's look beyond its props, pass `className` or `style`. For
 details, refer to [Styling](/ui/styling).
 For every prop, refer to the [API tab](/ui/components/badge/api).
-
-- 📌 Pass the text as `label`, since **`children` are ignored**.
-- 📌 **`color` and `backgroundColor` in `style` are ignored**, since the
-  `color` and `backgroundColor` props always win.
-
----
-
-## Upcoming Features
-
-- 🔜 **Status Dot**: A dot before the label, in the badge's color, like a dot for "Online"

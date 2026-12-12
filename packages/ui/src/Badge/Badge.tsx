@@ -1,29 +1,26 @@
-import { colorWithOpacity, tokens } from "@wondesign/tokens";
 import { clsx } from "clsx";
 
-import { styles } from "./styles.css";
+import { styles, vars } from "./styles.css";
 
 export interface BadgeProps extends Omit<
-  React.HTMLAttributes<HTMLElement>,
+  React.ComponentProps<"span">,
   "children"
 > {
-  label: string;
+  children: React.ReactNode;
+  appearance?: "soft" | "solid" | "outlined";
   color?: string;
-  backgroundColor?: string;
   size?: "small" | "medium" | "large";
+  shape?: "rounded" | "pill";
   bold?: boolean;
-  left?: React.ReactNode;
-  right?: React.ReactNode;
 }
 
 export function Badge({
-  label,
-  color = tokens.colors.textMuted,
-  backgroundColor = colorWithOpacity(color, 0.18),
+  children,
+  appearance = "soft",
+  color,
   size = "medium",
+  shape = "rounded",
   bold = false,
-  left,
-  right,
   className,
   style,
   ...rest
@@ -31,12 +28,16 @@ export function Badge({
   return (
     <span
       {...rest}
-      className={clsx(styles.badge({ size, bold }), className)}
-      style={{ ...style, backgroundColor, color }}
+      className={clsx(
+        styles.badge({ size, bold, shape, appearance }),
+        className,
+      )}
+      style={{
+        ...style,
+        [vars.color]: color,
+      }}
     >
-      {left}
-      {label}
-      {right}
+      {children}
     </span>
   );
 }

@@ -1,4 +1,3 @@
-import { colorWithFade } from "@wondesign/tokens";
 import { AppIcon } from "@wondesign/ui/AppIcon";
 import { Badge } from "@wondesign/ui/Badge";
 import { Preview } from "@/widgets/preview";
@@ -12,51 +11,73 @@ rendered result, followed by its code.
 
 ## Appearance
 
-Pick the colors with `color` and `backgroundColor`, and the weight with
-`bold`.
+Pick the style with `appearance`, the color with `color`, the shape with
+`shape`, and the weight with `bold`.
 
-### Colors
+### Style
 
-The `color` property sets the text color, as any CSS color, including a
-token. The default is the muted text color. The `backgroundColor` property sets the
-background, and it defaults to the text color at 18% opacity. Set it
-yourself for a solid color, or a solid tint of the text color made with
-[`colorWithFade`](/foundations/tokens/color-helpers/api#colorwithfade):
+The `appearance` property sets how the badge is drawn. The options are
+`"soft"`, a tinted background, `"solid"`, a filled background, and
+`"outlined"`, a border with no background. The default is `"soft"`:
 
 <Preview>
-  <Badge label="Draft" />
-  <Badge label="Active" color="var(--color-success)" />
-  <Badge label="New" color="white" backgroundColor="var(--color-primary)" />
-  <Badge
-    label="Active"
-    color="var(--color-success)"
-    backgroundColor={colorWithFade("var(--color-success)", 0.15)}
-  />
+  <Badge>{"Soft"}</Badge>
+  <Badge appearance="solid">{"Solid"}</Badge>
+  <Badge appearance="outlined">{"Outlined"}</Badge>
 </Preview>
 
 ```tsx
-import { colorWithFade, tokens } from "@wondesign/tokens";
-
-// the default colors
-<Badge label="Draft" />
-
-// a text color, with the default background
-<Badge label="Active" color={tokens.colors.success} />
-
-// a solid background
-<Badge label="New" color="white" backgroundColor={tokens.colors.primary} />
-
-// a solid tint of the text color
-<Badge
-  label="Active"
-  color={tokens.colors.success}
-  backgroundColor={colorWithFade(tokens.colors.success, 0.15)}
-/>
+<Badge>Soft</Badge>
+<Badge appearance="solid">Solid</Badge>
+<Badge appearance="outlined">Outlined</Badge>
 ```
 
-- 📌 The default background is translucent, so **the surface behind a badge
-  shows through it**. Pass a solid `backgroundColor` for badges on colored
-  surfaces.
+- 📌 The soft background is translucent, so **the surface behind a badge
+  shows through it**. Use `"solid"` for badges on colored surfaces.
+
+### Colors
+
+The `color` property sets the badge's color, as any CSS color, including a
+token. A soft badge uses it for the text and a tint of it for the
+background, a solid badge for the background, and an outlined badge for the
+text and the border. The default is the primary color:
+
+<Preview>
+  <Badge color="var(--color-success)">{"Active"}</Badge>
+  <Badge color="var(--color-success)" appearance="solid">
+    {"Active"}
+  </Badge>
+  <Badge color="var(--color-success)" appearance="outlined">
+    {"Active"}
+  </Badge>
+</Preview>
+
+```tsx
+import { tokens } from "@wondesign/tokens";
+
+<Badge color={tokens.colors.success}>Active</Badge>
+<Badge color={tokens.colors.success} appearance="solid">Active</Badge>
+<Badge color={tokens.colors.success} appearance="outlined">Active</Badge>
+```
+
+- 📌 A solid badge's text is always the text color for the primary color.
+  **On a light color, like a yellow, the text can be hard to read**, so pass
+  a darker text color in `style`.
+
+### Shape
+
+The `shape` property sets the corners. The options are `"rounded"` and
+`"pill"`, and the default is `"rounded"`:
+
+<Preview>
+  <Badge>{"Rounded"}</Badge>
+  <Badge shape="pill">{"Pill"}</Badge>
+</Preview>
+
+```tsx
+<Badge>Rounded</Badge>
+<Badge shape="pill">Pill</Badge>
+```
 
 ### Bold
 
@@ -64,53 +85,80 @@ Pass `bold` to make the label bolder, for a badge that should stand out
 more:
 
 <Preview>
-  <Badge label="Beta" color="var(--color-primary)" />
-  <Badge label="Beta" color="var(--color-primary)" bold />
+  <Badge>{"Beta"}</Badge>
+  <Badge bold>{"Beta"}</Badge>
 </Preview>
 
 ```tsx
-<Badge label="Beta" color={tokens.colors.primary} />
-<Badge label="Beta" color={tokens.colors.primary} bold />
+<Badge>Beta</Badge>
+<Badge bold>Beta</Badge>
 ```
 
 ---
 
 ## Sizes
 
-The `size` property sets the font size and the padding together. The
-default is `"medium"`:
+The `size` property sets the font size. The default is `"medium"`:
 
 <Preview>
-  <Badge label="Large" size="large" />
-  <Badge label="Medium" size="medium" />
-  <Badge label="Small" size="small" />
+  <Badge size="large">{"Large"}</Badge>
+  <Badge size="medium">{"Medium"}</Badge>
+  <Badge size="small">{"Small"}</Badge>
 </Preview>
 
 ```tsx
-<Badge label="Large" size="large" />
-<Badge label="Medium" size="medium" />
-<Badge label="Small" size="small" />
+<Badge size="large">Large</Badge>
+<Badge size="medium">Medium</Badge>
+<Badge size="small">Small</Badge>
 ```
 
 ---
 
-## Left and Right
+## Content
 
-Pass `left` or `right` to add content on either side of the label, like an
-icon or a count:
+`children` also accepts your own elements alongside the label, like an
+icon, a status dot or a count. Pass them in the order they appear. They sit
+in a row, with space between them:
 
 <Preview>
-  <Badge
-    label="Verified"
-    color="var(--color-success)"
-    left={<AppIcon icon="check" />}
-  />
-  <Badge label="Inbox" right={<span>12</span>} />
+  <Badge color="var(--color-success)">
+    <AppIcon icon="check" />
+    {"Verified"}
+  </Badge>
+  <Badge color="var(--color-success)" shape="pill">
+    <span
+      style={{
+        width: 6,
+        height: 6,
+        borderRadius: "50%",
+        backgroundColor: "currentColor",
+      }}
+    />
+    {"Online"}
+  </Badge>
+  <Badge>
+    {"Inbox"}
+    <span>{"12"}</span>
+  </Badge>
 </Preview>
 
 ```tsx
 import { AppIcon } from "@wondesign/icons";
 
-<Badge label="Verified" color={tokens.colors.success} left={<AppIcon icon="check" />} />
-<Badge label="Inbox" right={<span>12</span>} />
+<Badge color={tokens.colors.success}>
+  <AppIcon icon="check" />
+  Verified
+</Badge>
+<Badge color={tokens.colors.success} shape="pill">
+  <span className="dot" />
+  Online
+</Badge>
+<Badge>
+  Inbox
+  <span>12</span>
+</Badge>
 ```
+
+- 📌 Each element is spaced apart, **including elements within the label**,
+  so `<b>3</b> new` gets a wider space after the `3`. Keep the label as plain
+  text, or wrap it in a single element.
