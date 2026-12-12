@@ -1,84 +1,79 @@
-import { CodeBlock, CopyCodeButton } from "@wondesign/ui/CodeBlock";
+import { CodeBlock } from "@wondesign/ui/CodeBlock";
 import { Preview } from "@/widgets/preview";
 
 # CodeBlock
 
-`CodeBlock` is a framed block of syntax-highlighted code, with optional line
-numbers. It renders the code in a `<code>` element inside a `<pre>`, the
-native markup for a block of code. The module also exports
-`CopyCodeButton`. Wire the two together to let users copy the code in one
-click.
+`CodeBlock` is a framed block of syntax-highlighted code, with a copy button
+and an optional title. It renders the code in a `<code>` element inside a
+`<pre>`, the native markup for a block of code, and highlights it.
+
+Use it for code that stands on its own lines, like an install command or a
+snippet in a guide. For a short piece of code within a sentence, use
+[InlineCode](/ui/components/inline-code) instead.
+
+You can use the ready-made `CodeBlock`, set up with props, or build your own
+frame, header or buttons around `CodeBlockPre`, the highlighted code alone.
 
 ```tsx
-import { CodeBlock, CopyCodeButton } from "@wondesign/ui/CodeBlock";
+import { CodeBlock, CodeBlockPre } from "@wondesign/ui/CodeBlock";
 ```
 
 ---
 
 ## Key Features
 
-- ✅ **Syntax Highlighting**: Powered by [Shiki](https://shiki.style), in the page's light or dark color scheme
+- ✅ **Ready to Use**: A framed block with a copy button, set up with props
+- ✅ **Composable**: Use the highlighted code alone, in a layout of your own
+- ✅ **Syntax Highlighting**: Highlights with [Shiki](https://shiki.style), in the page's light or dark scheme
+- ✅ **Title and Icon**: Name the code, like the file it comes from
+- ✅ **Copy Button**: Copies the code in one click, and shows a check once it's copied
 - ✅ **Three Sizes**: Small, medium and large, to fit the content around it
 - ✅ **Max Lines**: Show a set number of lines, and scroll for the rest
 - ✅ **Line Numbers**: Number each line, without the numbers ending up in copied code
-- ✅ **Copy Button**: Copies the code in one click, and shows a check once it's copied
-- ✅ **Ref Forwarding**: Your ref reaches the rendered element
 
 ---
 
 ## Usage
 
-`CodeBlock` helps you show highlighted code quickly, using its props. Pass
-the code as `code` and its language as `lang`, and set it up with props like
-`size` and `maxNumLines`. To add a copy button, place a `CopyCodeButton`
-with the same `code` next to it. For what each prop does, refer to the
+`CodeBlock` helps you quickly show highlighted code with a copy button, and
+an optional title and icon, using its props. Pass the code as `code` and its
+language as `lang`, and set it up with props like `title` and `maxNumLines`.
+For what each prop does, refer to the
 [Examples tab](/ui/components/code-block/examples).
 
 <Preview orientation="vertical">
-  <div style={{ position: "relative", alignSelf: "stretch" }}>
+  <div style={{ alignSelf: "stretch" }}>
     <CodeBlock
+      title="math.ts"
       lang="ts"
-      code={`function add(a: number, b: number) {
+      code={`export function add(a: number, b: number) {
     return a + b;
 }`}
-    />
-    <CopyCodeButton
-      code={`function add(a: number, b: number) {
-    return a + b;
-}`}
-      style={{
-        position: "absolute",
-        top: "var(--spacing-md)",
-        right: "var(--spacing-md)",
-      }}
     />
   </div>
 </Preview>
 
 ```tsx
-const code = `function add(a: number, b: number) {
+const code = `export function add(a: number, b: number) {
   return a + b;
 }`;
 
-<div className="wrapper">
-  <CodeBlock code={code} lang="ts" />
-  <CopyCodeButton code={code} className="copy" />
-</div>;
+<CodeBlock title="math.ts" code={code} lang="ts" />;
 ```
 
 To change a code block's look beyond its props, pass `className` or
-`style`. For details, refer to [Styling](/ui/styling).
+`style`, which apply to the frame. For details, refer to
+[Styling](/ui/styling).
 For every prop, refer to the [API tab](/ui/components/code-block/api).
 
-- 📌 Pass the code as `code`, since **`children` are ignored**.
-
----
-
-## Known Issues
-
-- 🐞 **Only web languages**: Only the languages in Shiki's
+- 📌 Only the languages in Shiki's
   [web bundle](https://shiki.style/guide/bundles#shiki-bundle-web) are
-  highlighted, so code in others, like Rust or Go, shows as plain text.
+  highlighted. Any other language falls back to `"plaintext"`, with a warning
+  in the console during development.
+
+To style the code itself, or to build your own code block, use `CodeBlockPre`,
+as shown in
+[Building Your Own](/ui/components/code-block/examples#building-your-own).
 
 ---
 
