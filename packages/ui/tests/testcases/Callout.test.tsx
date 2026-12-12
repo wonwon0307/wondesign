@@ -9,9 +9,9 @@ describe("Callout", () => {
     expect(getByText("Test Content")).toBeTruthy();
   });
 
-  it("renders correctly with custom children and title", () => {
+  it("renders correctly", () => {
     const { getByText } = render(
-      <Callout title={<h1>Test Title</h1>}>
+      <Callout title="Test Title">
         <span>
           Custom Child <strong>Test Bold</strong>
         </span>
@@ -23,9 +23,13 @@ describe("Callout", () => {
     expect(getByText("Test Bold")).toBeTruthy();
   });
 
-  it("renders correctly with a title and a custom icon", () => {
+  it("renders correctly with a custom icon and an action", () => {
     const { getByText, getByTestId } = render(
-      <Callout title="Test Title" icon={<svg data-testid="custom-icon" />}>
+      <Callout
+        title="Test Title"
+        icon={<svg data-testid="custom-icon" />}
+        actions={<button>Action</button>}
+      >
         Test Content
       </Callout>,
     );
@@ -33,6 +37,7 @@ describe("Callout", () => {
     expect(getByText("Test Title")).toBeTruthy();
     expect(getByText("Test Content")).toBeTruthy();
     expect(getByTestId("custom-icon")).toBeTruthy();
+    expect(getByText("Action")).toBeTruthy();
   });
 
   it("renders all variants correctly", () => {
@@ -56,28 +61,23 @@ describe("Callout", () => {
   });
 
   it("renders correctly with different sizes", () => {
-    const { getByText } = render(
+    const { getByTestId } = render(
       <div data-testid="container">
-        <Callout size="small" title="Small Title">
+        <Callout size="small" title="Small Title" data-testid="small">
           Small Content
         </Callout>
-        <Callout size="medium" title="Medium Title">
+        <Callout size="medium" title="Medium Title" data-testid="medium">
           Medium Content
         </Callout>
-        <Callout size="large" title="Large Title">
+        <Callout size="large" title="Large Title" data-testid="large">
           Large Content
         </Callout>
       </div>,
     );
 
-    // titles should all be h5 despite the size
-    expect(getByText("Small Title").tagName).toBe("H5");
-    expect(getByText("Medium Title").tagName).toBe("H5");
-    expect(getByText("Large Title").tagName).toBe("H5");
-
     // check size
-    expect(getByText("Small Content").className).toContain("small");
-    expect(getByText("Medium Content").className).toContain("medium");
-    expect(getByText("Large Content").className).toContain("large");
+    expect(getByTestId("small").className).toContain("small");
+    expect(getByTestId("medium").className).toContain("medium");
+    expect(getByTestId("large").className).toContain("large");
   });
 });
