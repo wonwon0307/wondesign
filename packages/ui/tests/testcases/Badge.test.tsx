@@ -4,46 +4,28 @@ import { Badge } from "@/Badge/Badge";
 
 describe("Badge", () => {
   it("renders the badge with correct label and default properties", () => {
-    const { getByTestId, getByText } = render(
-      <Badge label="Test Badge" data-testid="badge" />,
-    );
+    const { getByText } = render(<Badge>Test Badge</Badge>);
 
-    expect(getByText("Test Badge")).toBeTruthy();
-
-    const badgeElement = getByTestId("badge");
-    expect(badgeElement.style.backgroundColor).toContain("color-mix");
-    expect(badgeElement.style.backgroundColor).toContain("transparent");
+    const badge = getByText("Test Badge");
+    expect(badge).toBeTruthy();
+    expect(badge.className).toContain("size_medium");
+    expect(badge.className).toContain("appearance_soft");
+    expect(badge.className).toContain("bold_false");
+    expect(badge.className).toContain("shape_rounded");
   });
 
-  it("applies the correct color and backgroundColor", () => {
-    const { getByTestId, getByText } = render(
-      <Badge
-        label="Colored Badge"
-        color="blue"
-        backgroundColor="lightblue"
-        data-testid="badge"
-      />,
-    );
-
-    const label = getByText("Colored Badge");
-    expect(label).toBeTruthy();
-    expect(label.style.color).toBe("blue");
-
-    const badgeElement = getByTestId("badge");
-    expect(badgeElement.style.backgroundColor).toBe("lightblue");
-  });
-
-  it("renders correctly with left and right properties", () => {
+  it("respects appearance, color, size, shape and bold properties", () => {
     const { getByText } = render(
-      <Badge
-        label="Badge with Icons"
-        left={<span>Left</span>}
-        right={<span>Right</span>}
-      />,
+      <Badge color="blue" appearance="solid" size="large" shape="pill" bold>
+        Colored Badge
+      </Badge>,
     );
 
-    expect(getByText("Badge with Icons")).toBeTruthy();
-    expect(getByText("Left")).toBeTruthy();
-    expect(getByText("Right")).toBeTruthy();
+    const badge = getByText("Colored Badge");
+    expect(badge).toBeTruthy();
+    expect(badge.className).toContain("appearance_solid");
+    expect(badge.className).toContain("size_large");
+    expect(badge.className).toContain("shape_pill");
+    expect(badge.className).toContain("bold_true");
   });
 });

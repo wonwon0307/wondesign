@@ -1,7 +1,7 @@
 import { tokens } from "@wondesign/tokens";
 import { clsx } from "clsx";
 
-import { styles } from "./styles.css";
+import { styles, vars } from "./styles.css";
 
 export interface DividerProps extends Omit<
   React.ComponentProps<"div">,
@@ -44,12 +44,10 @@ export function Divider({
             }),
         className,
       )}
-      style={
-        {
-          ...style,
-          "--wondesign-divider-line": border,
-        } as React.CSSProperties
-      }
+      style={{
+        ...style,
+        [vars.line]: border,
+      }}
     >
       {label}
     </div>

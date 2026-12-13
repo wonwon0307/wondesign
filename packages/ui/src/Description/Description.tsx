@@ -1,6 +1,6 @@
 import { clsx } from "clsx";
 
-import { styles } from "./styles.css";
+import { styles, vars } from "./styles.css";
 
 type TagOptions = Pick<
   React.JSX.IntrinsicElements,
@@ -48,9 +48,9 @@ export function Description({
         className,
       )}
       style={{
-        maxWidth,
         ...style,
-        ...(clamped && { WebkitLineClamp: maxNumLines }),
+        [vars.maxWidth]: maxWidth,
+        [vars.maxNumLines]: maxNumLines,
       }}
     >
       {children}

@@ -3,15 +3,11 @@ import { tokens } from "@wondesign/tokens";
 
 const callout = style({
   marginTop: tokens.spacing.layoutMedium,
-  padding: `${tokens.spacing.md} ${tokens.spacing.xl}`,
-  gap: `${tokens.spacing.lg} ${tokens.spacing.xl}`,
+  gap: tokens.spacing.xl,
 });
 
-const header = style({
-  flex: 1,
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
+const icon = style({
+  margin: `0 ${tokens.spacing.sm}`,
 });
 
 const right = style({
@@ -24,4 +20,4 @@ const report = style({
   color: tokens.colors.warning,
 });
 
-export const styles = { callout, header, right, report };
+export const styles = { callout, icon, right, report };

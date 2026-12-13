@@ -14,14 +14,14 @@ vi.mock("@wondesign/ui/Tooltip", () => ({
 
 describe("PackageInfo", () => {
   it("renders correctly", () => {
-    const { getByRole, getByTestId, getByText } = render(
+    const { getByTestId, getByText } = render(
       <PackageInfo name="test-package" relPath="/test/path">
         Test Description
       </PackageInfo>,
     );
 
     expect(getByText("Test Description")).toBeTruthy();
-    expect(getByRole("heading", { name: "test-package" })).toBeTruthy();
+    expect(getByText("test-package")).toBeTruthy();
     expect(getByTestId("tooltip-View the package on npm")).toBeTruthy();
     expect(getByTestId("tooltip-View the source code on GitHub")).toBeTruthy();
     expect(getByTestId("tooltip-Report an issue")).toBeTruthy();

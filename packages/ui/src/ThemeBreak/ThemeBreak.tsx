@@ -1,7 +1,7 @@
 import { tokens } from "@wondesign/tokens";
 import { clsx } from "clsx";
 
-import { styles } from "./styles.css";
+import { styles, vars } from "./styles.css";
 
 export interface ThemeBreakProps extends Omit<
   React.ComponentProps<"hr">,
@@ -10,12 +10,18 @@ export interface ThemeBreakProps extends Omit<
   appearance?: "solid" | "dashed" | "dotted";
   color?: string;
   bold?: boolean;
+  width?: string | number;
+}
+
+function toLength(value?: string | number) {
+  return typeof value === "number" ? `${value}px` : value;
 }
 
 export function ThemeBreak({
   appearance = "solid",
   color = tokens.colors.border,
   bold = false,
+  width = "100%",
   className,
   style,
   ...rest
@@ -26,12 +32,11 @@ export function ThemeBreak({
     <hr
       {...rest}
       className={clsx(styles.rule, className)}
-      style={
-        {
-          ...style,
-          "--wondesign-theme-break-line": line,
-        } as React.CSSProperties
-      }
+      style={{
+        ...style,
+        [vars.line]: line,
+        [vars.width]: toLength(width),
+      }}
     />
   );
 }

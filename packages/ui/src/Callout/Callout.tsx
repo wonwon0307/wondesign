@@ -1,72 +1,53 @@
-import { AppIcon, type IconName } from "@wondesign/icons";
+import { AppIcon } from "@wondesign/icons";
 import { clsx } from "clsx";
 
-import { Heading } from "@/Heading/Heading";
-import { Paragraph } from "@/Paragraph/Paragraph";
 import { styles } from "./styles.css";
 
-export interface CalloutProps {
-  children: React.ReactNode;
-  variant?: "info" | "warning" | "error" | "success";
-  title?: React.ReactNode;
+export interface CalloutProps extends Omit<
+  React.ComponentProps<"div">,
+  "title"
+> {
+  children: React.ReactNode; // the message
+  title?: string;
   icon?: React.ReactNode;
+  actions?: React.ReactNode;
+  variant?: "info" | "warning" | "error" | "success";
   size?: "small" | "medium" | "large";
-  className?: string;
-  style?: React.CSSProperties;
-}
-
-function defaultIcon(variant: "info" | "warning" | "error" | "success") {
-  switch (variant) {
-    case "warning":
-      return "warning";
-    case "error":
-      return "alert";
-    case "success":
-      return "check-fill";
-    default:
-      return "info";
-  }
 }
 
 export function Callout({
   children,
-  variant = "info",
   title,
-  icon = defaultIcon(variant),
+  icon,
+  actions,
+  variant = "info",
   size = "medium",
   className,
-  style,
+  ...rest
 }: Readonly<CalloutProps>) {
-  const headingSize = () => {
-    if (size === "small") return "smaller";
-    if (size === "large") return "larger";
-    return "normal";
-  };
-
   return (
-    <div className={clsx(styles.callout({ variant }), className)} style={style}>
-      <div className={styles.icon({ size, hasTitle: !!title })}>
-        {typeof icon === "string" ? <AppIcon icon={icon as IconName} /> : icon}
+    <div
+      {...rest}
+      className={clsx(
+        styles.callout({ variant, size, hasTitle: !!title }),
+        className,
+      )}
+    >
+      <div className={styles.icon}>
+        {icon ?? <DefaultIcon variant={variant} />}
       </div>
-      {title && typeof title === "string" ? (
-        <Heading level={5} size={headingSize()} className={styles.title}>
-          {title}
-        </Heading>
-      ) : (
-        <div className={styles.title}>{title}</div>
-      )}
-      {typeof children === "string" ? (
-        <Paragraph
-          size={size}
-          className={styles.paragraph({ hasTitle: !!title })}
-        >
-          {children}
-        </Paragraph>
-      ) : (
-        <div className={styles.paragraph({ hasTitle: !!title })}>
-          {children}
-        </div>
-      )}
+      {title && <div className={styles.title({ size })}>{title}</div>}
+      <div className={styles.message}>{children}</div>
+      {actions && <div className={styles.actions}>{actions}</div>}
     </div>
   );
+}
+
+function DefaultIcon({
+  variant,
+}: Readonly<{ variant: "info" | "warning" | "error" | "success" }>) {
+  if (variant === "info") return <AppIcon icon="info" size="1.25em" />;
+  if (variant === "warning") return <AppIcon icon="warning" size="1.25em" />;
+  if (variant === "error") return <AppIcon icon="alert" size="1.25em" />;
+  return <AppIcon icon="check-fill" size="1.25em" />;
 }

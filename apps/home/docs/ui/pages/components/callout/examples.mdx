@@ -1,6 +1,8 @@
+import { AppIcon } from "@wondesign/ui/AppIcon";
 import { Callout } from "@wondesign/ui/Callout";
 import { Hyperlink } from "@wondesign/ui/Hyperlink";
-import { Paragraph } from "@wondesign/ui/Paragraph";
+import { IconButton } from "@wondesign/ui/IconButton";
+import { InlineCode } from "@wondesign/ui/InlineCode";
 import { Preview } from "@/widgets/preview";
 
 # Examples
@@ -46,68 +48,109 @@ The `variant` property sets the color and the icon. The options are
 
 ## Content
 
-Pass text for a quick callout, or your own components to choose how each
-part renders.
+Pass the message as `children`, and add a title, an icon of your own, or
+actions around it.
 
-### Basic Usage
+### Title
 
-Pass the message as `children`. Add a `title` above it, or leave it out for a
-short note. Pass an icon name from
-[`@wondesign/icons`](/ui/icons/app-icon/overview#icon-list) as
-`icon` to replace the variant's own:
+Pass a `title` to add a short label above the message, in bold and a step
+larger. Leave it out for a short note:
 
 <Preview orientation="vertical">
-  <Callout>{"The simplest usage, with no title."}</Callout>
-  <Callout title="Callout with title and icon" icon="palette">
-    {
-      "A simple usage, with a title and a WonDesign icon in place of the variant's own."
-    }
+  <Callout title="Storage almost full">
+    {"You've used 80% of your storage."}
+  </Callout>
+  <Callout>{"You've used 80% of your storage."}</Callout>
+</Preview>
+
+```tsx
+<Callout title="Storage almost full">You've used 80% of your storage.</Callout>
+<Callout>You've used 80% of your storage.</Callout>
+```
+
+### Message
+
+The message accepts your own elements too, like a link or inline code. They
+take the callout's color and font size:
+
+<Preview orientation="vertical">
+  <Callout variant="warning">
+    {"Run "}
+    <InlineCode>{"pnpm build"}</InlineCode>
+    {" before publishing. For details, read the "}
+    <Hyperlink href="#">{"release guide"}</Hyperlink>
+    {"."}
   </Callout>
 </Preview>
 
 ```tsx
-<Callout>The simplest usage, with no title.</Callout>
-<Callout title="Callout with title and icon" icon="palette">
-  A simple usage, with a title and a WonDesign icon in place of the variant's
-  own.
+<Callout variant="warning">
+  Run <InlineCode>pnpm build</InlineCode> before publishing. For details, read
+  the <Hyperlink href="#">release guide</Hyperlink>.
 </Callout>
 ```
 
-- 📌 **Don't write long titles.** A callout's title is a short label for the
-  note, and a text title is cut off after one line.
+### Icon
 
-### Your Own Content
+Pass your own element as `icon` to replace the variant's own, like an icon
+from [`@wondesign/icons`](/ui/icons/app-icon/overview#icon-list), an icon
+from another library, or an emoji. The variant's icons are `1.25em`, so
+size yours the same way to match:
 
-Pass your own components as the `title`, the message or the `icon`, like a
-plain `<div>` that stays out of the page's outline, text with a link, or an
-emoji. **They render as they are, without the callout's styles for them.**
-Use the text components yourself to keep the text styles:
+<Preview orientation="vertical">
+  <Callout icon={<AppIcon icon="palette" size="1.25em" />}>
+    {"Themes can now be set for each workspace."}
+  </Callout>
+  <Callout icon={<span>{"🎉"}</span>}>{"Your workspace is ready."}</Callout>
+</Preview>
+
+```tsx
+import { AppIcon } from "@wondesign/icons";
+
+<Callout icon={<AppIcon icon="palette" size="1.25em" />}>
+  Themes can now be set for each workspace.
+</Callout>
+<Callout icon={<span>🎉</span>}>Your workspace is ready.</Callout>
+```
+
+### Actions
+
+Pass `actions` to add content on the right, like a link or a close button.
+With a title, the actions sit next to the title, and the message runs below
+both. Without one, they sit next to the message:
 
 <Preview orientation="vertical">
   <Callout
-    title={<div style={{ margin: "12px 0" }}>Need help?</div>}
-    icon={<span>🎉</span>}
+    variant="error"
+    title="Payment failed"
+    actions={<Hyperlink href="#">{"Update card"}</Hyperlink>}
   >
-    <Paragraph>
-      {"Read the "}
-      <Hyperlink href="#">{"guides"}</Hyperlink>
-      {", or contact support."}
-    </Paragraph>
+    {"Your card has expired. Update it to keep using paid features."}
+  </Callout>
+  <Callout
+    actions={
+      <IconButton icon="close" appearance="ghost" aria-label="Dismiss" />
+    }
+  >
+    {"Invoices are created on the 1st of every month."}
   </Callout>
 </Preview>
 
 ```tsx
-import { Hyperlink } from "@wondesign/ui/Hyperlink";
-
 <Callout
-  title={<div>Need help?</div>}
-  // or an icon from any icon library, like lucide-react's <Rocket size="1em" />
-  icon={<span>🎉</span>}
+  variant="error"
+  title="Payment failed"
+  actions={<Hyperlink href="#">Update card</Hyperlink>}
 >
-  <Paragraph>
-    Read the <Hyperlink href="/guides">guides</Hyperlink>, or contact support.
-  </Paragraph>
-</Callout>;
+  Your card has expired. Update it to keep using paid features.
+</Callout>
+<Callout
+  actions={
+    <IconButton icon="close" appearance="ghost" aria-label="Dismiss" onClick={dismiss} />
+  }
+>
+  Invoices are created on the 1st of every month.
+</Callout>
 ```
 
 ---
@@ -115,9 +158,7 @@ import { Hyperlink } from "@wondesign/ui/Hyperlink";
 ## Sizes
 
 The `size` property sets the size of the icon, the title and the message
-together. The default is `"medium"`. A text title is always an `<h5>`, and
-it looks one level larger with `"large"`, and one level smaller with
-`"small"`:
+together. The default is `"medium"`:
 
 <Preview orientation="vertical">
   <Callout size="large" title="Storage">
@@ -133,6 +174,6 @@ it looks one level larger with `"large"`, and one level smaller with
 
 ```tsx
 <Callout size="large" title="Storage">You've used 80% of your storage.</Callout>
-<Callout size="medium" title="Storage">You've used 80% of your storage.</Callout>
+<Callout title="Storage">You've used 80% of your storage.</Callout>
 <Callout size="small" title="Storage">You've used 80% of your storage.</Callout>
 ```

@@ -5,10 +5,10 @@ import { colorWithFade, tokens } from "@wondesign/tokens";
 const callout = recipe({
   base: {
     display: "grid",
-    gridTemplateColumns: "auto 1fr",
-    gridTemplateRows: "auto 1fr",
-    padding: `${tokens.spacing.md} ${tokens.spacing.xl}`,
-    gap: `0 ${tokens.spacing.xl}`,
+    gridTemplateColumns: "auto 1fr auto",
+    alignItems: "center",
+    padding: tokens.spacing.xl,
+    lineHeight: tokens.typography.lineHeight.body,
     borderRadius: tokens.radius.md,
   },
   variants: {
@@ -30,58 +30,54 @@ const callout = recipe({
         backgroundColor: colorWithFade(tokens.colors.success, 0.15),
       },
     },
+    size: {
+      small: { fontSize: tokens.typography.fontSize.bodySmall },
+      medium: { fontSize: tokens.typography.fontSize.bodyMedium },
+      large: { fontSize: tokens.typography.fontSize.bodyLarge },
+    },
+    hasTitle: {
+      true: {
+        gridTemplateAreas: `"icon title actions" ". message message"`,
+        gap: `${tokens.spacing.md} ${tokens.spacing.xl}`,
+      },
+      false: {
+        gridTemplateAreas: `"icon message actions"`,
+        gap: `0 ${tokens.spacing.xl}`,
+      },
+    },
   },
 });
 
-const icon = recipe({
+const icon = style({
+  gridArea: "icon",
+  display: "flex",
+  alignItems: "center",
+  height: "1lh",
+});
+
+const title = recipe({
   base: {
-    gridColumn: "1 / 2",
-    gridRow: "1 / 2",
+    gridArea: "title",
     display: "flex",
-    alignItems: "flex-start",
-    justifyContent: "center",
+    alignItems: "center",
+    fontWeight: tokens.typography.fontWeight.semibold,
   },
   variants: {
     size: {
-      small: {
-        fontSize: tokens.typography.fontSize.bodyMedium,
-      },
-      medium: {
-        fontSize: tokens.typography.fontSize.bodyLarge,
-      },
-      large: {
-        fontSize: tokens.typography.fontSize.bodyExtraLarge,
-      },
-    },
-    hasTitle: {
-      true: {
-        marginTop: tokens.spacing.lg,
-      },
-      false: {
-        marginTop: tokens.spacing.md,
-      },
+      small: { fontSize: tokens.typography.fontSize.bodyMedium },
+      medium: { fontSize: tokens.typography.fontSize.bodyLarge },
+      large: { fontSize: tokens.typography.fontSize.bodyExtraLarge },
     },
   },
 });
 
-const title = style({
-  gridColumn: "2 / 3",
-  gridRow: "1 / 2",
+const message = style({
+  gridArea: "message",
+  minWidth: 0,
 });
 
-const paragraph = recipe({
-  variants: {
-    hasTitle: {
-      true: {
-        gridColumn: "2 / 3",
-        gridRow: "2 / 3",
-      },
-      false: {
-        gridColumn: "2 / 3",
-        gridRow: "1 / 2",
-      },
-    },
-  },
+const actions = style({
+  gridArea: "actions",
 });
 
-export const styles = { callout, icon, title, paragraph };
+export const styles = { callout, icon, title, message, actions };

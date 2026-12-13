@@ -59,7 +59,8 @@ sets the height of each line:
 ## Circles
 
 Pass `circle` to make a circle, like an avatar. It's always as tall as it is
-wide, so set only `width`. The default width of a circle is `40px`:
+wide, so set only `width`. **`height` is ignored for a circle.** The default
+width of a circle is `40px`:
 
 <Preview>
   <Skeleton circle width={24} />
@@ -73,8 +74,33 @@ wide, so set only `width`. The default width of a circle is `40px`:
 <Skeleton circle width="4rem" />
 ```
 
-- 📌 **`circle` is ignored when `lines` is more than `1`**, and the lines are
-  drawn as usual.
+- 📌 A circle is a single shape, so passing both `circle` and `lines` is a
+  type error.
+
+---
+
+## Corners
+
+The `radius` property sets how round the corners are, to match the content
+that's loading, like a square image. The options are `"none"`, `"small"`,
+`"medium"` and `"large"`, and the default is `"medium"`:
+
+<Preview orientation="vertical">
+  <Skeleton height={40} radius="none" />
+  <Skeleton height={40} radius="small" />
+  <Skeleton height={40} />
+  <Skeleton height={40} radius="large" />
+</Preview>
+
+```tsx
+<Skeleton height={40} radius="none" />
+<Skeleton height={40} radius="small" />
+<Skeleton height={40} />
+<Skeleton height={40} radius="large" />
+```
+
+- 📌 A circle is always round, so passing both `circle` and `radius` is a
+  type error.
 
 ---
 

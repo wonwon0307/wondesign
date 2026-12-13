@@ -61,3 +61,23 @@ stand out more:
 <ThemeBreak />
 <ThemeBreak bold />
 ```
+
+---
+
+## Width
+
+The `width` property sets how wide the line is, as any CSS length, or a
+number in pixels. A line narrower than its container is centered. The
+default is `"100%"`:
+
+<Preview orientation="vertical">
+  <ThemeBreak />
+  <ThemeBreak width="30%" />
+  <ThemeBreak width={80} />
+</Preview>
+
+```tsx
+<ThemeBreak />
+<ThemeBreak width="30%" />
+<ThemeBreak width={80} />
+```

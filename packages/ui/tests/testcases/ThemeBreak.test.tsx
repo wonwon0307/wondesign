@@ -7,11 +7,11 @@ describe("ThemeBreak", () => {
     const { getByTestId } = render(
       <>
         <ThemeBreak data-testid="default" />
-        <ThemeBreak bold data-testid="bold" />
+        <ThemeBreak color="blue" bold width={40} data-testid="with-props" />
       </>,
     );
 
     expect(getByTestId("default")).toBeTruthy();
-    expect(getByTestId("bold")).toBeTruthy();
+    expect(getByTestId("with-props")).toBeTruthy();
   });
 });

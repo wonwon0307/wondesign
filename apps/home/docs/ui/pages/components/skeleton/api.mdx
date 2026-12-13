@@ -16,8 +16,9 @@ refer to the [Examples tab](/ui/components/skeleton/examples).
 interface SkeletonProps {
   width?: number | string; // defaults to `"100%"`, or `40px` for a circle
   height?: number | string; // defaults to `"1em"`
-  lines?: number; // defaults to `1`
+  lines?: number; // defaults to `1`, not allowed with `circle`
   circle?: boolean; // defaults to `false`
+  radius?: "none" | "small" | "medium" | "large"; // defaults to `"medium"`, not allowed with `circle`
   animation?: "pulse" | "wave" | "none"; // defaults to `"pulse"`
   ref?: React.Ref<HTMLDivElement>;
   // ...
