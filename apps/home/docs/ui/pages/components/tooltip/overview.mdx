@@ -1,0 +1,69 @@
+import { Keyboard } from "@wondesign/ui/Keyboard";
+import { IconButton } from "@wondesign/ui/IconButton";
+import { Tooltip } from "@wondesign/ui/Tooltip";
+import { Preview } from "@/widgets/preview";
+
+# Tooltip
+
+`Tooltip` shows a short hint for its trigger while it's hovered, focused or
+long pressed. It's built on
+[Headless Tooltip](/foundations/headless/tooltip), so placing it on a side of
+the trigger with room, reading it to screen readers as the trigger's
+description, and closing it are already handled.
+
+Use it for a short hint about its trigger, like the name of an icon-only
+button or a keyboard shortcut. It can also explain why a button is disabled.
+For floating content with a form, links or buttons, use
+[Popover](/ui/components/popover) instead.
+
+You can use the ready-made `Tooltip`, set up with props, or build your
+own tooltip from its parts, with your own content inside.
+
+```tsx
+import {
+  Tooltip,
+  TooltipProvider,
+  TooltipTrigger,
+  TooltipContent,
+  TooltipArrow,
+} from "@wondesign/ui/Tooltip";
+```
+
+---
+
+## Key Features
+
+- ✅ **Ready to Use**: A text tooltip with an arrow, set up with props
+- ✅ **Composable**: Build your own tooltip from its parts, with your own content
+- ✅ **Accessible by Default**: The hint describes its trigger for screen readers
+- ✅ **Hover, Focus and Long Press**: Shows for mouse, keyboard and touch users
+- ✅ **Easy to Dismiss**: Hides on <Keyboard>Esc</Keyboard> or a click outside
+- ✅ **Stays on Screen**: Picks a side of the trigger with room, and slides along it to stay in view
+- ✅ **Show and Hide Delays**: Tune how quickly it reacts to the pointer
+
+---
+
+## Usage
+
+`Tooltip` helps you add a tooltip quickly, using its props. Wrap the
+element the tooltip is for with `Tooltip`, and pass the tooltip's text as
+`text`. For an interactive element, like a button or a link, pass `asChild`.
+For what each prop does, refer to the
+[Examples tab](/ui/components/tooltip/examples).
+
+<Preview>
+  <Tooltip text="Copy link" asChild>
+    <IconButton icon="copy" aria-label="Copy link" />
+  </Tooltip>
+</Preview>
+
+```tsx
+<Tooltip text="Copy link" asChild>
+  <IconButton icon="copy" aria-label="Copy link" />
+</Tooltip>
+```
+
+`className` and `style` on `Tooltip` apply to the trigger, so to change
+the tooltip's look beyond its props, build your own from its parts, as shown
+in [Building Your Own](/ui/components/tooltip/examples#building-your-own).
+For every prop, refer to the [API tab](/ui/components/tooltip/api).
