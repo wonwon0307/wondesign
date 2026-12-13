@@ -8,38 +8,35 @@ import { TooltipContent } from "./Content";
 import { TooltipArrow } from "./Arrow";
 import { TooltipTrigger } from "./Trigger";
 
-export interface TextTooltipProps extends Props {
+export interface TooltipProps extends Props {
   text: React.ReactNode;
   left?: React.ReactNode;
   right?: React.ReactNode;
+  maxWidth?: string | number;
   asChild?: boolean;
   className?: string;
   style?: React.CSSProperties;
 }
 
-export function TextTooltip({
+export function Tooltip({
   children,
   text,
   left,
   right,
+  maxWidth,
   asChild,
   className,
   style,
   ...rest
-}: Readonly<TextTooltipProps>) {
+}: Readonly<TooltipProps>) {
   return (
     <TooltipProvider {...rest}>
-      <TooltipTrigger
-        asChild={asChild}
-        reset={asChild}
-        className={className}
-        style={style}
-      >
+      <TooltipTrigger asChild={asChild} className={className} style={style}>
         {children}
       </TooltipTrigger>
-      <TooltipContent>
+      <TooltipContent maxWidth={maxWidth}>
         {left}
-        <Description size="small" maxNumLines={1} tone="inverted">
+        <Description as="span" size="small" tone="inverted">
           {text}
         </Description>
         {right}

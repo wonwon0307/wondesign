@@ -1,8 +1,8 @@
-export { TextTooltip } from "./TextTooltip";
-export type { TextTooltipProps } from "./TextTooltip";
+export { Tooltip } from "./Tooltip";
+export type { TooltipProps } from "./Tooltip";
 
 export { TooltipProvider } from "@wondesign/headless/Tooltip";
-export type { TooltipProps } from "@wondesign/headless/Tooltip";
+export type { TooltipProps as TooltipProviderProps } from "@wondesign/headless/Tooltip";
 export { useTooltip } from "@wondesign/headless/Tooltip";
 
 export { TooltipContent } from "./Content";
