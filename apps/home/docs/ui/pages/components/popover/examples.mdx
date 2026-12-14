@@ -229,7 +229,9 @@ Click the trigger to open the popover and see its close buttons:
         <PopoverClose variant="secondary" outlined stretch>
           {"Cancel"}
         </PopoverClose>
-        <PopoverClose variant="destructive" stretch>{"Delete"}</PopoverClose>
+        <PopoverClose variant="destructive" stretch>
+          {"Delete"}
+        </PopoverClose>
       </div>
       <PopoverArrow />
     </PopoverContent>
@@ -238,8 +240,12 @@ Click the trigger to open the popover and see its close buttons:
 
 ```tsx
 <div style={{ display: "flex", gap: "var(--spacing-sm)" }}>
-  <PopoverClose variant="secondary" outlined>Cancel</PopoverClose>
-  <PopoverClose variant="destructive">Delete</PopoverClose>
+  <PopoverClose variant="secondary" outlined stretch>
+    Cancel
+  </PopoverClose>
+  <PopoverClose variant="destructive" stretch>
+    Delete
+  </PopoverClose>
 </div>
 ```
 
@@ -553,7 +559,7 @@ somewhere else on close:
 const confirmRef = useRef<HTMLButtonElement>(null);
 
 <PopoverProvider initialFocusRef={confirmRef}>
-  …
+  {/* … */}
   <PopoverClose ref={confirmRef}>Confirm</PopoverClose>
 </PopoverProvider>;
 ```
