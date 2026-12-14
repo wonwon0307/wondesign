@@ -1,4 +1,5 @@
 import { AppIcon } from "@wondesign/ui/AppIcon";
+import { Button } from "@wondesign/ui/Button";
 import { IconButton } from "@wondesign/ui/IconButton";
 import { Keyboard } from "@wondesign/ui/Keyboard";
 import {
@@ -26,14 +27,30 @@ the trigger is already a button or a link, pass `asChild`**, so it's used as
 the trigger itself, instead of ending up as a button inside a button:
 
 <Preview>
-  <Tooltip text="Shown on hover or focus">{"Hover me"}</Tooltip>
+  <Tooltip
+    text="Shown on hover or focus"
+    style={{
+      padding: "var(--spacing-xs) var(--spacing-sm)",
+      border: "1px dashed var(--color-border)",
+    }}
+  >
+    {"Hover me"}
+  </Tooltip>
   <Tooltip text="Copy link" asChild>
     <IconButton icon="copy" aria-label="Copy link" />
   </Tooltip>
 </Preview>
 
 ```tsx
-<Tooltip text="Shown on hover or focus">Hover me</Tooltip>
+<Tooltip
+  text="Shown on hover or focus"
+  style={{
+    padding: "var(--spacing-xs) var(--spacing-sm)",
+    border: "1px dashed var(--color-border)",
+  }}
+>
+  Hover me
+</Tooltip>
 <Tooltip text="Copy link" asChild>
   <IconButton icon="copy" aria-label="Copy link" />
 </Tooltip>
@@ -53,25 +70,43 @@ wide. Pass `maxWidth` to change how wide it can get, as any CSS length, or a
 number in pixels:
 
 <Preview>
-  <Tooltip text="Copy the link to this page">{"Short"}</Tooltip>
-  <Tooltip text="Copies the link to this page, so you can share it with anyone in your workspace, even if they haven't opened it before">
-    {"Long"}
+  <Tooltip text="Copy the link to this page" asChild>
+    <Button variant="secondary" outlined size="small">
+      {"Short"}
+    </Button>
+  </Tooltip>
+  <Tooltip
+    text="Copies the link to this page, so you can share it with anyone in your workspace, even if they haven't opened it before"
+    asChild
+  >
+    <Button variant="secondary" outlined size="small">
+      {"Long"}
+    </Button>
   </Tooltip>
   <Tooltip
     text="Copies the link to this page, so you can share it with anyone in your workspace, even if they haven't opened it before"
     maxWidth="20ch"
+    asChild
   >
-    {"Narrower"}
+    <Button variant="secondary" outlined size="small">
+      {"Narrower"}
+    </Button>
   </Tooltip>
 </Preview>
 
 ```tsx
-<Tooltip text="Copy the link to this page">Short</Tooltip>
-<Tooltip text="Copies the link to this page, so you can share it with anyone…">
-  Long
+<Tooltip text="Copy the link to this page" asChild>
+  <Button variant="secondary" outlined size="small">Short</Button>
 </Tooltip>
-<Tooltip text="Copies the link to this page, so you can share it with anyone…" maxWidth="20ch">
-  Narrower
+<Tooltip text="Copies the link to this page, so you can share it with anyone…" asChild>
+  <Button variant="secondary" outlined size="small">Long</Button>
+</Tooltip>
+<Tooltip
+  text="Copies the link to this page, so you can share it with anyone…"
+  maxWidth="20ch"
+  asChild
+>
+  <Button variant="secondary" outlined size="small">Narrower</Button>
 </Tooltip>
 ```
 
@@ -84,36 +119,52 @@ Pass `left` or `right` to add content on either side of the hint, like an
 icon or a shortcut, or both:
 
 <Preview>
-  <Tooltip text="Opens in a new tab" left={<AppIcon icon="external-link" />}>
-    {"Left"}
+  <Tooltip
+    text="Opens in a new tab"
+    left={<AppIcon icon="external-link" />}
+    asChild
+  >
+    <Button variant="secondary" outlined size="small">
+      {"Left"}
+    </Button>
   </Tooltip>
-  <Tooltip text="Copy" right={<Keyboard shortkey="Mod+C" />}>
-    {"Right"}
+  <Tooltip text="Copy" right={<Keyboard shortkey="Mod+C" />} asChild>
+    <Button variant="secondary" outlined size="small">
+      {"Right"}
+    </Button>
   </Tooltip>
   <Tooltip
     text="Copy"
     left={<AppIcon icon="copy" />}
     right={<Keyboard shortkey="Mod+C" />}
+    asChild
   >
-    {"Both"}
+    <Button variant="secondary" outlined size="small">
+      {"Both"}
+    </Button>
   </Tooltip>
 </Preview>
 
 ```tsx
 import { AppIcon } from "@wondesign/icons";
 
-<Tooltip text="Opens in a new tab" left={<AppIcon icon="external-link" />}>
-  Left
+<Tooltip
+  text="Opens in a new tab"
+  left={<AppIcon icon="external-link" />}
+  asChild
+>
+  <Button variant="secondary" outlined size="small">Left</Button>
 </Tooltip>
-<Tooltip text="Copy" right={<Keyboard shortkey="Mod+C" />}>
-  Right
+<Tooltip text="Copy" right={<Keyboard shortkey="Mod+C" />} asChild>
+  <Button variant="secondary" outlined size="small">Right</Button>
 </Tooltip>
 <Tooltip
   text="Copy"
   left={<AppIcon icon="copy" />}
   right={<Keyboard shortkey="Mod+C" />}
+  asChild
 >
-  Both
+  <Button variant="secondary" outlined size="small">Both</Button>
 </Tooltip>
 ```
 
@@ -132,8 +183,11 @@ take the tooltip's color and font size:
         <u>{"Published"}</u>
       </>
     }
+    asChild
   >
-    {"Save"}
+    <Button variant="secondary" outlined size="small">
+      {"Save"}
+    </Button>
   </Tooltip>
 </Preview>
 
@@ -144,8 +198,11 @@ take the tooltip's color and font size:
       Saved to <strong>Drafts</strong>, not <u>Published</u>
     </>
   }
+  asChild
 >
-  Save
+  <Button variant="secondary" outlined size="small">
+    Save
+  </Button>
 </Tooltip>
 ```
 
@@ -166,25 +223,41 @@ Without room on that side, it flips to the opposite side. Pass
 `forcePlacement` to keep it on the side you picked:
 
 <Preview>
-  <Tooltip text="On top" placement="top">
-    {"Top"}
+  <Tooltip text="On top" placement="top" asChild>
+    <Button variant="secondary" outlined size="small">
+      {"Top"}
+    </Button>
   </Tooltip>
-  <Tooltip text="Below" placement="bottom">
-    {"Bottom"}
+  <Tooltip text="Below" placement="bottom" asChild>
+    <Button variant="secondary" outlined size="small">
+      {"Bottom"}
+    </Button>
   </Tooltip>
-  <Tooltip text="On the left" placement="left">
-    {"Left"}
+  <Tooltip text="On the left" placement="left" asChild>
+    <Button variant="secondary" outlined size="small">
+      {"Left"}
+    </Button>
   </Tooltip>
-  <Tooltip text="On the right" placement="right">
-    {"Right"}
+  <Tooltip text="On the right" placement="right" asChild>
+    <Button variant="secondary" outlined size="small">
+      {"Right"}
+    </Button>
   </Tooltip>
 </Preview>
 
 ```tsx
-<Tooltip text="On top" placement="top">Top</Tooltip>
-<Tooltip text="Below">Bottom</Tooltip>
-<Tooltip text="On the left" placement="left">Left</Tooltip>
-<Tooltip text="On the right" placement="right">Right</Tooltip>
+<Tooltip text="On top" placement="top" asChild>
+  <Button variant="secondary" outlined size="small">Top</Button>
+</Tooltip>
+<Tooltip text="Below" asChild>
+  <Button variant="secondary" outlined size="small">Bottom</Button>
+</Tooltip>
+<Tooltip text="On the left" placement="left" asChild>
+  <Button variant="secondary" outlined size="small">Left</Button>
+</Tooltip>
+<Tooltip text="On the right" placement="right" asChild>
+  <Button variant="secondary" outlined size="small">Right</Button>
+</Tooltip>
 ```
 
 ### Alignment
@@ -194,19 +267,33 @@ end of the trigger. The options are `"start"`, `"center"` and `"end"`, and
 the default is `"center"`:
 
 <Preview>
-  <Tooltip text="Lined up with the start" align="start">
-    {"Start"}
+  <Tooltip text="Lined up with the start" align="start" asChild>
+    <Button variant="secondary" outlined size="small">
+      {"Start"}
+    </Button>
   </Tooltip>
-  <Tooltip text="Lined up with the center">{"Center"}</Tooltip>
-  <Tooltip text="Lined up with the end" align="end">
-    {"End"}
+  <Tooltip text="Lined up with the center" asChild>
+    <Button variant="secondary" outlined size="small">
+      {"Center"}
+    </Button>
+  </Tooltip>
+  <Tooltip text="Lined up with the end" align="end" asChild>
+    <Button variant="secondary" outlined size="small">
+      {"End"}
+    </Button>
   </Tooltip>
 </Preview>
 
 ```tsx
-<Tooltip text="Lined up with the start" align="start">Start</Tooltip>
-<Tooltip text="Lined up with the center">Center</Tooltip>
-<Tooltip text="Lined up with the end" align="end">End</Tooltip>
+<Tooltip text="Lined up with the start" align="start" asChild>
+  <Button variant="secondary" outlined size="small">Start</Button>
+</Tooltip>
+<Tooltip text="Lined up with the center" asChild>
+  <Button variant="secondary" outlined size="small">Center</Button>
+</Tooltip>
+<Tooltip text="Lined up with the end" align="end" asChild>
+  <Button variant="secondary" outlined size="small">End</Button>
+</Tooltip>
 ```
 
 ### Spacing
@@ -218,15 +305,25 @@ The `offset` property sets the gap between the trigger and the tooltip, in
 pixels, and the default is `4`:
 
 <Preview>
-  <Tooltip text="4px away">{"Default"}</Tooltip>
-  <Tooltip text="12px away" offset={12}>
-    {"Further away"}
+  <Tooltip text="4px away" asChild>
+    <Button variant="secondary" outlined size="small">
+      {"Default"}
+    </Button>
+  </Tooltip>
+  <Tooltip text="12px away" offset={12} asChild>
+    <Button variant="secondary" outlined size="small">
+      {"Further away"}
+    </Button>
   </Tooltip>
 </Preview>
 
 ```tsx
-<Tooltip text="4px away">Default</Tooltip>
-<Tooltip text="12px away" offset={12}>Further away</Tooltip>
+<Tooltip text="4px away" asChild>
+  <Button variant="secondary" outlined size="small">Default</Button>
+</Tooltip>
+<Tooltip text="12px away" offset={12} asChild>
+  <Button variant="secondary" outlined size="small">Further away</Button>
+</Tooltip>
 ```
 
 ---
@@ -240,17 +337,25 @@ The `hideDelay` property sets how long it stays after the pointer leaves, and
 the default is `0`:
 
 <Preview>
-  <Tooltip text="Shown right away" showDelay={0}>
-    {"No delay"}
+  <Tooltip text="Shown right away" showDelay={0} asChild>
+    <Button variant="secondary" outlined size="small">
+      {"No delay"}
+    </Button>
   </Tooltip>
-  <Tooltip text="Stays for a second" hideDelay={1000}>
-    {"Hide delay"}
+  <Tooltip text="Stays for a second" hideDelay={1000} asChild>
+    <Button variant="secondary" outlined size="small">
+      {"Hide delay"}
+    </Button>
   </Tooltip>
 </Preview>
 
 ```tsx
-<Tooltip text="Shown right away" showDelay={0}>No delay</Tooltip>
-<Tooltip text="Stays for a second" hideDelay={1000}>Hide delay</Tooltip>
+<Tooltip text="Shown right away" showDelay={0} asChild>
+  <Button variant="secondary" outlined size="small">No delay</Button>
+</Tooltip>
+<Tooltip text="Stays for a second" hideDelay={1000} asChild>
+  <Button variant="secondary" outlined size="small">Hide delay</Button>
+</Tooltip>
 ```
 
 - 📌 The delays only apply to the pointer. **Focus and long press show and
@@ -289,7 +394,11 @@ look.
 
 <Preview>
   <TooltipProvider placement="top">
-    <TooltipTrigger>{"Storage"}</TooltipTrigger>
+    <TooltipTrigger asChild>
+      <Button variant="secondary" outlined size="small">
+        {"Storage"}
+      </Button>
+    </TooltipTrigger>
     <TooltipContent>
       <span>
         <strong>{"80% used"}</strong>
@@ -303,7 +412,11 @@ look.
 
 ```tsx
 <TooltipProvider placement="top">
-  <TooltipTrigger>Storage</TooltipTrigger>
+  <TooltipTrigger asChild>
+    <Button variant="secondary" outlined size="small">
+      Storage
+    </Button>
+  </TooltipTrigger>
   <TooltipContent>
     <span>
       <strong>80% used</strong>
@@ -323,15 +436,24 @@ takes `asChild` for your own element.
 
 `TooltipContent` comes with the tooltip's background, border, padding and
 font size, and takes `maxWidth` like `Tooltip`. Pass `reset` to drop the
-default styles, and style it yourself:
+default styles, and style it yourself. The reset example below sets only a
+background color, so you can see where its edges are:
 
 <Preview>
   <TooltipProvider>
-    <TooltipTrigger>{"Default"}</TooltipTrigger>
+    <TooltipTrigger asChild>
+      <Button variant="secondary" outlined size="small">
+        {"Default"}
+      </Button>
+    </TooltipTrigger>
     <TooltipContent>{"The default look"}</TooltipContent>
   </TooltipProvider>
   <TooltipProvider>
-    <TooltipTrigger>{"Reset"}</TooltipTrigger>
+    <TooltipTrigger asChild>
+      <Button variant="secondary" outlined size="small">
+        {"Reset"}
+      </Button>
+    </TooltipTrigger>
     <TooltipContent
       reset
       style={{ backgroundColor: "var(--color-background-muted)" }}
@@ -363,14 +485,22 @@ default one:
 
 <Preview>
   <TooltipProvider placement="top">
-    <TooltipTrigger>{"Default"}</TooltipTrigger>
+    <TooltipTrigger asChild>
+      <Button variant="secondary" outlined size="small">
+        {"Default"}
+      </Button>
+    </TooltipTrigger>
     <TooltipContent>
       {"The default arrow"}
       <TooltipArrow />
     </TooltipContent>
   </TooltipProvider>
   <TooltipProvider placement="top">
-    <TooltipTrigger>{"Your own"}</TooltipTrigger>
+    <TooltipTrigger asChild>
+      <Button variant="secondary" outlined size="small">
+        {"Your own"}
+      </Button>
+    </TooltipTrigger>
     <TooltipContent>
       {"Your own arrow"}
       <TooltipArrow>

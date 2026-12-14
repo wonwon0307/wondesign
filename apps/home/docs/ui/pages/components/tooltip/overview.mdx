@@ -47,8 +47,9 @@ import {
 
 `Tooltip` helps you add a tooltip quickly, using its props. Wrap the
 element the tooltip is for with `Tooltip`, and pass the tooltip's text as
-`text`. For an interactive element, like a button or a link, pass `asChild`.
-For what each prop does, refer to the
+`text`. `Tooltip` wraps the trigger in a button. If it's already a button or
+a link, pass `asChild`, so it doesn't end up as a button inside a button. For
+what each prop does, refer to the
 [Examples tab](/ui/components/tooltip/examples).
 
 <Preview>

@@ -39,13 +39,17 @@ describe("Popover", () => {
               <span>Title</span>
             </PopoverTitle>
             Content
-            <PopoverClose reset>Close</PopoverClose>
+            <PopoverClose asChild>
+              <button>Close</button>
+            </PopoverClose>
             <PopoverArrow>
               <span>Arrow</span>
             </PopoverArrow>
           </section>
         </PopoverContent>
-        <PopoverTrigger reset>Trigger</PopoverTrigger>
+        <PopoverTrigger asChild>
+          <button>Trigger</button>
+        </PopoverTrigger>
       </PopoverProvider>,
     );
 

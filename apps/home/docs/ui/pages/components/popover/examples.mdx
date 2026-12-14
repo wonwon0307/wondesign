@@ -1,0 +1,584 @@
+import { Button } from "@wondesign/ui/Button";
+import { Description } from "@wondesign/ui/Description";
+import { Keyboard } from "@wondesign/ui/Keyboard";
+import {
+  PopoverArrow,
+  PopoverClose,
+  PopoverContent,
+  PopoverProvider,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@wondesign/ui/Popover";
+import { Preview } from "@/widgets/preview";
+
+# Examples
+
+This page explains what each prop of the popover's parts does. Each example
+shows the rendered result, followed by its code. Click the triggers in each
+preview to open their popovers.
+
+---
+
+## Trigger
+
+Pass the trigger as the children of `PopoverTrigger`. By default, it's
+wrapped in a [Pressable](/ui/components/pressable), a button with no look of
+its own. **If the trigger is already a button or a link, pass `asChild`**, so
+it's used as the trigger itself, instead of ending up as a button inside a
+button:
+
+<Preview>
+  <PopoverProvider>
+    <PopoverTrigger
+      style={{
+        padding: "var(--spacing-xs) var(--spacing-sm)",
+        border: "1px dashed var(--color-border)",
+      }}
+    >
+      {"Click me"}
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"You're all caught up."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+  <PopoverProvider>
+    <PopoverTrigger asChild>
+      <Button>{"Share"}</Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Share this page"}</PopoverTitle>
+      <Description>{"Anyone with the link can view it."}</Description>
+      <PopoverClose>{"Copy link"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+</Preview>
+
+```tsx
+<PopoverTrigger
+  style={{
+    padding: "var(--spacing-xs) var(--spacing-sm)",
+    border: "1px dashed var(--color-border)",
+  }}
+>
+  Click me
+</PopoverTrigger>
+
+<PopoverTrigger asChild>
+  <Button>Share</Button>
+</PopoverTrigger>
+```
+
+- 📌 With `asChild`, the trigger should be focusable, like a button or a
+  link, so keyboard users can open the popover too.
+
+---
+
+## Content
+
+`PopoverContent` comes with the popover's background, border, shadow,
+padding and a gap between its children. Pass `reset` to drop the default
+styles, and style it yourself. The reset example below sets only a
+background color, so you can see where its edges are:
+
+<Preview>
+  <PopoverProvider>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Default"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"You're all caught up."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+  <PopoverProvider>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Reset"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent
+      reset
+      style={{ backgroundColor: "var(--color-background-muted)" }}
+    >
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"You're all caught up."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+    </PopoverContent>
+  </PopoverProvider>
+</Preview>
+
+```tsx
+<PopoverContent>
+  <PopoverTitle>Notifications</PopoverTitle>
+  <Description>You're all caught up.</Description>
+  <PopoverClose>Got it</PopoverClose>
+</PopoverContent>
+
+<PopoverContent
+  reset
+  style={{ backgroundColor: "var(--color-background-muted)" }}
+>
+  <PopoverTitle>Notifications</PopoverTitle>
+  <Description>You're all caught up.</Description>
+  <PopoverClose>Got it</PopoverClose>
+</PopoverContent>
+```
+
+- 📌 `reset` keeps the position, so **only the look is up to you**.
+
+---
+
+## Title
+
+`PopoverTitle` names the popover for screen readers, and renders an `<h2>`.
+**It always stays on a single line**, so a longer title is cut off with an
+ellipsis.
+
+The `size` property sets its size. The options are `"small"`, `"medium"` and
+`"large"`, and the default is `"medium"`:
+
+<Preview>
+  <PopoverProvider>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Small"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle size="small">{"Share this page"}</PopoverTitle>
+      <Description>{"Anyone with the link can view it."}</Description>
+      <PopoverClose>{"Copy link"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+  <PopoverProvider>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Medium"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Share this page"}</PopoverTitle>
+      <Description>{"Anyone with the link can view it."}</Description>
+      <PopoverClose>{"Copy link"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+  <PopoverProvider>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Large"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle size="large">{"Share this page"}</PopoverTitle>
+      <Description>{"Anyone with the link can view it."}</Description>
+      <PopoverClose>{"Copy link"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+</Preview>
+
+```tsx
+<PopoverTitle size="small">Share this page</PopoverTitle>
+<PopoverTitle>Share this page</PopoverTitle>
+<PopoverTitle size="large">Share this page</PopoverTitle>
+```
+
+Pass `asChild` to use your own element as the title instead, like another
+heading level. It keeps its own look, without the title's styles:
+
+```tsx
+<PopoverTitle asChild>
+  <h3 className="my-title">Share this page</h3>
+</PopoverTitle>
+```
+
+- 📌 **Adding a title is strongly recommended.** Without one, the popover is
+  named "Popover Content" for screen readers, unless you set an `aria-label`
+  on `PopoverContent`.
+
+---
+
+## Close
+
+`PopoverClose` shows a [Button](/ui/components/button), and closes the
+popover on click. It takes the same `variant`, `size`,
+`outlined` and `stretch` props, and the defaults are the same as Button's.
+Click the trigger to open the popover and see its close buttons:
+
+<Preview>
+  <PopoverProvider>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Delete"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Delete this file?"}</PopoverTitle>
+      <Description>{"This can't be undone."}</Description>
+      <div style={{ display: "flex", gap: "var(--spacing-sm)" }}>
+        <PopoverClose variant="secondary" outlined stretch>
+          {"Cancel"}
+        </PopoverClose>
+        <PopoverClose variant="destructive" stretch>
+          {"Delete"}
+        </PopoverClose>
+      </div>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+</Preview>
+
+```tsx
+<div style={{ display: "flex", gap: "var(--spacing-sm)" }}>
+  <PopoverClose variant="secondary" outlined stretch>
+    Cancel
+  </PopoverClose>
+  <PopoverClose variant="destructive" stretch>
+    Delete
+  </PopoverClose>
+</div>
+```
+
+Pass `asChild` to use your own button as the close button instead:
+
+```tsx
+<PopoverClose asChild>
+  <button className="my-close">Done</button>
+</PopoverClose>
+```
+
+- 📌 `onClick` runs first, then the popover closes. Call
+  `event.preventDefault()` to keep it open. For more details, like async
+  actions and submitting a form, refer to
+  [Headless Popover](/foundations/headless/popover/usage#running-an-action).
+
+---
+
+## Arrow
+
+`PopoverArrow` points at the trigger, in the popover's colors. **To draw your
+own arrow, pass its shape as `children`**, like an SVG, in place of the
+default one:
+
+<Preview>
+  <PopoverProvider placement="top">
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Default"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"With the default arrow."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+  <PopoverProvider placement="top">
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Your own"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"With your own arrow."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+      <PopoverArrow>
+        <svg width="12" height="12" viewBox="0 0 12 12">
+          <path d="M6 0 L12 6 L6 12 L0 6 Z" fill="var(--color-surface)" />
+        </svg>
+      </PopoverArrow>
+    </PopoverContent>
+  </PopoverProvider>
+</Preview>
+
+```tsx
+<PopoverContent>
+  <PopoverTitle>Notifications</PopoverTitle>
+  <Description>With the default arrow.</Description>
+  <PopoverClose>Got it</PopoverClose>
+  <PopoverArrow />
+</PopoverContent>
+
+<PopoverContent>
+  <PopoverTitle>Notifications</PopoverTitle>
+  <Description>With your own arrow.</Description>
+  <PopoverClose>Got it</PopoverClose>
+  <PopoverArrow>
+    <svg width="12" height="12" viewBox="0 0 12 12">
+      <path d="M6 0 L12 6 L6 12 L0 6 Z" fill={tokens.colors.surface} />
+    </svg>
+  </PopoverArrow>
+</PopoverContent>
+```
+
+- 📌 The arrow is centered on the content's edge, so half of it sits inside
+  the content.
+- 📌 `PopoverArrow` must be inside `PopoverContent`, or **it throws an
+  error**.
+
+---
+
+## Provider
+
+`PopoverProvider` holds the popover's state, so where it's placed, how it
+closes, where focus goes and whether it's open are all set on it.
+
+### Position
+
+The popover picks a side of the trigger with room, and slides along it to
+stay on screen. These props set where it goes first, and how far it stays
+from the trigger and the screen's edges. For more details, refer to
+[Floating Position](/foundations/interactions/floating-position/usage).
+
+#### Placement
+
+The `placement` property sets the side of the trigger. The options are
+`"top"`, `"bottom"`, `"left"` and `"right"`, and the default is `"bottom"`.
+Without room on that side, it flips to the opposite side. Pass
+`forcePlacement` to keep it on the side you picked:
+
+<Preview>
+  <PopoverProvider placement="top">
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Top"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"Placed above the trigger."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+  <PopoverProvider>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Bottom"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"Placed below the trigger."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+  <PopoverProvider placement="left">
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Left"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"Placed left of the trigger."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+  <PopoverProvider placement="right">
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Right"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"Placed right of the trigger."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+</Preview>
+
+```tsx
+<PopoverProvider placement="top">…</PopoverProvider>
+<PopoverProvider>…</PopoverProvider>
+<PopoverProvider placement="left">…</PopoverProvider>
+<PopoverProvider placement="right">…</PopoverProvider>
+```
+
+#### Alignment
+
+The `align` property lines the popover up with the start, the center or the
+end of the trigger. The options are `"start"`, `"center"` and `"end"`, and
+the default is `"center"`:
+
+<Preview>
+  <PopoverProvider align="start">
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Start"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"Lined up with the start."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+  <PopoverProvider>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Center"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"Lined up with the center."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+  <PopoverProvider align="end">
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"End"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"Lined up with the end."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+</Preview>
+
+```tsx
+<PopoverProvider align="start">…</PopoverProvider>
+<PopoverProvider>…</PopoverProvider>
+<PopoverProvider align="end">…</PopoverProvider>
+```
+
+#### Spacing
+
+The `padding` property sets how close the popover can get to the screen's
+edges, in pixels, and the default is `8`.
+
+The `offset` property sets the gap between the trigger and the popover, in
+pixels, and the default is `4`:
+
+<Preview>
+  <PopoverProvider>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Default"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"4px away from the trigger."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+  <PopoverProvider offset={12}>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Further away"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"12px away from the trigger."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+</Preview>
+
+```tsx
+<PopoverProvider>…</PopoverProvider>
+<PopoverProvider offset={12}>…</PopoverProvider>
+```
+
+### Closing
+
+The popover closes on a click outside it, or on {<Keyboard>Esc</Keyboard>}
+while focus is inside it. Pass `disableOutsideClick` or `disableEscapeKey`
+to keep it open instead. With both, **only `PopoverClose` and the trigger
+close it**, so make sure the content has a `PopoverClose`:
+
+<Preview>
+  <PopoverProvider>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Default"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"Click outside to close."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+  <PopoverProvider disableOutsideClick disableEscapeKey>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Stays open"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Notifications"}</PopoverTitle>
+      <Description>{"Only the button closes it."}</Description>
+      <PopoverClose>{"Got it"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+</Preview>
+
+```tsx
+<PopoverProvider>…</PopoverProvider>
+<PopoverProvider disableOutsideClick disableEscapeKey>…</PopoverProvider>
+```
+
+### Focus
+
+When the popover opens, focus moves to the first focusable element inside
+it, and returns to the trigger when it closes. Pass `initialFocusRef` to
+start somewhere else inside the content, and `returnFocusRef` to send it
+somewhere else on close:
+
+```tsx
+const confirmRef = useRef<HTMLButtonElement>(null);
+
+<PopoverProvider initialFocusRef={confirmRef}>
+  {/* … */}
+  <PopoverClose ref={confirmRef}>Confirm</PopoverClose>
+</PopoverProvider>;
+```
+
+- 📌 **An `initialFocusRef` outside the content is ignored silently**, and
+  focus moves to the first focusable element instead.
+
+### Open State
+
+The popover keeps its own state and starts closed. Pass `defaultOpen` to
+start it open, or `isOpen` and `onOpenChange` to control it yourself. A
+closed popover is removed from the page. Pass `keepMounted` to keep it on
+the page, hidden, so what's inside keeps its state. For more details, refer
+to [Headless Popover](/foundations/headless/popover/usage#open-state):
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<PopoverProvider isOpen={open} onOpenChange={setOpen} keepMounted>
+  …
+</PopoverProvider>;
+```

@@ -1,0 +1,135 @@
+import { Keyboard } from "@wondesign/ui/Keyboard";
+import { Button } from "@wondesign/ui/Button";
+import {
+  PopoverArrow,
+  PopoverClose,
+  PopoverContent,
+  PopoverProvider,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@wondesign/ui/Popover";
+import { Preview } from "@/widgets/preview";
+
+# Popover
+
+`Popover` shows floating content next to its trigger, as a non-modal dialog.
+It's built on [Headless Popover](/foundations/headless/popover), so the open
+state, moving focus in and back out, placing it on a side of the trigger with
+room, and closing it are already handled.
+
+Use it when the content belongs next to its trigger, like a short form, quick
+settings or a share menu. For a short hint with nothing to interact with, use
+[Tooltip](/ui/components/tooltip) instead.
+
+There's no ready-made `Popover`, since its content varies too much. Build it
+from its parts, with your own content inside.
+
+```tsx
+import {
+  PopoverProvider,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverTitle,
+  PopoverClose,
+  PopoverArrow,
+} from "@wondesign/ui/Popover";
+```
+
+---
+
+## Key Features
+
+- ✅ **Composable**: Put the styled parts together, with your own content
+- ✅ **Accessible by Default**: Announced as a dialog, named by its title
+- ✅ **Easy to Dismiss**: Closes with a close button, a click outside, or <Keyboard>Esc</Keyboard>
+- ✅ **Focus Management**: Moves focus in when it opens, and returns it when it closes
+- ✅ **Non-Modal**: The page behind stays usable while it's open
+- ✅ **Stays on Screen**: Picks a side of the trigger with room, and slides along it to stay in view
+
+---
+
+## Usage
+
+Put `PopoverTrigger` and `PopoverContent` inside `PopoverProvider`. Inside
+the content, add a `PopoverTitle` to name it, your own content, and
+`PopoverClose` buttons to close it. `PopoverTrigger` and `PopoverClose` are
+buttons already. To put your own button or link there, pass `asChild`, so it
+doesn't end up as a button inside a button. For what each prop does, refer to
+the
+[Examples tab](/ui/components/popover/examples).
+
+<Preview>
+  <PopoverProvider>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Filter"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Filter by status"}</PopoverTitle>
+      <label
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "var(--spacing-sm)",
+        }}
+      >
+        <input
+          type="checkbox"
+          defaultChecked
+          style={{ accentColor: "var(--color-primary)" }}
+        />
+        {"Open"}
+      </label>
+      <label
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "var(--spacing-sm)",
+        }}
+      >
+        <input
+          type="checkbox"
+          style={{ accentColor: "var(--color-primary)" }}
+        />
+        {"Closed"}
+      </label>
+      <PopoverClose>{"Apply"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+</Preview>
+
+```tsx
+<PopoverProvider>
+  <PopoverTrigger asChild>
+    <Button variant="secondary" outlined>
+      Filter
+    </Button>
+  </PopoverTrigger>
+  <PopoverContent>
+    <PopoverTitle>Filter by status</PopoverTitle>
+    <label>
+      <input type="checkbox" defaultChecked /> Open
+    </label>
+    <label>
+      <input type="checkbox" /> Closed
+    </label>
+    <PopoverClose>Apply</PopoverClose>
+  </PopoverContent>
+</PopoverProvider>
+```
+
+Each part except `PopoverProvider` takes `className` and `style`. To change the content's look
+beyond them, pass `reset` and style it yourself, as shown in
+[Content](/ui/components/popover/examples#content). For every prop, refer to
+the [API tab](/ui/components/popover/api).
+
+---
+
+## Known Issues
+
+- 🐞 **Inherited from Headless Popover**: The parts are built on
+  [Headless Popover](/foundations/headless/popover), so they share its
+  [known issues](/foundations/headless/popover#known-issues), like a click
+  inside a nested overlay closing the popover.

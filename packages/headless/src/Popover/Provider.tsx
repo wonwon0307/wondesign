@@ -81,7 +81,7 @@ export function PopoverProvider({
     scopeRef: floatingRef,
   });
   useAutoFocus(floatingRef, {
-    enabled: isOpen,
+    enabled: isOpen && isPositioned,
     returnRef: returnFocusRef ?? triggerRef,
     initialRef: initialFocusRef,
   });
