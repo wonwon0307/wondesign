@@ -85,6 +85,11 @@
                 "[Spinner](/components/spinner)",
                 "[Skeleton](/components/skeleton)"
               ]
+            },
+            {
+              "type": "group",
+              "label": "Overlays",
+              "items": ["[Tooltip](/components/tooltip)"]
             }
           ]
         }

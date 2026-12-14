@@ -1,0 +1,135 @@
+# API
+
+```ts
+import {
+  Tooltip,
+  TooltipProvider,
+  TooltipTrigger,
+  TooltipContent,
+  TooltipArrow,
+  useTooltip,
+  type TooltipProps,
+  type TooltipProviderProps,
+  type TooltipTriggerProps,
+  type TooltipContentProps,
+  type TooltipArrowProps,
+} from "@wondesign/ui/Tooltip";
+```
+
+---
+
+## Components
+
+For what each prop does, refer to the
+[Examples tab](/ui/components/tooltip/examples).
+
+### Tooltip
+
+Renders the trigger and the tooltip. It accepts all props of
+`TooltipProvider`, and passes `className` and `style` to the trigger.
+
+```ts
+interface TooltipProps {
+  children: React.ReactNode;
+  text: React.ReactNode;
+  left?: React.ReactNode;
+  right?: React.ReactNode;
+  maxWidth?: number | string; // defaults to `"40ch"`
+  asChild?: boolean; // defaults to `false`
+  className?: string;
+  style?: React.CSSProperties;
+  // ...the props of TooltipProvider
+}
+```
+
+### TooltipProvider
+
+Renders no element of its own. It's the
+[Headless Tooltip](/foundations/headless/tooltip/api#provider) provider, as
+it is.
+
+```ts
+interface TooltipProviderProps {
+  children: React.ReactNode;
+  isOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  keepMounted?: boolean; // defaults to `false`
+  showDelay?: number; // in ms, defaults to `300`
+  hideDelay?: number; // in ms, defaults to `0`
+  placement?: "top" | "bottom" | "left" | "right"; // defaults to `"bottom"`
+  forcePlacement?: boolean; // defaults to `false`
+  align?: "start" | "center" | "end"; // defaults to `"center"`
+  offset?: number; // in px, defaults to `4`
+  padding?: number; // in px, defaults to `8`
+}
+```
+
+### TooltipTrigger
+
+Renders a [Pressable](/ui/components/pressable), or your own element with
+`asChild`. It accepts all props of
+[Headless Tooltip's trigger](/foundations/headless/tooltip/api#trigger).
+
+```ts
+interface TooltipTriggerProps {
+  children: React.ReactNode;
+  asChild?: boolean; // defaults to `false`
+  isDisabled?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+### TooltipContent
+
+Renders a `<div>` in a portal at the end of `<body>`. It accepts all props of
+[Headless Tooltip's content](/foundations/headless/tooltip/api#content).
+
+```ts
+interface TooltipContentProps {
+  children: React.ReactNode;
+  maxWidth?: number | string; // defaults to `"40ch"`
+  reset?: boolean; // defaults to `false`
+  asChild?: boolean; // defaults to `false`
+  disablePortal?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+### TooltipArrow
+
+Renders a `<div>`. It accepts all props of
+[Headless Tooltip's arrow](/foundations/headless/tooltip/api#arrow).
+
+```ts
+interface TooltipArrowProps {
+  children?: React.ReactNode;
+  // ...
+}
+```
+
+---
+
+## Data Attributes
+
+```ts
+// TooltipTrigger
+"data-state": "open" | "closed";
+"data-disabled": "true" | undefined; // present when disabled
+
+// TooltipContent
+"data-state": "open" | "closed";
+"data-placement": "top" | "bottom" | "left" | "right"; // the side it ended up on, after flipping
+
+// TooltipArrow
+"data-placement": "top" | "bottom" | "left" | "right";
+```
+
+---
+
+## Hooks
+
+### useTooltip
+
+Reads the state and position of the nearest tooltip. It's the
+[Headless Tooltip](/foundations/headless/tooltip/api#usetooltip) hook, as it
+is.

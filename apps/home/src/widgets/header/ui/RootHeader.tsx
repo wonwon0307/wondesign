@@ -5,7 +5,7 @@ import { Anchor } from "@wondesign/ui/Anchor";
 import { AppIcon } from "@wondesign/ui/AppIcon";
 import { IconLink } from "@wondesign/ui/IconLink";
 import { Navbar, NavLink } from "@wondesign/ui/Navbar";
-import { TextTooltip } from "@wondesign/ui/Tooltip";
+import { Tooltip } from "@wondesign/ui/Tooltip";
 
 import { ThemeButton } from "@/features/theme-switch";
 import { WonDesignLogo, GithubLogo } from "@/shared/ui/Logos";
@@ -36,7 +36,7 @@ export function RootHeader() {
         </Navbar>
         <div className={styles.links}>
           <ThemeButton />
-          <TextTooltip
+          <Tooltip
             text="View the source code on GitHub"
             left={<AppIcon icon="external-link" />}
             asChild
@@ -48,7 +48,7 @@ export function RootHeader() {
             >
               <GithubLogo />
             </IconLink>
-          </TextTooltip>
+          </Tooltip>
         </div>
       </div>
     </header>

@@ -1,7 +1,7 @@
 import { AppIcon } from "@wondesign/ui/AppIcon";
 import { Callout } from "@wondesign/ui/Callout";
 import { IconLink } from "@wondesign/ui/IconLink";
-import { TextTooltip } from "@wondesign/ui/Tooltip";
+import { Tooltip } from "@wondesign/ui/Tooltip";
 
 import { GithubLogo, NpmLogo } from "@/shared/ui/Logos";
 import { styles } from "./styles.css";
@@ -29,7 +29,7 @@ export function PackageInfo({ name, relPath, children }: Readonly<Props>) {
 function Actions({ name, relPath }: Readonly<Pick<Props, "name" | "relPath">>) {
   return (
     <div className={styles.right}>
-      <TextTooltip
+      <Tooltip
         text="View the package on npm"
         left={<AppIcon icon="external-link" />}
         asChild
@@ -41,8 +41,8 @@ function Actions({ name, relPath }: Readonly<Pick<Props, "name" | "relPath">>) {
         >
           <NpmLogo />
         </IconLink>
-      </TextTooltip>
-      <TextTooltip
+      </Tooltip>
+      <Tooltip
         text="View the source code on GitHub"
         left={<AppIcon icon="external-link" />}
         asChild
@@ -54,8 +54,8 @@ function Actions({ name, relPath }: Readonly<Pick<Props, "name" | "relPath">>) {
         >
           <GithubLogo />
         </IconLink>
-      </TextTooltip>
-      <TextTooltip
+      </Tooltip>
+      <Tooltip
         text="Report an issue"
         left={<AppIcon icon="external-link" />}
         asChild
@@ -68,7 +68,7 @@ function Actions({ name, relPath }: Readonly<Pick<Props, "name" | "relPath">>) {
           size={24}
           className={styles.report}
         />
-      </TextTooltip>
+      </Tooltip>
     </div>
   );
 }
