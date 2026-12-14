@@ -11,6 +11,7 @@ import {
   PopoverTrigger,
   PopoverContent,
   PopoverTitle,
+  PopoverDescription,
   PopoverClose,
   PopoverArrow,
   // types
@@ -18,6 +19,7 @@ import {
   type PopoverTriggerProps,
   type PopoverContentProps,
   type PopoverTitleProps,
+  type PopoverDescriptionProps,
   type PopoverCloseProps,
   type PopoverArrowProps,
 } from "@wondesign/headless/Popover";
@@ -147,6 +149,25 @@ title or an `aria-label` of your own is strongly recommended**.
 
 ```ts
 interface PopoverTitleProps {
+  children: React.ReactNode;
+  asChild?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+### Description
+
+`Popover.Description` or `PopoverDescription`. Renders a `<p>` that describes
+the popover, and accepts all its props, except `id`. Must be used inside
+`Popover.Content`.
+
+It's optional. Without it, the content has no `aria-describedby`, and screen
+readers read only the name.
+
+**Props**
+
+```ts
+interface PopoverDescriptionProps {
   children: React.ReactNode;
   asChild?: boolean; // defaults to `false`
   // ...
