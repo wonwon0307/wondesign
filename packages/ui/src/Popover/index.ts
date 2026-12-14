@@ -1,5 +1,5 @@
 export { PopoverProvider } from "@wondesign/headless/Popover";
-export type { PopoverProps } from "@wondesign/headless/Popover";
+export type { PopoverProps as PopoverProviderProps } from "@wondesign/headless/Popover";
 export { usePopover } from "@wondesign/headless/Popover";
 
 export { PopoverContent } from "./Content";
