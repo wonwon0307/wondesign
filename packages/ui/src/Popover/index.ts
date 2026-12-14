@@ -8,6 +8,9 @@ export type { PopoverContentProps } from "./Content";
 export { PopoverTitle } from "./Title";
 export type { PopoverTitleProps } from "./Title";
 
+export { PopoverDescription } from "./Description";
+export type { PopoverDescriptionProps } from "./Description";
+
 export { PopoverArrow } from "./Arrow";
 export type { PopoverArrowProps } from "./Arrow";
 
