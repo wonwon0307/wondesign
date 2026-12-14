@@ -10,7 +10,6 @@ export interface PopoverCloseProps extends Props {
   size?: "small" | "medium" | "large";
   outlined?: boolean;
   stretch?: boolean;
-  reset?: boolean;
 }
 
 export function PopoverClose({
@@ -20,12 +19,11 @@ export function PopoverClose({
   outlined = false,
   stretch = false,
   size = "medium",
-  reset = false,
   ...rest
 }: Readonly<PopoverCloseProps>) {
   return (
-    <Close {...rest} asChild={!reset || asChild}>
-      {reset ? (
+    <Close {...rest} asChild>
+      {asChild ? (
         children
       ) : (
         <Button

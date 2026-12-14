@@ -5,19 +5,16 @@ import {
 
 import { Pressable } from "@/Pressable/Pressable";
 
-export interface PopoverTriggerProps extends Props {
-  reset?: boolean;
-}
+export type PopoverTriggerProps = Props;
 
 export function PopoverTrigger({
   children,
   asChild = false,
-  reset = false,
   ...rest
 }: Readonly<PopoverTriggerProps>) {
   return (
-    <Trigger {...rest} asChild={!reset || asChild}>
-      {reset ? children : <Pressable>{children}</Pressable>}
+    <Trigger {...rest} asChild>
+      {asChild ? children : <Pressable>{children}</Pressable>}
     </Trigger>
   );
 }
