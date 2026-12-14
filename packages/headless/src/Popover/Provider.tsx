@@ -49,6 +49,9 @@ export function PopoverProvider({
   });
   const [titleId, setTitleId] = useState<string | undefined>(undefined);
   const [contentId, setContentId] = useState<string | undefined>(undefined);
+  const [descriptionId, setDescriptionId] = useState<string | undefined>(
+    undefined,
+  );
   const scopeKey = useId();
 
   const {
@@ -99,6 +102,8 @@ export function PopoverProvider({
       setTitleId,
       contentId,
       setContentId,
+      descriptionId,
+      setDescriptionId,
       triggerRef,
       floatingRef,
       arrowRef,
@@ -119,6 +124,7 @@ export function PopoverProvider({
       keepMounted,
       titleId,
       contentId,
+      descriptionId,
       triggerRef,
       floatingRef,
       arrowRef,

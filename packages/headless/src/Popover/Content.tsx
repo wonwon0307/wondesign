@@ -13,6 +13,7 @@ export interface PopoverContentProps extends Omit<
   | "hidden"
   | "tabIndex"
   | "aria-labelledby"
+  | "aria-describedby"
   | "open"
   | "closedby"
   | "onClose"
@@ -40,6 +41,7 @@ export function PopoverContent({
     placement,
     titleId,
     setContentId,
+    descriptionId,
     floatingRef,
     scopeKey,
   } = usePopoverInternal();
@@ -72,6 +74,7 @@ export function PopoverContent({
           tabIndex={-1}
           aria-label={titleId ? undefined : ariaLabel}
           aria-labelledby={titleId}
+          aria-describedby={descriptionId}
           data-state={isOpen ? "open" : "closed"}
           data-placement={placement}
         >
