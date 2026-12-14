@@ -89,7 +89,10 @@
             {
               "type": "group",
               "label": "Overlays",
-              "items": ["[Tooltip](/components/tooltip)"]
+              "items": [
+                "[Tooltip](/components/tooltip)",
+                "[Popover](/components/popover)"
+              ]
             }
           ]
         }
