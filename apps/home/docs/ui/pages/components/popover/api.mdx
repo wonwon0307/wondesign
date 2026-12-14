@@ -1,0 +1,180 @@
+# API
+
+```ts
+import {
+  PopoverProvider,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverTitle,
+  PopoverClose,
+  PopoverArrow,
+  usePopover,
+  type PopoverProviderProps,
+  type PopoverTriggerProps,
+  type PopoverContentProps,
+  type PopoverTitleProps,
+  type PopoverCloseProps,
+  type PopoverArrowProps,
+} from "@wondesign/ui/Popover";
+```
+
+---
+
+## Components
+
+For what each prop does, refer to the
+[Examples tab](/ui/components/popover/examples).
+
+### PopoverProvider
+
+Renders no element of its own. It's the
+[Headless Popover](/foundations/headless/popover/api#provider) provider, as
+it is.
+
+**Props**
+
+```ts
+interface PopoverProviderProps {
+  children: React.ReactNode;
+  isOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  defaultOpen?: boolean; // defaults to `false`
+  keepMounted?: boolean; // defaults to `false`
+  placement?: "top" | "bottom" | "left" | "right"; // defaults to `"bottom"`
+  forcePlacement?: boolean; // defaults to `false`
+  align?: "start" | "center" | "end"; // defaults to `"center"`
+  offset?: number; // in px, defaults to `4`
+  padding?: number; // in px, defaults to `8`
+  disableOutsideClick?: boolean; // defaults to `false`
+  disableEscapeKey?: boolean; // defaults to `false`
+  initialFocusRef?: React.RefObject<HTMLElement | null>;
+  returnFocusRef?: React.RefObject<HTMLElement | null>;
+}
+```
+
+### PopoverTrigger
+
+Renders a [Pressable](/ui/components/pressable), or your own element with
+`asChild`. It accepts all props of
+[Headless Popover's trigger](/foundations/headless/popover/api#trigger).
+
+**Props**
+
+```ts
+interface PopoverTriggerProps {
+  children: React.ReactNode;
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  asChild?: boolean; // defaults to `false`
+  isDisabled?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+**Data Attributes**
+
+```ts
+"data-state": "open" | "closed";
+"data-disabled": "true" | undefined; // present when disabled
+```
+
+### PopoverContent
+
+Renders a non-modal `<dialog>` in a portal at the end of `<body>`. It accepts
+all props of
+[Headless Popover's content](/foundations/headless/popover/api#content).
+
+**Props**
+
+```ts
+interface PopoverContentProps {
+  children: React.ReactNode;
+  reset?: boolean; // defaults to `false`
+  asChild?: boolean; // defaults to `false`
+  disablePortal?: boolean; // defaults to `false`
+  "aria-label"?: string; // defaults to `"Popover Content"`
+  // ...
+}
+```
+
+**Data Attributes**
+
+```ts
+"data-state": "open" | "closed";
+"data-placement": "top" | "bottom" | "left" | "right"; // the side it ended up on, after flipping
+```
+
+### PopoverTitle
+
+Renders an `<h2>`, or your own element with `asChild`. It accepts all props
+of [Headless Popover's title](/foundations/headless/popover/api#title).
+
+**Props**
+
+```ts
+interface PopoverTitleProps {
+  children: React.ReactNode;
+  size?: "small" | "medium" | "large"; // defaults to `"medium"`
+  asChild?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+### PopoverClose
+
+Renders a [Button](/ui/components/button), or your own element with
+`asChild`. It accepts all props of
+[Headless Popover's close](/foundations/headless/popover/api#close).
+
+**Props**
+
+```ts
+interface PopoverCloseProps {
+  children: React.ReactNode;
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  variant?: "primary" | "secondary" | "destructive"; // defaults to `"primary"`
+  size?: "small" | "medium" | "large"; // defaults to `"medium"`
+  outlined?: boolean; // defaults to `false`
+  stretch?: boolean; // defaults to `false`
+  asChild?: boolean; // defaults to `false`
+  isDisabled?: boolean; // defaults to `false`
+  isLoading?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+**Data Attributes**
+
+```ts
+"data-disabled": "true" | undefined; // present when disabled
+"data-loading": "true" | undefined; // present when loading
+```
+
+### PopoverArrow
+
+Renders a `<div>`. It accepts all props of
+[Headless Popover's arrow](/foundations/headless/popover/api#arrow).
+
+**Props**
+
+```ts
+interface PopoverArrowProps {
+  children?: React.ReactNode;
+  // ...
+}
+```
+
+**Data Attributes**
+
+```ts
+"data-placement": "top" | "bottom" | "left" | "right";
+```
+
+---
+
+## Hooks
+
+### usePopover
+
+Reads the state and position of the nearest popover, and opens or closes it.
+It's the [Headless Popover](/foundations/headless/popover/api#usepopover)
+hook, as it is.
