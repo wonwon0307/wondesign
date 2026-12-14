@@ -13,7 +13,7 @@ const content = recipe({
     position: "fixed",
     left: 0,
     top: 0,
-    selectors: { "&[data-state='closed']": { display: "none" } },
+    selectors: { "&[hidden]": { display: "none" } },
     transform: `translate3d(var(${vars.contentX}), var(${vars.contentY}), 0)`,
     zIndex: tokens.zIndex.popover,
   },
@@ -31,12 +31,45 @@ const content = recipe({
       false: {
         display: "flex",
         flexDirection: "column",
-        padding: tokens.spacing.md,
-        gap: tokens.spacing.md,
+        padding: `${tokens.spacing.lg} ${tokens.spacing.xl}`,
+        gap: tokens.spacing.lg,
+        minWidth: "240px",
         backgroundColor: tokens.colors.surface,
+        outline: `1px solid ${tokens.colors.border}`,
+        outlineOffset: `-1px`,
         boxShadow: tokens.elevation.lv2,
         borderRadius: tokens.radius.md,
-        border: `1px solid ${tokens.colors.border}`,
+      },
+    },
+  },
+});
+
+const title = recipe({
+  base: {
+    selectors: {
+      "&&": {
+        margin: 0,
+        marginTop: tokens.spacing.sm,
+        fontWeight: tokens.typography.fontWeight.semibold,
+      },
+    },
+  },
+  variants: {
+    size: {
+      small: {
+        selectors: {
+          "&&": { fontSize: tokens.typography.fontSize.bodyLarge },
+        },
+      },
+      medium: {
+        selectors: {
+          "&&": { fontSize: tokens.typography.fontSize.bodyExtraLarge },
+        },
+      },
+      large: {
+        selectors: {
+          "&&": { fontSize: tokens.typography.fontSize.headingSmall },
+        },
       },
     },
   },
@@ -48,13 +81,13 @@ const arrow = recipe({
     top: 0,
     left: 0,
     transform: `translate3d(var(${vars.arrowX}), var(${vars.arrowY}), 0)`,
-    backgroundColor: "inherit",
   },
   variants: {
     defaultArrow: {
       true: {
         width: 8,
         height: 8,
+        backgroundColor: "inherit",
         borderTop: `1px solid ${tokens.colors.border}`,
         borderLeft: `1px solid ${tokens.colors.border}`,
         selectors: {
@@ -76,4 +109,4 @@ const arrow = recipe({
   },
 });
 
-export const styles = { content, arrow };
+export const styles = { content, title, arrow };
