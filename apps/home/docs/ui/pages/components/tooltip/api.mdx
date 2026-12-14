@@ -28,6 +28,8 @@ For what each prop does, refer to the
 Renders the trigger and the tooltip. It accepts all props of
 `TooltipProvider`, and passes `className` and `style` to the trigger.
 
+**Props**
+
 ```ts
 interface TooltipProps {
   children: React.ReactNode;
@@ -47,6 +49,8 @@ interface TooltipProps {
 Renders no element of its own. It's the
 [Headless Tooltip](/foundations/headless/tooltip/api#provider) provider, as
 it is.
+
+**Props**
 
 ```ts
 interface TooltipProviderProps {
@@ -70,6 +74,8 @@ Renders a [Pressable](/ui/components/pressable), or your own element with
 `asChild`. It accepts all props of
 [Headless Tooltip's trigger](/foundations/headless/tooltip/api#trigger).
 
+**Props**
+
 ```ts
 interface TooltipTriggerProps {
   children: React.ReactNode;
@@ -79,10 +85,19 @@ interface TooltipTriggerProps {
 }
 ```
 
+**Data Attributes**
+
+```ts
+"data-state": "open" | "closed";
+"data-disabled": "true" | undefined; // present when disabled
+```
+
 ### TooltipContent
 
 Renders a `<div>` in a portal at the end of `<body>`. It accepts all props of
 [Headless Tooltip's content](/foundations/headless/tooltip/api#content).
+
+**Props**
 
 ```ts
 interface TooltipContentProps {
@@ -95,10 +110,19 @@ interface TooltipContentProps {
 }
 ```
 
+**Data Attributes**
+
+```ts
+"data-state": "open" | "closed";
+"data-placement": "top" | "bottom" | "left" | "right"; // the side it ended up on, after flipping
+```
+
 ### TooltipArrow
 
 Renders a `<div>`. It accepts all props of
 [Headless Tooltip's arrow](/foundations/headless/tooltip/api#arrow).
+
+**Props**
 
 ```ts
 interface TooltipArrowProps {
@@ -107,20 +131,9 @@ interface TooltipArrowProps {
 }
 ```
 
----
-
-## Data Attributes
+**Data Attributes**
 
 ```ts
-// TooltipTrigger
-"data-state": "open" | "closed";
-"data-disabled": "true" | undefined; // present when disabled
-
-// TooltipContent
-"data-state": "open" | "closed";
-"data-placement": "top" | "bottom" | "left" | "right"; // the side it ended up on, after flipping
-
-// TooltipArrow
 "data-placement": "top" | "bottom" | "left" | "right";
 ```
 
