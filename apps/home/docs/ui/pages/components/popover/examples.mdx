@@ -1,10 +1,10 @@
 import { Button } from "@wondesign/ui/Button";
-import { Description } from "@wondesign/ui/Description";
 import { Keyboard } from "@wondesign/ui/Keyboard";
 import {
   PopoverArrow,
   PopoverClose,
   PopoverContent,
+  PopoverDescription,
   PopoverProvider,
   PopoverTitle,
   PopoverTrigger,
@@ -39,7 +39,7 @@ button:
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"You're all caught up."}</Description>
+      <PopoverDescription>{"You're all caught up."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -50,7 +50,9 @@ button:
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Share this page"}</PopoverTitle>
-      <Description>{"Anyone with the link can view it."}</Description>
+      <PopoverDescription>
+        {"Anyone with the link can view it."}
+      </PopoverDescription>
       <PopoverClose>{"Copy link"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -93,7 +95,7 @@ background color, so you can see where its edges are:
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"You're all caught up."}</Description>
+      <PopoverDescription>{"You're all caught up."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -109,7 +111,7 @@ background color, so you can see where its edges are:
       style={{ backgroundColor: "var(--color-background-muted)" }}
     >
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"You're all caught up."}</Description>
+      <PopoverDescription>{"You're all caught up."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
     </PopoverContent>
   </PopoverProvider>
@@ -118,7 +120,7 @@ background color, so you can see where its edges are:
 ```tsx
 <PopoverContent>
   <PopoverTitle>Notifications</PopoverTitle>
-  <Description>You're all caught up.</Description>
+  <PopoverDescription>You're all caught up.</PopoverDescription>
   <PopoverClose>Got it</PopoverClose>
 </PopoverContent>
 
@@ -127,7 +129,7 @@ background color, so you can see where its edges are:
   style={{ backgroundColor: "var(--color-background-muted)" }}
 >
   <PopoverTitle>Notifications</PopoverTitle>
-  <Description>You're all caught up.</Description>
+  <PopoverDescription>You're all caught up.</PopoverDescription>
   <PopoverClose>Got it</PopoverClose>
 </PopoverContent>
 ```
@@ -154,7 +156,9 @@ The `size` property sets its size. The options are `"small"`, `"medium"` and
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle size="small">{"Share this page"}</PopoverTitle>
-      <Description>{"Anyone with the link can view it."}</Description>
+      <PopoverDescription>
+        {"Anyone with the link can view it."}
+      </PopoverDescription>
       <PopoverClose>{"Copy link"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -167,7 +171,9 @@ The `size` property sets its size. The options are `"small"`, `"medium"` and
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Share this page"}</PopoverTitle>
-      <Description>{"Anyone with the link can view it."}</Description>
+      <PopoverDescription>
+        {"Anyone with the link can view it."}
+      </PopoverDescription>
       <PopoverClose>{"Copy link"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -180,7 +186,9 @@ The `size` property sets its size. The options are `"small"`, `"medium"` and
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle size="large">{"Share this page"}</PopoverTitle>
-      <Description>{"Anyone with the link can view it."}</Description>
+      <PopoverDescription>
+        {"Anyone with the link can view it."}
+      </PopoverDescription>
       <PopoverClose>{"Copy link"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -208,6 +216,71 @@ heading level. It keeps its own look, without the title's styles:
 
 ---
 
+## Description
+
+`PopoverDescription` describes the popover for screen readers, and shows as
+a [Description](/ui/components/description). Screen readers read it after
+the title when the popover opens.
+
+The `size` property sets its size. The options are `"small"`, `"medium"` and
+`"large"`, and the default is `"medium"`. The `tone` property sets its color.
+The options are `"default"` and `"muted"`, and the default is `"muted"`:
+
+<Preview>
+  <PopoverProvider>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Muted"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Share this page"}</PopoverTitle>
+      <PopoverDescription>
+        {"Anyone with the link can view it."}
+      </PopoverDescription>
+      <PopoverClose>{"Copy link"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+  <PopoverProvider>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Default, small"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle>{"Share this page"}</PopoverTitle>
+      <PopoverDescription tone="default" size="small">
+        {"Anyone with the link can view it."}
+      </PopoverDescription>
+      <PopoverClose>{"Copy link"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
+</Preview>
+
+```tsx
+<PopoverDescription>Anyone with the link can view it.</PopoverDescription>
+
+<PopoverDescription tone="default" size="small">
+  Anyone with the link can view it.
+</PopoverDescription>
+```
+
+Pass `asChild` to use your own element as the description instead. It keeps
+its own look, without the description's styles:
+
+```tsx
+<PopoverDescription asChild>
+  <p className="my-description">Anyone with the link can view it.</p>
+</PopoverDescription>
+```
+
+- 📌 A description is optional. Without one, screen readers read only the
+  title.
+
+---
+
 ## Close
 
 `PopoverClose` shows a [Button](/ui/components/button), and closes the
@@ -224,7 +297,7 @@ Click the trigger to open the popover and see its close buttons:
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Delete this file?"}</PopoverTitle>
-      <Description>{"This can't be undone."}</Description>
+      <PopoverDescription>{"This can't be undone."}</PopoverDescription>
       <div style={{ display: "flex", gap: "var(--spacing-sm)" }}>
         <PopoverClose variant="secondary" outlined stretch>
           {"Cancel"}
@@ -279,7 +352,7 @@ default one:
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"With the default arrow."}</Description>
+      <PopoverDescription>{"With the default arrow."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -292,7 +365,7 @@ default one:
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"With your own arrow."}</Description>
+      <PopoverDescription>{"With your own arrow."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
       <PopoverArrow>
         <svg width="12" height="12" viewBox="0 0 12 12">
@@ -306,14 +379,14 @@ default one:
 ```tsx
 <PopoverContent>
   <PopoverTitle>Notifications</PopoverTitle>
-  <Description>With the default arrow.</Description>
+  <PopoverDescription>With the default arrow.</PopoverDescription>
   <PopoverClose>Got it</PopoverClose>
   <PopoverArrow />
 </PopoverContent>
 
 <PopoverContent>
   <PopoverTitle>Notifications</PopoverTitle>
-  <Description>With your own arrow.</Description>
+  <PopoverDescription>With your own arrow.</PopoverDescription>
   <PopoverClose>Got it</PopoverClose>
   <PopoverArrow>
     <svg width="12" height="12" viewBox="0 0 12 12">
@@ -358,7 +431,7 @@ Without room on that side, it flips to the opposite side. Pass
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"Placed above the trigger."}</Description>
+      <PopoverDescription>{"Placed above the trigger."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -371,7 +444,7 @@ Without room on that side, it flips to the opposite side. Pass
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"Placed below the trigger."}</Description>
+      <PopoverDescription>{"Placed below the trigger."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -384,7 +457,7 @@ Without room on that side, it flips to the opposite side. Pass
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"Placed left of the trigger."}</Description>
+      <PopoverDescription>{"Placed left of the trigger."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -397,7 +470,7 @@ Without room on that side, it flips to the opposite side. Pass
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"Placed right of the trigger."}</Description>
+      <PopoverDescription>{"Placed right of the trigger."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -426,7 +499,7 @@ the default is `"center"`:
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"Lined up with the start."}</Description>
+      <PopoverDescription>{"Lined up with the start."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -439,7 +512,7 @@ the default is `"center"`:
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"Lined up with the center."}</Description>
+      <PopoverDescription>{"Lined up with the center."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -452,7 +525,7 @@ the default is `"center"`:
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"Lined up with the end."}</Description>
+      <PopoverDescription>{"Lined up with the end."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -482,7 +555,7 @@ pixels, and the default is `4`:
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"4px away from the trigger."}</Description>
+      <PopoverDescription>{"4px away from the trigger."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -495,7 +568,7 @@ pixels, and the default is `4`:
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"12px away from the trigger."}</Description>
+      <PopoverDescription>{"12px away from the trigger."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -523,7 +596,7 @@ close it**, so make sure the content has a `PopoverClose`:
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"Click outside to close."}</Description>
+      <PopoverDescription>{"Click outside to close."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>
@@ -536,7 +609,7 @@ close it**, so make sure the content has a `PopoverClose`:
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Notifications"}</PopoverTitle>
-      <Description>{"Only the button closes it."}</Description>
+      <PopoverDescription>{"Only the button closes it."}</PopoverDescription>
       <PopoverClose>{"Got it"}</PopoverClose>
       <PopoverArrow />
     </PopoverContent>

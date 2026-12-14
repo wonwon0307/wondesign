@@ -6,6 +6,7 @@ import {
   PopoverTrigger,
   PopoverContent,
   PopoverTitle,
+  PopoverDescription,
   PopoverClose,
   PopoverArrow,
   usePopover,
@@ -13,6 +14,7 @@ import {
   type PopoverTriggerProps,
   type PopoverContentProps,
   type PopoverTitleProps,
+  type PopoverDescriptionProps,
   type PopoverCloseProps,
   type PopoverArrowProps,
 } from "@wondesign/ui/Popover";
@@ -114,6 +116,24 @@ of [Headless Popover's title](/foundations/headless/popover/api#title).
 interface PopoverTitleProps {
   children: React.ReactNode;
   size?: "small" | "medium" | "large"; // defaults to `"medium"`
+  asChild?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+### PopoverDescription
+
+Renders a [Description](/ui/components/description), or your own element
+with `asChild`. It accepts all props of
+[Headless Popover's description](/foundations/headless/popover/api#description).
+
+**Props**
+
+```ts
+interface PopoverDescriptionProps {
+  children: React.ReactNode;
+  size?: "small" | "medium" | "large"; // defaults to `"medium"`
+  tone?: "default" | "muted"; // defaults to `"muted"`
   asChild?: boolean; // defaults to `false`
   // ...
 }

@@ -18,6 +18,8 @@ type PopoverContextValue = {
   setTitleId: (id: string | undefined) => void;
   contentId: string | undefined;
   setContentId: (id: string | undefined) => void;
+  descriptionId: string | undefined;
+  setDescriptionId: (id: string | undefined) => void;
   // refs
   triggerRef: React.RefObject<HTMLButtonElement | null>;
   floatingRef: React.RefObject<HTMLDialogElement | null>;

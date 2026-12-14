@@ -4,6 +4,7 @@ import {
   PopoverArrow,
   PopoverClose,
   PopoverContent,
+  PopoverDescription,
   PopoverProvider,
   PopoverTitle,
   PopoverTrigger,
@@ -30,6 +31,7 @@ import {
   PopoverTrigger,
   PopoverContent,
   PopoverTitle,
+  PopoverDescription,
   PopoverClose,
   PopoverArrow,
 } from "@wondesign/ui/Popover";
@@ -40,7 +42,7 @@ import {
 ## Key Features
 
 - ✅ **Composable**: Put the styled parts together, with your own content
-- ✅ **Accessible by Default**: Announced as a dialog, named by its title
+- ✅ **Accessible by Default**: Announced as a dialog, named by its title and described by its description
 - ✅ **Easy to Dismiss**: Closes with a close button, a click outside, or <Keyboard>Esc</Keyboard>
 - ✅ **Focus Management**: Moves focus in when it opens, and returns it when it closes
 - ✅ **Non-Modal**: The page behind stays usable while it's open
@@ -51,11 +53,13 @@ import {
 ## Usage
 
 Put `PopoverTrigger` and `PopoverContent` inside `PopoverProvider`. Inside
-the content, add a `PopoverTitle` to name it, your own content, and
-`PopoverClose` buttons to close it. `PopoverTrigger` and `PopoverClose` are
-buttons already. To put your own button or link there, pass `asChild`, so it
-doesn't end up as a button inside a button. For what each prop does, refer to
-the
+the content, add a `PopoverTitle` to name it, an optional
+`PopoverDescription` to describe it, your own content, and `PopoverClose`
+buttons to close it.
+
+`PopoverTrigger` and `PopoverClose` are buttons already. To put your own
+button or link there, pass `asChild`, so it doesn't end up as a button
+inside a button. For what each prop does, refer to the
 [Examples tab](/ui/components/popover/examples).
 
 <Preview>
@@ -67,6 +71,9 @@ the
     </PopoverTrigger>
     <PopoverContent>
       <PopoverTitle>{"Filter by status"}</PopoverTitle>
+      <PopoverDescription>
+        {"Show only issues with these statuses."}
+      </PopoverDescription>
       <label
         style={{
           display: "flex",
@@ -109,6 +116,9 @@ the
   </PopoverTrigger>
   <PopoverContent>
     <PopoverTitle>Filter by status</PopoverTitle>
+    <PopoverDescription>
+      Show only issues with these statuses.
+    </PopoverDescription>
     <label>
       <input type="checkbox" defaultChecked /> Open
     </label>
