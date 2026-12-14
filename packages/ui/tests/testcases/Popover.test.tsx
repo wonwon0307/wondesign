@@ -5,6 +5,7 @@ import { PopoverArrow } from "@/Popover/Arrow";
 import { PopoverClose } from "@/Popover/Close";
 import { PopoverContent } from "@/Popover/Content";
 import { PopoverTitle } from "@/Popover/Title";
+import { PopoverDescription } from "@/Popover/Description";
 import { PopoverTrigger } from "@/Popover/Trigger";
 
 describe("Popover", () => {
@@ -13,6 +14,7 @@ describe("Popover", () => {
       <PopoverProvider>
         <PopoverContent>
           <PopoverTitle>Title</PopoverTitle>
+          <PopoverDescription>Description</PopoverDescription>
           Content
           <PopoverClose>Close</PopoverClose>
           <PopoverArrow />
@@ -38,6 +40,9 @@ describe("Popover", () => {
             <PopoverTitle asChild>
               <span>Title</span>
             </PopoverTitle>
+            <PopoverDescription asChild>
+              <span>Description</span>
+            </PopoverDescription>
             Content
             <PopoverClose asChild>
               <button>Close</button>
