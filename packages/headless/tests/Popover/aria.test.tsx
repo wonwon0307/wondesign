@@ -20,6 +20,7 @@ describe("Popover - aria attributes", () => {
 
     const content = getByTestId("popover-content");
     const title = getByTestId("popover-title");
+    const description = getByTestId("popover-description");
     const arrow = getByTestId("popover-arrow");
 
     // trigger
@@ -30,6 +31,7 @@ describe("Popover - aria attributes", () => {
     expect(content.getAttribute("role")).toBe("dialog");
     expect(content.getAttribute("aria-labelledby")).toBe(title.id);
     expect(content.getAttribute("aria-label")).toBeNull();
+    expect(content.getAttribute("aria-describedby")).toBe(description.id);
 
     // arrow
     expect(arrow.getAttribute("aria-hidden")).toBe("true");
@@ -76,5 +78,19 @@ describe("Popover - aria attributes", () => {
     expect(getByTestId("content").getAttribute("aria-labelledby")).toBe(
       title.id,
     );
+  });
+
+  it("should not set aria-describedby when description is not provided", () => {
+    const { getByTestId } = render(
+      <PopoverProvider isOpen>
+        <PopoverTrigger>Trigger</PopoverTrigger>
+        <PopoverContent data-testid="content">
+          <PopoverTitle>Content</PopoverTitle>
+        </PopoverContent>
+      </PopoverProvider>,
+    );
+
+    const content = getByTestId("content");
+    expect(content.getAttribute("aria-describedby")).toBeNull();
   });
 });

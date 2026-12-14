@@ -4,6 +4,7 @@ import { fireEvent, render } from "@testing-library/react";
 import { PopoverProvider } from "@/Popover/Provider";
 import { PopoverContent } from "@/Popover/Content";
 import { PopoverTitle } from "@/Popover/Title";
+import { PopoverDescription } from "@/Popover/Description";
 import { PopoverClose } from "@/Popover/Close";
 import { PopoverTrigger } from "@/Popover/Trigger";
 import { TestComponent } from "./test-component";
@@ -112,6 +113,9 @@ describe("Popover - properties", () => {
             <PopoverTitle asChild>
               <h4>Title</h4>
             </PopoverTitle>
+            <PopoverDescription asChild>
+              <p>Description</p>
+            </PopoverDescription>
             <PopoverClose asChild aria-label="Test Label">
               <button>Close</button>
             </PopoverClose>

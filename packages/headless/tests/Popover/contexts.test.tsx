@@ -3,6 +3,7 @@ import { render } from "@testing-library/react";
 import { PopoverProvider } from "@/Popover/Provider";
 import { PopoverContent } from "@/Popover/Content";
 import { PopoverTitle } from "@/Popover/Title";
+import { PopoverDescription } from "@/Popover/Description";
 import { PopoverClose } from "@/Popover/Close";
 import { PopoverArrow } from "@/Popover/Arrow";
 import { PopoverTrigger } from "@/Popover/Trigger";
@@ -39,7 +40,7 @@ describe("Popover - contexts", () => {
     expect(() => render(<PopoverArrow />)).toThrow(errorMsg);
   });
 
-  it("should raise an error if Popover(Title/Close/Arrow) are used outside of PopoverContent", () => {
+  it("should raise an error if Popover(Title/Description/Close/Arrow) are used outside of PopoverContent", () => {
     expect(() =>
       render(
         <PopoverProvider>
@@ -48,6 +49,15 @@ describe("Popover - contexts", () => {
       ),
     ).toThrow(
       "[WonDesign Headless] PopoverTitle must be used inside a PopoverContent.",
+    );
+    expect(() =>
+      render(
+        <PopoverProvider>
+          <PopoverDescription>Content</PopoverDescription>
+        </PopoverProvider>,
+      ),
+    ).toThrow(
+      "[WonDesign Headless] PopoverDescription must be used inside a PopoverContent.",
     );
     expect(() =>
       render(
