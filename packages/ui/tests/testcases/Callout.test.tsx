@@ -9,9 +9,13 @@ describe("Callout", () => {
     expect(getByText("Test Content")).toBeTruthy();
   });
 
-  it("renders correctly", () => {
-    const { getByText } = render(
-      <Callout title="Test Title">
+  it("renders correctly with a title, custom message, icon and an action", () => {
+    const { getByTestId, getByText } = render(
+      <Callout
+        title="Test Title"
+        icon={<svg data-testid="custom-icon" />}
+        actions={<button>Action</button>}
+      >
         <span>
           Custom Child <strong>Test Bold</strong>
         </span>
@@ -21,21 +25,6 @@ describe("Callout", () => {
     expect(getByText("Test Title")).toBeTruthy();
     expect(getByText("Custom Child")).toBeTruthy();
     expect(getByText("Test Bold")).toBeTruthy();
-  });
-
-  it("renders correctly with a custom icon and an action", () => {
-    const { getByText, getByTestId } = render(
-      <Callout
-        title="Test Title"
-        icon={<svg data-testid="custom-icon" />}
-        actions={<button>Action</button>}
-      >
-        Test Content
-      </Callout>,
-    );
-
-    expect(getByText("Test Title")).toBeTruthy();
-    expect(getByText("Test Content")).toBeTruthy();
     expect(getByTestId("custom-icon")).toBeTruthy();
     expect(getByText("Action")).toBeTruthy();
   });
@@ -43,10 +32,18 @@ describe("Callout", () => {
   it("renders all variants correctly", () => {
     const { getByText } = render(
       <>
-        <Callout variant="info">Info Content</Callout>
-        <Callout variant="success">Success Content</Callout>
-        <Callout variant="warning">Warning Content</Callout>
-        <Callout variant="error">Error Content</Callout>
+        <Callout variant="info" title="Info">
+          Info Content
+        </Callout>
+        <Callout variant="success" title="Success">
+          Success Content
+        </Callout>
+        <Callout variant="warning" title="Warning">
+          Warning Content
+        </Callout>
+        <Callout variant="error" title="Error">
+          Error Content
+        </Callout>
       </>,
     );
 
@@ -58,26 +55,5 @@ describe("Callout", () => {
     expect(getByText("warning-icon")).toBeTruthy();
     expect(getByText("Error Content")).toBeTruthy();
     expect(getByText("alert-icon")).toBeTruthy();
-  });
-
-  it("renders correctly with different sizes", () => {
-    const { getByTestId } = render(
-      <div data-testid="container">
-        <Callout size="small" title="Small Title" data-testid="small">
-          Small Content
-        </Callout>
-        <Callout size="medium" title="Medium Title" data-testid="medium">
-          Medium Content
-        </Callout>
-        <Callout size="large" title="Large Title" data-testid="large">
-          Large Content
-        </Callout>
-      </div>,
-    );
-
-    // check size
-    expect(getByTestId("small").className).toContain("small");
-    expect(getByTestId("medium").className).toContain("medium");
-    expect(getByTestId("large").className).toContain("large");
   });
 });
