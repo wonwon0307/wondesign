@@ -31,9 +31,9 @@ const callout = recipe({
       },
     },
     size: {
-      small: { fontSize: tokens.typography.fontSize.bodySmall },
-      medium: { fontSize: tokens.typography.fontSize.bodyMedium },
-      large: { fontSize: tokens.typography.fontSize.bodyLarge },
+      small: { fontSize: tokens.typography.fontSize.sm },
+      medium: { fontSize: tokens.typography.fontSize.md },
+      large: { fontSize: tokens.typography.fontSize.lg },
     },
     hasTitle: {
       true: {
@@ -64,9 +64,9 @@ const title = recipe({
   },
   variants: {
     size: {
-      small: { fontSize: tokens.typography.fontSize.bodyMedium },
-      medium: { fontSize: tokens.typography.fontSize.bodyLarge },
-      large: { fontSize: tokens.typography.fontSize.bodyExtraLarge },
+      small: { fontSize: tokens.typography.fontSize.md },
+      medium: { fontSize: tokens.typography.fontSize.lg },
+      large: { fontSize: tokens.typography.fontSize.xl },
     },
   },
 });

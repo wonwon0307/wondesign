@@ -19,15 +19,15 @@ const inlineCode = recipe({
     size: {
       small: {
         padding: `${tokens.spacing.xs} ${tokens.spacing.xs} 0 ${tokens.spacing.xs}`,
-        fontSize: tokens.typography.fontSize.bodyExtraSmall,
+        fontSize: tokens.typography.fontSize.xs,
       },
       medium: {
         padding: `${tokens.spacing.xs} ${tokens.spacing.sm} 0 ${tokens.spacing.sm}`,
-        fontSize: tokens.typography.fontSize.bodySmall,
+        fontSize: tokens.typography.fontSize.sm,
       },
       large: {
         padding: `${tokens.spacing.xs} ${tokens.spacing.md} 0 ${tokens.spacing.md}`,
-        fontSize: tokens.typography.fontSize.bodyMedium,
+        fontSize: tokens.typography.fontSize.md,
       },
     },
   },

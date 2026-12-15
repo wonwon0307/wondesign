@@ -75,7 +75,7 @@ const homeLink = style({
 
 const homeText = style({
   marginTop: tokens.spacing.md,
-  fontSize: tokens.typography.fontSize.headingLarge,
+  fontSize: tokens.typography.fontSize["4xl"],
   lineHeight: tokens.typography.lineHeight.heading,
   fontWeight: tokens.typography.fontWeight.bold,
   fontFamily: tokens.typography.fontFamily.brand,

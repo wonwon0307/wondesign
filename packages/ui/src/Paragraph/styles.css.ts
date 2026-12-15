@@ -12,9 +12,9 @@ const paragraph = recipe({
   },
   variants: {
     size: {
-      small: { fontSize: tokens.typography.fontSize.bodySmall },
-      medium: { fontSize: tokens.typography.fontSize.bodyMedium },
-      large: { fontSize: tokens.typography.fontSize.bodyLarge },
+      small: { fontSize: tokens.typography.fontSize.sm },
+      medium: { fontSize: tokens.typography.fontSize.md },
+      large: { fontSize: tokens.typography.fontSize.lg },
     },
     tone: {
       default: { color: tokens.colors.text },

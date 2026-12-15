@@ -19,13 +19,13 @@ const badge = recipe({
   variants: {
     size: {
       small: {
-        fontSize: tokens.typography.fontSize.bodyExtraSmall,
+        fontSize: tokens.typography.fontSize.xs,
       },
       medium: {
-        fontSize: tokens.typography.fontSize.bodySmall,
+        fontSize: tokens.typography.fontSize.sm,
       },
       large: {
-        fontSize: tokens.typography.fontSize.bodyMedium,
+        fontSize: tokens.typography.fontSize.md,
       },
     },
     shape: {

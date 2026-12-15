@@ -4,7 +4,6 @@ import {
 } from "@wondesign/headless/Popover";
 
 import { Heading } from "@/Heading/Heading";
-import { styles } from "./styles.css";
 
 export interface PopoverTitleProps extends Omit<Props, "id" | "level"> {
   size?: "small" | "medium" | "large";
@@ -13,7 +12,6 @@ export interface PopoverTitleProps extends Omit<Props, "id" | "level"> {
 export function PopoverTitle({
   children,
   asChild = false,
-  size = "medium",
   ...rest
 }: Readonly<PopoverTitleProps>) {
   return (
@@ -21,7 +19,7 @@ export function PopoverTitle({
       {asChild ? (
         children
       ) : (
-        <Heading level={2} maxNumLines={1} className={styles.title({ size })}>
+        <Heading level={2} maxNumLines={1}>
           {children}
         </Heading>
       )}

@@ -139,14 +139,14 @@ const textArea = style({
 const message = style({
   margin: `${tokens.spacing.sm} 0`,
   color: tokens.colors.text,
-  fontSize: tokens.typography.fontSize.bodyMedium,
+  fontSize: tokens.typography.fontSize.md,
   fontWeight: tokens.typography.fontWeight.medium,
   lineHeight: tokens.typography.lineHeight.heading,
 });
 
 const description = style({
   color: tokens.colors.textMuted,
-  fontSize: tokens.typography.fontSize.bodySmall,
+  fontSize: tokens.typography.fontSize.sm,
   fontWeight: tokens.typography.fontWeight.regular,
   lineHeight: tokens.typography.lineHeight.body,
 });

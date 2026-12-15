@@ -44,37 +44,6 @@ const content = recipe({
   },
 });
 
-const title = recipe({
-  base: {
-    selectors: {
-      "&&": {
-        margin: 0,
-        marginTop: tokens.spacing.sm,
-        fontWeight: tokens.typography.fontWeight.semibold,
-      },
-    },
-  },
-  variants: {
-    size: {
-      small: {
-        selectors: {
-          "&&": { fontSize: tokens.typography.fontSize.bodyLarge },
-        },
-      },
-      medium: {
-        selectors: {
-          "&&": { fontSize: tokens.typography.fontSize.bodyExtraLarge },
-        },
-      },
-      large: {
-        selectors: {
-          "&&": { fontSize: tokens.typography.fontSize.headingSmall },
-        },
-      },
-    },
-  },
-});
-
 const arrow = recipe({
   base: {
     position: "absolute",
@@ -109,4 +78,4 @@ const arrow = recipe({
   },
 });
 
-export const styles = { content, title, arrow };
+export const styles = { content, arrow };

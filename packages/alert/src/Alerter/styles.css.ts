@@ -62,14 +62,14 @@ const main = style({
 const title = style({
   margin: `${tokens.spacing.md} 0`,
   color: tokens.colors.text,
-  fontSize: tokens.typography.fontSize.headingSmall,
+  fontSize: tokens.typography.fontSize.xl,
   fontWeight: tokens.typography.fontWeight.medium,
   lineHeight: tokens.typography.lineHeight.heading,
 });
 
 const message = style({
   color: tokens.colors.textMuted,
-  fontSize: tokens.typography.fontSize.bodyMedium,
+  fontSize: tokens.typography.fontSize.md,
   fontWeight: tokens.typography.fontWeight.regular,
   lineHeight: tokens.typography.lineHeight.body,
 });
