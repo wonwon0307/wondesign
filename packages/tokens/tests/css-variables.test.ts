@@ -20,7 +20,7 @@ describe("css variables", () => {
     );
     expect(wondesignTokenVariables).toContain("--radius-sm: 4px");
     expect(wondesignTokenVariables).toContain("--spacing-md: 8px");
-    expect(wondesignTokenVariables).toContain("--font-size-heading-sm: 1.5rem");
+    expect(wondesignTokenVariables).toContain("--font-size-2xl: 1.5rem");
   });
 
   it("buildCssVariables should name extended color roles after their key", () => {
