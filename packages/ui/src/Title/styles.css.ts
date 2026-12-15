@@ -10,6 +10,9 @@ const title = recipe({
     margin: 0,
     lineHeight: tokens.typography.lineHeight.title,
     fontFamily: tokens.typography.fontFamily.normal,
+    overflowWrap: "anywhere",
+    textOverflow: "ellipsis",
+    textWrap: "balance",
   },
   variants: {
     size: {
@@ -37,9 +40,6 @@ const title = recipe({
         WebkitBoxOrient: "vertical",
         WebkitLineClamp: `var(${vars.maxNumLines})`,
         overflow: "hidden",
-        overflowWrap: "anywhere",
-        textOverflow: "ellipsis",
-        textWrap: "balance",
       },
     },
   },
