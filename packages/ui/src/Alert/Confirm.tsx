@@ -35,11 +35,9 @@ export function Confirm({
               })}
             />
           )}
-          <AlertTitle size="smaller">{confirm.title}</AlertTitle>
+          <AlertTitle size="small">{confirm.title}</AlertTitle>
         </div>
-        <AlertMessage size="small" className={styles.description}>
-          {confirm.message}
-        </AlertMessage>
+        <AlertMessage size="small">{confirm.message}</AlertMessage>
         <div className={styles.buttons({ centralize })}>
           <AlertClose
             variant="secondary"
