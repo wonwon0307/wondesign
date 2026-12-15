@@ -1,31 +1,33 @@
 import {
-  AlertTitle as Title,
+  AlertTitle as Component,
   type AlertTitleProps as Props,
 } from "@wondesign/headless/Alert";
 
-import { Heading } from "@/Heading/Heading";
+import { Title } from "@/Title/Title";
 
 export interface AlertTitleProps extends Props {
-  level?: 2 | 3 | 4 | 5 | 6;
-  size?: "smaller" | "normal" | "larger";
+  size?: "small" | "medium" | "large";
+  weight?: "semibold" | "bold";
+  tone?: "default" | "primary";
 }
 
 export function AlertTitle({
   children,
-  level = 3,
-  size = "normal",
   asChild = false,
+  size = "medium",
+  weight = "semibold",
+  tone = "default",
   ...rest
 }: Readonly<AlertTitleProps>) {
   return (
-    <Title {...rest} asChild>
+    <Component {...rest} asChild>
       {asChild ? (
         children
       ) : (
-        <Heading level={level} size={size} maxNumLines={1}>
+        <Title as="h2" size={size} maxNumLines={1} weight={weight} tone={tone}>
           {children}
-        </Heading>
+        </Title>
       )}
-    </Title>
+    </Component>
   );
 }

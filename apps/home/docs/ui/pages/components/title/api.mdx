@@ -1,0 +1,26 @@
+# API
+
+```ts
+import { Title, type TitleProps } from "@wondesign/ui/Title";
+```
+
+---
+
+## Props
+
+Renders a `<p>`, or the element set by `as`, and accepts all of its props.
+For what each prop does, refer to the
+[Examples tab](/ui/components/title/examples).
+
+```ts
+interface TitleProps {
+  children: React.ReactNode;
+  as?: "p" | "span" | "div" | "dt" | "h2" | "h3" | "h4"; // defaults to `"p"`
+  size?: "small" | "medium" | "large"; // defaults to `"medium"`
+  weight?: "medium" | "semibold" | "bold"; // defaults to `"semibold"`
+  tone?: "default" | "primary" | "inverted" | "error" | "warning" | "success"; // defaults to `"default"`
+  maxNumLines?: number; // defaults to `1`
+  ref?: React.Ref<HTMLElement>;
+  // ...
+}
+```

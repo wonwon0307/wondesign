@@ -1,6 +1,8 @@
 import { AppIcon } from "@wondesign/icons";
 import { clsx } from "clsx";
 
+import { Description } from "@/Description/Description";
+import { Title } from "@/Title/Title";
 import { styles } from "./styles.css";
 
 export interface CalloutProps extends Omit<
@@ -29,15 +31,31 @@ export function Callout({
     <div
       {...rest}
       className={clsx(
-        styles.callout({ variant, size, hasTitle: !!title }),
+        styles.callout({ variant, hasTitle: !!title }),
         className,
       )}
     >
-      <div className={styles.icon}>
+      <div className={styles.icon({ variant, size })}>
         {icon ?? <DefaultIcon variant={variant} />}
       </div>
-      {title && <div className={styles.title({ size })}>{title}</div>}
-      <div className={styles.message}>{children}</div>
+      {title && (
+        <Title
+          size={size}
+          tone={variant === "info" ? "default" : variant}
+          maxNumLines={0}
+          className={styles.title}
+        >
+          {title}
+        </Title>
+      )}
+      <Description
+        as="div"
+        size={size}
+        lineLength="full"
+        className={styles.description}
+      >
+        {children}
+      </Description>
       {actions && <div className={styles.actions}>{actions}</div>}
     </div>
   );

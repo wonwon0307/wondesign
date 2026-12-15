@@ -140,12 +140,15 @@ background color, so you can see where its edges are:
 
 ## Title
 
-`PopoverTitle` names the popover for screen readers, and renders an `<h2>`.
-**It always stays on a single line**, so a longer title is cut off with an
-ellipsis.
+`PopoverTitle` names the popover for screen readers, and shows as a
+[Title](/ui/components/title) in an `<h2>`. **It always stays on a single
+line**, so a longer title is cut off with an ellipsis.
 
 The `size` property sets its size. The options are `"small"`, `"medium"` and
-`"large"`, and the default is `"medium"`:
+`"large"`, and the default is `"medium"`. The `weight` property sets its
+font weight. The options are `"semibold"` and `"bold"`, and the default is
+`"semibold"`. The `tone` property sets its color. The options are
+`"default"` and `"primary"`, and the default is `"default"`:
 
 <Preview>
   <PopoverProvider>
@@ -193,12 +196,33 @@ The `size` property sets its size. The options are `"small"`, `"medium"` and
       <PopoverArrow />
     </PopoverContent>
   </PopoverProvider>
+  <PopoverProvider>
+    <PopoverTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Bold, primary"}
+      </Button>
+    </PopoverTrigger>
+    <PopoverContent>
+      <PopoverTitle weight="bold" tone="primary">
+        {"Upgrade to Pro"}
+      </PopoverTitle>
+      <PopoverDescription>
+        {"Get unlimited projects for your team."}
+      </PopoverDescription>
+      <PopoverClose>{"See plans"}</PopoverClose>
+      <PopoverArrow />
+    </PopoverContent>
+  </PopoverProvider>
 </Preview>
 
 ```tsx
 <PopoverTitle size="small">Share this page</PopoverTitle>
 <PopoverTitle>Share this page</PopoverTitle>
 <PopoverTitle size="large">Share this page</PopoverTitle>
+
+<PopoverTitle weight="bold" tone="primary">
+  Upgrade to Pro
+</PopoverTitle>
 ```
 
 Pass `asChild` to use your own element as the title instead, like another

@@ -107,8 +107,9 @@ interface PopoverContentProps {
 
 ### PopoverTitle
 
-Renders an `<h2>`, or your own element with `asChild`. It accepts all props
-of [Headless Popover's title](/foundations/headless/popover/api#title).
+Renders a [Title](/ui/components/title) as an `<h2>`, or your own element
+with `asChild`. It accepts all props of
+[Headless Popover's title](/foundations/headless/popover/api#title).
 
 **Props**
 
@@ -116,6 +117,8 @@ of [Headless Popover's title](/foundations/headless/popover/api#title).
 interface PopoverTitleProps {
   children: React.ReactNode;
   size?: "small" | "medium" | "large"; // defaults to `"medium"`
+  weight?: "semibold" | "bold"; // defaults to `"semibold"`
+  tone?: "default" | "primary"; // defaults to `"default"`
   asChild?: boolean; // defaults to `false`
   // ...
 }
