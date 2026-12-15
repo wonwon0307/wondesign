@@ -1,13 +1,13 @@
 export interface TypographyTokens {
   fontSize: {
-    bodyExtraSmall: string;
-    bodySmall: string;
-    bodyMedium: string;
-    bodyLarge: string;
-    bodyExtraLarge: string;
-    headingSmall: string;
-    headingMedium: string;
-    headingLarge: string;
+    xs: string;
+    sm: string;
+    md: string;
+    lg: string;
+    xl: string;
+    "2xl": string;
+    "3xl": string;
+    "4xl": string;
   };
   lineHeight: {
     single: string;
@@ -32,14 +32,14 @@ export interface TypographyTokens {
 
 export const typographyCssVariables: TypographyTokens = {
   fontSize: {
-    bodyExtraSmall: "--font-size-body-xs",
-    bodySmall: "--font-size-body-sm",
-    bodyMedium: "--font-size-body-md",
-    bodyLarge: "--font-size-body-lg",
-    bodyExtraLarge: "--font-size-body-xl",
-    headingSmall: "--font-size-heading-sm",
-    headingMedium: "--font-size-heading-md",
-    headingLarge: "--font-size-heading-lg",
+    xs: "--font-size-xs",
+    sm: "--font-size-sm",
+    md: "--font-size-md",
+    lg: "--font-size-lg",
+    xl: "--font-size-xl",
+    "2xl": "--font-size-2xl",
+    "3xl": "--font-size-3xl",
+    "4xl": "--font-size-4xl",
   },
   lineHeight: {
     single: "--line-height-single",
@@ -64,14 +64,14 @@ export const typographyCssVariables: TypographyTokens = {
 
 export const defaultTypography: TypographyTokens = {
   fontSize: {
-    bodyExtraSmall: "0.75rem",
-    bodySmall: "0.875rem",
-    bodyMedium: "1rem",
-    bodyLarge: "1.125rem",
-    bodyExtraLarge: "1.25rem",
-    headingSmall: "1.5rem",
-    headingMedium: "1.75rem",
-    headingLarge: "2rem",
+    xs: "0.75rem",
+    sm: "0.875rem",
+    md: "1rem",
+    lg: "1.125rem",
+    xl: "1.25rem",
+    "2xl": "1.5rem",
+    "3xl": "1.75rem",
+    "4xl": "2rem",
   },
   lineHeight: {
     single: "1",
@@ -96,14 +96,14 @@ export const defaultTypography: TypographyTokens = {
 
 export const typographyTokens: TypographyTokens = {
   fontSize: {
-    bodyExtraSmall: `var(${typographyCssVariables.fontSize.bodyExtraSmall}, ${defaultTypography.fontSize.bodyExtraSmall})`,
-    bodySmall: `var(${typographyCssVariables.fontSize.bodySmall}, ${defaultTypography.fontSize.bodySmall})`,
-    bodyMedium: `var(${typographyCssVariables.fontSize.bodyMedium}, ${defaultTypography.fontSize.bodyMedium})`,
-    bodyLarge: `var(${typographyCssVariables.fontSize.bodyLarge}, ${defaultTypography.fontSize.bodyLarge})`,
-    bodyExtraLarge: `var(${typographyCssVariables.fontSize.bodyExtraLarge}, ${defaultTypography.fontSize.bodyExtraLarge})`,
-    headingSmall: `var(${typographyCssVariables.fontSize.headingSmall}, ${defaultTypography.fontSize.headingSmall})`,
-    headingMedium: `var(${typographyCssVariables.fontSize.headingMedium}, ${defaultTypography.fontSize.headingMedium})`,
-    headingLarge: `var(${typographyCssVariables.fontSize.headingLarge}, ${defaultTypography.fontSize.headingLarge})`,
+    xs: `var(${typographyCssVariables.fontSize.xs}, ${defaultTypography.fontSize.xs})`,
+    sm: `var(${typographyCssVariables.fontSize.sm}, ${defaultTypography.fontSize.sm})`,
+    md: `var(${typographyCssVariables.fontSize.md}, ${defaultTypography.fontSize.md})`,
+    lg: `var(${typographyCssVariables.fontSize.lg}, ${defaultTypography.fontSize.lg})`,
+    xl: `var(${typographyCssVariables.fontSize.xl}, ${defaultTypography.fontSize.xl})`,
+    "2xl": `var(${typographyCssVariables.fontSize["2xl"]}, ${defaultTypography.fontSize["2xl"]})`,
+    "3xl": `var(${typographyCssVariables.fontSize["3xl"]}, ${defaultTypography.fontSize["3xl"]})`,
+    "4xl": `var(${typographyCssVariables.fontSize["4xl"]}, ${defaultTypography.fontSize["4xl"]})`,
   },
   lineHeight: {
     single: `var(${typographyCssVariables.lineHeight.single}, ${defaultTypography.lineHeight.single})`,
