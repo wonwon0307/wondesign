@@ -8,7 +8,7 @@ const toc = style({
   flexDirection: "column",
   alignSelf: "flex-start",
   marginTop: tokens.spacing.layoutMedium,
-  gap: tokens.spacing.md,
+  gap: tokens.spacing.lg,
   position: "sticky",
   top: "128px",
   borderLeft: `1px solid ${tokens.colors.border}`,
@@ -31,12 +31,12 @@ const list = style({
   flexDirection: "column",
   marginBottom: tokens.spacing.lg,
   padding: `0 ${tokens.spacing.lg}`,
-  gap: tokens.spacing.lg,
 });
 
 const link = recipe({
   base: {
     display: "block",
+    color: tokens.colors.textMuted,
     fontSize: tokens.typography.fontSize.bodySmall,
     fontWeight: tokens.typography.fontWeight.medium,
     selectors: {
