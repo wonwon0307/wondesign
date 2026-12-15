@@ -11,7 +11,7 @@ export interface NavbarRootProps extends Omit<
   children: React.ReactNode;
   asChild?: boolean;
   scope?: "page" | "section";
-  currentPath?: string;
+  currentPath?: string | null;
   match?: NavbarMatch;
   vertical?: boolean;
 }
@@ -46,7 +46,7 @@ export function NavbarRoot({
 
   const isPathActive = useCallback(
     (href: string) =>
-      currentPath !== undefined && matchPath(currentPath, href, match),
+      currentPath ? matchPath(currentPath, href, match) : false,
     [currentPath, match],
   );
 
