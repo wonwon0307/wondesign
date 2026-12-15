@@ -123,8 +123,13 @@ nothing in behavior, and only sets `data-orientation` on every part, so you
 can style each layout:
 
 ```css
-.list[data-orientation="horizontal"] { display: flex; }
-.list[data-orientation="vertical"] { display: flex; flex-direction: column; }
+.list[data-orientation="horizontal"] {
+  display: flex;
+}
+.list[data-orientation="vertical"] {
+  display: flex;
+  flex-direction: column;
+}
 ```
 
 Links are moved through with <Keyboard>Tab</Keyboard> in both layouts, like

@@ -137,7 +137,5 @@ How a link's `href` is compared to the current path. See
 
 ```ts
 type NavbarMatch =
-  | "exact"
-  | "prefix"
-  | ((currentPath: string, href: string) => boolean);
+  "exact" | "prefix" | ((currentPath: string, href: string) => boolean);
 ```
