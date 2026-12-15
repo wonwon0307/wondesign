@@ -1,9 +1,13 @@
 export type NavbarMatch =
   "exact" | "prefix" | ((currentPath: string, href: string) => boolean);
 
-// trailing slash는 무시한다 ("/docs/"와 "/docs"는 같은 경로). "/"는 그대로 둔다.
+// query string과 trailing slash는 무시한다 ("/docs/?a=1"과 "/docs"는 같은 경로). "/"는 그대로 둔다.
+// hash는 section scope에서 쓰이므로 남겨둔다.
 function normalize(path: string) {
-  return path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+  const [withoutQuery] = path.split("?");
+  return withoutQuery.length > 1 && withoutQuery.endsWith("/")
+    ? withoutQuery.slice(0, -1)
+    : withoutQuery;
 }
 
 export function matchPath(
