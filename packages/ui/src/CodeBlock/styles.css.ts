@@ -76,7 +76,6 @@ const pre = recipe({
   base: {
     margin: 0,
     whiteSpace: "pre",
-    fontFamily: tokens.typography.fontFamily.code,
   },
   variants: {
     reset: {
@@ -85,6 +84,7 @@ const pre = recipe({
         boxSizing: "content-box",
         padding: `${tokens.spacing.md} ${tokens.spacing.lg}`,
         lineHeight: tokens.typography.lineHeight.body,
+        fontWeight: tokens.typography.fontWeight.medium,
         backgroundColor: tokens.colors.backgroundMuted,
         tabSize: 2,
         overflowX: "auto",
@@ -101,6 +101,9 @@ const pre = recipe({
 });
 
 const code = recipe({
+  base: {
+    fontFamily: tokens.typography.fontFamily.code,
+  },
   variants: {
     showLineNumbers: {
       true: {
