@@ -1,0 +1,72 @@
+# Navbar
+
+`Navbar` renders a labelled navigation landmark for a set of links, and marks
+the link to the current page or section for screen readers. It works out the
+current link from the path you pass, so you only bring the look.
+
+Use it for a site's main navigation, the links in a docs sidebar, or a table
+of contents. For a set of panels on the same page, use
+[Tabs](/foundations/headless/tabs) instead.
+
+```tsx
+import { Navbar } from "@wondesign/headless/Navbar";
+```
+
+---
+
+## Key Features
+
+- ✅ **Accessible by Default**: A labelled navigation landmark, with the current link announced
+- ✅ **Active Link Matching**: Marks the current link from the current path, exactly or by section
+- ✅ **Pages or Sections**: Marks the current page, or the current section of a page
+- ✅ **Router Friendly**: Links render your router's link component, with all the same behavior
+- ✅ **Lists Handled**: Links inside a list are wrapped in list items
+- ✅ **Composable**: Render your own elements with [`asChild`](/foundations/headless/as-child)
+
+---
+
+## Structure
+
+For how to configure, extend and style it, refer to the
+[Usage tab](/foundations/headless/navbar/usage). For what each prop does,
+refer to the [API tab](/foundations/headless/navbar/api).
+
+- 🧩 **Navbar**: the navigation landmark, which works out the current link
+- 🧩 **Navbar.List**: an optional list around the links
+- 🧩 **Navbar.Link**: a link, marked when it's the current one
+
+```tsx
+// compound component, with its parts attached
+<Navbar aria-label="Main" currentPath={pathname}>
+  <Navbar.List>
+    <Navbar.Link href="/">Home</Navbar.Link>
+    <Navbar.Link href="/docs">Docs</Navbar.Link>
+  </Navbar.List>
+</Navbar>;
+
+// or, with named exports
+<NavbarRoot aria-label="Main" currentPath={pathname}>
+  <NavbarList>
+    <NavbarLink href="/">Home</NavbarLink>
+    <NavbarLink href="/docs">Docs</NavbarLink>
+  </NavbarList>
+</NavbarRoot>;
+```
+
+---
+
+## Watch Out
+
+- ⚠️ **Use named exports in Server Components**: The parts are client
+  components, so a Server Component **can't reach `Navbar.Link` through
+  `Navbar`**. Import `NavbarLink` and the other parts on their own instead.
+- ⚠️ **Keep the landmark and the list with asChild**: With `asChild`, the
+  root's child must render a `<nav>`, and the list's child a `<ul>` or `<ol>`.
+  Any other element **drops the landmark or the list** for screen readers,
+  with no error.
+
+---
+
+## Used By
+
+- 🧩 **Navbar** in [`@wondesign/ui`](/ui/components/navbar)

@@ -1,0 +1,220 @@
+import { Keyboard } from "@wondesign/ui/Keyboard";
+
+# Usage
+
+This page covers how to configure, extend and style `Navbar`. For what each
+prop does, refer to the [API tab](/foundations/headless/navbar/api).
+
+---
+
+## Active Link
+
+Pass the path from your router to `currentPath` on `Navbar`, like
+`usePathname()` in NextJS, and `Navbar` marks the link that matches it as active, with
+`aria-current` and `data-active`:
+
+```tsx
+const pathname = usePathname();
+
+<Navbar aria-label="Main" currentPath={pathname}>
+  <Navbar.Link href="/">Home</Navbar.Link>
+  <Navbar.Link href="/docs">Docs</Navbar.Link>
+</Navbar>;
+```
+
+- 📌 Without `currentPath`, no link is marked.
+
+### Matching
+
+The `match` property on `Navbar` sets how a link's `href` is compared to the current
+path. The options are `"exact"` and `"prefix"`, or a function of your own, and
+the default is `"exact"`:
+
+```tsx
+// exact: the path must be the same as the href
+// Docs is marked active at /docs, but not at /docs/api
+<Navbar aria-label="Main" currentPath={pathname}>
+  …
+</Navbar>;
+
+// prefix: Docs is marked active at /docs and /docs/api, but not at /docs-old
+// Home (/) is marked active only at /, so it isn't marked on every page
+<Navbar aria-label="Main" currentPath={pathname} match="prefix">
+  …
+</Navbar>;
+
+// your own rule, like ignoring a locale prefix
+<Navbar
+  aria-label="Main"
+  currentPath={pathname}
+  match={(path, href) => path.replace(/^\/(en|ko)/, "") === href}
+>
+  …
+</Navbar>;
+```
+
+- 📌 With `"exact"` and `"prefix"`, trailing slashes and query strings don't
+  affect the match, so `/docs/` and `/docs?tab=api` both match `/docs`.
+
+### Overriding a Link
+
+Pass `isActive` to `Navbar.Link` to set whether it's marked active yourself,
+in place of the match:
+
+```tsx
+<Navbar.Link href="/blog" isActive={isBlogPost}>
+  Blog
+</Navbar.Link>
+```
+
+### Pages or Sections
+
+The `scope` property on `Navbar` sets what the links lead to, which changes how the
+active link is announced. The options are `"page"` and `"section"`, and the
+default is `"page"`.
+
+Use `"page"` for links to other pages, like a site's main navigation, where
+the active link gets `aria-current="page"`. Use `"section"` for links to
+sections of the same page, like a table of contents, where it gets
+`aria-current="location"`.
+
+For a table of contents, pass the hash of the section in view to
+`currentPath`, so it matches the links' `#` hrefs:
+
+```tsx
+<Navbar
+  aria-labelledby="toc-heading"
+  scope="section"
+  currentPath={`#${activeId}`}
+>
+  <Navbar.List>
+    <Navbar.Link href="#installation">Installation</Navbar.Link>
+    <Navbar.Link href="#usage">Usage</Navbar.Link>
+  </Navbar.List>
+</Navbar>
+```
+
+---
+
+## List
+
+Wrap the links in `Navbar.List` to render them as a list, so screen readers
+announce how many links there are. It renders a `<ul>`, and **wraps each link
+in an `<li>` for you**, so you don't have to add them yourself.
+
+`Navbar.List` is **optional**: without it, the links sit straight in the
+`<nav>`.
+
+```tsx
+<Navbar aria-label="Main">
+  <Navbar.List>
+    <Navbar.Link href="/">Home</Navbar.Link>
+    <Navbar.Link href="/docs">Docs</Navbar.Link>
+  </Navbar.List>
+</Navbar>
+```
+
+---
+
+## Orientation
+
+Pass `vertical` to `Navbar` for a navbar laid out in a column, like a sidebar. It changes
+nothing in behavior, and only sets `data-orientation` on every part, so you
+can style each layout:
+
+```css
+.list[data-orientation="horizontal"] { display: flex; }
+.list[data-orientation="vertical"] { display: flex; flex-direction: column; }
+```
+
+Links are moved through with <Keyboard>Tab</Keyboard> in both layouts, like
+any other links.
+
+---
+
+## Naming the Navbar
+
+`Navbar` renders a `<nav>` landmark, which screen reader users can jump to by
+its name. Give it a name with `aria-label`, or point `aria-labelledby` at a
+visible heading. Without either, **it only logs a warning** in development:
+
+```tsx
+<Navbar aria-label="Main">…</Navbar>;
+
+<h2 id="toc-heading">On this page</h2>
+<Navbar aria-labelledby="toc-heading">…</Navbar>;
+```
+
+- 📌 With both, `aria-labelledby` is used, and `aria-label` is dropped.
+
+---
+
+## Router Links
+
+Pass your router's link component to a link's `as`, and it renders that
+instead of a plain `<a>`, the same way as
+[Anchor](/foundations/headless/anchor/usage#router-links):
+
+```tsx
+import Link from "next/link";
+
+<Navbar.Link as={Link} href="/docs">
+  Docs
+</Navbar.Link>;
+```
+
+---
+
+## Custom Parts
+
+`useNavbar` gives any component inside `Navbar` its orientation, its scope,
+and `isPathActive`, which checks an `href` against the current path, with the
+same `match` as the links. For example, a group in a sidebar that opens when
+one of its links is current:
+
+```tsx
+import { useNavbar } from "@wondesign/headless/Navbar";
+
+function NavGroup({ label, links }) {
+  const { isPathActive } = useNavbar();
+  const hasCurrent = links.some((link) => isPathActive(link.href));
+
+  return (
+    <details open={hasCurrent}>
+      <summary>{label}</summary>
+      {/* … */}
+    </details>
+  );
+}
+```
+
+---
+
+## Your Own Elements
+
+`Navbar` and `Navbar.List` take `asChild`, which renders your own element or
+component instead, like an animated list:
+
+```tsx
+<Navbar.List asChild>
+  <motion.ul layout>…</motion.ul>
+</Navbar.List>
+```
+
+For how props and refs are merged, refer to
+[AsChild](/foundations/headless/as-child/usage).
+
+---
+
+## Styling
+
+Style each part with `className` and `style`, like any other element. The
+current link and the orientation show up as
+[data attributes](/foundations/headless/navbar/api), so you can style them
+without extra props:
+
+```css
+.link[data-active] { … }
+.link[aria-current="page"] { … }
+.list[data-orientation="vertical"] { … }
+```
