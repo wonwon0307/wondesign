@@ -35,13 +35,13 @@ const title = recipe({
   variants: {
     size: {
       small: {
-        fontSize: tokens.typography.fontSize.bodyExtraSmall,
+        fontSize: tokens.typography.fontSize.xs,
       },
       medium: {
-        fontSize: tokens.typography.fontSize.bodySmall,
+        fontSize: tokens.typography.fontSize.sm,
       },
       large: {
-        fontSize: tokens.typography.fontSize.bodyMedium,
+        fontSize: tokens.typography.fontSize.md,
       },
     },
   },
@@ -51,13 +51,13 @@ const codeBlock = recipe({
   variants: {
     size: {
       small: {
-        fontSize: tokens.typography.fontSize.bodyExtraSmall,
+        fontSize: tokens.typography.fontSize.xs,
       },
       medium: {
-        fontSize: tokens.typography.fontSize.bodySmall,
+        fontSize: tokens.typography.fontSize.sm,
       },
       large: {
-        fontSize: tokens.typography.fontSize.bodyMedium,
+        fontSize: tokens.typography.fontSize.md,
       },
     },
     vertical: {
