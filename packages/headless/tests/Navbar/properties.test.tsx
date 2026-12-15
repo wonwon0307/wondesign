@@ -45,9 +45,10 @@ describe("Navbar - properties", () => {
   });
 
   it("correctly computes match in prefix mode", () => {
+    // query string은 무시
     const { getByText } = render(
       <TestComponent
-        currentPath="/test-link/sub-path/"
+        currentPath="/test-link/sub-path?a=1"
         match="prefix"
         aria-label="navbar"
       />,
@@ -90,7 +91,7 @@ describe("Navbar - properties", () => {
 
   it("isActive in NavbarLink correctly overrides match computation", () => {
     const { getByText } = render(
-      <NavbarRoot currentPath="/test-active">
+      <NavbarRoot currentPath="/test-active" aria-label="navbar">
         <NavbarLink href="/test" isActive>
           Test 1
         </NavbarLink>
