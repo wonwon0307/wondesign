@@ -19,7 +19,7 @@ const horizontal = recipe({
         color: tokens.colors.textMuted,
         fontWeight: tokens.typography.fontWeight.medium,
         lineHeight: tokens.typography.lineHeight.single,
-        fontSize: tokens.typography.fontSize.bodyMedium,
+        fontSize: tokens.typography.fontSize.md,
         textAlign: "center",
         selectors: {
           "&::before, &::after": {
@@ -56,7 +56,7 @@ const vertical = recipe({
         color: tokens.colors.textMuted,
         fontWeight: tokens.typography.fontWeight.medium,
         lineHeight: tokens.typography.lineHeight.single,
-        fontSize: tokens.typography.fontSize.bodyMedium,
+        fontSize: tokens.typography.fontSize.md,
         textAlign: "center",
         selectors: {
           "&::before, &::after": {

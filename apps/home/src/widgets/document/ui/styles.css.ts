@@ -22,7 +22,7 @@ const toc = style({
 
 const heading = style({
   padding: `0 ${tokens.spacing.md}`,
-  fontSize: tokens.typography.fontSize.bodyMedium,
+  fontSize: tokens.typography.fontSize.md,
   fontWeight: tokens.typography.fontWeight.bold,
 });
 
@@ -37,7 +37,7 @@ const link = recipe({
   base: {
     display: "block",
     color: tokens.colors.textMuted,
-    fontSize: tokens.typography.fontSize.bodySmall,
+    fontSize: tokens.typography.fontSize.sm,
     fontWeight: tokens.typography.fontWeight.medium,
     selectors: {
       '&[aria-current="location"]': {

@@ -40,15 +40,15 @@ const formButton = recipe({
     size: {
       small: {
         padding: `${tokens.spacing.xs} ${tokens.spacing.md}`,
-        fontSize: tokens.typography.fontSize.bodySmall,
+        fontSize: tokens.typography.fontSize.sm,
       },
       medium: {
         padding: `${tokens.spacing.xs} ${tokens.spacing.lg}`,
-        fontSize: tokens.typography.fontSize.bodyMedium,
+        fontSize: tokens.typography.fontSize.md,
       },
       large: {
         padding: `${tokens.spacing.sm} ${tokens.spacing.xl}`,
-        fontSize: tokens.typography.fontSize.bodyLarge,
+        fontSize: tokens.typography.fontSize.lg,
       },
     },
     variant: {

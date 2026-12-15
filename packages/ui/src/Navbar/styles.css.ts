@@ -74,13 +74,13 @@ const link = recipe({
     },
     size: {
       small: {
-        fontSize: tokens.typography.fontSize.bodySmall,
+        fontSize: tokens.typography.fontSize.sm,
       },
       medium: {
-        fontSize: tokens.typography.fontSize.bodyMedium,
+        fontSize: tokens.typography.fontSize.md,
       },
       large: {
-        fontSize: tokens.typography.fontSize.bodyLarge,
+        fontSize: tokens.typography.fontSize.lg,
       },
       reset: {},
     },

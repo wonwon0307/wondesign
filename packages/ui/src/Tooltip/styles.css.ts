@@ -36,7 +36,7 @@ const content = recipe({
         width: "max-content",
         maxWidth: `var(${vars.maxWidth})`,
         textAlign: "center",
-        fontSize: tokens.typography.fontSize.bodySmall,
+        fontSize: tokens.typography.fontSize.sm,
         color: tokens.colors.textInverted,
         backgroundColor: tokens.colors.backgroundInverted,
         outline: `1px solid ${tokens.colors.borderInverted}`,

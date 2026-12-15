@@ -7,7 +7,7 @@ const header = style({
   justifyContent: "space-between",
   padding: `${tokens.spacing.sm} ${tokens.spacing.lg}`,
   borderRadius: tokens.radius.sm,
-  fontSize: tokens.typography.fontSize.bodySmall,
+  fontSize: tokens.typography.fontSize.sm,
   fontWeight: tokens.typography.fontWeight.semibold,
   color: tokens.colors.textMuted,
   userSelect: "none",

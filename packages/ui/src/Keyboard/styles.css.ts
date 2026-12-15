@@ -25,15 +25,15 @@ const keyboard = recipe({
   variants: {
     size: {
       small: {
-        fontSize: tokens.typography.fontSize.bodySmall,
+        fontSize: tokens.typography.fontSize.sm,
         padding: `${tokens.spacing.xs} ${tokens.spacing.sm}`,
       },
       medium: {
-        fontSize: tokens.typography.fontSize.bodyMedium,
+        fontSize: tokens.typography.fontSize.md,
         padding: `${tokens.spacing.sm} ${tokens.spacing.md}`,
       },
       large: {
-        fontSize: tokens.typography.fontSize.bodyLarge,
+        fontSize: tokens.typography.fontSize.lg,
         padding: `${tokens.spacing.md} ${tokens.spacing.lg}`,
       },
     },

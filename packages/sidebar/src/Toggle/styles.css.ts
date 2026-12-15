@@ -85,7 +85,7 @@ const tooltip = recipe({
     left: 0,
     top: 0,
     textAlign: "center",
-    fontSize: tokens.typography.fontSize.bodySmall,
+    fontSize: tokens.typography.fontSize.sm,
     color: tokens.colors.textInverted,
     backgroundColor: tokens.colors.backgroundInverted,
     border: `1px solid ${tokens.colors.borderInverted}`,

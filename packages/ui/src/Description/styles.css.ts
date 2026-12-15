@@ -15,9 +15,9 @@ const description = recipe({
   },
   variants: {
     size: {
-      small: { fontSize: tokens.typography.fontSize.bodySmall },
-      medium: { fontSize: tokens.typography.fontSize.bodyMedium },
-      large: { fontSize: tokens.typography.fontSize.bodyLarge },
+      small: { fontSize: tokens.typography.fontSize.xs },
+      medium: { fontSize: tokens.typography.fontSize.sm },
+      large: { fontSize: tokens.typography.fontSize.md },
     },
     clamped: {
       true: {

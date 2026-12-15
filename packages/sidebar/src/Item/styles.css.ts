@@ -16,7 +16,7 @@ const header = recipe({
     gap: tokens.spacing.lg,
     borderRadius: tokens.radius.sm,
     position: "relative",
-    fontSize: tokens.typography.fontSize.bodySmall,
+    fontSize: tokens.typography.fontSize.sm,
     lineHeight: tokens.typography.lineHeight.body,
     backgroundColor: "transparent",
     userSelect: "none",
