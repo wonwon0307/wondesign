@@ -1,5 +1,18 @@
 # @wondesign/tokens
 
+## 0.3.0
+
+### Minor Changes
+
+- [#190](https://github.com/wonwon0307/wondesign/pull/190) [`906a9b6`](https://github.com/wonwon0307/wondesign/commit/906a9b6349eb1772ec7f24df4d5ae030fcc1671e) Thanks [@wonwon0307](https://github.com/wonwon0307)! - Rename the font size tokens to a neutral scale. The values are unchanged.
+
+  - `tokens.typography.fontSize`: `bodyExtraSmall`, `bodySmall`, `bodyMedium`, `bodyLarge`, `bodyExtraLarge`, `headingSmall`, `headingMedium` and `headingLarge` are
+    now `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl` and `4xl`.
+  - CSS variables: `--font-size-body-xs` … `--font-size-body-xl` are now `--font-size-xs` … `--font-size-xl`, and `--font-size-heading-sm`, `--font-size-heading-md`
+    and `--font-size-heading-lg` are now `--font-size-2xl`, `--font-size-3xl` and `--font-size-4xl`.
+
+  If you redeclare the old CSS variables, rename them. Otherwise they're ignored, and the defaults are used instead.
+
 ## 0.2.0
 
 ### Minor Changes
