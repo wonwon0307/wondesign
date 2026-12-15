@@ -33,7 +33,7 @@ Each part below lists its key props, followed by its data attributes.
 - 🔹 **aria-label**, **aria-labelledby**: name the navbar. With both,
   `aria-labelledby` is used. See
   [Naming the Navbar](/foundations/headless/navbar/usage#naming-the-navbar).
-- 🔹 **currentPath**, **match**: work out the current link. See
+- 🔹 **currentPath**, **match**: work out the active link. See
   [Active Link](/foundations/headless/navbar/usage#active-link).
 - 🔹 **scope**: whether the links lead to pages or to sections of the same
   page. See
@@ -89,7 +89,7 @@ inside `Navbar`.
 
 **Props**
 
-- 🔹 **isActive**: marks the link as current, or not, whatever the path. See
+- 🔹 **isActive**: marks the link as active, or not, whatever the path. See
   [Overriding a Link](/foundations/headless/navbar/usage#overriding-a-link).
 
 ```ts
@@ -105,8 +105,8 @@ interface NavbarLinkProps {
 **Data Attributes**
 
 ```ts
-"aria-current": "page" | "location" | undefined; // present when current, by `scope`
-"data-active": "true" | undefined; // present when current
+"aria-current": "page" | "location" | undefined; // present when active, by `scope`
+"data-active": "true" | undefined; // present when active
 "data-orientation": "horizontal" | "vertical";
 ```
 
