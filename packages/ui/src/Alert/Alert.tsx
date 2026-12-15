@@ -27,7 +27,7 @@ export function Alert({ alert }: Readonly<AlertComponentProps<AlertItem>>) {
               className={styles.icon({ variant })}
             />
           )}
-          <AlertTitle size="smaller">{alert.title}</AlertTitle>
+          <AlertTitle size="small">{alert.title}</AlertTitle>
         </div>
         <AlertMessage size="small" className={styles.description}>
           {alert.message}
