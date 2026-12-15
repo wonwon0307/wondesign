@@ -19,7 +19,8 @@ does, refer to the [Examples tab](/ui/components/heading/examples).
 interface HeadingProps {
   children: React.ReactNode;
   level: HeadingLevel;
-  size?: "smaller" | "normal" | "larger"; // defaults to `"normal"`
+  size?: "small" | "medium" | "large"; // defaults by level: `"large"` for 1, `"medium"` for 2, `"small"` for 3–6
+  weight?: "semibold" | "bold"; // defaults by level: `"bold"` for 1–3, `"semibold"` for 4–6
   tone?: "default" | "primary" | "inverted"; // defaults to `"default"`
   maxNumLines?: number; // defaults to `1`
   ref?: React.Ref<HTMLHeadingElement>;
