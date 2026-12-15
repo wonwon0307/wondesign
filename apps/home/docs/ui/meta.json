@@ -55,6 +55,7 @@
               "label": "Typography",
               "items": [
                 "[Heading](/components/heading)",
+                "[Title](/components/title)",
                 "[Description](/components/description)",
                 "[Paragraph](/components/paragraph)"
               ]
