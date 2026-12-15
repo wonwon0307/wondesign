@@ -14,32 +14,37 @@ rendered result, followed by its code.
 
 ## Variants
 
-The `variant` property sets the color and the icon. The options are
+The `variant` property sets the background, the icon and the title's color.
+The options are
 `"info"`, `"warning"`, `"error"` and `"success"`, and the default is
 `"info"`. Their icons are `info`, `warning`, `alert` and `check-fill`:
 
 <Preview orientation="vertical">
-  <Callout>{"Invoices are created on the 1st of every month."}</Callout>
-  <Callout variant="warning">
+  <Callout title="Billing">
+    {"Invoices are created on the 1st of every month."}
+  </Callout>
+  <Callout variant="warning" title="Profile URL">
     {"Changing your username also changes your profile URL."}
   </Callout>
-  <Callout variant="error">
+  <Callout variant="error" title="Card expired">
     {"Your card has expired. Update it to keep using paid features."}
   </Callout>
-  <Callout variant="success">
+  <Callout variant="success" title="Domain verified">
     {"Your domain is verified. Emails are sent from @acme.com."}
   </Callout>
 </Preview>
 
 ```tsx
-<Callout>Invoices are created on the 1st of every month.</Callout>
-<Callout variant="warning">
+<Callout title="Billing">
+  Invoices are created on the 1st of every month.
+</Callout>
+<Callout variant="warning" title="Profile URL">
   Changing your username also changes your profile URL.
 </Callout>
-<Callout variant="error">
+<Callout variant="error" title="Card expired">
   Your card has expired. Update it to keep using paid features.
 </Callout>
-<Callout variant="success">
+<Callout variant="success" title="Domain verified">
   Your domain is verified. Emails are sent from @acme.com.
 </Callout>
 ```
@@ -48,30 +53,15 @@ The `variant` property sets the color and the icon. The options are
 
 ## Content
 
-Pass the message as `children`, and add a title, an icon of your own, or
-actions around it.
-
-### Title
-
-Pass a `title` to add a short label above the message, in bold and a step
-larger. Leave it out for a short note:
-
-<Preview orientation="vertical">
-  <Callout title="Storage almost full">
-    {"You've used 80% of your storage."}
-  </Callout>
-  <Callout>{"You've used 80% of your storage."}</Callout>
-</Preview>
-
-```tsx
-<Callout title="Storage almost full">You've used 80% of your storage.</Callout>
-<Callout>You've used 80% of your storage.</Callout>
-```
+A callout is made of four parts. **Only the message is required**, passed as
+`children`. The title, your own icon and the actions are optional, and each
+is added with its own prop.
 
 ### Message
 
-The message accepts your own elements too, like a link or inline code. They
-take the callout's color and font size:
+The message is shown as a [Description](/ui/components/description), in the
+muted text color. It accepts your own elements too, like a link or inline
+code. They take the message's color and font size:
 
 <Preview orientation="vertical">
   <Callout variant="warning">
@@ -88,6 +78,24 @@ take the callout's color and font size:
   Run <InlineCode>pnpm build</InlineCode> before publishing. For details, read
   the <Hyperlink href="#">release guide</Hyperlink>.
 </Callout>
+```
+
+### Title
+
+Pass a `title` to add a short label above the message, shown as a
+[Title](/ui/components/title) in the variant's color. A long title wraps
+onto more lines instead of being cut off. Leave it out for a short note:
+
+<Preview orientation="vertical">
+  <Callout title="Storage almost full">
+    {"You've used 80% of your storage."}
+  </Callout>
+  <Callout>{"You've used 80% of your storage."}</Callout>
+</Preview>
+
+```tsx
+<Callout title="Storage almost full">You've used 80% of your storage.</Callout>
+<Callout>You've used 80% of your storage.</Callout>
 ```
 
 ### Icon
