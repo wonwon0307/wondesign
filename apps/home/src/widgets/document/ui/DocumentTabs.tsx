@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Navbar, NavLink } from "@wondesign/ui/Navbar";
+import { NavbarRoot, NavbarList, NavbarLink } from "@wondesign/ui/Navbar";
 
 import { type TabEntry } from "@/entities/document";
 import { capitalize } from "@/shared/lib/capitalize";
@@ -24,18 +24,15 @@ export function DocumentTabs({ tabs }: Readonly<Props>) {
   };
 
   return (
-    <Navbar aria-label="Document Tabs">
-      {sortedTabs.map((tab) => (
-        <NavLink
-          key={tab.url}
-          as={Link}
-          href={tab.url}
-          isActive={pathname === tab.url}
-        >
-          {toLabel(tab.slug)}
-        </NavLink>
-      ))}
-    </Navbar>
+    <NavbarRoot currentPath={pathname} aria-label="Document Tabs" reset>
+      <NavbarList>
+        {sortedTabs.map((tab) => (
+          <NavbarLink key={tab.url} as={Link} href={tab.url}>
+            {toLabel(tab.slug)}
+          </NavbarLink>
+        ))}
+      </NavbarList>
+    </NavbarRoot>
   );
 }
 

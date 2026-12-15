@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { Anchor } from "@wondesign/ui/Anchor";
 import { AppIcon } from "@wondesign/ui/AppIcon";
 import { IconLink } from "@wondesign/ui/IconLink";
-import { Navbar, NavLink } from "@wondesign/ui/Navbar";
+import { NavbarRoot, NavbarLink, NavbarList } from "@wondesign/ui/Navbar";
 import { Tooltip } from "@wondesign/ui/Tooltip";
 
 import { ThemeButton } from "@/features/theme-switch";
@@ -23,17 +23,17 @@ export function RootHeader() {
         </Anchor>
       </div>
       <div className={styles.headerRight}>
-        <Navbar aria-label="Main Tab Navigation" className={styles.tabs}>
-          <NavLink
-            href="/foundations"
-            isActive={pathname?.startsWith("/foundations")}
-          >
-            Foundations
-          </NavLink>
-          <NavLink href="/ui" isActive={pathname?.startsWith("/ui")}>
-            UI
-          </NavLink>
-        </Navbar>
+        <NavbarRoot
+          match="prefix"
+          currentPath={pathname}
+          aria-label="Main Tab Navigation"
+          reset
+        >
+          <NavbarList className={styles.tabs}>
+            <NavbarLink href="/foundations">Foundations</NavbarLink>
+            <NavbarLink href="/ui">UI</NavbarLink>
+          </NavbarList>
+        </NavbarRoot>
         <div className={styles.links}>
           <ThemeButton />
           <Tooltip

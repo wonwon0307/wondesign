@@ -1,7 +1,11 @@
-export { Navbar } from "./Navbar";
-export { NavLink } from "./NavLink";
+export { useNavbar } from "@wondesign/headless/Navbar";
+export type { NavbarMatch } from "@wondesign/headless/Navbar";
 
-export { useNavbar } from "./contexts";
+export { NavbarRoot } from "./Root";
+export type { NavbarRootProps } from "./Root";
 
-export type { NavbarProps } from "./Navbar";
-export type { NavLinkProps } from "./NavLink";
+export { NavbarList } from "./List";
+export type { NavbarListProps } from "./List";
+
+export { NavbarLink } from "./Link";
+export type { NavbarLinkProps } from "./Link";
