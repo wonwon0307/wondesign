@@ -11,27 +11,27 @@ const heading = recipe({
   variants: {
     level: {
       1: {
-        fontSize: tokens.typography.fontSize.headingLarge,
+        fontSize: tokens.typography.fontSize["4xl"],
         fontWeight: tokens.typography.fontWeight.bold,
       },
       2: {
-        fontSize: tokens.typography.fontSize.headingMedium,
+        fontSize: tokens.typography.fontSize["3xl"],
         fontWeight: tokens.typography.fontWeight.bold,
       },
       3: {
-        fontSize: tokens.typography.fontSize.headingSmall,
+        fontSize: tokens.typography.fontSize["2xl"],
         fontWeight: tokens.typography.fontWeight.bold,
       },
       4: {
-        fontSize: tokens.typography.fontSize.bodyExtraLarge,
+        fontSize: tokens.typography.fontSize.xl,
         fontWeight: tokens.typography.fontWeight.semibold,
       },
       5: {
-        fontSize: tokens.typography.fontSize.bodyLarge,
+        fontSize: tokens.typography.fontSize.lg,
         fontWeight: tokens.typography.fontWeight.semibold,
       },
       6: {
-        fontSize: tokens.typography.fontSize.bodyMedium,
+        fontSize: tokens.typography.fontSize.md,
         fontWeight: tokens.typography.fontWeight.semibold,
       },
     },
