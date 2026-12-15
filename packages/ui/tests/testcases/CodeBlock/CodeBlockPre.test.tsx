@@ -1,5 +1,5 @@
 import type { Mock } from "vitest";
-import { render } from "@testing-library/react";
+import { render, waitFor } from "@testing-library/react";
 import { codeToTokens } from "shiki/bundle/web";
 
 import { CodeBlockPre } from "@/CodeBlock/Pre";
@@ -45,6 +45,8 @@ describe("CodeBlockPre", () => {
     const { getByRole } = render(
       <CodeBlockPre code={"const a = 1;"} lang="ts" showLineNumbers />,
     );
+
+    await waitFor(() => getByRole("code"));
 
     const code = getByRole("code");
     expect(code.className).toContain("showLineNumbers_true");

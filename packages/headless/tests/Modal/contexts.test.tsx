@@ -40,7 +40,7 @@ describe("Modal - contexts", () => {
     );
   });
 
-  it("should raise an error if ModalTitle or ModalClose are used outside of the provider", () => {
+  it("should raise an error if ModalTitle or ModalClose are used outside of ModalContent", () => {
     expect(() =>
       render(
         <ModalProvider>
@@ -61,7 +61,7 @@ describe("Modal - contexts", () => {
     );
   });
 
-  it("should warn on console if ModalTrigger or ModalBackdrop are used inside ModelContent", () => {
+  it("should warn on console if ModalTrigger or ModalBackdrop are used inside ModalContent", () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.stubEnv("NODE_ENV", "development");
 

@@ -1,0 +1,141 @@
+# API
+
+```ts
+import {
+  // compound component, with its parts attached
+  Navbar,
+  // hook
+  useNavbar,
+  // named exports
+  NavbarRoot,
+  NavbarList,
+  NavbarLink,
+  // types
+  type NavbarRootProps,
+  type NavbarListProps,
+  type NavbarLinkProps,
+  type NavbarMatch,
+} from "@wondesign/headless/Navbar";
+```
+
+---
+
+## Components
+
+Each part below lists its key props, followed by its data attributes.
+
+### Root
+
+`Navbar` or `NavbarRoot`. Renders a `<nav>`, and accepts all its props.
+
+**Props**
+
+- 🔹 **aria-label**, **aria-labelledby**: name the navbar. With both,
+  `aria-labelledby` is used. See
+  [Naming the Navbar](/foundations/headless/navbar/usage#naming-the-navbar).
+- 🔹 **currentPath**, **match**: work out the active link. See
+  [Active Link](/foundations/headless/navbar/usage#active-link).
+- 🔹 **scope**: whether the links lead to pages or to sections of the same
+  page. See
+  [Pages or Sections](/foundations/headless/navbar/usage#pages-or-sections).
+- 🔹 **vertical**: sets `data-orientation` to `"vertical"`. See
+  [Orientation](/foundations/headless/navbar/usage#orientation).
+
+```ts
+interface NavbarRootProps {
+  children: React.ReactNode;
+  currentPath?: string;
+  match?: NavbarMatch; // defaults to `"exact"`
+  scope?: "page" | "section"; // defaults to `"page"`
+  vertical?: boolean; // defaults to `false`
+  asChild?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+**Data Attributes**
+
+```ts
+"data-orientation": "horizontal" | "vertical";
+```
+
+### List
+
+`Navbar.List` or `NavbarList`. Renders a `<ul>`, and accepts all its props.
+Must be used inside `Navbar`.
+
+**Props**
+
+```ts
+interface NavbarListProps {
+  children: React.ReactNode;
+  asChild?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+**Data Attributes**
+
+```ts
+"data-orientation": "horizontal" | "vertical";
+```
+
+### Link
+
+`Navbar.Link` or `NavbarLink`. Renders an
+[Anchor](/foundations/headless/anchor/api), wrapped in an `<li>` inside
+`Navbar.List`, and accepts all its props, except `aria-current`. Must be used
+inside `Navbar`.
+
+**Props**
+
+- 🔹 **isActive**: marks the link as active, or not, whatever the path. See
+  [Overriding a Link](/foundations/headless/navbar/usage#overriding-a-link).
+
+```ts
+interface NavbarLinkProps {
+  children: React.ReactNode;
+  href?: string;
+  isActive?: boolean;
+  as?: React.ElementType; // defaults to `"a"`
+  // ...
+}
+```
+
+**Data Attributes**
+
+```ts
+"aria-current": "page" | "location" | undefined; // present when active, by `scope`
+"data-active": "true" | undefined; // present when active
+"data-orientation": "horizontal" | "vertical";
+```
+
+---
+
+## Hooks
+
+### useNavbar
+
+Reads the nearest `Navbar`. Throws an error outside one.
+
+```ts
+function useNavbar(): {
+  orientation: "horizontal" | "vertical";
+  scope: "page" | "section"; // the `scope` prop
+  isPathActive: (href: string) => boolean; // checks an href against `currentPath`, with `match`
+};
+```
+
+---
+
+## Types
+
+### NavbarMatch
+
+How a link's `href` is compared to the current path. See
+[Matching](/foundations/headless/navbar/usage#matching).
+
+```ts
+type NavbarMatch =
+  "exact" | "prefix" | ((currentPath: string, href: string) => boolean);
+```
