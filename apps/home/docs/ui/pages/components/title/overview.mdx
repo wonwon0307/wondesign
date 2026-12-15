@@ -1,0 +1,55 @@
+import { Title } from "@wondesign/ui/Title";
+import { Description } from "@wondesign/ui/Description";
+import { Preview } from "@/widgets/preview";
+
+# Title
+
+`Title` is a short title for a piece of content, like a card, a dialog or a
+list item, on the type scale. It renders a `<p>` by default, so it isn't
+part of the page's outline.
+
+Use it for titles inside components, where a heading level would clutter
+the outline. For a page or section title, use
+[Heading](/ui/components/heading) instead. For the supporting text under a
+title, use [Description](/ui/components/description) instead.
+
+```tsx
+import { Title } from "@wondesign/ui/Title";
+```
+
+---
+
+## Key Features
+
+- ✅ **Outside the Outline**: Renders a paragraph by default, or a heading when it should be one
+- ✅ **Three Sizes**: Large, medium and small, on the type scale
+- ✅ **Three Weights**: Bold, semibold and medium
+- ✅ **Six Tones**: Default, primary, inverted and status colors
+- ✅ **Single Line**: Long titles are cut off after one line, or as many as you like
+- ✅ **Ref Forwarding**: Your ref reaches the rendered element
+
+---
+
+## Usage
+
+`Title` helps you render a title quickly, using its props. Pass the title as
+`children`. To change its size, weight or color, pass `size`, `weight` or
+`tone`. Long titles are cut off after one line, and `maxNumLines` allows
+more. For what each prop does, refer to the
+[Examples tab](/ui/components/title/examples).
+
+<Preview orientation="vertical">
+  <div>
+    <Title>{"Pro plan"}</Title>
+    <Description>{"Unlimited projects, for teams of any size."}</Description>
+  </div>
+</Preview>
+
+```tsx
+<Title>Pro plan</Title>
+<Description>Unlimited projects, for teams of any size.</Description>
+```
+
+To change a title's look beyond its props, pass `className` or `style`. For
+details, refer to [Styling](/ui/styling).
+For every prop, refer to the [API tab](/ui/components/title/api).
