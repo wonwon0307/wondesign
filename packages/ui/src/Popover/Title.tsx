@@ -1,28 +1,33 @@
 import {
-  PopoverTitle as Title,
+  PopoverTitle as Component,
   type PopoverTitleProps as Props,
 } from "@wondesign/headless/Popover";
 
-import { Heading } from "@/Heading/Heading";
+import { Title } from "@/Title/Title";
 
 export interface PopoverTitleProps extends Omit<Props, "id" | "level"> {
   size?: "small" | "medium" | "large";
+  weight?: "semibold" | "bold";
+  tone?: "default" | "primary";
 }
 
 export function PopoverTitle({
   children,
   asChild = false,
+  size = "medium",
+  weight = "semibold",
+  tone = "default",
   ...rest
 }: Readonly<PopoverTitleProps>) {
   return (
-    <Title {...rest} asChild>
+    <Component {...rest} asChild>
       {asChild ? (
         children
       ) : (
-        <Heading level={2} maxNumLines={1}>
+        <Title as="h2" size={size} maxNumLines={1} weight={weight} tone={tone}>
           {children}
-        </Heading>
+        </Title>
       )}
-    </Title>
+    </Component>
   );
 }
