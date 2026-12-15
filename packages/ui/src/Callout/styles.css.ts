@@ -8,37 +8,27 @@ const callout = recipe({
     gridTemplateColumns: "auto 1fr auto",
     alignItems: "center",
     padding: tokens.spacing.xl,
-    lineHeight: tokens.typography.lineHeight.body,
     borderRadius: tokens.radius.md,
   },
   variants: {
     variant: {
       info: {
-        color: tokens.colors.text,
         backgroundColor: colorWithFade(tokens.colors.text, 0.15),
       },
       warning: {
-        color: tokens.colors.warning,
         backgroundColor: colorWithFade(tokens.colors.warning, 0.15),
       },
       error: {
-        color: tokens.colors.error,
         backgroundColor: colorWithFade(tokens.colors.error, 0.15),
       },
       success: {
-        color: tokens.colors.success,
         backgroundColor: colorWithFade(tokens.colors.success, 0.15),
       },
-    },
-    size: {
-      small: { fontSize: tokens.typography.fontSize.sm },
-      medium: { fontSize: tokens.typography.fontSize.md },
-      large: { fontSize: tokens.typography.fontSize.lg },
     },
     hasTitle: {
       true: {
         gridTemplateAreas: `"icon title actions" ". message message"`,
-        gap: `${tokens.spacing.md} ${tokens.spacing.xl}`,
+        gap: `${tokens.spacing.lg} ${tokens.spacing.xl}`,
       },
       false: {
         gridTemplateAreas: `"icon message actions"`,
@@ -48,21 +38,28 @@ const callout = recipe({
   },
 });
 
-const icon = style({
-  gridArea: "icon",
-  display: "flex",
-  alignItems: "center",
-  height: "1lh",
-});
-
-const title = recipe({
+const icon = recipe({
   base: {
-    gridArea: "title",
+    gridArea: "icon",
     display: "flex",
     alignItems: "center",
-    fontWeight: tokens.typography.fontWeight.semibold,
+    height: "1lh",
   },
   variants: {
+    variant: {
+      info: {
+        color: tokens.colors.text,
+      },
+      warning: {
+        color: tokens.colors.warning,
+      },
+      error: {
+        color: tokens.colors.error,
+      },
+      success: {
+        color: tokens.colors.success,
+      },
+    },
     size: {
       small: { fontSize: tokens.typography.fontSize.md },
       medium: { fontSize: tokens.typography.fontSize.lg },
@@ -71,7 +68,11 @@ const title = recipe({
   },
 });
 
-const message = style({
+const title = style({
+  gridArea: "title",
+});
+
+const description = style({
   gridArea: "message",
   minWidth: 0,
 });
@@ -80,4 +81,4 @@ const actions = style({
   gridArea: "actions",
 });
 
-export const styles = { callout, icon, title, message, actions };
+export const styles = { callout, icon, title, description, actions };
