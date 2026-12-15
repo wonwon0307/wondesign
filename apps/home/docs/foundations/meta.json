@@ -98,6 +98,7 @@
                 "[Alert](/headless/alert)",
                 "[Collapsible](/headless/collapsible)",
                 "[Modal](/headless/modal)",
+                "[Navbar](/headless/navbar)",
                 "[Popover](/headless/popover)",
                 "[Tabs](/headless/tabs)",
                 "[Toast](/headless/toast)",
