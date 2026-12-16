@@ -44,7 +44,7 @@ export async function DocumentPage({ params }: Readonly<Props>) {
       <div className={styles.header}>
         {meta.title && <Heading level={1}>{meta.title}</Heading>}
         {meta.description && (
-          <Description className={styles.description}>
+          <Description size="large" className={styles.description}>
             {meta.description}
           </Description>
         )}
