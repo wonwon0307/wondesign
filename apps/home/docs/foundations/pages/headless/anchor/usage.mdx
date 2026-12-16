@@ -1,11 +1,22 @@
+import { Keyboard } from "@wondesign/ui/Keyboard";
+import { DisabledAnchorDemo, NewTabAnchorDemo } from "@/demos/headless-anchor";
+import { Preview } from "@/widgets/preview";
+
 # Usage
 
 This page covers what you can configure on `Anchor`. For every prop, refer to
 the [API tab](/foundations/headless/anchor/api).
 
-To see real, styled examples of `Anchor`, go to the
-[Examples tab](/ui/components/anchor/examples) of `Anchor` in
-`@wondesign/ui`.
+The headless `Anchor` comes with no styles, so the previews add a border
+and padding. Style it with `className` or `style`. Its states show up as
+[data attributes](/foundations/headless/anchor/api#data-attributes), so you
+can style each one without extra props:
+
+```css
+.link[data-disabled] { … }
+.link[data-external] { … }
+.link[data-new-tab] { … }
+```
 
 ---
 
@@ -15,26 +26,57 @@ Any `href` starting with `http://`, `https://` or `//` counts as external, and
 opens in a new tab. This **includes full URLs to your own site**. Every other
 `href`, like `/docs`, `#faq` or `mailto:`, opens in the current tab.
 
-Override which links open in a new tab with `openInNewTab`. `target` and `rel`
-**aren't accepted**, so `openInNewTab` is the only way to control it:
+Override which links open in a new tab with `openInNewTab`. Click the links
+below to see where each one opens:
+
+<Preview>
+  <NewTabAnchorDemo />
+</Preview>
 
 ```tsx
-// external, opens in a new tab
-<Anchor href="https://github.com/wonwon0307">GitHub</Anchor>
+// opens in a new tab
+<Anchor href="https://github.com/wonwon0307">External</Anchor>
 
-// internal, opens in the current tab
-<Anchor href="/docs">Docs</Anchor>
+// opens in the current tab
+<Anchor href="/docs">Internal</Anchor>
 
-// external, but stays in the current tab
+// stays in the current tab
 <Anchor href="https://github.com/wonwon0307" openInNewTab={false}>
-  GitHub
+  External, same tab
 </Anchor>
 
-// internal, but opens in a new tab
+// opens in a new tab
 <Anchor href="/docs" openInNewTab>
-  Docs
+  Internal, new tab
 </Anchor>
 ```
+
+- 📌 `target` and `rel` **aren't accepted**, so `openInNewTab` is the only way
+  to control it.
+
+---
+
+## Disabled
+
+Pass `isDisabled` to turn the link off, instead of passing `href={null}`. A
+disabled link loses its `href` and can't be clicked, but it stays focusable,
+so screen readers can announce it as unavailable. Try it in the preview
+below: press <Keyboard>Tab</Keyboard> to move focus onto the disabled link:
+
+<Preview>
+  <DisabledAnchorDemo />
+</Preview>
+
+```tsx
+<Anchor href="#">Available</Anchor>
+
+<Anchor href="#" isDisabled>
+  Disabled
+</Anchor>
+```
+
+- 📌 A disabled link renders a plain `<a>` even if you passed `as`, as shown
+  in the section below, to prevent your router from navigating.
 
 ---
 
@@ -51,36 +93,6 @@ import Link from "next/link";
 </Anchor>;
 ```
 
-`Anchor` swaps its element with `as`, not `asChild`. It can still be the child
-of another component's `asChild`, like a
-[Tooltip.Trigger](/foundations/headless/as-child/usage#changing-the-element).
-
----
-
-## Disabled
-
-Pass `isDisabled` to turn the link off, instead of passing `href={null}`:
-
-```tsx
-<Anchor href="/billing" isDisabled>
-  Billing
-</Anchor>
-```
-
-A disabled link loses its `href` and can't be clicked, but it stays focusable,
-so screen readers can announce it as unavailable. It also renders a plain
-`<a>` even if you passed `as`, so your router can't navigate.
-
----
-
-## Styling
-
-Style it with `className` and `style`, like any other element. Its states
-show up as [data attributes](/foundations/headless/anchor/api#data-attributes), so you
-can style each state without extra props:
-
-```css
-.link[data-disabled] { … }
-.link[data-external] { … }
-.link[data-new-tab] { … }
-```
+- 📌 `Anchor` swaps its element with `as`, not `asChild`. It can still be the
+  child of another component's `asChild`, like a
+  [Tooltip.Trigger](/foundations/headless/as-child/usage#changing-the-element).

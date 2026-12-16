@@ -1,22 +1,47 @@
+import { Keyboard } from "@wondesign/ui/Keyboard";
+import {
+  AsChildButtonDemo,
+  DisabledButtonDemo,
+  LoadingButtonDemo,
+  SubmitButtonDemo,
+} from "@/demos/headless-button";
+import { Preview } from "@/widgets/preview";
+
 # Usage
 
 This page covers what you can configure on `Button`. For every prop, refer to
 the [API tab](/foundations/headless/button/api).
 
-To see real, styled examples of `Button`, go to the
-[Examples tab](/ui/components/button/examples) of `Button` in
-`@wondesign/ui`.
+The headless `Button` comes with no styles, so the previews add a border
+and padding. Style it with `className` or `style`, or pass your own element
+with `asChild`. Its states show up as
+[data attributes](/foundations/headless/button/api#data-attributes), so you
+can style each one without extra props:
+
+```css
+.button[data-disabled] { … }
+.button[data-loading] { … }
+```
 
 ---
 
 ## Disabled
 
-Pass `isDisabled` to stop clicks and key presses. Unlike the native `disabled`
-attribute, the button keeps its place in the tab order. The native `disabled`
-prop **isn't accepted**, so `isDisabled` is the only way to disable it:
+Pass `isDisabled` to stop clicks and key presses. The native `disabled` prop
+**isn't accepted**. Unlike the native `disabled` attribute, the button keeps
+its place in the tab order with `isDisabled`. Try it in the preview below:
+press <Keyboard>Tab</Keyboard> to move focus onto the disabled button:
+
+<Preview>
+  <DisabledButtonDemo />
+</Preview>
 
 ```tsx
-<Button isDisabled>Delete</Button>
+<Button onClick={() => toast("Clicked")}>Active</Button>
+
+<Button isDisabled onClick={() => toast("Clicked")}>
+  Disabled
+</Button>
 ```
 
 ---
@@ -24,11 +49,17 @@ prop **isn't accepted**, so `isDisabled` is the only way to disable it:
 ## Loading
 
 Pass `isLoading` while an action is in progress. Presses are blocked, and
-assistive technology announces it as unavailable, just like when disabled:
+assistive technology announces it as unavailable, just like when disabled.
+In the preview below, clicking the button switches it to loading for 5
+seconds:
+
+<Preview>
+  <LoadingButtonDemo />
+</Preview>
 
 ```tsx
 <Button isLoading={isSaving} onClick={save}>
-  Save
+  {isSaving ? "Saving…" : "Save"}
 </Button>
 ```
 
@@ -36,11 +67,18 @@ assistive technology announces it as unavailable, just like when disabled:
 
 ## Submitting Forms
 
-Set the `type` yourself when the button should submit a form:
+Set the `type` yourself when the button should submit a form. Then pressing
+<Keyboard>Enter</Keyboard> in a field submits it too. Try it in the preview
+below: type a message, then press <Keyboard>Enter</Keyboard> instead of
+clicking the button:
+
+<Preview>
+  <SubmitButtonDemo />
+</Preview>
 
 ```tsx
 <form onSubmit={handleSubmit}>
-  {…}
+  <input name="message" aria-label="Message" />
   <Button type="submit">Send</Button>
 </form>
 ```
@@ -51,26 +89,30 @@ Set the `type` yourself when the button should submit a form:
 
 `Button` takes `asChild`, which renders your own element or component instead,
 like a button you've already styled. It keeps the disabled and loading
-behavior:
+behavior. Below, it wraps [Button](/ui/components/button) from
+`@wondesign/ui`:
+
+<Preview>
+  <AsChildButtonDemo />
+</Preview>
 
 ```tsx
-<Button asChild isLoading={isSaving} onClick={save}>
-  <MyStyledButton>Save</MyStyledButton>
-</Button>
+import { Button as StyledButton } from "@wondesign/ui/Button";
+
+// `style` is merged into `StyledButton`, and `onClick` runs on its click
+<Button
+  asChild
+  onClick={() => toast("Saved")}
+  style={{ backgroundColor: "green", borderColor: "green" }}
+>
+  <StyledButton>Save</StyledButton>
+</Button>;
 ```
 
 For how props and refs are merged, refer to
 [AsChild](/foundations/headless/as-child/usage).
 
----
-
-## Styling
-
-Style it with `className` and `style`, like any other element. Its states
-show up as [data attributes](/foundations/headless/button/api#data-attributes), so you
-can style each state without extra props:
-
-```css
-.button[data-disabled] { … }
-.button[data-loading] { … }
-```
+- 📌 When the child is built on `Button` itself, like
+  [Pressable](/ui/components/pressable) in `@wondesign/ui`, pass
+  `isDisabled` and `isLoading` to the child too. Otherwise, presses are
+  blocked, but **it doesn't look or announce as disabled**.
