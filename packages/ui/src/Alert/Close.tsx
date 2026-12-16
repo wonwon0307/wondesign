@@ -19,14 +19,18 @@ export function AlertClose({
   outlined = false,
   stretch = false,
   size = "medium",
+  isDisabled = false,
+  isLoading = false,
   ...rest
 }: Readonly<AlertCloseProps>) {
   return (
-    <Close {...rest} asChild>
+    <Close {...rest} isDisabled={isDisabled} isLoading={isLoading} asChild>
       {asChild ? (
         children
       ) : (
         <Button
+          isDisabled={isDisabled}
+          isLoading={isLoading}
           variant={variant}
           outlined={outlined}
           stretch={stretch}
