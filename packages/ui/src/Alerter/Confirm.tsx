@@ -2,11 +2,11 @@ import type { ConfirmComponentProps } from "@wondesign/alert";
 import { AlertProvider } from "@wondesign/headless/Alert";
 import { AppIcon } from "@wondesign/icons";
 
-import { AlertBackdrop } from "./Backdrop";
-import { AlertClose } from "./Close";
-import { AlertContent } from "./Content";
-import { AlertMessage } from "./Message";
-import { AlertTitle } from "./Title";
+import { AlertBackdrop } from "@/Alert/Backdrop";
+import { AlertClose } from "@/Alert/Close";
+import { AlertContent } from "@/Alert/Content";
+import { AlertMessage } from "@/Alert/Message";
+import { AlertTitle } from "@/Alert/Title";
 import { RemoveControl } from "./RemoveControl";
 import { styles } from "./styles.css";
 import type { ConfirmItem } from "./types";
