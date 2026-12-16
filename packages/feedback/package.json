@@ -1,0 +1,40 @@
+{
+  "name": "@wondesign/feedback",
+  "description": "WonDesign - Feedback",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "keywords": [
+    "design",
+    "system",
+    "alert",
+    "toast",
+    "notification",
+    "feedback",
+    "message",
+    "imperative-ui",
+    "store",
+    "react",
+    "typescript"
+  ],
+  "exports": {
+    "./alert": {
+      "types": "./dist/alert/index.d.mts",
+      "default": "./dist/alert/index.mjs"
+    },
+    "./toast": {
+      "types": "./dist/toast/index.d.mts",
+      "default": "./dist/toast/index.mjs"
+    }
+  },
+  "scripts": {
+    "prebuild": "rm -rf dist",
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^19.2"
+  }
+}
