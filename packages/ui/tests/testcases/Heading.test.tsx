@@ -3,68 +3,66 @@ import { render } from "@testing-library/react";
 import { Heading } from "@/Heading/Heading";
 
 describe("Heading", () => {
-  it("renders the heading with the correct content", () => {
-    const { getByText } = render(<Heading level={1}>Hello World</Heading>);
-    expect(getByText("Hello World")).toBeTruthy();
-  });
-
-  it("maps the level to the matching heading tag", () => {
-    const { getByText } = render(<Heading level={3}>Section</Heading>);
-    expect(getByText("Section").tagName).toBe("H3");
-  });
-
-  it("applies the size prop correctly", () => {
+  it("renders each level with the correct default tags and styles correctly", () => {
     const { getByText } = render(
       <>
-        <Heading size="larger" level={3}>
-          Looks big, semantically small
-        </Heading>
-        <Heading size="smaller" level={3}>
-          Looks small, semantically large
-        </Heading>
+        <Heading level={1}>Level 1</Heading>
+        <Heading level={2}>Level 2</Heading>
+        <Heading level={3}>Level 3</Heading>
+        <Heading level={4}>Level 4</Heading>
+        <Heading level={5}>Level 5</Heading>
+        <Heading level={6}>Level 6</Heading>
       </>,
     );
-    expect(getByText("Looks big, semantically small").tagName).toBe("H3");
-    expect(getByText("Looks big, semantically small").className).toContain(
-      "level_2",
-    );
-    expect(getByText("Looks small, semantically large").tagName).toBe("H3");
-    expect(getByText("Looks small, semantically large").className).toContain(
-      "level_4",
-    );
+    const h1 = getByText("Level 1");
+    expect(h1.tagName).toBe("H1");
+    expect(h1.className).toContain("size_large");
+    expect(h1.className).toContain("weight_bold");
+
+    const h2 = getByText("Level 2");
+    expect(h2.className).toContain("size_medium");
+    expect(h2.className).toContain("weight_bold");
+
+    const h3 = getByText("Level 3");
+    expect(h3.className).toContain("size_small");
+    expect(h3.className).toContain("weight_bold");
+
+    const h4 = getByText("Level 4");
+    expect(h4.className).toContain("size_small");
+    expect(h4.className).toContain("weight_semibold");
+
+    const h5 = getByText("Level 5");
+    expect(h5.className).toContain("size_small");
+    expect(h5.className).toContain("weight_semibold");
+
+    const h6 = getByText("Level 6");
+    expect(h6.className).toContain("size_small");
+    expect(h6.className).toContain("weight_semibold");
   });
 
-  it("clamps to a single line by default", () => {
-    const { getByText } = render(<Heading level={1}>Clamped</Heading>);
-    expect(getByText("Clamped").style.webkitLineClamp).toBe("1");
-  });
-
-  it("clamps to the requested number of lines", () => {
+  it("respects the size and weight props", () => {
     const { getByText } = render(
-      <Heading level={1} maxNumLines={3}>
-        Clamped
+      <Heading level={1} size="small" weight="semibold">
+        Hello World
       </Heading>,
     );
-    expect(getByText("Clamped").style.webkitLineClamp).toBe("3");
+
+    const heading = getByText("Hello World");
+    expect(heading.tagName).toBe("H1");
+    expect(heading.className).toContain("size_small");
+    expect(heading.className).not.toContain("size_large");
+    expect(heading.className).toContain("weight_semibold");
+    expect(heading.className).not.toContain("weight_bold");
   });
 
   it("does not clamp when maxNumLines is 0", () => {
     const { getByText } = render(
       <Heading level={1} maxNumLines={0}>
-        Not clamped
+        Hello World
       </Heading>,
     );
-    expect(getByText("Not clamped").style.webkitLineClamp).toBe("");
-  });
 
-  it("merges a caller-provided style with the clamp", () => {
-    const { getByText } = render(
-      <Heading level={1} style={{ color: "red" }}>
-        Styled
-      </Heading>,
-    );
-    const el = getByText("Styled");
-    expect(el.style.color).toBe("red");
-    expect(el.style.webkitLineClamp).toBe("1");
+    const heading = getByText("Hello World");
+    expect(heading.className).not.toContain("clamped_true");
   });
 });

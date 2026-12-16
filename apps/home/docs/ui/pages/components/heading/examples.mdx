@@ -12,8 +12,8 @@ rendered result, followed by its code.
 
 The `level` property picks the element, from `level={1}` for an `<h1>` down
 to `level={6}` for an `<h6>`. Pick the level that fits the page's outline.
-Each level has its own size, and the size gets smaller as the level goes
-down:
+The level also sets the default size and weight, which get smaller and
+lighter as the level goes down:
 
 <Preview orientation="vertical">
   <Heading level={1}>{"Settings"}</Heading>
@@ -34,37 +34,48 @@ down:
 ```
 
 - 📌 **Don't pick a level for its size.** Pick it for the outline, and change
-  the look with `size`, `className` or `style`.
+  the look with `size`, `weight`, `className` or `style`.
 
 ### Size
 
-The `size` property takes the look of the level next to it, without changing
-the element. `"larger"` looks like the level above, and `"smaller"` like the
-level below. The default is `"normal"`:
+The `size` property sets the size, without changing the element. The options
+are `"large"`, `"medium"` and `"small"`. The default depends on the level:
+`"large"` for level 1, `"medium"` for level 2, and `"small"` for levels 3
+to 6:
 
 <Preview orientation="vertical">
-  <Heading level={4} size="larger">
-    {"Larger, but still an h4"}
+  <Heading level={2} size="large">
+    {"Large, but still an h2"}
   </Heading>
-  <Heading level={4}>{"Normal h4"}</Heading>
-  <Heading level={4} size="smaller">
-    {"Smaller, but still an h4"}
+  <Heading level={2}>{"Medium, the default for an h2"}</Heading>
+  <Heading level={2} size="small">
+    {"Small, but still an h2"}
   </Heading>
 </Preview>
 
 ```tsx
-// an <h4>, at the size of level 3
-<Heading level={4} size="larger">Larger, but still an h4</Heading>
-
-// an <h4>, at its own size
-<Heading level={4}>Normal h4</Heading>
-
-// an <h4>, at the size of level 5
-<Heading level={4} size="smaller">Smaller, but still an h4</Heading>
+<Heading level={2} size="large">Large, but still an h2</Heading>
+<Heading level={2}>Medium, the default for an h2</Heading>
+<Heading level={2} size="small">Small, but still an h2</Heading>
 ```
 
-- 📌 **`"larger"` does nothing at level 1, and `"smaller"` does nothing at
-  level 6**, since there's no level beyond them.
+### Weight
+
+The `weight` property sets the font weight, without changing the element.
+The options are `"bold"` and `"semibold"`. The default depends on the level:
+`"bold"` for levels 1 to 3, and `"semibold"` for levels 4 to 6:
+
+<Preview orientation="vertical">
+  <Heading level={4} weight="bold">
+    {"Bold, but still an h4"}
+  </Heading>
+  <Heading level={4}>{"Semibold, the default for an h4"}</Heading>
+</Preview>
+
+```tsx
+<Heading level={4} weight="bold">Bold, but still an h4</Heading>
+<Heading level={4}>Semibold, the default for an h4</Heading>
+```
 
 ---
 

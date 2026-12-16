@@ -10,7 +10,7 @@ import { ToastRoot } from "./Root";
 import { styles } from "./styles.css";
 import type { ToastItem } from "./types";
 
-export function Toast({ toast }: ToastComponentProps<ToastItem>) {
+export function Toast({ toast }: Readonly<ToastComponentProps<ToastItem>>) {
   return (
     <ToastRoot
       duration={toast.duration}
@@ -21,7 +21,7 @@ export function Toast({ toast }: ToastComponentProps<ToastItem>) {
     >
       <AppIcon icon={getIconName(toast.type)} size={24} />
       <div className={styles.main}>
-        <ToastMessage level={3} size="smaller" maxNumLines={1}>
+        <ToastMessage level={3} size="small" maxNumLines={1}>
           {toast.message}
         </ToastMessage>
         {toast.description && (

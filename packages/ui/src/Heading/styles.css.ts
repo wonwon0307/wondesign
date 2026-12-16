@@ -1,39 +1,33 @@
 import { recipe } from "@vanilla-extract/recipes";
 import { tokens } from "@wondesign/tokens";
 
+export const vars = {
+  maxNumLines: "--wondesign-heading-max-num-lines",
+};
+
 const heading = recipe({
   base: {
     margin: `${tokens.spacing.lg} 0`,
     lineHeight: tokens.typography.lineHeight.heading,
     fontFamily: tokens.typography.fontFamily.normal,
+    overflowWrap: "anywhere",
     textWrap: "balance",
   },
   variants: {
-    level: {
-      1: {
+    size: {
+      large: {
         fontSize: tokens.typography.fontSize["4xl"],
-        fontWeight: tokens.typography.fontWeight.bold,
       },
-      2: {
+      medium: {
         fontSize: tokens.typography.fontSize["3xl"],
-        fontWeight: tokens.typography.fontWeight.bold,
       },
-      3: {
+      small: {
         fontSize: tokens.typography.fontSize["2xl"],
-        fontWeight: tokens.typography.fontWeight.bold,
       },
-      4: {
-        fontSize: tokens.typography.fontSize.xl,
-        fontWeight: tokens.typography.fontWeight.semibold,
-      },
-      5: {
-        fontSize: tokens.typography.fontSize.lg,
-        fontWeight: tokens.typography.fontWeight.semibold,
-      },
-      6: {
-        fontSize: tokens.typography.fontSize.md,
-        fontWeight: tokens.typography.fontWeight.semibold,
-      },
+    },
+    weight: {
+      semibold: { fontWeight: tokens.typography.fontWeight.semibold },
+      bold: { fontWeight: tokens.typography.fontWeight.bold },
     },
     tone: {
       default: {
@@ -49,10 +43,10 @@ const heading = recipe({
     clamped: {
       true: {
         display: "-webkit-box",
-        WebkitBoxOrient: "vertical",
-        overflow: "hidden",
         minWidth: 0,
-        overflowWrap: "anywhere",
+        WebkitBoxOrient: "vertical",
+        WebkitLineClamp: `var(${vars.maxNumLines})`,
+        overflow: "hidden",
         textOverflow: "ellipsis",
       },
     },

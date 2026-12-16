@@ -19,7 +19,8 @@ import { Heading } from "@wondesign/ui/Heading";
 
 ## Key Features
 
-- ✅ **Six Levels**: Each level renders its own heading element, at its own size
+- ✅ **Six Levels**: Each level renders its own heading element, with a size and weight to match
+- ✅ **Size and Weight**: Change either one, without changing the level
 - ✅ **Custom Styles**: Apply your own styles to any level
 - ✅ **Three Tones**: Default, primary and inverted colors
 - ✅ **Single Line**: Long titles are cut off after one line, or as many as you like
@@ -33,19 +34,20 @@ import { Heading } from "@wondesign/ui/Heading";
 `Heading` helps you render a title quickly, using its props. Pass the title
 as `children`, and pick a `level` that fits the page's outline, which sets
 the element.
-To make it a step larger or smaller, pass `size`. Long titles are cut off
-after one line, and `maxNumLines` allows more. For
+
+To change how it looks without changing the level, pass `size` or `weight`.
+Long titles are cut off after one line, and `maxNumLines` allows more. For
 what each prop does, refer to the
 [Examples tab](/ui/components/heading/examples).
 
 <Preview orientation="vertical">
-  <Heading level={3}>{"Settings"}</Heading>
-  <Heading level={4}>{"Billing"}</Heading>
+  <Heading level={2}>{"Settings"}</Heading>
+  <Heading level={3}>{"Billing"}</Heading>
 </Preview>
 
 ```tsx
-<Heading level={3}>Settings</Heading>
-<Heading level={4}>Billing</Heading>
+<Heading level={2}>Settings</Heading>
+<Heading level={3}>Billing</Heading>
 ```
 
 To change a heading's look beyond its props, pass `className` or `style`. For
@@ -56,6 +58,5 @@ For every prop, refer to the [API tab](/ui/components/heading/api).
 
 ## Upcoming Features
 
-- 🔜 **Weight**: Override a heading's font weight, independent of its level
 - 🔜 **Eyebrow**: A short line above a heading, like "Pricing" above "Plans for every team"
 - 🔜 **Anchor Link**: Show a link to the heading on hover, so readers can share a section

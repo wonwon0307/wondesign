@@ -7,7 +7,7 @@ import { Heading } from "@/Heading/Heading";
 
 export interface ToastMessageProps extends Props {
   level?: 2 | 3 | 4 | 5 | 6;
-  size?: "smaller" | "normal" | "larger";
+  size?: "small" | "medium" | "large";
   maxNumLines?: number;
 }
 
@@ -15,7 +15,7 @@ export function ToastMessage({
   children,
   asChild = false,
   level = 4,
-  size = "normal",
+  size = "medium",
   maxNumLines = 1,
   ...rest
 }: Readonly<ToastMessageProps>) {
