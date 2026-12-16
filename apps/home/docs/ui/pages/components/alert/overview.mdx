@@ -1,0 +1,129 @@
+import { Keyboard } from "@wondesign/ui/Keyboard";
+import { Button } from "@wondesign/ui/Button";
+import {
+  AlertBackdrop,
+  AlertClose,
+  AlertContent,
+  AlertMessage,
+  AlertProvider,
+  AlertTitle,
+  AlertTrigger,
+} from "@wondesign/ui/Alert";
+import { Preview } from "@/widgets/preview";
+
+# Alert
+
+`Alert` is an alert dialog that interrupts with an urgent message and waits
+for the user's answer. It's built on
+[Headless Alert](/foundations/headless/alert), so the open state, moving
+focus in and keeping it inside, and blocking the page behind are already
+handled.
+
+Use it when the user has to answer before they carry on, and the alert
+belongs to a trigger, like a delete button. To show an alert from anywhere,
+without a trigger, use [Alerter](/ui/components/alerter) instead. For
+messages that don't need an answer, use [Toast](/ui/toast) instead.
+
+There's no ready-made `Alert`. Build it from its parts, or use them to build
+your own components for [Alerter](/ui/components/alerter).
+
+```tsx
+import {
+  AlertProvider,
+  AlertTrigger,
+  AlertBackdrop,
+  AlertContent,
+  AlertTitle,
+  AlertMessage,
+  AlertClose,
+} from "@wondesign/ui/Alert";
+```
+
+---
+
+## Key Features
+
+- ✅ **Composable**: Put the styled parts together, with your own buttons
+- ✅ **Accessible by Default**: Announced as an alert dialog, named by its title and described by its message
+- ✅ **Focus Management**: Moves focus in when it opens, keeps it inside, and returns it when it closes
+- ✅ **Blocks the Page**: The page behind can't be clicked, focused or scrolled while it's open
+- ✅ **Closes on Esc**: <Keyboard>Esc</Keyboard> closes it, like a cancel button
+
+---
+
+## Usage
+
+Put `AlertTrigger`, `AlertBackdrop` and `AlertContent` inside
+`AlertProvider`. Inside the content, add an `AlertTitle` to name it, an
+`AlertMessage` to describe it, and `AlertClose` buttons to answer it.
+
+`AlertTrigger` and `AlertClose` are buttons already. To put your own button
+there, pass `asChild`, so it doesn't end up as a button inside a button. For
+what each prop does, refer to the
+[Examples tab](/ui/components/alert/examples).
+
+<Preview>
+  <AlertProvider>
+    <AlertTrigger asChild>
+      <Button variant="destructive">{"Delete project"}</Button>
+    </AlertTrigger>
+    <AlertBackdrop />
+    <AlertContent>
+      <AlertTitle>{"Delete this project?"}</AlertTitle>
+      <AlertMessage>{"Every file in it is deleted too."}</AlertMessage>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "flex-end",
+          gap: "var(--spacing-sm)",
+        }}
+      >
+        <AlertClose variant="secondary" outlined>
+          {"Cancel"}
+        </AlertClose>
+        <AlertClose variant="destructive">{"Delete"}</AlertClose>
+      </div>
+    </AlertContent>
+  </AlertProvider>
+</Preview>
+
+```tsx
+<AlertProvider>
+  <AlertTrigger asChild>
+    <Button variant="destructive">Delete project</Button>
+  </AlertTrigger>
+  <AlertBackdrop />
+  <AlertContent>
+    <AlertTitle>Delete this project?</AlertTitle>
+    <AlertMessage>Every file in it is deleted too.</AlertMessage>
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "flex-end",
+        gap: "var(--spacing-sm)",
+      }}
+    >
+      <AlertClose variant="secondary" outlined>
+        Cancel
+      </AlertClose>
+      <AlertClose variant="destructive" onClick={deleteProject}>
+        Delete
+      </AlertClose>
+    </div>
+  </AlertContent>
+</AlertProvider>
+```
+
+Each part except `AlertProvider` takes `className` and `style`. To change the
+content's or the backdrop's look beyond them, pass `reset` and style it
+yourself, as shown in [Content](/ui/components/alert/examples#content). For
+every prop, refer to the [API tab](/ui/components/alert/api).
+
+---
+
+## Known Issues
+
+- 🐞 **Inherited from Headless Alert**: The parts are built on
+  [Headless Alert](/foundations/headless/alert), so they share its
+  [known issues](/foundations/headless/alert#known-issues), like the page
+  shifting sideways while it's open.

@@ -1,0 +1,197 @@
+# API
+
+```ts
+import {
+  AlertProvider,
+  AlertTrigger,
+  AlertBackdrop,
+  AlertContent,
+  AlertTitle,
+  AlertMessage,
+  AlertClose,
+  useAlert,
+  type AlertProps,
+  type AlertTriggerProps,
+  type AlertBackdropProps,
+  type AlertContentProps,
+  type AlertTitleProps,
+  type AlertMessageProps,
+  type AlertCloseProps,
+} from "@wondesign/ui/Alert";
+```
+
+---
+
+## Components
+
+For what each prop does, refer to the
+[Examples tab](/ui/components/alert/examples).
+
+### AlertProvider
+
+Renders no element of its own. It's the
+[Headless Alert](/foundations/headless/alert/api#provider) provider, as it
+is.
+
+**Props**
+
+```ts
+interface AlertProps {
+  children: React.ReactNode;
+  isOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  defaultOpen?: boolean; // defaults to `false`
+  keepMounted?: boolean; // defaults to `false`
+  disablePortal?: boolean; // defaults to `false`
+  disableEscapeKey?: boolean; // defaults to `false`
+  initialFocusRef?: React.RefObject<HTMLElement | null>;
+  returnFocusRef?: React.RefObject<HTMLElement | null>;
+}
+```
+
+### AlertTrigger
+
+Renders a [Pressable](/ui/components/pressable), or your own element with
+`asChild`. It accepts all props of
+[Headless Alert's trigger](/foundations/headless/alert/api#trigger).
+
+**Props**
+
+```ts
+interface AlertTriggerProps {
+  children: React.ReactNode;
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  asChild?: boolean; // defaults to `false`
+  isDisabled?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+**Data Attributes**
+
+```ts
+"data-state": "open" | "closed";
+"data-disabled": "true" | undefined; // present when disabled
+```
+
+### AlertBackdrop
+
+Renders a `<div>` in a portal at the end of `<body>`. It accepts all props
+of [Headless Alert's backdrop](/foundations/headless/alert/api#backdrop).
+
+**Props**
+
+```ts
+interface AlertBackdropProps {
+  children?: React.ReactNode;
+  reset?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+**Data Attributes**
+
+```ts
+"data-state": "open" | "closed";
+```
+
+### AlertContent
+
+Renders a `<div>` with the `alertdialog` role, in a portal at the end of
+`<body>`. It accepts all props of
+[Headless Alert's content](/foundations/headless/alert/api#content).
+
+**Props**
+
+```ts
+interface AlertContentProps {
+  children: React.ReactNode;
+  centralize?: boolean; // defaults to `false`
+  reset?: boolean; // defaults to `false`
+  asChild?: boolean; // defaults to `false`
+  "aria-label"?: string; // defaults to `"Alert"`
+  // ...
+}
+```
+
+**Data Attributes**
+
+```ts
+"data-state": "open" | "closed";
+```
+
+### AlertTitle
+
+Renders a [Title](/ui/components/title) in an `<h2>`, or your own element
+with `asChild`. It accepts all props of
+[Headless Alert's title](/foundations/headless/alert/api#title).
+
+**Props**
+
+```ts
+interface AlertTitleProps {
+  children: React.ReactNode;
+  size?: "small" | "medium" | "large"; // defaults to `"medium"`
+  weight?: "semibold" | "bold"; // defaults to `"semibold"`
+  tone?: "default" | "primary"; // defaults to `"default"`
+  asChild?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+### AlertMessage
+
+Renders a [Description](/ui/components/description), or your own element
+with `asChild`. It accepts all props of
+[Headless Alert's message](/foundations/headless/alert/api#message).
+
+**Props**
+
+```ts
+interface AlertMessageProps {
+  children: React.ReactNode;
+  size?: "small" | "medium" | "large"; // defaults to `"medium"`
+  tone?: "default" | "muted"; // defaults to `"muted"`
+  asChild?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+### AlertClose
+
+Renders a [Button](/ui/components/button), or your own element with
+`asChild`. It accepts all props of
+[Headless Alert's close](/foundations/headless/alert/api#close).
+
+**Props**
+
+```ts
+interface AlertCloseProps {
+  children: React.ReactNode;
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  variant?: "primary" | "secondary" | "destructive"; // defaults to `"primary"`
+  size?: "small" | "medium" | "large"; // defaults to `"medium"`
+  outlined?: boolean; // defaults to `false`
+  stretch?: boolean; // defaults to `false`
+  asChild?: boolean; // defaults to `false`
+  isDisabled?: boolean; // defaults to `false`
+  isLoading?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+**Data Attributes**
+
+```ts
+"data-disabled": "true" | undefined; // present when disabled
+"data-loading": "true" | undefined; // present when loading
+```
+
+---
+
+## Hooks
+
+### useAlert
+
+Reads the state of the nearest alert, and opens or closes it. It's the
+[Headless Alert](/foundations/headless/alert/api#usealert) hook, as it is.

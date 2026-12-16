@@ -3,6 +3,7 @@ import { vanillaExtractPlugin } from "@vanilla-extract/rollup-plugin";
 
 const clientComponentPaths = new Set([
   "Alert/index.mjs",
+  "Alerter/index.mjs",
   "CodeBlock/index.mjs",
   "Keyboard/index.mjs",
   "Navbar/index.mjs",
@@ -13,7 +14,7 @@ const clientComponentPaths = new Set([
 
 export default defineConfig([
   {
-    entry: ["src/*/index.ts"],
+    entry: ["src/*/index.ts", "src/*/store.ts"],
     plugins: [vanillaExtractPlugin()],
     format: ["esm"],
     dts: true,

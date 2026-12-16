@@ -2,11 +2,11 @@ import type { AlertComponentProps } from "@wondesign/alert";
 import { AlertProvider } from "@wondesign/headless/Alert";
 import { AppIcon } from "@wondesign/icons";
 
-import { AlertBackdrop } from "./Backdrop";
-import { AlertClose } from "./Close";
-import { AlertContent } from "./Content";
-import { AlertMessage } from "./Message";
-import { AlertTitle } from "./Title";
+import { AlertBackdrop } from "@/Alert/Backdrop";
+import { AlertClose } from "@/Alert/Close";
+import { AlertContent } from "@/Alert/Content";
+import { AlertMessage } from "@/Alert/Message";
+import { AlertTitle } from "@/Alert/Title";
 import { RemoveControl } from "./RemoveControl";
 import { styles } from "./styles.css";
 import type { AlertItem } from "./types";
@@ -29,9 +29,7 @@ export function Alert({ alert }: Readonly<AlertComponentProps<AlertItem>>) {
           )}
           <AlertTitle size="small">{alert.title}</AlertTitle>
         </div>
-        <AlertMessage size="small" className={styles.description}>
-          {alert.message}
-        </AlertMessage>
+        <AlertMessage size="small">{alert.message}</AlertMessage>
         <div className={styles.buttons({ centralize })}>
           <AlertClose
             variant={variant}

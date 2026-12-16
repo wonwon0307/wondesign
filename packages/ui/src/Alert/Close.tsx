@@ -10,7 +10,6 @@ export interface AlertCloseProps extends Props {
   size?: "small" | "medium" | "large";
   outlined?: boolean;
   stretch?: boolean;
-  reset?: boolean;
 }
 
 export function AlertClose({
@@ -20,15 +19,18 @@ export function AlertClose({
   outlined = false,
   stretch = false,
   size = "medium",
-  reset = false,
+  isDisabled = false,
+  isLoading = false,
   ...rest
 }: Readonly<AlertCloseProps>) {
   return (
-    <Close {...rest} asChild={!reset || asChild}>
-      {reset ? (
+    <Close {...rest} isDisabled={isDisabled} isLoading={isLoading} asChild>
+      {asChild ? (
         children
       ) : (
         <Button
+          isDisabled={isDisabled}
+          isLoading={isLoading}
           variant={variant}
           outlined={outlined}
           stretch={stretch}

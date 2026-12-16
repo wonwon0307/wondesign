@@ -7,7 +7,7 @@ import { Description } from "@/Description/Description";
 
 export interface AlertMessageProps extends Props {
   size?: "small" | "medium" | "large";
-  tone?: "default" | "muted" | "inverted";
+  tone?: "default" | "muted";
 }
 
 export function AlertMessage({
@@ -22,13 +22,7 @@ export function AlertMessage({
       {asChild ? (
         children
       ) : (
-        <Description
-          as="span"
-          size={size}
-          tone={tone}
-          maxNumLines={2}
-          lineLength="full"
-        >
+        <Description as="span" size={size} tone={tone} lineLength="full">
           {children}
         </Description>
       )}

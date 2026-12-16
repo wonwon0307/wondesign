@@ -1,6 +1,6 @@
 "use client";
 
-import { showAlert, showConfirm } from "@wondesign/ui/Alert";
+import { showAlert, showConfirm } from "@wondesign/ui/Alerter";
 import { type IconName } from "@wondesign/ui/AppIcon";
 import { Button } from "@wondesign/ui/Button";
 
@@ -11,7 +11,7 @@ interface Props {
   description: string;
   icon?: IconName;
   centralize?: boolean;
-  variant?: "primary" | "secondary" | "destructive";
+  variant?: "primary" | "destructive";
   closeLabel?: string;
   confirmLabel?: string;
   cancelLabel?: string;

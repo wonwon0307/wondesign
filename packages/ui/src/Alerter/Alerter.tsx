@@ -7,7 +7,7 @@ function Alerter({
   AlertComponent = Alert,
   ConfirmComponent = Confirm,
   ...rest
-}: AlerterProps) {
+}: Readonly<AlerterProps>) {
   return (
     <Component
       {...rest}
