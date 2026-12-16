@@ -1,6 +1,11 @@
 import { addItem } from "./store";
+import type {
+  BaseAlertOptions,
+  BaseConfirmOptions,
+  BasePromptOptions,
+} from "./types";
 
-export function addAlert<T extends object>(
+export function addAlert<T extends BaseAlertOptions>(
   title: string,
   message: string,
   options?: T,
@@ -10,7 +15,7 @@ export function addAlert<T extends object>(
   });
 }
 
-export function addConfirm<T extends object>(
+export function addConfirm<T extends BaseConfirmOptions>(
   title: string,
   message: string,
   options?: T,
@@ -26,7 +31,7 @@ export function addConfirm<T extends object>(
   });
 }
 
-export function addPrompt<T extends object>(
+export function addPrompt<T extends BasePromptOptions>(
   title: string,
   message: string,
   options?: T,

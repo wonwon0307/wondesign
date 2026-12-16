@@ -55,7 +55,7 @@ export function addItem<T extends object>(
   if (globalThis.window === undefined || typeof document === "undefined") {
     if (process.env.NODE_ENV !== "production") {
       console.warn(
-        "[WonDesign Alert] Alert cannot be shown in a non-browser environment. Ignoring alert...",
+        "[WonDesign Feedback] Alert cannot be shown in a non-browser environment. Ignoring alert...",
       );
     }
 
