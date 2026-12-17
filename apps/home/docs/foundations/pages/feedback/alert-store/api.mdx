@@ -1,0 +1,187 @@
+# API
+
+```ts
+import {
+  // imperative APIs
+  addAlert,
+  addConfirm,
+  addPrompt,
+  clearAlerts,
+  // hook
+  useAlertStore,
+  // types
+  type BaseAlertOptions,
+  type BaseConfirmOptions,
+  type BasePromptOptions,
+  type BaseAlertItem,
+  type BaseConfirmItem,
+  type BasePromptItem,
+  type BaseItem,
+  type AlertComponentProps,
+  type ConfirmComponentProps,
+  type PromptComponentProps,
+} from "@wondesign/feedback/alert";
+```
+
+---
+
+## Imperative APIs
+
+Functions that add items to the store or clear it. They aren't hooks, so
+they can be called from any code that runs in the browser.
+
+### addAlert
+
+Adds an alert to the store. Returns a promise that resolves once it's
+answered.
+
+```ts
+function addAlert<T extends BaseAlertOptions>(
+  title: string,
+  message: string,
+  options?: T,
+): Promise<void>;
+```
+
+### addConfirm
+
+Adds a confirm to the store. Returns a promise of the answer, or `false` if
+it's closed without one.
+
+```ts
+function addConfirm<T extends BaseConfirmOptions>(
+  title: string,
+  message: string,
+  options?: T,
+): Promise<boolean>;
+```
+
+### addPrompt
+
+Adds a prompt to the store. Returns a promise of the answer, or `null` if
+it's closed without one.
+
+```ts
+function addPrompt<T extends BasePromptOptions>(
+  title: string,
+  message: string,
+  options?: T,
+): Promise<string | null>;
+```
+
+### clearAlerts
+
+Removes every item right away, without their closing animations. Each
+unanswered item resolves as if it's cancelled: an alert resolves, a confirm
+resolves to `false`, and a prompt to `null`.
+
+```ts
+function clearAlerts(): void;
+```
+
+---
+
+## Hooks
+
+The hook that reads the store.
+
+### useAlertStore
+
+Returns the first item in the store, or `null` when there's none.
+
+```ts
+function useAlertStore<T extends BaseItem = BaseItem>(): T | null;
+```
+
+---
+
+## Types
+
+The types your own options, items and components build on.
+
+### Options
+
+The options each add function takes. Your own options extend them.
+
+```ts
+interface BaseAlertOptions {
+  closeLabel?: string;
+}
+
+interface BaseConfirmOptions {
+  confirmLabel?: string;
+  cancelLabel?: string;
+}
+
+interface BasePromptOptions {
+  confirmLabel?: string;
+  cancelLabel?: string;
+  defaultValue?: string;
+  placeholder?: string;
+}
+```
+
+### Items
+
+An item as `useAlertStore` returns it. The options passed to the add
+function are added to it as they are, so your own items extend these with
+the same options.
+
+```ts
+interface BaseAlertItem {
+  type: "alert";
+  id: number;
+  isOpen: boolean;
+  title: string;
+  message: string;
+  closeLabel?: string;
+  dismiss: () => void;
+  remove: () => void;
+}
+
+interface BaseConfirmItem {
+  type: "confirm";
+  id: number;
+  isOpen: boolean;
+  title: string;
+  message: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  dismiss: (result?: boolean) => void; // `result` defaults to `false`
+  remove: (result?: boolean) => void; // `result` defaults to `false`
+}
+
+interface BasePromptItem {
+  type: "prompt";
+  id: number;
+  isOpen: boolean;
+  title: string;
+  message: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  defaultValue?: string;
+  placeholder?: string;
+  dismiss: (result?: string | null) => void; // `result` defaults to `null`
+  remove: (result?: string | null) => void; // `result` defaults to `null`
+}
+
+type BaseItem = BaseAlertItem | BaseConfirmItem | BasePromptItem;
+```
+
+### Component Props
+
+The props for your own components, one per item type.
+
+```ts
+interface AlertComponentProps<T extends BaseAlertItem = BaseAlertItem> {
+  alert: T;
+}
+
+interface ConfirmComponentProps<T extends BaseConfirmItem = BaseConfirmItem> {
+  confirm: T;
+}
+
+interface PromptComponentProps<T extends BasePromptItem = BasePromptItem> {
+  prompt: T;
+}
+```

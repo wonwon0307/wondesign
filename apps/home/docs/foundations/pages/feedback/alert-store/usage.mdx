@@ -1,0 +1,139 @@
+import { AlertDemo } from "@/widgets/demos";
+import { Preview } from "@/widgets/preview";
+
+# Usage
+
+The imperative APIs, `addAlert`, `addConfirm` and `addPrompt`, can be called
+from any code that runs in the browser, like an event handler, an effect, or
+a plain function outside React. If you've wrapped them in APIs of your own,
+call those the same way, from anywhere in your app.
+
+Each returns a promise of the answer. **On the server, they add nothing, and
+resolve right away as if they're cancelled**, and only log a warning in
+development.
+
+The examples below call `showAlert`, `showConfirm` and `showPrompt`, the APIs
+from the examples in [Setup](/foundations/feedback/alert-store/setup#apis).
+
+---
+
+## Alerts
+
+An alert shows a message with a single button to close it. Await it to run
+code once it's closed. Pass the title first, the message second, and your
+options third, as in the example below with `closeLabel`:
+
+<Preview>
+  <AlertDemo
+    type="alert"
+    label="Default"
+    title="Session ended"
+    description="Please sign in again."
+  />
+  <AlertDemo
+    type="alert"
+    label="Custom label"
+    title="Session ended"
+    description="Please sign in again."
+    closeLabel="Sign in"
+  />
+</Preview>
+
+```ts
+import { showAlert } from "./showAlert";
+
+await showAlert("Session ended", "Please sign in again.");
+
+await showAlert("Session ended", "Please sign in again.", {
+  closeLabel: "Sign in",
+});
+```
+
+---
+
+## Confirms
+
+A confirm asks the user to confirm or cancel. Its promise resolves to `true`
+when confirmed, and `false` when cancelled. Pass the title first, the message
+second, and your options third, as in the example below with `icon`,
+`confirmLabel` and `cancelLabel`:
+
+<Preview>
+  <AlertDemo
+    type="confirm"
+    label="Default"
+    title="Delete this draft?"
+    description="This can't be undone."
+    icon="check"
+  />
+  <AlertDemo
+    type="confirm"
+    label="Custom labels"
+    title="Delete this draft?"
+    description="This can't be undone."
+    icon="check"
+    confirmLabel="Delete"
+    cancelLabel="Keep"
+  />
+</Preview>
+
+```tsx
+import { AppIcon } from "@wondesign/ui/AppIcon";
+import { showConfirm } from "./showConfirm";
+
+const confirmed = await showConfirm(
+  "Delete this draft?",
+  "This can't be undone.",
+  { icon: <AppIcon icon="check" /> },
+);
+
+const confirmed = await showConfirm(
+  "Delete this draft?",
+  "This can't be undone.",
+  {
+    icon: <AppIcon icon="check" />,
+    confirmLabel: "Delete",
+    cancelLabel: "Keep",
+  },
+);
+```
+
+---
+
+## Prompts
+
+A prompt asks the user for a text answer. Its promise resolves to the text
+entered when confirmed, and `null` when cancelled. Pass the title first, the
+message second, and your options third, as in the example below with
+`defaultValue` and `placeholder`:
+
+```ts
+import { showPrompt } from "./showPrompt";
+
+export async function renameFile(file: File) {
+  const name = await showPrompt("Rename file", "Enter a new name.", {
+    defaultValue: file.name,
+    placeholder: "e.g. report.pdf",
+  });
+
+  if (name !== null) await api.rename(file, name);
+}
+```
+
+---
+
+## Clearing Alerts
+
+`clearAlerts` removes every item right away, the one showing and the ones
+waiting, without their closing animations. Each unanswered item resolves as
+if it's cancelled. Call it when the alerts no longer apply, like on sign-out.
+
+```ts
+import { clearAlerts } from "@wondesign/feedback/alert";
+
+export async function signOut() {
+  await api.signOut();
+  clearAlerts();
+  router.push("/sign-in");
+}
+```
