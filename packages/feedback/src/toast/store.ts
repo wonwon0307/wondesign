@@ -36,7 +36,7 @@ function deleteToast(id: number): void {
 
 export function addToast<T extends InternalOptions>(
   message: string,
-  options?: T,
+  options: T,
 ): void {
   if (globalThis.window === undefined || typeof document === "undefined") {
     if (process.env.NODE_ENV !== "production") {
@@ -47,7 +47,7 @@ export function addToast<T extends InternalOptions>(
     return;
   }
 
-  const { duration = 5000, type = "default", ...rest } = options ?? {};
+  const { duration = 5000, type = "default", ...rest } = options;
 
   if (duration < 0) {
     if (process.env.NODE_ENV !== "production") {
