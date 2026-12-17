@@ -34,6 +34,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
+  "devDependencies": {
+    "react-dom": "catalog:"
+  },
   "peerDependencies": {
     "react": "^19.2"
   }
