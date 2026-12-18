@@ -1,7 +1,7 @@
 import type {
-  ToastItem as Item,
-  ToastOptions as Options,
-} from "@wondesign/toast";
+  BaseToastItem,
+  BaseToastOptions,
+} from "@wondesign/feedback/toast";
 
 import { type ButtonVariant } from "@/Button/Button";
 
@@ -11,10 +11,10 @@ export interface ToastAction {
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
-export interface ToastOptions extends Options {
+export interface ToastOptions extends BaseToastOptions {
   action?: ToastAction;
 }
 
-export interface ToastItem extends Item {
+export interface ToastItem extends BaseToastItem {
   action?: ToastAction;
 }

@@ -1,16 +1,68 @@
+import { useEffect } from "react";
 import {
-  Toaster as Component,
-  type ToasterProps as Props,
-} from "@wondesign/toast";
+  clearToasts,
+  useToastStore,
+  type ToastComponentProps,
+  type ToastPosition,
+} from "@wondesign/feedback/toast";
+import { ToastArea, type ToastAreaProps } from "@wondesign/headless/Toast";
 
 import { Toast } from "./Toast";
+import { styles } from "./styles.css";
 import type { ToastItem } from "./types";
 
-export type ToasterProps = Props<ToastItem>;
+export interface ToasterProps extends Omit<
+  ToastAreaProps,
+  "children" | "asChild"
+> {
+  ToastComponent?: React.ComponentType<ToastComponentProps<ToastItem>>;
+  defaultPosition?: ToastPosition;
+  maxPerPosition?: number;
+}
+
+let mountedToasters = 0;
+
+const positions = [
+  "top-left",
+  "top-center",
+  "top-right",
+  "bottom-left",
+  "bottom-center",
+  "bottom-right",
+] as ToastPosition[];
 
 export function Toaster({
   ToastComponent = Toast,
+  defaultPosition = "bottom-right",
+  maxPerPosition = 3,
   ...rest
 }: Readonly<ToasterProps>) {
-  return <Component {...rest} ToastComponent={ToastComponent} />;
+  const toasts = useToastStore<ToastItem>({ defaultPosition, maxPerPosition });
+
+  useEffect(() => {
+    mountedToasters++;
+
+    if (mountedToasters > 1 && process.env.NODE_ENV !== "production") {
+      console.warn(
+        "[WonDesign UI] More than one Toaster mounted. This may lead to unexpected behavior.",
+      );
+    }
+
+    return () => {
+      clearToasts();
+      mountedToasters--;
+    };
+  }, []);
+
+  return (
+    <ToastArea {...rest}>
+      {positions.map((position) => (
+        <div key={position} className={styles.group({ position })}>
+          {toasts[position].map((toast) => (
+            <ToastComponent key={toast.id} toast={toast} />
+          ))}
+        </div>
+      ))}
+    </ToastArea>
+  );
 }

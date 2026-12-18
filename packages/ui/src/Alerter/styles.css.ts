@@ -1,25 +1,34 @@
+import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { tokens } from "@wondesign/tokens";
+
+const content = style({
+  padding: 0,
+  paddingTop: tokens.spacing.lg,
+});
 
 const header = recipe({
   base: {
     display: "flex",
     padding: `0 ${tokens.spacing.xl}`,
+    paddingTop: tokens.spacing.md,
+    gap: tokens.spacing.md,
   },
   variants: {
     centralize: {
       true: {
         flexDirection: "column",
         alignItems: "center",
-        paddingTop: tokens.spacing.xl,
       },
       false: {
         flexDirection: "row",
-        paddingTop: tokens.spacing.md,
-        gap: tokens.spacing.md,
       },
     },
   },
+});
+
+const description = style({
+  padding: `0 ${tokens.spacing.xl}`,
 });
 
 const icon = recipe({
@@ -27,7 +36,7 @@ const icon = recipe({
   variants: {
     variant: {
       primary: {
-        color: tokens.colors.primary,
+        color: tokens.colors.text,
       },
       secondary: {
         color: tokens.colors.text,
@@ -63,4 +72,4 @@ const buttons = recipe({
   },
 });
 
-export const styles = { header, icon, buttons };
+export const styles = { content, header, description, icon, buttons };

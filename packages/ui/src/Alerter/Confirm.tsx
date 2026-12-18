@@ -1,4 +1,4 @@
-import type { ConfirmComponentProps } from "@wondesign/alert";
+import type { ConfirmComponentProps } from "@wondesign/feedback/alert";
 import { AlertProvider } from "@wondesign/headless/Alert";
 import { AppIcon } from "@wondesign/icons";
 
@@ -15,7 +15,7 @@ export function Confirm({
   confirm,
 }: Readonly<ConfirmComponentProps<ConfirmItem>>) {
   const centralize = confirm.centralize ?? false;
-  const variant = confirm.variant ?? "secondary";
+  const variant = confirm.variant ?? "primary";
 
   const handleConfirm = () => {
     confirm.dismiss(true);
@@ -24,34 +24,28 @@ export function Confirm({
   return (
     <AlertProvider isOpen={confirm.isOpen} onOpenChange={confirm.dismiss}>
       <AlertBackdrop />
-      <AlertContent centralize={centralize}>
+      <AlertContent centralize={centralize} className={styles.content}>
         <div className={styles.header({ centralize })}>
           {confirm.icon && (
             <AppIcon
               icon={confirm.icon}
               size={24}
-              className={styles.icon({
-                variant,
-              })}
+              className={styles.icon({ variant })}
             />
           )}
-          <AlertTitle size="small">{confirm.title}</AlertTitle>
+          <AlertTitle>{confirm.title}</AlertTitle>
         </div>
-        <AlertMessage size="small">{confirm.message}</AlertMessage>
+        <AlertMessage className={styles.description}>
+          {confirm.message}
+        </AlertMessage>
         <div className={styles.buttons({ centralize })}>
-          <AlertClose
-            variant="secondary"
-            outlined
-            stretch={centralize}
-            size="small"
-          >
+          <AlertClose variant="secondary" outlined stretch={centralize}>
             {confirm.cancelLabel}
           </AlertClose>
           <AlertClose
             variant={variant}
             stretch={centralize}
             onClick={handleConfirm}
-            size="small"
           >
             {confirm.confirmLabel}
           </AlertClose>

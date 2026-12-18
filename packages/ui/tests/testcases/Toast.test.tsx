@@ -67,13 +67,17 @@ describe("Toast", () => {
     expect(getByText("Test info toast")).toBeTruthy();
     expect(getByText("Test success toast")).toBeTruthy();
     expect(getByText("Test warning toast")).toBeTruthy();
-    expect(getByText("Test error toast")).toBeTruthy();
+
+    // max 3
+    expect(queryByText("Test error toast")).toBeNull();
 
     act(() => vi.advanceTimersByTime(5000));
     expect(queryByText("Test info toast")).toBeNull();
     expect(queryByText("Test success toast")).toBeNull();
     expect(queryByText("Test warning toast")).toBeNull();
-    expect(queryByText("Test error toast")).toBeNull();
+
+    // waiting toast shows up
+    expect(getByText("Test error toast")).toBeTruthy();
   });
 
   it("renders custom toast correctly", () => {

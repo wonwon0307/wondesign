@@ -1,0 +1,56 @@
+---
+title: Feedback
+description: Stores for alerts, confirms, prompts and toasts shown from anywhere in your app, with a React hook each to render them your own way.
+---
+
+import { Callout } from "@wondesign/ui/Callout";
+import { PackageInfo } from "@/entities/package";
+
+<PackageInfo name="@wondesign/feedback" relPath="packages/feedback">
+  `@wondesign/feedback` holds the stores behind alerts and toasts: functions to
+  show them from anywhere in your app, and a React hook to read them. They hold
+  no markup and no styles, so how and where they're rendered is up to you.
+</PackageInfo>
+
+---
+
+## Installation
+
+```bash
+pnpm add @wondesign/feedback
+```
+
+<Callout variant="warning" title="Requires React 19.2">
+  `@wondesign/feedback` needs React 19.2 or later.
+</Callout>
+
+---
+
+## Key Features
+
+- ✅ **Call From Anywhere**: Show an alert or a toast with one function call, from any code in the browser
+- ✅ **Awaitable**: Await the user's answer to an alert, like the browser's own confirm
+- ✅ **Your Own Options**: Every option you pass reaches your components, fully typed
+- ✅ **Behavior Only**: No markup and no styles, so the stores fit any design system
+- ✅ **Safe on the Server**: Reads as empty on the server, and shows nothing there
+
+---
+
+## Stores
+
+Each store is imported from its own path.
+
+- ⭐ **[Alert Store](/foundations/feedback/alert-store)** — Alerts, confirms and prompts that wait for the user's answer, one at a time.
+- ⭐ **[Toast Store](/foundations/feedback/toast-store)** — Short messages that close on their own, grouped by position.
+
+---
+
+## Upcoming Features
+
+- 🔜 **Alert Priority**: Show an urgent alert before the ones already waiting
+- 🔜 **Close Alerts From Code**: Close an alert once it no longer applies, like a "Session expired" alert after signing back in
+- 🔜 **Update Toasts in Place**: Change a toast's message or type while it's showing, like "Uploading…" turning into "Uploaded"
+- 🔜 **Promise Toasts**: Show a loading toast while a promise runs, then a success or error toast once it settles
+- 🔜 **Close Toasts From Code**: Close a specific toast once it no longer applies, like an "Offline" toast when the connection is back
+- 🔜 **Dismiss All Toasts**: Close every toast at once, with their closing animations
+- 🔜 **Newest Toasts First**: Show new toasts right away when a position is full, instead of waiting their turn

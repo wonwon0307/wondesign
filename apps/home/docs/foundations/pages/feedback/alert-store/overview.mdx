@@ -1,0 +1,37 @@
+# Imperative Alerts
+
+`@wondesign/feedback/alert` shows alerts, confirms and prompts from anywhere
+in your app, and lets you await the user's answer. It holds the items and
+gives you a hook to read them, so how they look and where they're rendered is
+up to you.
+
+Use it for urgent messages the user has to answer before they carry on, like
+confirming a destructive action. `@wondesign/ui` comes with a styled version
+ready to use, [Alerter](/ui/components/alerter). For messages that don't need
+an answer, use the [Toast Store](/foundations/feedback/toast-store) instead.
+
+```tsx
+import {
+  addAlert,
+  addConfirm,
+  addPrompt,
+  useAlertStore,
+} from "@wondesign/feedback/alert";
+```
+
+---
+
+## Key Features
+
+- ✅ **Call From Anywhere**: Show an item with one function call, from any code in the browser
+- ✅ **Your Own Look**: Render items with your own components, wherever you like
+- ✅ **Your Own Options**: Every option you pass reaches your components, fully typed
+- ✅ **Awaitable**: Await the user's answer, like the browser's own confirm
+- ✅ **One at a Time**: Items added while another is open wait their turn, in order
+- ✅ **Safe on the Server**: Reads as empty on the server, and adds nothing there
+
+---
+
+## Used By
+
+- 🧩 **Alerter** in [`@wondesign/ui`](/ui/components/alerter)

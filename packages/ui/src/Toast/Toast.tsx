@@ -1,7 +1,7 @@
 import { useEffect } from "react";
+import type { ToastComponentProps, ToastType } from "@wondesign/feedback/toast";
 import { useToast } from "@wondesign/headless/Toast";
 import { AppIcon, type IconName } from "@wondesign/icons";
-import type { ToastComponentProps, ToastType } from "@wondesign/toast";
 
 import { ToastClose } from "./Close";
 import { ToastDescription } from "./Description";

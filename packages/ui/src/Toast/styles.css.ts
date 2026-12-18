@@ -2,6 +2,50 @@ import { keyframes, style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { colorWithOpacity, mediaQueries, tokens } from "@wondesign/tokens";
 
+const group = recipe({
+  base: {
+    display: "flex",
+    gap: tokens.spacing.md,
+    position: "fixed",
+  },
+  variants: {
+    position: {
+      "top-left": {
+        flexDirection: "column-reverse",
+        top: tokens.spacing.layoutSmall,
+        left: tokens.spacing.layoutSmall,
+      },
+      "bottom-left": {
+        flexDirection: "column",
+        bottom: tokens.spacing.layoutSmall,
+        left: tokens.spacing.layoutSmall,
+      },
+      "top-center": {
+        flexDirection: "column-reverse",
+        top: tokens.spacing.layoutSmall,
+        left: "50%",
+        transform: "translateX(-50%)",
+      },
+      "bottom-center": {
+        flexDirection: "column",
+        bottom: tokens.spacing.layoutSmall,
+        left: "50%",
+        transform: "translateX(-50%)",
+      },
+      "top-right": {
+        flexDirection: "column-reverse",
+        top: tokens.spacing.layoutSmall,
+        right: tokens.spacing.layoutSmall,
+      },
+      "bottom-right": {
+        flexDirection: "column",
+        bottom: tokens.spacing.layoutSmall,
+        right: tokens.spacing.layoutSmall,
+      },
+    },
+  },
+});
+
 const slideUpEnter = keyframes({
   from: { transform: "translateY(100%)", opacity: 0 },
   to: { transform: "translateY(0)", opacity: 1 },
@@ -153,4 +197,4 @@ const main = style({
   gap: tokens.spacing.sm,
 });
 
-export const styles = { toast, main, defaultToast };
+export const styles = { group, toast, main, defaultToast };

@@ -14,7 +14,7 @@ const clientComponentPaths = new Set([
 
 export default defineConfig([
   {
-    entry: ["src/*/index.ts", "src/*/store.ts"],
+    entry: ["src/*/index.ts"],
     plugins: [vanillaExtractPlugin()],
     format: ["esm"],
     dts: true,

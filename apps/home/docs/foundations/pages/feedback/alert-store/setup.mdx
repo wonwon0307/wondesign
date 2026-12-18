@@ -1,0 +1,270 @@
+# Setup
+
+Showing alerts with the store takes building your components and reading the
+store. You can also extend it with options of your own. Set it up once, then
+call your APIs from anywhere, as
+[Usage](/foundations/feedback/alert-store/usage) shows.
+
+---
+
+## Build Your Components
+
+Build components to render the items with a look of your own. WonDesign
+provides a props type for each, `AlertComponentProps`,
+`ConfirmComponentProps` and `PromptComponentProps`, to type them with.
+
+Every item comes with a `type`, which is `"alert"`, `"confirm"` or
+`"prompt"`, so you'll usually need one component for each. It also comes with its `id`, `isOpen`,
+`title`, `message` and the options you've passed to your APIs, all for your
+components to handle themselves.
+
+Building your components with [Headless Alert](/foundations/headless/alert)
+is strongly recommended, since it follows the
+[WAI-ARIA Alert Dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/)
+for you.
+
+Make sure your components:
+
+- 🔹 **Pass `isOpen` as the open state**: It starts as `true` and switches to
+  `false` once the item is dismissed.
+- 🔹 **Call `dismiss` to answer**: Pass it the answer, like `true` on a
+  confirm or the text on a prompt. It starts closing the item, but keeps it
+  in place while it animates out.
+- 🔹 **Call `remove` once the closing animation ends**: It takes the item
+  away, so the next one can show. An item that's never removed **blocks the
+  ones waiting** behind it.
+- 🔹 **Give the default options a fallback**: They come with the item only if
+  they were passed.
+
+```tsx
+import { useEffect } from "react";
+import { type ConfirmComponentProps } from "@wondesign/feedback/alert";
+import {
+  AlertProvider,
+  AlertBackdrop,
+  AlertContent,
+  AlertTitle,
+  AlertMessage,
+  AlertClose,
+  useAlert,
+} from "@wondesign/headless/Alert";
+
+function MyConfirm({ confirm }: ConfirmComponentProps) {
+  // called by "Cancel" and Esc, so both answer `false`
+  const onOpenChange = (newOpen: boolean) => {
+    if (!newOpen) confirm.dismiss(false);
+  };
+
+  // answers `true`
+  const handleConfirm = () => {
+    confirm.dismiss(true);
+  };
+
+  return (
+    <AlertProvider isOpen={confirm.isOpen} onOpenChange={onOpenChange}>
+      <AlertBackdrop className="backdrop" />
+      <AlertContent className="content">
+        <AlertTitle>{confirm.title}</AlertTitle>
+        <AlertMessage>{confirm.message}</AlertMessage>
+        {/* provide default labels */}
+        <AlertClose>{confirm.cancelLabel ?? "Cancel"}</AlertClose>
+        <AlertClose onClick={handleConfirm}>
+          {confirm.confirmLabel ?? "Confirm"}
+        </AlertClose>
+      </AlertContent>
+      <RemoveOnClose remove={confirm.remove} />
+    </AlertProvider>
+  );
+}
+
+// removes the item once its closing animation ends
+function RemoveOnClose({ remove }: { remove: () => void }) {
+  const { status } = useAlert();
+
+  useEffect(() => {
+    if (status === "closed") remove();
+  }, [status, remove]);
+
+  return null;
+}
+```
+
+- 📌 Only the first answer counts. Once an item is dismissed, later calls to
+  `dismiss` or `remove` don't change the result.
+
+---
+
+## Read the Store
+
+`useAlertStore` returns the first item in the store, so the rest wait their
+turn. When the store is empty, it returns `null`. Render the item with the
+component for its `type`.
+
+**Read the store in one place only**, in a component that stays in the page,
+like the root layout. Every `useAlertStore` call returns the same first item,
+so reading it in two places renders the same alert twice.
+
+Clearing the alerts with `clearAlerts` when the component unmounts is also
+recommended. This removes the alerts waiting their turn too, and **each
+resolves as if it's cancelled**:
+
+```tsx
+// Alerts.tsx
+import { useEffect } from "react";
+import { clearAlerts, useAlertStore } from "@wondesign/feedback/alert";
+
+export function Alerts() {
+  const item = useAlertStore();
+
+  // clears every item on unmount
+  useEffect(() => clearAlerts, []);
+
+  if (!item) return null;
+
+  if (item.type === "alert") {
+    return <MyAlert key={item.id} alert={item} />;
+  }
+
+  if (item.type === "confirm") {
+    return <MyConfirm key={item.id} confirm={item} />;
+  }
+
+  return <MyPrompt key={item.id} prompt={item} />;
+}
+
+// layout.tsx
+<body>
+  {children}
+  <Alerts />
+</body>;
+```
+
+- 📌 Give each item its `id` as the `key`, so every item starts with fresh
+  state.
+
+---
+
+## Custom Options
+
+To make the alerts fit your UI better, declare your own options, wrap the add
+functions to take them, then declare your items to match. The following
+examples add an icon to a confirm.
+
+For every field in the base types, refer to
+[API](/foundations/feedback/alert-store/api).
+
+### Options
+
+Options are what your APIs take as their third argument. WonDesign provides **three option types**, `BaseAlertOptions`,
+`BaseConfirmOptions` and `BasePromptOptions`. Extend them with options of
+your own:
+
+```ts
+import { type BaseConfirmOptions } from "@wondesign/feedback/alert";
+
+export interface MyConfirmOptions extends BaseConfirmOptions {
+  icon?: React.ReactNode;
+}
+```
+
+### APIs
+
+Pass your options type to the add function, so your options are
+type-checked. Without it, **a misspelled option still compiles**.
+
+Wrapping each add function once in an API of your own is strongly
+recommended. The type argument is then written in one place, and the rest of
+your app imports that API and calls it from anywhere, with every call
+type-checked the same way:
+
+```ts
+import { addConfirm } from "@wondesign/feedback/alert";
+
+export function showConfirm(
+  title: string,
+  message: string,
+  options?: MyConfirmOptions,
+): Promise<boolean> {
+  // pass the type, or misspelled options still compile
+  return addConfirm<MyConfirmOptions>(title, message, options);
+}
+```
+
+- 📌 **Avoid naming your APIs `alert`, `confirm` or `prompt`.** The browser has
+  global functions with the same names, so if a file misses the import, the
+  call opens the browser's own dialog instead.
+
+### Items
+
+Items are what your components render. WonDesign provides **three item
+types**, `BaseAlertItem`, `BaseConfirmItem` and `BasePromptItem`, built by the
+store from what you pass. Extend them with **the same fields** you've added to
+your options:
+
+```ts
+import { type BaseConfirmItem } from "@wondesign/feedback/alert";
+
+export interface MyConfirmItem extends BaseConfirmItem {
+  icon?: React.ReactNode;
+}
+```
+
+### Applying Them
+
+Once your options, APIs and item types are ready, apply them to your
+components and the component that reads the store. Then every call to your
+APIs, from anywhere in your app, shows an alert rendered with your own
+fields.
+
+Pass each item type to its component's props type, and render your fields:
+
+```tsx
+function MyConfirm({ confirm }: ConfirmComponentProps<MyConfirmItem>) {
+  // ...
+
+  return (
+    <AlertProvider isOpen={confirm.isOpen} onOpenChange={onOpenChange}>
+      <AlertBackdrop className="backdrop" />
+      <AlertContent className="content">
+        {confirm.icon} {/* render the icon */}
+        <AlertTitle>{confirm.title}</AlertTitle>
+        {/* ... */}
+      </AlertContent>
+    </AlertProvider>
+  );
+}
+```
+
+Then pass the union of your item types to `useAlertStore`, so the item comes
+typed with your own fields, and reaches your component as it is:
+
+```tsx
+type MyItem = MyAlertItem | MyConfirmItem | MyPromptItem;
+
+export function Alerts() {
+  const item = useAlertStore<MyItem>();
+  // ...
+
+  if (item.type === "confirm") {
+    return <MyConfirm key={item.id} confirm={item} />;
+  }
+  // ...
+}
+```
+
+Your options are now checked against your types wherever you call your API,
+with no type argument to pass:
+
+```tsx
+import { AppIcon } from "@wondesign/ui/AppIcon";
+import { showConfirm } from "./showConfirm";
+
+const confirmed = await showConfirm(
+  "Delete this draft?",
+  "This can't be undone.",
+  { icon: <AppIcon icon="check" /> },
+);
+```
+
+For more on calling your APIs, refer to
+[Usage](/foundations/feedback/alert-store/usage).

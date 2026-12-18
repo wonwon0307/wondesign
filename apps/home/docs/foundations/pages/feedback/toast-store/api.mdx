@@ -1,0 +1,135 @@
+# API
+
+```ts
+import {
+  // imperative APIs
+  createToastApi,
+  clearToasts,
+  // hook
+  useToastStore,
+  // types
+  type UseToastStoreOptions,
+  type BaseToastOptions,
+  type BaseToastItem,
+  type ToastType,
+  type ToastPosition,
+  type ToastComponentProps,
+} from "@wondesign/feedback/toast";
+```
+
+---
+
+## Imperative APIs
+
+Functions that build your toast API or clear the store. They aren't hooks,
+so they can be called from any code that runs in the browser.
+
+### createToastApi
+
+Returns a function that adds a `default` toast, with one more per status
+type. **A negative `duration` adds nothing**, and only logs a warning in
+development.
+
+```ts
+function createToastApi<T extends BaseToastOptions = BaseToastOptions>(): {
+  (message: string, options?: T): void;
+  info: (message: string, options?: T) => void;
+  success: (message: string, options?: T) => void;
+  warning: (message: string, options?: T) => void;
+  error: (message: string, options?: T) => void;
+};
+```
+
+### clearToasts
+
+Removes every toast right away, without their closing animations.
+
+```ts
+function clearToasts(): void;
+```
+
+---
+
+## Hooks
+
+The hook that reads the store.
+
+### useToastStore
+
+Returns the toasts grouped by position, in the order they were shown, with
+up to `maxPerPosition` in each.
+
+```ts
+function useToastStore<T extends BaseToastItem = BaseToastItem>(
+  options?: UseToastStoreOptions,
+): Record<ToastPosition, T[]>;
+```
+
+`options` and every field in it are optional:
+
+```ts
+interface UseToastStoreOptions {
+  // where toasts shown without a `position` go. the default is "top-right".
+  defaultPosition?: ToastPosition;
+
+  // the most toasts shown in each position. the default is 5.
+  maxPerPosition?: number;
+}
+```
+
+---
+
+## Types
+
+The types your own options, toasts and components build on.
+
+### BaseToastOptions
+
+The options every toast takes. Your own options extend it.
+
+```ts
+interface BaseToastOptions {
+  duration?: number; // in ms, `0` stays until closed. the default is 5000.
+  position?: ToastPosition;
+  description?: string;
+}
+```
+
+### BaseToastItem
+
+A toast as `useToastStore` returns it. The options passed to your API are
+added to it as they are, so your own toasts extend it with the same options.
+
+```ts
+interface BaseToastItem {
+  id: number;
+  type: ToastType;
+  isOpen: boolean;
+  message: string;
+  duration: number;
+  position: ToastPosition;
+  description?: string;
+  dismiss: () => void;
+  remove: () => void;
+}
+
+type ToastType = "default" | "info" | "success" | "warning" | "error";
+
+type ToastPosition =
+  | "top-left"
+  | "top-center"
+  | "top-right"
+  | "bottom-left"
+  | "bottom-center"
+  | "bottom-right";
+```
+
+### ToastComponentProps
+
+The props for your own toast component.
+
+```ts
+interface ToastComponentProps<T extends BaseToastItem = BaseToastItem> {
+  toast: T;
+}
+```
