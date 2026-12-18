@@ -2,6 +2,7 @@
 
 ```ts
 import {
+  // parts
   PopoverProvider,
   PopoverTrigger,
   PopoverContent,
@@ -9,7 +10,9 @@ import {
   PopoverDescription,
   PopoverClose,
   PopoverArrow,
+  // hook
   usePopover,
+  // types
   type PopoverProviderProps,
   type PopoverTriggerProps,
   type PopoverContentProps,
@@ -24,7 +27,7 @@ import {
 
 ## Components
 
-For what each prop does, refer to the
+For working examples of each part and its props, refer to the
 [Examples tab](/ui/components/popover/examples).
 
 ### PopoverProvider
@@ -154,7 +157,7 @@ Renders a [Button](/ui/components/button), or your own element with
 interface PopoverCloseProps {
   children: React.ReactNode;
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
-  variant?: "primary" | "secondary" | "destructive"; // defaults to `"primary"`
+  variant?: "primary" | "secondary" | "muted" | "destructive"; // defaults to `"primary"`
   size?: "small" | "medium" | "large"; // defaults to `"medium"`
   outlined?: boolean; // defaults to `false`
   stretch?: boolean; // defaults to `false`
