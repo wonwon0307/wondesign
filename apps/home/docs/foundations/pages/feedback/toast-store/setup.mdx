@@ -39,16 +39,16 @@ Make sure your component:
 import { useEffect } from "react";
 import { type ToastComponentProps } from "@wondesign/feedback/toast";
 import {
-  Toast,
   ToastClose,
   ToastDescription,
   ToastMessage,
+  ToastRoot,
   useToast,
 } from "@wondesign/headless/Toast";
 
 function MyToast({ toast }: ToastComponentProps) {
   return (
-    <Toast
+    <ToastRoot
       isOpen={toast.isOpen}
       duration={toast.duration}
       // called when the time is up, by `ToastClose` and Esc
@@ -62,7 +62,7 @@ function MyToast({ toast }: ToastComponentProps) {
       )}
       <ToastClose>Close</ToastClose>
       <RemoveOnClose remove={toast.remove} />
-    </Toast>
+    </ToastRoot>
   );
 }
 
@@ -225,7 +225,7 @@ Pass your item type to `ToastComponentProps`, and render your fields:
 ```tsx
 function MyToast({ toast }: ToastComponentProps<MyToastItem>) {
   return (
-    <Toast
+    <ToastRoot
       isOpen={toast.isOpen}
       duration={toast.duration}
       onOpenChange={toast.dismiss}
@@ -234,7 +234,7 @@ function MyToast({ toast }: ToastComponentProps<MyToastItem>) {
       {toast.icon} {/* render the icon */}
       <ToastMessage>{toast.message}</ToastMessage>
       {/* ... */}
-    </Toast>
+    </ToastRoot>
   );
 }
 ```
