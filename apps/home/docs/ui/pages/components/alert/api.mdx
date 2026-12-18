@@ -2,6 +2,7 @@
 
 ```ts
 import {
+  // parts
   AlertProvider,
   AlertTrigger,
   AlertBackdrop,
@@ -9,7 +10,9 @@ import {
   AlertTitle,
   AlertMessage,
   AlertClose,
+  // hook
   useAlert,
+  // types
   type AlertProps,
   type AlertTriggerProps,
   type AlertBackdropProps,
@@ -24,7 +27,7 @@ import {
 
 ## Components
 
-For what each prop does, refer to the
+For working examples of each part and its props, refer to the
 [Examples tab](/ui/components/alert/examples).
 
 ### AlertProvider
@@ -169,8 +172,8 @@ Renders a [Button](/ui/components/button), or your own element with
 interface AlertCloseProps {
   children: React.ReactNode;
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
-  variant?: "primary" | "secondary" | "destructive"; // defaults to `"primary"`
-  size?: "small" | "medium" | "large"; // defaults to `"medium"`
+  variant?: "primary" | "secondary" | "muted" | "destructive"; // defaults to `"primary"`
+  size?: "small" | "medium" | "large"; // defaults to `"small"`
   outlined?: boolean; // defaults to `false`
   stretch?: boolean; // defaults to `false`
   asChild?: boolean; // defaults to `false`
