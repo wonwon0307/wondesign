@@ -9,6 +9,7 @@ const clientComponentPaths = new Set([
   "Navbar/index.mjs",
   "Popover/index.mjs",
   "Toast/index.mjs",
+  "Toaster/index.mjs",
   "Tooltip/index.mjs",
 ]);
 
