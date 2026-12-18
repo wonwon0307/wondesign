@@ -22,7 +22,7 @@ export function PopoverDescription({
       {asChild ? (
         children
       ) : (
-        <Description size={size} tone={tone}>
+        <Description as="span" size={size} tone={tone} lineLength="full">
           {children}
         </Description>
       )}
