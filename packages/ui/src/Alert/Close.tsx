@@ -18,7 +18,7 @@ export function AlertClose({
   variant = "primary",
   outlined = false,
   stretch = false,
-  size = "medium",
+  size = "small",
   isDisabled = false,
   isLoading = false,
   ...rest
