@@ -8,26 +8,16 @@ import { styles } from "./styles.css";
 
 export interface ToastRootProps extends Props {
   reset?: boolean;
-  animate?: "slideUp" | "slideDown";
 }
 
 export function ToastRoot({
   children,
   reset = false,
-  animate = "slideDown",
   className,
   ...rest
 }: Readonly<ToastRootProps>) {
-  const finalAnimate = reset ? "none" : animate;
-
   return (
-    <Root
-      {...rest}
-      className={clsx(
-        styles.toast({ reset, animate: finalAnimate }),
-        className,
-      )}
-    >
+    <Root {...rest} className={clsx(styles.toast({ reset }), className)}>
       {children}
     </Root>
   );

@@ -8,7 +8,6 @@ import { Description } from "@/Description/Description";
 export interface ToastDescriptionProps extends Props {
   size?: "small" | "medium" | "large";
   tone?: "default" | "muted" | "inverted";
-  maxNumLines?: number;
 }
 
 export function ToastDescription({
@@ -16,7 +15,6 @@ export function ToastDescription({
   asChild = false,
   size = "medium",
   tone = "muted",
-  maxNumLines,
   ...rest
 }: Readonly<ToastDescriptionProps>) {
   return (
@@ -24,13 +22,7 @@ export function ToastDescription({
       {asChild ? (
         children
       ) : (
-        <Description
-          as="span"
-          size={size}
-          tone={tone}
-          maxNumLines={maxNumLines}
-          lineLength="full"
-        >
+        <Description as="span" size={size} tone={tone} lineLength="full">
           {children}
         </Description>
       )}
