@@ -44,8 +44,8 @@ import {
 ## Key Features
 
 - ✅ **Composable**: Put the styled parts together, with your own buttons
-- ✅ **Accessible by Default**: Announced as an alert dialog, named by its title and described by its message
-- ✅ **Focus Management**: Moves focus in when it opens, keeps it inside, and returns it when it closes
+- ✅ **Accessible by Default**: Announced as an alert dialog, with its title and message
+- ✅ **Focus Management**: Keeps focus inside while open, and returns it on close
 - ✅ **Blocks the Page**: The page behind can't be clicked, focused or scrolled while it's open
 - ✅ **Closes on Esc**: <Keyboard>Esc</Keyboard> closes it, like a cancel button
 
@@ -55,12 +55,11 @@ import {
 
 Put `AlertTrigger`, `AlertBackdrop` and `AlertContent` inside
 `AlertProvider`. Inside the content, add an `AlertTitle` to name it, an
-`AlertMessage` to describe it, and `AlertClose` buttons to answer it. For
-working examples of each part, refer to the
-[Examples tab](/ui/components/alert/examples).
+`AlertMessage` to describe it, `AlertClose` buttons to answer it, and 
+your own content.
 
-`AlertTrigger` and `AlertClose` are buttons already. To put your own button
-there, pass `asChild`, so it doesn't end up as a button inside a button.
+For working examples of each part, refer to the
+[Examples tab](/ui/components/alert/examples).
 
 <Preview>
   <AlertProvider>
@@ -110,8 +109,7 @@ there, pass `asChild`, so it doesn't end up as a button inside a button.
 
 Each part except `AlertProvider` takes `className` and `style`. To change the
 content's or the backdrop's look beyond them, pass `reset` and style it
-yourself, as shown in [Content](/ui/components/alert/examples#content). For
-every prop, refer to the [API tab](/ui/components/alert/api).
+yourself. For every prop, refer to the [API tab](/ui/components/alert/api).
 
 ---
 
