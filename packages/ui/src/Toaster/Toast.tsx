@@ -3,25 +3,32 @@ import type { ToastComponentProps, ToastType } from "@wondesign/feedback/toast";
 import { useToast } from "@wondesign/headless/Toast";
 import { AppIcon, type IconName } from "@wondesign/icons";
 
-import { ToastClose } from "./Close";
-import { ToastDescription } from "./Description";
-import { ToastMessage } from "./Message";
-import { ToastRoot } from "./Root";
+import { ToastClose } from "@/Toast/Close";
+import { ToastDescription } from "@/Toast/Description";
+import { ToastMessage } from "@/Toast/Message";
+import { ToastRoot } from "@/Toast/Root";
 import { styles } from "./styles.css";
 import type { ToastItem } from "./types";
 
 export function Toast({ toast }: Readonly<ToastComponentProps<ToastItem>>) {
+  const animate = toast.position.includes("top") ? "slideDown" : "slideUp";
+  const tone = () => {
+    if (toast.type === "info") return "default";
+    if (toast.type === "default") return "primary";
+    return toast.type;
+  };
+
   return (
     <ToastRoot
       duration={toast.duration}
       isOpen={toast.isOpen}
       onOpenChange={toast.dismiss}
       keepMounted
-      className={styles.defaultToast({ type: toast.type })}
+      className={styles.toast({ type: toast.type, animate })}
     >
       <AppIcon icon={getIconName(toast.type)} size={24} />
       <div className={styles.main}>
-        <ToastMessage level={3} size="small" maxNumLines={1}>
+        <ToastMessage size="small" tone={tone()}>
           {toast.message}
         </ToastMessage>
         {toast.description && (
@@ -32,10 +39,8 @@ export function Toast({ toast }: Readonly<ToastComponentProps<ToastItem>>) {
       </div>
       {toast.action && (
         <ToastClose
-          variant={toast.action.variant ?? "secondary"}
+          appearance={toast.action.appearance ?? "primary"}
           onClick={toast.action.onClick}
-          size="small"
-          outlined
         >
           {toast.action.label}
         </ToastClose>

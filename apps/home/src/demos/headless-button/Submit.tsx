@@ -1,21 +1,18 @@
 "use client";
 
+import { useState } from "react";
 import { Pressable } from "@wondesign/ui/Pressable";
-import { toast } from "@wondesign/ui/Toast";
 
 import { styles } from "./styles.css";
 
 export function SubmitButtonDemo() {
+  const [isSent, setIsSent] = useState(false);
+
   const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const message = new FormData(event.currentTarget).get("message");
-
-    if (typeof message !== "string" || String(message).trim() === "") {
-      toast.error("Message is required", { position: "bottom-center" });
-      return;
-    }
-
-    toast(`Sent: ${message}`, { position: "bottom-center" });
+    event.currentTarget.reset();
+    setIsSent(true);
+    setTimeout(() => setIsSent(false), 3000);
   };
 
   return (
@@ -25,9 +22,13 @@ export function SubmitButtonDemo() {
         aria-label="Message"
         placeholder="Type, then press Enter"
         className={styles.input}
+        disabled={isSent}
+        required
+        // blocks a message of only spaces
+        pattern=".*\S.*"
       />
-      <Pressable type="submit" className={styles.button}>
-        Send
+      <Pressable type="submit" isDisabled={isSent} className={styles.button}>
+        {isSent ? "Sent!" : "Send"}
       </Pressable>
     </form>
   );

@@ -7,7 +7,7 @@ import {
   type ToastOptions,
   type ToastPosition,
   type ToastType,
-} from "@wondesign/ui/Toast";
+} from "@wondesign/ui/Toaster";
 
 interface Props {
   label: string;
@@ -16,7 +16,7 @@ interface Props {
   description?: string;
   duration?: number;
   position?: ToastPosition;
-  // shown as a "secondary" action button
+  // shown as an action button
   action?: {
     label: string;
     // shown as a toast when the action is pressed
@@ -73,7 +73,6 @@ export function ToastDemo({
       position,
       action: action && {
         label: action.label,
-        variant: "secondary",
         onClick: onActionClick,
       },
     });

@@ -1,5 +1,5 @@
+import { Anchor } from "@wondesign/ui/Anchor";
 import { Keyboard } from "@wondesign/ui/Keyboard";
-import { DisabledAnchorDemo, NewTabAnchorDemo } from "@/demos/headless-anchor";
 import { Preview } from "@/widgets/preview";
 
 # Usage
@@ -30,7 +30,48 @@ Override which links open in a new tab with `openInNewTab`. Click the links
 below to see where each one opens:
 
 <Preview>
-  <NewTabAnchorDemo />
+  <Anchor
+    href="https://github.com/wonwon0307"
+    style={{
+      padding: "var(--spacing-xs) var(--spacing-md)",
+      border: "1px solid var(--color-border)",
+      borderRadius: "var(--radius-sm)",
+    }}
+  >
+    {"External"}
+  </Anchor>
+  <Anchor
+    href="#"
+    style={{
+      padding: "var(--spacing-xs) var(--spacing-md)",
+      border: "1px solid var(--color-border)",
+      borderRadius: "var(--radius-sm)",
+    }}
+  >
+    {"Internal"}
+  </Anchor>
+  <Anchor
+    href="https://github.com/wonwon0307"
+    openInNewTab={false}
+    style={{
+      padding: "var(--spacing-xs) var(--spacing-md)",
+      border: "1px solid var(--color-border)",
+      borderRadius: "var(--radius-sm)",
+    }}
+  >
+    {"External, same tab"}
+  </Anchor>
+  <Anchor
+    href="#"
+    openInNewTab
+    style={{
+      padding: "var(--spacing-xs) var(--spacing-md)",
+      border: "1px solid var(--color-border)",
+      borderRadius: "var(--radius-sm)",
+    }}
+  >
+    {"Internal, new tab"}
+  </Anchor>
 </Preview>
 
 ```tsx
@@ -60,11 +101,34 @@ below to see where each one opens:
 
 Pass `isDisabled` to turn the link off, instead of passing `href={null}`. A
 disabled link loses its `href` and can't be clicked, but it stays focusable,
-so screen readers can announce it as unavailable. In the preview below, press
-{<Keyboard>Tab</Keyboard>} to move focus onto the disabled link:
+so screen readers can announce it as unavailable.
+
+In the preview below, the disabled link shows a not-allowed cursor on hover
+and does nothing when clicked. Press {<Keyboard>Tab</Keyboard>} to move
+focus onto it:
 
 <Preview>
-  <DisabledAnchorDemo />
+  <Anchor
+    href="#"
+    style={{
+      padding: "var(--spacing-xs) var(--spacing-md)",
+      border: "1px solid var(--color-border)",
+      borderRadius: "var(--radius-sm)",
+    }}
+  >
+    {"Available"}
+  </Anchor>
+  <Anchor
+    href="#"
+    isDisabled
+    style={{
+      padding: "var(--spacing-xs) var(--spacing-md)",
+      border: "1px solid var(--color-border)",
+      borderRadius: "var(--radius-sm)",
+    }}
+  >
+    {"Disabled"}
+  </Anchor>
 </Preview>
 
 ```tsx

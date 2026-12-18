@@ -1,6 +1,6 @@
+import { Button } from "@wondesign/ui/Button";
 import { Keyboard } from "@wondesign/ui/Keyboard";
 import {
-  AsChildButtonDemo,
   DisabledButtonDemo,
   LoadingButtonDemo,
   SubmitButtonDemo,
@@ -28,8 +28,9 @@ can style each one without extra props:
 ## Disabled
 
 Pass `isDisabled` to stop clicks and key presses. The native `disabled` prop
-**isn't accepted**. Unlike the native `disabled` attribute, the button keeps
-its place in the tab order with `isDisabled`. In the preview below, press
+isn't accepted. Unlike the native `disabled` attribute, the button keeps
+its place in the tab order with `isDisabled`. In the preview below, clicking
+the active button disables it for 5 seconds. Press
 {<Keyboard>Tab</Keyboard>} to move focus onto the disabled button:
 
 <Preview>
@@ -37,9 +38,11 @@ its place in the tab order with `isDisabled`. In the preview below, press
 </Preview>
 
 ```tsx
-<Button onClick={() => toast("Clicked")}>Active</Button>
+<Button isDisabled={isClicked} onClick={handleClick}>
+  {isClicked ? "Clicked!" : "Active"}
+</Button>
 
-<Button isDisabled onClick={() => toast("Clicked")}>
+<Button isDisabled onClick={handleClick}>
   Disabled
 </Button>
 ```
@@ -70,7 +73,7 @@ seconds:
 Set the `type` yourself when the button should submit a form. Then pressing
 {<Keyboard>Enter</Keyboard>} in a field submits it too. In the preview below,
 type a message, then press <Keyboard>Enter</Keyboard> instead of clicking the
-button:
+button. Once it's sent, the button shows it for 3 seconds:
 
 <Preview>
   <SubmitButtonDemo />
@@ -78,8 +81,10 @@ button:
 
 ```tsx
 <form onSubmit={handleSubmit}>
-  <input name="message" aria-label="Message" />
-  <Button type="submit">Send</Button>
+  <input name="message" aria-label="Message" required />
+  <Button type="submit" isDisabled={isSent}>
+    {isSent ? "Sent!" : "Send"}
+  </Button>
 </form>
 ```
 
@@ -93,7 +98,9 @@ behavior. Below, it wraps [Button](/ui/components/button) from
 `@wondesign/ui`:
 
 <Preview>
-  <AsChildButtonDemo />
+  <Button style={{ backgroundColor: "green", borderColor: "green" }}>
+    {"Save"}
+  </Button>
 </Preview>
 
 ```tsx
@@ -102,7 +109,7 @@ import { Button as StyledButton } from "@wondesign/ui/Button";
 // `style` is merged into `StyledButton`, and `onClick` runs on its click
 <Button
   asChild
-  onClick={() => toast("Saved")}
+  onClick={save}
   style={{ backgroundColor: "green", borderColor: "green" }}
 >
   <StyledButton>Save</StyledButton>

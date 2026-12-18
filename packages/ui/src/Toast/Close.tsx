@@ -3,32 +3,32 @@ import {
   type ToastCloseProps as Props,
 } from "@wondesign/headless/Toast";
 
-import { Button, type ButtonVariant } from "@/Button/Button";
+import { LinkButton } from "@/LinkButton/LinkButton";
 
 export interface ToastCloseProps extends Props {
-  variant?: ButtonVariant;
-  size?: "small" | "medium" | "large";
-  outlined?: boolean;
-  reset?: boolean;
+  appearance?: "primary" | "muted";
 }
 
 export function ToastClose({
   children,
   asChild = false,
-  variant,
-  size = "medium",
-  outlined = false,
-  reset = false,
+  appearance = "primary",
+  isDisabled = false,
+  isLoading = false,
   ...rest
 }: Readonly<ToastCloseProps>) {
   return (
-    <Close {...rest} asChild={!reset || asChild}>
-      {reset ? (
+    <Close {...rest} isDisabled={isDisabled} isLoading={isLoading} asChild>
+      {asChild ? (
         children
       ) : (
-        <Button variant={variant} size={size} outlined={outlined}>
+        <LinkButton
+          isDisabled={isDisabled}
+          isLoading={isLoading}
+          appearance={appearance}
+        >
           {children}
-        </Button>
+        </LinkButton>
       )}
     </Close>
   );

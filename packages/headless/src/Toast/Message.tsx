@@ -2,7 +2,7 @@ import { AsChild } from "@/AsChild/AsChild";
 import { useToastInternal } from "./contexts";
 
 export interface ToastMessageProps extends Omit<
-  React.ComponentProps<"h3">,
+  React.ComponentProps<"h2">,
   "children"
 > {
   children: React.ReactNode;
@@ -18,7 +18,7 @@ export function ToastMessage({
     "[WonDesign Headless] ToastMessage must be used inside a Toast component.",
   );
 
-  const Component = asChild ? AsChild : "h3";
+  const Component = asChild ? AsChild : "h2";
 
   return <Component {...rest}>{children}</Component>;
 }
