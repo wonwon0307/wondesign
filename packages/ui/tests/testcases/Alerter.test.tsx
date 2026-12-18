@@ -65,4 +65,30 @@ describe("Alerter", () => {
     fireEvent.click(getByText("Confirm"));
     await expect(result).resolves.toBe(true);
   });
+
+  it("should warn on console when multiple alerters are mounted in a non-production environment", () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    render(<Alerter />);
+    render(<Alerter />);
+
+    expect(console.warn).toHaveBeenCalledWith(
+      "[WonDesign UI] More than one Alerter mounted. This may lead to unexpected behavior.",
+    );
+
+    vi.restoreAllMocks();
+  });
+
+  it("should not warn even when multiple alerters are mounted in production", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    render(<Alerter />);
+    render(<Alerter />);
+
+    expect(console.warn).not.toHaveBeenCalled();
+
+    vi.restoreAllMocks();
+    vi.stubEnv("NODE_ENV", undefined);
+  });
 });
