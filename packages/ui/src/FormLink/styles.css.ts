@@ -58,12 +58,22 @@ const formLink = recipe({
         border: `1px solid ${tokens.colors.primary}`,
       },
       "secondary-outlined": {
-        color: tokens.colors.textMuted,
+        color: tokens.colors.text,
         backgroundColor: "transparent",
-        border: `1px solid ${tokens.colors.border}`,
+        border: `1px solid ${tokens.colors.text}`,
       },
       "secondary-filled": {
-        color: tokens.colors.text,
+        color: tokens.colors.textInverted,
+        backgroundColor: tokens.colors.backgroundInverted,
+        border: `1px solid ${tokens.colors.borderInverted}`,
+      },
+      "muted-outlined": {
+        color: tokens.colors.textMuted,
+        backgroundColor: "transparent",
+        border: `1px solid ${tokens.colors.textMuted}`,
+      },
+      "muted-filled": {
+        color: tokens.colors.textMuted,
         backgroundColor: tokens.colors.backgroundMuted,
         border: `1px solid ${tokens.colors.backgroundMuted}`,
       },

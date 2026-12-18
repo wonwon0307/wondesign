@@ -39,11 +39,17 @@ export function Confirm({
           {confirm.message}
         </AlertMessage>
         <div className={styles.buttons({ centralize })}>
-          <AlertClose variant="secondary" outlined stretch={centralize}>
+          <AlertClose
+            variant="muted"
+            size="small"
+            outlined
+            stretch={centralize}
+          >
             {confirm.cancelLabel}
           </AlertClose>
           <AlertClose
             variant={variant}
+            size="small"
             stretch={centralize}
             onClick={handleConfirm}
           >

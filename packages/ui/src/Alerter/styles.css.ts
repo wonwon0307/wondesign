@@ -41,6 +41,9 @@ const icon = recipe({
       secondary: {
         color: tokens.colors.text,
       },
+      muted: {
+        color: tokens.colors.textMuted,
+      },
       destructive: {
         color: tokens.colors.error,
       },

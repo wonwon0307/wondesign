@@ -27,6 +27,9 @@ default is `"primary"`:
   <FormLink variant="secondary" href="#">
     {"Back"}
   </FormLink>
+  <FormLink variant="muted" href="#">
+    {"Skip"}
+  </FormLink>
   <FormLink variant="destructive" href="#">
     {"Delete account"}
   </FormLink>
@@ -35,6 +38,7 @@ default is `"primary"`:
 ```tsx
 <FormLink variant="primary" href="#">Sign up</FormLink>
 <FormLink variant="secondary" href="#">Back</FormLink>
+<FormLink variant="muted" href="#">Skip</FormLink>
 <FormLink variant="destructive" href="#">Delete account</FormLink>
 ```
 
@@ -48,6 +52,9 @@ prominent links:
     {"Log in"}
   </FormLink>
   <FormLink variant="secondary" outlined href="#">
+    {"Back"}
+  </FormLink>
+  <FormLink variant="muted" outlined href="#">
     {"Cancel"}
   </FormLink>
   <FormLink variant="destructive" outlined href="#">
@@ -57,7 +64,8 @@ prominent links:
 
 ```tsx
 <FormLink variant="primary" outlined href="#">Log in</FormLink>
-<FormLink variant="secondary" outlined href="#">Cancel</FormLink>
+<FormLink variant="secondary" outlined href="#">Back</FormLink>
+<FormLink variant="muted" outlined href="#">Cancel</FormLink>
 <FormLink variant="destructive" outlined href="#">Leave team</FormLink>
 ```
 

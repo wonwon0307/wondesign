@@ -33,7 +33,7 @@ export function Alert({ alert }: Readonly<AlertComponentProps<AlertItem>>) {
           {alert.message}
         </AlertMessage>
         <div className={styles.buttons({ centralize })}>
-          <AlertClose variant={variant} outlined stretch={centralize}>
+          <AlertClose variant={variant} size="small" stretch={centralize}>
             {alert.closeLabel}
           </AlertClose>
         </div>

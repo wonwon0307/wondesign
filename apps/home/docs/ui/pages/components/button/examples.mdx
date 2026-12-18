@@ -23,12 +23,14 @@ is `"primary"`:
 <Preview>
   <Button variant="primary">Primary</Button>
   <Button variant="secondary">Secondary</Button>
+  <Button variant="muted">Muted</Button>
   <Button variant="destructive">Destructive</Button>
 </Preview>
 
 ```tsx
 <Button variant="primary">Primary</Button>
 <Button variant="secondary">Secondary</Button>
+<Button variant="muted">Muted</Button>
 <Button variant="destructive">Destructive</Button>
 ```
 
@@ -44,6 +46,9 @@ prominent actions:
   <Button variant="secondary" outlined>
     {"Secondary"}
   </Button>
+  <Button variant="muted" outlined>
+    {"Muted"}
+  </Button>
   <Button variant="destructive" outlined>
     {"Destructive"}
   </Button>
@@ -52,6 +57,7 @@ prominent actions:
 ```tsx
 <Button variant="primary" outlined>Primary</Button>
 <Button variant="secondary" outlined>Secondary</Button>
+<Button variant="muted" outlined>Muted</Button>
 <Button variant="destructive" outlined>Destructive</Button>
 ```
 
@@ -81,7 +87,7 @@ buttons at the bottom of a form. Buttons in the same row share the width. It
 works with every `size`:
 
 <Preview>
-  <Button stretch variant="secondary" outlined>
+  <Button stretch variant="muted" outlined>
     {"Cancel"}
   </Button>
   <Button stretch>Save</Button>
@@ -89,7 +95,7 @@ works with every `size`:
 
 ```tsx
 <div style={{ display: "flex", gap: "var(--spacing-md)" }}>
-  <Button stretch variant="secondary" outlined>
+  <Button stretch variant="muted" outlined>
     Cancel
   </Button>
   <Button stretch>Save</Button>
