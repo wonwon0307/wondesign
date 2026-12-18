@@ -19,14 +19,13 @@ for the user's answer. It's built on
 focus in and keeping it inside, and blocking the page behind are already
 handled.
 
-Use it when the user has to answer before they carry on, and the alert
-belongs to a trigger, like a delete button. To show an alert from anywhere,
-without a trigger, use [Alerter](/ui/components/alerter) instead. For
-messages that don't need an answer, use [Toaster](/ui/components/toaster)
-instead.
+Use it when the user has to answer before they carry on, like confirming a
+delete. For messages that don't need an answer, use
+[Toast](/ui/components/toast) instead.
 
-There's no ready-made `Alert`. Build it from its parts, or use them to build
-your own components for [Alerter](/ui/components/alerter).
+To show alerts from anywhere with an imperative API call, use
+[Alerter](/ui/components/alerter) instead. To render them with components of
+your own, refer to the [Alert Store](/foundations/feedback/alert-store).
 
 ```tsx
 import {
@@ -56,12 +55,12 @@ import {
 
 Put `AlertTrigger`, `AlertBackdrop` and `AlertContent` inside
 `AlertProvider`. Inside the content, add an `AlertTitle` to name it, an
-`AlertMessage` to describe it, and `AlertClose` buttons to answer it.
+`AlertMessage` to describe it, and `AlertClose` buttons to answer it. For
+working examples of each part, refer to the
+[Examples tab](/ui/components/alert/examples).
 
 `AlertTrigger` and `AlertClose` are buttons already. To put your own button
-there, pass `asChild`, so it doesn't end up as a button inside a button. For
-what each prop does, refer to the
-[Examples tab](/ui/components/alert/examples).
+there, pass `asChild`, so it doesn't end up as a button inside a button.
 
 <Preview>
   <AlertProvider>
@@ -76,7 +75,7 @@ what each prop does, refer to the
         style={{
           display: "flex",
           justifyContent: "flex-end",
-          gap: "var(--spacing-sm)",
+          gap: "var(--spacing-md)",
         }}
       >
         <AlertClose variant="secondary" outlined>
@@ -97,13 +96,7 @@ what each prop does, refer to the
   <AlertContent>
     <AlertTitle>Delete this project?</AlertTitle>
     <AlertMessage>Every file in it is deleted too.</AlertMessage>
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "flex-end",
-        gap: "var(--spacing-sm)",
-      }}
-    >
+    <div className="buttons">
       <AlertClose variant="secondary" outlined>
         Cancel
       </AlertClose>
