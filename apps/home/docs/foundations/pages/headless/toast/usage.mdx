@@ -7,7 +7,7 @@ does, refer to the [API tab](/foundations/headless/toast/api).
 
 ## Setting Up the Area
 
-`ToastArea` is required. Render it once, near the root of your app, and put
+`Toast.Area` is required. Render it once, near the root of your app, and put
 every toast inside it. **A `Toast` outside it throws an error.**
 
 ```tsx
@@ -16,10 +16,10 @@ function App() {
     <>
       <Header />
       <main>…</main>
-      <ToastArea>
+      <Toast.Area>
         <Toast>…</Toast>
         <Toast>…</Toast>
-      </ToastArea>
+      </Toast.Area>
     </>
   );
 }
@@ -73,7 +73,7 @@ toast.success("Saved");
 
 The toast closes after 5 seconds by default. Pass `duration`, in
 milliseconds, to change it, or `0` to keep it open until it's closed. A toast
-that stays open needs a way to close it, like `ToastClose`:
+that stays open needs a way to close it, like `Toast.Close`:
 
 ```tsx
 // closes after 10 seconds
@@ -82,7 +82,7 @@ that stays open needs a way to close it, like `ToastClose`:
 // stays open until closed
 <Toast duration={0}>
   {/* … */}
-  <ToastClose>Dismiss</ToastClose>
+  <Toast.Close>Dismiss</Toast.Close>
 </Toast>;
 ```
 
@@ -90,7 +90,7 @@ that stays open needs a way to close it, like `ToastClose`:
 
 ## Running an Action
 
-Pass `onClick` to `ToastClose` to run an action. It runs your `onClick`
+Pass `onClick` to `Toast.Close` to run an action. It runs your `onClick`
 first, then closes the toast, so you don't need to do it yourself. To skip
 that in certain cases, call `event.preventDefault()`:
 
@@ -104,8 +104,8 @@ const handleUndo = (event) => {
 };
 
 <Toast>
-  <ToastMessage>File deleted</ToastMessage>
-  <ToastClose onClick={handleUndo}>Undo</ToastClose>
+  <Toast.Message>File deleted</Toast.Message>
+  <Toast.Close onClick={handleUndo}>Undo</Toast.Close>
 </Toast>;
 ```
 
@@ -143,9 +143,9 @@ Every part takes `asChild`, which renders your own element or component
 instead, like another heading level for the message:
 
 ```tsx
-<ToastMessage asChild>
+<Toast.Message asChild>
   <h4>Saved</h4>
-</ToastMessage>
+</Toast.Message>
 ```
 
 For how props and refs are merged, refer to

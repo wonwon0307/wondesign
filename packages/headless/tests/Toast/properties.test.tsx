@@ -1,7 +1,7 @@
 import { act, fireEvent, render } from "@testing-library/react";
 
 import { ToastArea } from "@/Toast/Area";
-import { Toast } from "@/Toast/Toast";
+import { ToastRoot } from "@/Toast/Root";
 import { ToastMessage } from "@/Toast/Message";
 import { ToastDescription } from "@/Toast/Description";
 import { ToastClose } from "@/Toast/Close";
@@ -77,7 +77,7 @@ describe("Toast - properties", () => {
     const { getByTestId } = render(
       <ToastArea asChild data-testid="toast-area">
         <span>
-          <Toast defaultOpen asChild data-testid="toast">
+          <ToastRoot defaultOpen asChild data-testid="toast">
             <section>
               <ToastMessage asChild data-testid="toast-message">
                 <h5>This is a test message</h5>
@@ -89,7 +89,7 @@ describe("Toast - properties", () => {
                 <a>Close</a>
               </ToastClose>
             </section>
-          </Toast>
+          </ToastRoot>
         </span>
       </ToastArea>,
     );

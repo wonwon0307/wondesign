@@ -1,5 +1,5 @@
 import { ToastArea } from "@/Toast/Area";
-import { Toast, type ToastProps } from "@/Toast/Toast";
+import { ToastRoot, type ToastRootProps } from "@/Toast/Root";
 import { ToastMessage } from "@/Toast/Message";
 import { ToastDescription } from "@/Toast/Description";
 import { ToastClose } from "@/Toast/Close";
@@ -8,13 +8,13 @@ export function TestComponent({
   onClick,
   disablePortal,
   ...rest
-}: Omit<ToastProps, "children" | "onClick"> & {
+}: Omit<ToastRootProps, "children" | "onClick"> & {
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   disablePortal?: boolean;
 }) {
   return (
     <ToastArea disablePortal={disablePortal} data-testid="toast-area">
-      <Toast {...rest} data-testid="toast">
+      <ToastRoot {...rest} data-testid="toast">
         <ToastMessage data-testid="toast-message">Test Toast</ToastMessage>
         <ToastDescription data-testid="toast-description">
           Test Description
@@ -22,7 +22,7 @@ export function TestComponent({
         <ToastClose onClick={onClick} data-testid="toast-close">
           Close
         </ToastClose>
-      </Toast>
+      </ToastRoot>
     </ToastArea>
   );
 }

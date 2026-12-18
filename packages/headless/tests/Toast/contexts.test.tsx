@@ -1,7 +1,7 @@
 import { act, render } from "@testing-library/react";
 
 import { ToastArea } from "@/Toast/Area";
-import { Toast } from "@/Toast/Toast";
+import { ToastRoot } from "@/Toast/Root";
 import { ToastMessage } from "@/Toast/Message";
 import { ToastDescription } from "@/Toast/Description";
 import { ToastClose } from "@/Toast/Close";
@@ -24,9 +24,9 @@ describe("Toast - contexts", () => {
 
     const { getByText } = render(
       <ToastArea>
-        <Toast defaultOpen>
+        <ToastRoot defaultOpen>
           <TestComponent />
-        </Toast>
+        </ToastRoot>
       </ToastArea>,
     );
 
@@ -36,7 +36,7 @@ describe("Toast - contexts", () => {
   });
 
   it("throws when Toast is used outside of ToastArea", () => {
-    expect(() => render(<Toast defaultOpen>Test</Toast>)).toThrow(
+    expect(() => render(<ToastRoot defaultOpen>Test</ToastRoot>)).toThrow(
       "[WonDesign Headless] Toast must be rendered inside a ToastArea.",
     );
   });
