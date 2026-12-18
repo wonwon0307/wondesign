@@ -4,17 +4,19 @@ import { Keyboard } from "@wondesign/ui/Keyboard";
 
 ```ts
 import {
-  // components
-  ToastArea,
+  // compound component, with its parts attached
   Toast,
+  // hook
+  useToast,
+  // named exports
+  ToastArea,
+  ToastRoot,
   ToastMessage,
   ToastDescription,
   ToastClose,
-  // hook
-  useToast,
   // types
   type ToastAreaProps,
-  type ToastProps,
+  type ToastRootProps,
   type ToastMessageProps,
   type ToastDescriptionProps,
   type ToastCloseProps,
@@ -28,10 +30,11 @@ import {
 Each part below lists its key props, followed by its data attributes if it
 has any.
 
-### ToastArea
+### Area
 
-Renders a `<div>` with the `status` role as a polite live region, and accepts
-all its props, except `role`, `aria-live` and `aria-atomic`.
+`Toast.Area` or `ToastArea`. Renders a `<div>` with the `status` role as a
+polite live region, and accepts all its props, except `role`, `aria-live` and
+`aria-atomic`.
 
 **Props**
 
@@ -48,12 +51,12 @@ interface ToastAreaProps {
 }
 ```
 
-### Toast
+### Root
 
-Renders a `<div>`, and accepts all its props, except `hidden`, `role`,
-`aria-live`, `aria-atomic`, `onMouseEnter`, `onMouseLeave`, `onFocus` and
-`onBlur`. It closes on <Keyboard>Esc</Keyboard> while focus is inside it.
-Must be used inside `ToastArea`.
+`Toast` or `ToastRoot`. Renders a `<div>`, and accepts all its props, except
+`hidden`, `role`, `aria-live`, `aria-atomic`, `onMouseEnter`, `onMouseLeave`,
+`onFocus` and `onBlur`. It closes on <Keyboard>Esc</Keyboard> while focus is
+inside it. Must be used inside `Toast.Area`.
 
 **Props**
 
@@ -69,7 +72,7 @@ Must be used inside `ToastArea`.
   [closed toasts that stay visible](/foundations/headless/toast/overview#watch-out).
 
 ```ts
-interface ToastProps {
+interface ToastRootProps {
   children: React.ReactNode;
   duration?: number; // defaults to `5000`
   isOpen?: boolean;
@@ -88,10 +91,10 @@ interface ToastProps {
 "data-paused": "true" | undefined; // present while the timer is paused
 ```
 
-### ToastMessage
+### Message
 
-Renders an `<h3>` with the main line of the toast, and accepts all its props.
-Must be used inside `Toast`.
+`Toast.Message` or `ToastMessage`. Renders an `<h3>` with the main line of
+the toast, and accepts all its props. Must be used inside `Toast`.
 
 **Props**
 
@@ -103,10 +106,10 @@ interface ToastMessageProps {
 }
 ```
 
-### ToastDescription
+### Description
 
-Renders a `<p>` with optional detail, and accepts all its props. Must be used
-inside `Toast`.
+`Toast.Description` or `ToastDescription`. Renders a `<p>` with optional
+detail, and accepts all its props. Must be used inside `Toast`.
 
 **Props**
 
@@ -118,11 +121,11 @@ interface ToastDescriptionProps {
 }
 ```
 
-### ToastClose
+### Close
 
-Renders a `<button>`, and accepts all props of
-[Headless Button](/foundations/headless/button/api), except `type`. Must be used inside
-`Toast`.
+`Toast.Close` or `ToastClose`. Renders a `<button>`, and accepts all props of
+[Headless Button](/foundations/headless/button/api), except `type`. Must be
+used inside `Toast`.
 
 Each toast is read as a whole, **including its close button's label**, so
 pick one that makes sense after the message, like "Dismiss" or "Undo".
