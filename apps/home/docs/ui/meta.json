@@ -15,18 +15,6 @@
         },
         {
           "type": "link",
-          "label": "Alert",
-          "url": "/alert",
-          "items": ["[Alerter](/alert/alerter)", "[Store](/alert/store)"]
-        },
-        {
-          "type": "link",
-          "label": "Toast",
-          "url": "/toast",
-          "items": ["[Toaster](/toast/toaster)", "[Store](/toast/store)"]
-        },
-        {
-          "type": "link",
           "label": "Components",
           "url": "/components",
           "items": [
