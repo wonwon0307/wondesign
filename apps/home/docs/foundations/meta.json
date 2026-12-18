@@ -114,6 +114,15 @@
               ]
             }
           ]
+        },
+        {
+          "type": "link",
+          "label": "Feedback",
+          "url": "/feedback",
+          "items": [
+            "[Alert Store](/feedback/alert-store)",
+            "[Toast Store](/feedback/toast-store)"
+          ]
         }
       ]
     },
