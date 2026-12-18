@@ -211,6 +211,11 @@ export interface MyConfirmItem extends BaseConfirmItem {
 
 ### Applying Them
 
+Once your options, APIs and item types are ready, apply them to your
+components and the component that reads the store. Then every call to your
+APIs, from anywhere in your app, shows an alert rendered with your own
+fields.
+
 Pass each item type to its component's props type, and render your fields:
 
 ```tsx
