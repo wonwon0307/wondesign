@@ -1,0 +1,87 @@
+import { Keyboard } from "@wondesign/ui/Keyboard";
+import { ToastDemo } from "@/demos/toaster";
+import { Preview } from "@/widgets/preview";
+
+# Toast
+
+`Toast` shows a short message without interrupting the user, and closes on
+its own. It's built on [Headless Toast](/foundations/headless/toast), so
+announcing it, the timer, and pausing while it's hovered or focused are
+already handled.
+
+Use it for messages that don't need an answer, like a "Copied" message.
+For messages the user has to answer, use [Alert](/ui/components/alert)
+instead. For messages that belong with the page and shouldn't be announced
+by screen readers, use [Callout](/ui/components/callout) instead.
+
+To show toasts from anywhere with an imperative API call, use
+[Toaster](/ui/components/toaster) instead. To render them in a toaster of
+your own, refer to the [Toast Store](/foundations/feedback/toast-store).
+
+```tsx
+import {
+  ToastArea,
+  ToastRoot,
+  ToastMessage,
+  ToastDescription,
+  ToastClose,
+} from "@wondesign/ui/Toast";
+```
+
+---
+
+## Key Features
+
+- ✅ **Composable**: Put the styled parts together, with your own layout
+- ✅ **Accessible by Default**: Announced to screen readers without moving focus
+- ✅ **Closes on Its Own**: Closes after a set time, or stays until it's closed
+- ✅ **Waits for the User**: Pauses while hovered or focused
+- ✅ **Closes on Esc**: <Keyboard>Esc</Keyboard> closes it while focus is inside
+
+---
+
+## Usage
+
+Place a `ToastArea` near the root of your app, and render each `ToastRoot`
+inside it. Give the toast a `ToastMessage` for the main line, along with an
+optional `ToastDescription` and `ToastClose`. You can also place components
+of your own anywhere inside the toast. For working examples of each part,
+refer to the [Examples tab](/ui/components/toast/examples).
+
+<Preview>
+  <ToastDemo
+    label="Copy"
+    message="Link copied"
+    description="Anyone with the link can view this page."
+    action={{ label: "Dismiss" }}
+    position="bottom-center"
+  />
+</Preview>
+
+```tsx
+// near the root of your app, portalled to the end of <body> by default
+<ToastArea>{/* your toasts */}</ToastArea>;
+
+// CopiedToast.tsx
+<ToastRoot isOpen={isCopied} onOpenChange={setCopied}>
+  <AppIcon icon="bell" />
+  <div className="text">
+    <ToastMessage>Link copied</ToastMessage>
+    <ToastDescription>Anyone with the link can view this page.</ToastDescription>
+  </div>
+  <ToastClose>Dismiss</ToastClose>
+</ToastRoot>;
+```
+
+Every part takes `className` and `style`. To change the
+toast's look beyond them, pass `reset` to `ToastRoot` and style it yourself.
+For every prop, refer to the [API tab](/ui/components/toast/api).
+
+---
+
+## Known Issues
+
+- 🐞 **Inherited from Headless Toast**: The parts are built on
+  [Headless Toast](/foundations/headless/toast), so they share its
+  [known issues](/foundations/headless/toast#known-issues), like focus moving
+  to the start of the page when a toast closes.

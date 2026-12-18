@@ -1,0 +1,148 @@
+import { Keyboard } from "@wondesign/ui/Keyboard";
+
+# API
+
+```ts
+import {
+  // parts
+  ToastArea,
+  ToastRoot,
+  ToastMessage,
+  ToastDescription,
+  ToastClose,
+  // hook
+  useToast,
+  // types
+  type ToastAreaProps,
+  type ToastRootProps,
+  type ToastMessageProps,
+  type ToastDescriptionProps,
+  type ToastCloseProps,
+} from "@wondesign/ui/Toast";
+```
+
+---
+
+## Components
+
+For working examples of each part and its props, refer to the
+[Examples tab](/ui/components/toast/examples).
+
+### ToastArea
+
+Renders a `<div>` with the `status` role as a polite live region, in a
+portal at the end of `<body>`. It's the
+[Headless Toast](/foundations/headless/toast/api#area) area, as it is.
+
+**Props**
+
+```ts
+interface ToastAreaProps {
+  children: React.ReactNode;
+  asChild?: boolean; // defaults to `false`
+  disablePortal?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+### ToastRoot
+
+Renders a `<div>`. It closes on <Keyboard>Esc</Keyboard> while focus is
+inside it. Must be used inside `ToastArea`. It accepts all props of
+[Headless Toast's root](/foundations/headless/toast/api#root).
+
+**Props**
+
+```ts
+interface ToastRootProps {
+  children: React.ReactNode;
+  duration?: number; // defaults to `5000`
+  isOpen?: boolean;
+  onOpenChange?: (isOpen: boolean) => void;
+  defaultOpen?: boolean; // defaults to `false`
+  keepMounted?: boolean; // defaults to `false`
+  reset?: boolean; // defaults to `false`
+  asChild?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+**Data Attributes**
+
+```ts
+"data-state": "open" | "closed";
+"data-paused": "true" | undefined; // present while the timer is paused
+```
+
+### ToastMessage
+
+Renders a [Title](/ui/components/title) in an `<h2>`, or your own element
+with `asChild`. It accepts all props of
+[Headless Toast's message](/foundations/headless/toast/api#message).
+
+**Props**
+
+```ts
+interface ToastMessageProps {
+  children: React.ReactNode;
+  size?: "small" | "medium" | "large"; // defaults to `"medium"`
+  tone?: "default" | "primary" | "success" | "warning" | "error"; // defaults to `"default"`
+  asChild?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+### ToastDescription
+
+Renders a [Description](/ui/components/description), or your own element
+with `asChild`. It accepts all props of
+[Headless Toast's description](/foundations/headless/toast/api#description).
+
+**Props**
+
+```ts
+interface ToastDescriptionProps {
+  children: React.ReactNode;
+  size?: "small" | "medium" | "large"; // defaults to `"medium"`
+  tone?: "default" | "muted" | "inverted"; // defaults to `"muted"`
+  asChild?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+### ToastClose
+
+Renders a [LinkButton](/ui/components/link-button), or your own element with
+`asChild`. It accepts all props of
+[Headless Toast's close](/foundations/headless/toast/api#close).
+
+**Props**
+
+```ts
+interface ToastCloseProps {
+  children: React.ReactNode;
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  appearance?: "primary" | "muted"; // defaults to `"primary"`
+  asChild?: boolean; // defaults to `false`
+  isDisabled?: boolean; // defaults to `false`
+  isLoading?: boolean; // defaults to `false`
+  // ...
+}
+```
+
+**Data Attributes**
+
+```ts
+"data-disabled": "true" | undefined; // present when disabled
+"data-loading": "true" | undefined; // present when loading
+```
+
+---
+
+## Hooks
+
+### useToast
+
+Reads the state of the nearest toast, and closes it or controls its timer.
+It's the [Headless Toast](/foundations/headless/toast/api#usetoast) hook, as
+it is.
