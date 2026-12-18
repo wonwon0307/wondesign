@@ -46,7 +46,7 @@ const alert = recipe({
         display: "flex",
         flexDirection: "column",
         padding: `${tokens.spacing.lg} ${tokens.spacing.xl}`,
-        gap: tokens.spacing.lg,
+        gap: tokens.spacing.md,
         maxWidth: "32rem",
         position: "fixed",
         top: "40%",
@@ -55,6 +55,9 @@ const alert = recipe({
         backgroundColor: tokens.colors.surface,
         borderRadius: tokens.radius.md,
         selectors: {
+          "&[hidden]": {
+            display: "none",
+          },
           "&[data-state='open']": {
             animation: `${fadeIn} 0.3s ease`,
             "@media": {

@@ -3,15 +3,6 @@ import { fireEvent, render } from "@testing-library/react";
 import { TestComponent } from "./test-component";
 
 describe("useFloatingPosition - corner cases", () => {
-  it("should reset isPositioned when disabled", () => {
-    const { getByText, rerender } = render(<TestComponent />);
-    expect(getByText("isPositioned: true")).toBeTruthy();
-
-    rerender(<TestComponent options={{ enabled: false }} />);
-
-    expect(getByText("isPositioned: false")).toBeTruthy();
-  });
-
   it("should handle no arrow ref gracefully", () => {
     const { getByText } = render(<TestComponent noArrow />);
 

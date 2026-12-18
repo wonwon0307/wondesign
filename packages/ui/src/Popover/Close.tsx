@@ -19,14 +19,18 @@ export function PopoverClose({
   outlined = false,
   stretch = false,
   size = "medium",
+  isDisabled = false,
+  isLoading = false,
   ...rest
 }: Readonly<PopoverCloseProps>) {
   return (
-    <Close {...rest} asChild>
+    <Close {...rest} isDisabled={isDisabled} isLoading={isLoading} asChild>
       {asChild ? (
         children
       ) : (
         <Button
+          isDisabled={isDisabled}
+          isLoading={isLoading}
           variant={variant}
           outlined={outlined}
           stretch={stretch}

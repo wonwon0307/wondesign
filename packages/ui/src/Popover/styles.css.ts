@@ -1,5 +1,6 @@
+import { keyframes } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
-import { tokens } from "@wondesign/tokens";
+import { mediaQueries, tokens } from "@wondesign/tokens";
 
 export const vars = {
   contentX: "--wondesign-popover-content-x",
@@ -7,6 +8,16 @@ export const vars = {
   arrowX: "--wondesign-popover-arrow-x",
   arrowY: "--wondesign-popover-arrow-y",
 };
+
+const fadeIn = keyframes({
+  from: { opacity: 0 },
+  to: { opacity: 1 },
+});
+
+const fadeOut = keyframes({
+  from: { opacity: 1 },
+  to: { opacity: 0 },
+});
 
 const content = recipe({
   base: {
@@ -39,6 +50,27 @@ const content = recipe({
         outlineOffset: `-1px`,
         boxShadow: tokens.elevation.lv2,
         borderRadius: tokens.radius.md,
+        selectors: {
+          "&[hidden]": {
+            display: "none",
+          },
+          "&[data-state='open']": {
+            animation: `${fadeIn} 0.3s ease`,
+            "@media": {
+              [mediaQueries.reducedMotion]: {
+                animation: "none",
+              },
+            },
+          },
+          "&[data-state='closed']": {
+            animation: `${fadeOut} 0.3s ease forwards`,
+            "@media": {
+              [mediaQueries.reducedMotion]: {
+                animation: "none",
+              },
+            },
+          },
+        },
       },
     },
   },

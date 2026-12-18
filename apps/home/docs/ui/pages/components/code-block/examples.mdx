@@ -8,51 +8,34 @@ Each example shows the rendered result, followed by its code.
 
 ---
 
-## Languages
+## CodeBlock
 
-The `lang` property sets the language to highlight the code as. It takes a
-language's name, like `"typescript"`, or a common alias, like `"ts"`. The
-default is `"plaintext"`, which shows the code with no highlighting. For the
-supported languages, refer to Shiki's
-[web bundle](https://shiki.style/guide/bundles#shiki-bundle-web):
+`CodeBlock` is the ready-made component, which puts `CodeBlockPre` in a
+frame, with a copy button and an optional title. This section explains what
+it adds on top of `CodeBlockPre`.
 
-<Preview orientation="vertical">
-  <div style={{ alignSelf: "stretch" }}>
-    <CodeBlock
-      lang="css"
-      code={`.card {
-    padding: 16px;
-    border-radius: 8px;
-}`}
-    />
-    <CodeBlock lang="bash" code="pnpm add @wondesign/ui" />
-  </div>
-</Preview>
+`CodeBlock` passes its `code`, `lang` and `showLineNumbers` to
+`CodeBlockPre`. For those, refer to [Languages](#languages) and
+[Line Numbers](#line-numbers) under CodeBlockPre.
 
-```tsx
-<CodeBlock code={css} lang="css" />
-<CodeBlock code="pnpm add @wondesign/ui" lang="bash" />
-```
-
-- 📌 An unsupported language shows plain text, with a warning in the
-  console during development.
-- 📌 Until the code is highlighted, or if highlighting fails, the code is
-  shown as plain text. A failure is also logged in the console.
-- 📌 Long lines aren't wrapped. They stay on one line, and the block scrolls
-  sideways.
-
----
-
-## Title and Icon
+### Title and Icon
 
 Pass a `title` to name the code, like the file it comes from, and an `icon`
 name from [`@wondesign/icons`](/ui/icons/app-icon/overview#icon-list) to
 show before it. With either one, the block gets a header, and the copy
 button moves into it. Without them, the copy button floats in the code's
-top-right corner, as in the last block:
+top-right corner:
 
 <Preview orientation="vertical">
-  <div style={{ alignSelf: "stretch" }}>
+  <div
+    style={{
+      alignSelf: "stretch",
+      display: "flex",
+      flexDirection: "column",
+      gap: "var(--spacing-md)",
+    }}
+  >
+    <CodeBlock lang="bash" code="pnpm add @wondesign/ui" />
     <CodeBlock
       title="app/styles.css"
       lang="css"
@@ -66,26 +49,30 @@ top-right corner, as in the last block:
       lang="bash"
       code="pnpm add @wondesign/ui"
     />
-    <CodeBlock lang="bash" code="pnpm add @wondesign/ui" />
   </div>
 </Preview>
 
 ```tsx
+<CodeBlock code="pnpm add @wondesign/ui" lang="bash" />
 <CodeBlock title="app/styles.css" code={css} lang="css" />
 <CodeBlock icon="package" title="Install" code="pnpm add @wondesign/ui" lang="bash" />
-<CodeBlock code="pnpm add @wondesign/ui" lang="bash" />
 ```
 
----
-
-## Sizes
+### Sizes
 
 The `size` property sets the font size of the code, along with the title
 and the icon. The options are `"small"`, `"medium"` and `"large"`, and the
 default is `"medium"`:
 
 <Preview orientation="vertical">
-  <div style={{ alignSelf: "stretch" }}>
+  <div
+    style={{
+      alignSelf: "stretch",
+      display: "flex",
+      flexDirection: "column",
+      gap: "var(--spacing-md)",
+    }}
+  >
     <CodeBlock
       size="large"
       title="large.ts"
@@ -113,9 +100,7 @@ default is `"medium"`:
 <CodeBlock code={code} title="small.ts" lang="ts" size="small" />
 ```
 
----
-
-## Max Lines
+### Max Lines
 
 Pass `maxNumLines` to show a set number of lines, and scroll for the rest.
 The default is `0`, which shows every line:
@@ -142,32 +127,7 @@ The default is `0`, which shows every line:
 <CodeBlock code={code} lang="ts" maxNumLines={4} />
 ```
 
----
-
-## Line Numbers
-
-Pass `showLineNumbers` to number each line. The numbers can't be selected,
-so copying the code leaves them out:
-
-<Preview orientation="vertical">
-  <div style={{ alignSelf: "stretch" }}>
-    <CodeBlock
-      lang="ts"
-      showLineNumbers
-      code={`const a = 1;
-const b = 2;
-const sum = a + b;`}
-    />
-  </div>
-</Preview>
-
-```tsx
-<CodeBlock code={code} lang="ts" showLineNumbers />
-```
-
----
-
-## Copy Button
+### Copy Options
 
 The copy button copies the code to the clipboard, and shows a check once
 it's copied. Screen readers read it as "Copy code", or "Copied" after
@@ -192,38 +152,113 @@ disabled until then. The default is `2000`:
 
 ---
 
-## Building Your Own
+## CodeBlockPre
 
-To build your own code block, WonDesign UI also provides `CodeBlockPre`, the
-highlighted code without the title, icon or copy button. Use it for layouts
-like tabs of npm, pnpm and yarn commands, or code beside its output.
+WonDesign provides `CodeBlockPre`, the highlighted code with basic styles, so
+you can build your own code block. Use it for layouts the ready-made
+`CodeBlock` doesn't cover, like tabs of npm, pnpm and yarn commands, or code
+beside its output.
 
-It takes `code`, `lang` and `showLineNumbers`, the same way as `CodeBlock`,
-and comes with minimal styles: a background and padding, and sideways
-scrolling for long lines:
+It comes with default styles, and long lines aren't wrapped, so it scrolls
+sideways. Pass `className` or `style` to add your own styles, or pass `reset`
+to drop the default ones and style it yourself:
 
 <Preview orientation="vertical">
-  <div style={{ alignSelf: "stretch" }}>
+  <div
+    style={{
+      alignSelf: "stretch",
+      display: "flex",
+      flexDirection: "column",
+      gap: "var(--spacing-md)",
+    }}
+  >
     <CodeBlockPre lang="bash" code="pnpm add @wondesign/ui" />
+    <CodeBlockPre
+      reset
+      lang="bash"
+      code="pnpm add @wondesign/ui"
+      style={{
+        padding: "var(--spacing-lg)",
+        backgroundColor: "var(--color-background-muted)",
+        border: "2px dashed var(--color-primary)",
+      }}
+    />
   </div>
 </Preview>
 
 ```tsx
 <CodeBlockPre code="pnpm add @wondesign/ui" lang="bash" />
+
+<CodeBlockPre
+  code="pnpm add @wondesign/ui"
+  lang="bash"
+  reset
+  style={{
+    padding: "var(--spacing-lg)",
+    backgroundColor: "var(--color-background-muted)",
+    border: "2px dashed var(--color-primary)",
+  }}
+/>
 ```
 
-### Reset
+- 📌 `reset` keeps the highlighting and line numbers, so **only the look is
+  up to you**.
 
-To use it without the minimal styles, pass `reset`, and style it yourself.
-It keeps the highlighting and line numbers, so **only the look is up to
-you**:
+### Languages
+
+The `lang` property sets the language to highlight the code as. It takes a
+language's name, like `"typescript"`, or a common alias, like `"ts"`. The
+default is `"plaintext"`, which shows the code with no highlighting. For the
+supported languages, refer to Shiki's
+[web bundle](https://shiki.style/guide/bundles#shiki-bundle-web):
 
 <Preview orientation="vertical">
-  <div style={{ alignSelf: "stretch" }}>
-    <CodeBlockPre reset lang="bash" code="pnpm add @wondesign/ui" />
+  <div
+    style={{
+      alignSelf: "stretch",
+      display: "flex",
+      flexDirection: "column",
+      gap: "var(--spacing-md)",
+    }}
+  >
+    <CodeBlock
+      lang="css"
+      code={`.card {
+    padding: 16px;
+    border-radius: 8px;
+}`}
+    />
+    <CodeBlock lang="bash" code="pnpm add @wondesign/ui" />
   </div>
 </Preview>
 
 ```tsx
-<CodeBlockPre code="pnpm add @wondesign/ui" lang="bash" reset />
+<CodeBlockPre code={css} lang="css" />
+<CodeBlockPre code="pnpm add @wondesign/ui" lang="bash" />
+```
+
+- 📌 An unsupported language shows plain text, with a warning in the
+  console during development.
+- 📌 Until the code is highlighted, or if highlighting fails, the code is
+  shown as plain text. A failure is also logged in the console.
+
+### Line Numbers
+
+Pass `showLineNumbers` to number each line. The numbers can't be selected,
+so copying the code leaves them out:
+
+<Preview orientation="vertical">
+  <div style={{ alignSelf: "stretch" }}>
+    <CodeBlock
+      lang="ts"
+      showLineNumbers
+      code={`const a = 1;
+const b = 2;
+const sum = a + b;`}
+    />
+  </div>
+</Preview>
+
+```tsx
+<CodeBlockPre code={code} lang="ts" showLineNumbers />
 ```

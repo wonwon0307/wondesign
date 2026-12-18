@@ -19,6 +19,7 @@ interface Props {
   // shown as an action button
   action?: {
     label: string;
+    appearance?: "primary" | "muted";
     // shown as a toast when the action is pressed
     followUp?: { message: string; type?: ToastType };
     // shown as an error toast on the first press, which keeps the toast open
@@ -73,6 +74,7 @@ export function ToastDemo({
       position,
       action: action && {
         label: action.label,
+        appearance: action.appearance,
         onClick: onActionClick,
       },
     });

@@ -13,9 +13,11 @@ import { Preview } from "@/widgets/preview";
 
 # Examples
 
-This page explains what each prop of the alert's parts does. Each example
-shows the rendered result, followed by its code. Click the triggers in each
-preview to open their alerts.
+WonDesign provides parts with basic styles, so you can build your own alert.
+This page explains what each part and its props do. Each example shows the
+rendered result, followed by its code.
+
+Click the triggers in each preview to open their alerts.
 
 ---
 
@@ -23,18 +25,42 @@ preview to open their alerts.
 
 `AlertProvider` holds the alert's state, so how it closes, where focus goes
 and whether it's open are all set on it. It works just like the provider in
-[Headless Alert](/foundations/headless/alert/usage), so follow that page to
-keep the alert open on <Keyboard>Esc</Keyboard>, move focus, control the
-open state or render without a portal.
+[Headless Alert](/foundations/headless/alert/usage).
+
+For example, pass `disableEscapeKey` to keep the alert open when
+{<Keyboard>Esc</Keyboard>} is pressed:
+
+<Preview>
+  <AlertProvider disableEscapeKey>
+    <AlertTrigger asChild>
+      <Button variant="secondary" outlined>
+        {"Esc disabled"}
+      </Button>
+    </AlertTrigger>
+    <AlertBackdrop />
+    <AlertContent>
+      <AlertTitle>{"Esc is disabled"}</AlertTitle>
+      <AlertMessage>
+        {"Pressing Esc doesn't close this alert. Use the button instead."}
+      </AlertMessage>
+      <div style={{ display: "flex", justifyContent: "flex-end" }}>
+        <AlertClose>{"Close"}</AlertClose>
+      </div>
+    </AlertContent>
+  </AlertProvider>
+</Preview>
+
+```tsx
+<AlertProvider disableEscapeKey>{/* ... */}</AlertProvider>
+```
 
 ---
 
 ## Trigger
 
-Pass the trigger as the children of `AlertTrigger`. By default, it's wrapped
-in a [Pressable](/ui/components/pressable), a button with no look of its
-own. Pass `className` or `style` to `AlertTrigger` to style it, or pass
-`asChild` to use an element of your own as the trigger:
+`AlertTrigger` is wrapped by [Pressable](/ui/components/pressable), a button
+with no look of its own, by default. Pass `className` or `style` to style it,
+or pass `asChild` to use an element of your own:
 
 <Preview>
   <AlertProvider>
@@ -57,7 +83,7 @@ own. Pass `className` or `style` to `AlertTrigger` to style it, or pass
   </AlertProvider>
   <AlertProvider>
     <AlertTrigger asChild>
-      <Button variant="destructive">{"Delete"}</Button>
+      <Button variant="destructive">{"AsChild"}</Button>
     </AlertTrigger>
     <AlertBackdrop />
     <AlertContent>
@@ -81,21 +107,21 @@ own. Pass `className` or `style` to `AlertTrigger` to style it, or pass
 </AlertTrigger>
 
 <AlertTrigger asChild>
-  <Button variant="destructive">Delete</Button>
+  <Button variant="destructive">AsChild</Button>
 </AlertTrigger>
 ```
 
-- 📌 With `asChild`, the trigger should be focusable, like a button, so
-  keyboard users can open the alert too.
 - 📌 **A button passed as the trigger needs `asChild`**, or it ends up as a
   button inside a button.
+- 📌 With `asChild`, the trigger should be focusable, like a button, so
+  keyboard users can open the alert too.
 
 ---
 
 ## Backdrop
 
-`AlertBackdrop` is optional. It covers the page behind the alert with a
-blurred overlay, and **doesn't close the alert when clicked**, since the user
+The optional `AlertBackdrop` covers the page behind the alert with a blurred
+overlay, and **doesn't close the alert when clicked**, since the user
 has to answer.
 
 Pass `className` or `style` to add your own styles, or pass `reset` to drop
@@ -110,10 +136,12 @@ the default ones and style it yourself:
     </AlertTrigger>
     <AlertBackdrop />
     <AlertContent>
-      <AlertTitle>{"Session expired"}</AlertTitle>
-      <AlertMessage>{"Please sign in again."}</AlertMessage>
+      <AlertTitle>{"Default Backdrop"}</AlertTitle>
+      <AlertMessage>
+        {"The default backdrop blurs the page behind the alert."}
+      </AlertMessage>
       <div style={{ display: "flex", justifyContent: "flex-end" }}>
-        <AlertClose>{"Sign in"}</AlertClose>
+        <AlertClose>{"Close"}</AlertClose>
       </div>
     </AlertContent>
   </AlertProvider>
@@ -125,10 +153,12 @@ the default ones and style it yourself:
     </AlertTrigger>
     <AlertBackdrop reset style={{ backgroundColor: "rgba(0, 0, 0, 0.6)" }} />
     <AlertContent>
-      <AlertTitle>{"Session expired"}</AlertTitle>
-      <AlertMessage>{"Please sign in again."}</AlertMessage>
+      <AlertTitle>{"Reset Backdrop"}</AlertTitle>
+      <AlertMessage>
+        {"Pass reset to drop the blur, and style the backdrop yourself."}
+      </AlertMessage>
       <div style={{ display: "flex", justifyContent: "flex-end" }}>
-        <AlertClose>{"Sign in"}</AlertClose>
+        <AlertClose>{"Close"}</AlertClose>
       </div>
     </AlertContent>
   </AlertProvider>
@@ -160,12 +190,12 @@ fits its width to the text:
     </AlertTrigger>
     <AlertBackdrop />
     <AlertContent>
-      <AlertTitle>{"Sign out?"}</AlertTitle>
+      <AlertTitle>{"Default Content"}</AlertTitle>
       <AlertMessage>
-        {"You'll need to sign in again on this device."}
+        {"The content comes with default styles. Place the buttons yourself."}
       </AlertMessage>
       <div style={{ display: "flex", justifyContent: "flex-end" }}>
-        <AlertClose>{"Sign out"}</AlertClose>
+        <AlertClose>{"Close"}</AlertClose>
       </div>
     </AlertContent>
   </AlertProvider>
@@ -177,27 +207,29 @@ fits its width to the text:
     </AlertTrigger>
     <AlertBackdrop />
     <AlertContent centralize>
-      <AlertTitle>{"Sign out?"}</AlertTitle>
+      <AlertTitle>{"Centralized Content"}</AlertTitle>
       <AlertMessage>
-        {"You'll need to sign in again on this device."}
+        {"With centralize, the text and buttons are centered."}
       </AlertMessage>
-      <AlertClose stretch>{"Sign out"}</AlertClose>
+      <AlertClose stretch>{"Close"}</AlertClose>
     </AlertContent>
   </AlertProvider>
 </Preview>
 
 ```tsx
-<AlertContent>…</AlertContent>
+<AlertContent>{/* ... */}</AlertContent>
 
 <AlertContent centralize>
-  {/* … */}
-  <AlertClose stretch>Sign out</AlertClose>
+  {/* ... */}
+  <AlertClose stretch>Close</AlertClose>
 </AlertContent>
 ```
 
 Pass `className` or `style` to add your own styles, or pass `reset` to drop
 the default ones and style it yourself. With `reset`, `centralize` does
-nothing. **`reset` drops the position too**, so place the content yourself,
+nothing.
+
+**`reset` drops the position too**, so place the content yourself,
 or put it inside an `AlertBackdrop` and let the backdrop place it:
 
 <Preview>
@@ -214,17 +246,18 @@ or put it inside an `AlertBackdrop` and let the backdrop place it:
           display: "flex",
           flexDirection: "column",
           gap: "var(--spacing-lg)",
-          padding: "var(--spacing-lg)",
-          backgroundColor: "var(--color-surface)",
-          borderRadius: "var(--radius-md)",
+          width: "min(40rem, 90vw)",
+          padding: "var(--spacing-xl)",
+          backgroundColor: "var(--color-background-muted)",
+          border: "2px dashed var(--color-primary)",
         }}
       >
-        <AlertTitle>{"Sign out?"}</AlertTitle>
+        <AlertTitle>{"Reset Content"}</AlertTitle>
         <AlertMessage>
-          {"You'll need to sign in again on this device."}
+          {"Pass reset to drop the default styles, and style it yourself."}
         </AlertMessage>
         <div style={{ display: "flex", justifyContent: "flex-end" }}>
-          <AlertClose>{"Sign out"}</AlertClose>
+          <AlertClose>{"Close"}</AlertClose>
         </div>
       </AlertContent>
     </AlertBackdrop>
@@ -239,12 +272,13 @@ or put it inside an `AlertBackdrop` and let the backdrop place it:
       display: "flex",
       flexDirection: "column",
       gap: "var(--spacing-lg)",
-      padding: "var(--spacing-lg)",
-      backgroundColor: "var(--color-surface)",
-      borderRadius: "var(--radius-md)",
+      width: "min(40rem, 90vw)",
+      padding: "var(--spacing-xl)",
+      backgroundColor: "var(--color-background-muted)",
+      border: "2px dashed var(--color-primary)",
     }}
   >
-    {/* … */}
+    {/* ... */}
   </AlertContent>
 </AlertBackdrop>
 ```
@@ -299,19 +333,25 @@ font weight. The options are `"semibold"` and `"bold"`, and the default is
 </Preview>
 
 ```tsx
-<AlertTitle size="small">Update available</AlertTitle>
+<AlertContent>
+  <AlertTitle size="small">Update available</AlertTitle>
+  {/* ... */}
+</AlertContent>
 
-<AlertTitle size="large" weight="bold" tone="primary">
-  Update available
-</AlertTitle>
+<AlertContent>
+  <AlertTitle size="large" weight="bold" tone="primary">
+    Update available
+  </AlertTitle>
+  {/* ... */}
+</AlertContent>
 ```
 
 Pass `className` or `style` to add your own styles, or pass `asChild` to use
-your own element as the title instead, like another heading level. It keeps
-its own look, without the title's styles:
+your own element as the title instead:
 
 ```tsx
 <AlertTitle asChild>
+  {/* another heading level */}
   <h3 className="my-title">Update available</h3>
 </AlertTitle>
 ```
@@ -368,16 +408,23 @@ The options are `"default"` and `"muted"`, and the default is `"muted"`:
 </Preview>
 
 ```tsx
-<AlertMessage>The file is larger than 10 MB.</AlertMessage>
+<AlertContent>
+  {/* ... */}
+  <AlertMessage>The file is larger than 10 MB.</AlertMessage>
+  {/* ... */}
+</AlertContent>
 
-<AlertMessage tone="default" size="large">
-  The file is larger than 10 MB.
-</AlertMessage>
+<AlertContent>
+  {/* ... */}
+  <AlertMessage tone="default" size="large">
+    The file is larger than 10 MB.
+  </AlertMessage>
+  {/* ... */}
+</AlertContent>
 ```
 
 Pass `className` or `style` to add your own styles, or pass `asChild` to use
-your own element as the message instead. It keeps its own look, without the
-message's styles:
+your own element as the message instead:
 
 ```tsx
 <AlertMessage asChild>
@@ -391,7 +438,8 @@ message's styles:
 
 `AlertClose` shows a [Button](/ui/components/button), and closes the alert
 on click. It takes the same `variant`, `size`, `outlined` and `stretch`
-props, and the defaults are the same as Button's:
+props, and the defaults are the same as Button's, except `size`, where the
+default is `"small"`:
 
 <Preview>
   <AlertProvider>
@@ -408,7 +456,7 @@ props, and the defaults are the same as Button's:
         style={{
           display: "flex",
           justifyContent: "flex-end",
-          gap: "var(--spacing-sm)",
+          gap: "var(--spacing-md)",
         }}
       >
         <AlertClose variant="secondary" outlined>
@@ -421,18 +469,15 @@ props, and the defaults are the same as Button's:
 </Preview>
 
 ```tsx
-<div
-  style={{
-    display: "flex",
-    justifyContent: "flex-end",
-    gap: "var(--spacing-sm)",
-  }}
->
-  <AlertClose variant="secondary" outlined>
-    Cancel
-  </AlertClose>
-  <AlertClose variant="destructive">Delete</AlertClose>
-</div>
+<AlertContent>
+  {/* ... */}
+  <div className="buttons">
+    <AlertClose variant="secondary" outlined>
+      Cancel
+    </AlertClose>
+    <AlertClose variant="destructive">Delete</AlertClose>
+  </div>
+</AlertContent>
 ```
 
 Pass `className` or `style` to add your own styles, or pass `asChild` to use

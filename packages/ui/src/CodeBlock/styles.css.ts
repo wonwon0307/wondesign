@@ -9,7 +9,6 @@ export const vars = {
 const wrapper = style({
   display: "flex",
   flexDirection: "column",
-  margin: `${tokens.spacing.md} 0`,
   position: "relative",
   borderRadius: tokens.radius.sm,
   border: `1px solid ${tokens.colors.border}`,
@@ -66,7 +65,7 @@ const codeBlock = recipe({
       },
       scroll: {
         maxHeight: `calc(var(${vars.numLines}) * 1lh)`,
-        overflowY: "scroll",
+        overflowY: "auto",
       },
     },
   },
@@ -76,6 +75,7 @@ const pre = recipe({
   base: {
     margin: 0,
     whiteSpace: "pre",
+    overflowX: "auto",
   },
   variants: {
     reset: {
@@ -87,7 +87,6 @@ const pre = recipe({
         fontWeight: tokens.typography.fontWeight.medium,
         backgroundColor: tokens.colors.backgroundMuted,
         tabSize: 2,
-        overflowX: "auto",
         scrollbarWidth: "thin",
         selectors: {
           "&:focus-visible": {
