@@ -1,0 +1,274 @@
+# Setup
+
+Showing toasts with the store takes building your components, laying out the
+toasts and creating your API. You can also extend it with options of your
+own. Set it up once, then call your API from anywhere, as
+[Usage](/foundations/feedback/toast-store/usage) shows.
+
+---
+
+## Build Your Components
+
+Build a component to render the toasts with a look of your own. WonDesign
+provides `ToastComponentProps` to type it with.
+
+Every toast comes with a `type`, which is `"default"`, `"info"`,
+`"success"`, `"warning"` or `"error"`. It also comes with its `id`, `isOpen`, `message`,
+`duration`, `position` and the options you've passed to your API, all for
+your component to handle.
+
+Building your component with [Headless Toast](/foundations/headless/toast)
+is strongly recommended, since it handles timing, pausing and screen readers
+for you.
+
+Make sure your component:
+
+- 🔹 **Pass `isOpen` as the open state**: It starts as `true` and switches to
+  `false` once the toast is dismissed.
+- 🔹 **Pass `duration` to the timer**: It's in milliseconds, and `0` keeps the
+  toast open until it's closed.
+- 🔹 **Call `dismiss` to close**: It starts closing the toast, but keeps it
+  in place while it animates out.
+- 🔹 **Call `remove` once the closing animation ends**: It takes the toast
+  away, so a waiting one can show. A toast that's never removed **keeps its
+  place** in its position.
+- 🔹 **Handle a missing description**: It comes with the toast only if it was
+  passed.
+
+```tsx
+import { useEffect } from "react";
+import { type ToastComponentProps } from "@wondesign/feedback/toast";
+import {
+  Toast,
+  ToastClose,
+  ToastDescription,
+  ToastMessage,
+  useToast,
+} from "@wondesign/headless/Toast";
+
+function MyToast({ toast }: ToastComponentProps) {
+  return (
+    <Toast
+      isOpen={toast.isOpen}
+      duration={toast.duration}
+      // called when the time is up, by `ToastClose` and Esc
+      onOpenChange={toast.dismiss}
+      keepMounted
+      className={toast.type}
+    >
+      <ToastMessage>{toast.message}</ToastMessage>
+      {toast.description && (
+        <ToastDescription>{toast.description}</ToastDescription>
+      )}
+      <ToastClose>Close</ToastClose>
+      <RemoveOnClose remove={toast.remove} />
+    </Toast>
+  );
+}
+
+// removes the toast once its closing animation ends
+function RemoveOnClose({ remove }: { remove: () => void }) {
+  const { status } = useToast();
+
+  useEffect(() => {
+    if (status === "closed") remove();
+  }, [status, remove]);
+
+  return null;
+}
+```
+
+---
+
+## Lay Out the Toasts
+
+`useToastStore` returns the toasts grouped by position, in the order your API
+added them. A toast shown without a `position` goes to `defaultPosition`, and
+each position holds up to `maxPerPosition` toasts, so the rest wait their
+turn. The defaults are `"top-right"` and `5`.
+
+The store only groups the toasts, so placing each position on the screen and
+rendering its toasts is up to you. Rendering them all inside `ToastArea` from
+[Headless Toast](/foundations/headless/toast) is strongly recommended, since
+it sets up the live region that announces each toast as it appears for you.
+
+**Read the store in one place only**, in a component that stays in the page,
+like the root layout. Every `useToastStore` call returns the same toasts, so
+reading it in two places renders every toast twice.
+
+Clearing the toasts with `clearToasts` when the component unmounts is also
+recommended. This removes the toasts waiting their turn too:
+
+```tsx
+// Toasts.tsx
+import { useEffect } from "react";
+import { ToastArea } from "@wondesign/headless/Toast";
+import { clearToasts, useToastStore } from "@wondesign/feedback/toast";
+
+export function Toasts() {
+  const toasts = useToastStore({
+    defaultPosition: "bottom-right",
+    maxPerPosition: 3,
+  });
+
+  // clears every toast on unmount
+  useEffect(() => clearToasts, []);
+
+  return (
+    <ToastArea>
+      <div className="top-right">
+        {toasts["top-right"].map((toast) => (
+          <MyToast key={toast.id} toast={toast} />
+        ))}
+      </div>
+      <div className="bottom-right">
+        {toasts["bottom-right"].map((toast) => (
+          <MyToast key={toast.id} toast={toast} />
+        ))}
+      </div>
+      {/* ... */}
+    </ToastArea>
+  );
+}
+
+// layout.tsx
+<body>
+  {children}
+  <Toasts />
+</body>;
+```
+
+- 📌 Give each toast its `id` as the `key`, so every toast keeps its own
+  state.
+- 📌 **A `maxPerPosition` of 0 or less shows no toasts at all**, and only logs
+  a warning in development.
+
+---
+
+## Create Your API
+
+`createToastApi` returns the function your app calls to show a toast, with
+one call for each of the **five types of toast**: `toast` for a `"default"`
+toast, and `toast.info`, `toast.success`, `toast.warning` and `toast.error`.
+Create it once, and import it from anywhere in your app:
+
+```ts
+import { createToastApi } from "@wondesign/feedback/toast";
+
+export const toast = createToastApi();
+
+toast("Default toast");
+toast.info("Info toast");
+toast.success("Success toast");
+toast.warning("Warning toast");
+toast.error("Error toast");
+```
+
+---
+
+## Custom Options
+
+To make the toasts fit your UI better, declare your own options, pass them to
+your API, then extend the toast type with the same fields. The following examples add an
+icon to a toast.
+
+For every field in the base types, refer to
+[API](/foundations/feedback/toast-store/api).
+
+### Options
+
+Options are what your API takes as its second argument. WonDesign provides
+`BaseToastOptions`. Extend it with options of your own:
+
+```ts
+import { type BaseToastOptions } from "@wondesign/feedback/toast";
+
+export interface MyToastOptions extends BaseToastOptions {
+  icon?: React.ReactNode;
+}
+```
+
+### API
+
+Pass your options type to `createToastApi`. Without it, **your options don't
+type-check**, and only the base options are accepted:
+
+```ts
+import { createToastApi } from "@wondesign/feedback/toast";
+
+// pass the type, or your own options don't type-check
+export const toast = createToastApi<MyToastOptions>();
+```
+
+### Items
+
+Items are what your component renders. WonDesign provides `BaseToastItem`,
+built by the store from what you pass. Extend it with **the same fields**
+you've added to your options:
+
+```ts
+import { type BaseToastItem } from "@wondesign/feedback/toast";
+
+export interface MyToastItem extends BaseToastItem {
+  icon?: React.ReactNode;
+}
+```
+
+### Applying Them
+
+Once your options, API and item type are ready, apply them to your component
+and the component that lays out the toasts. Then every call to your API, from
+anywhere in your app, shows a toast rendered with your own fields.
+
+Pass your item type to `ToastComponentProps`, and render your fields:
+
+```tsx
+function MyToast({ toast }: ToastComponentProps<MyToastItem>) {
+  return (
+    <Toast
+      isOpen={toast.isOpen}
+      duration={toast.duration}
+      onOpenChange={toast.dismiss}
+      keepMounted
+    >
+      {toast.icon} {/* render the icon */}
+      <ToastMessage>{toast.message}</ToastMessage>
+      {/* ... */}
+    </Toast>
+  );
+}
+```
+
+Then pass your item type to `useToastStore`, so the toasts come typed with
+your own fields, and reach your component as they are:
+
+```tsx
+export function Toasts() {
+  const toasts = useToastStore<MyToastItem>({
+    defaultPosition: "bottom-center",
+    maxPerPosition: 3,
+  });
+  // ...
+
+  return (
+    <ToastArea>
+      {toasts["top-right"].map((toast) => (
+        <MyToast key={toast.id} toast={toast} />
+      ))}
+      {/* ... */}
+    </ToastArea>
+  );
+}
+```
+
+Your options are now checked against your types wherever you call your API:
+
+```tsx
+import { AppIcon } from "@wondesign/ui/AppIcon";
+import { toast } from "./toast";
+
+toast.success("Draft saved.", { icon: <AppIcon icon="check" /> });
+```
+
+For more on calling your API, refer to
+[Usage](/foundations/feedback/toast-store/usage).

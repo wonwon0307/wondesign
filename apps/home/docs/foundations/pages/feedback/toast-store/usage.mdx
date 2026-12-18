@@ -1,0 +1,156 @@
+import { ToastDemo } from "@/widgets/demos";
+import { Preview } from "@/widgets/preview";
+
+# Usage
+
+The API from `createToastApi` can be called from any code that runs in the
+browser, like an event handler, an effect, or a plain function outside
+React. Pass the message first, and your options second.
+
+**On the server, it adds nothing**, and only logs a warning in development.
+
+The examples below call `toast` with the `icon` option, the API from the
+Custom Options examples in
+[Setup](/foundations/feedback/toast-store/setup#custom-options), with
+`"bottom-center"` as the default position.
+
+---
+
+## Status Types
+
+Call `toast` for a default toast, or `toast.info`, `toast.success`,
+`toast.warning` and `toast.error` for a status. The status comes with the
+toast as its `type`:
+
+<Preview>
+  <ToastDemo label="Default" message="Draft saved." position="bottom-center" />
+  <ToastDemo
+    label="Info"
+    type="info"
+    message="A new version is available."
+    position="bottom-center"
+  />
+  <ToastDemo
+    label="Success"
+    type="success"
+    message="Profile updated."
+    position="bottom-center"
+  />
+  <ToastDemo
+    label="Warning"
+    type="warning"
+    message="You're offline."
+    position="bottom-center"
+  />
+  <ToastDemo
+    label="Error"
+    type="error"
+    message="Upload failed."
+    position="bottom-center"
+  />
+</Preview>
+
+```tsx
+import { AppIcon } from "@wondesign/ui/AppIcon";
+import { toast } from "./toast";
+
+toast("Draft saved.", { icon: <AppIcon icon="bell" /> });
+toast.info("A new version is available.", { icon: <AppIcon icon="info" /> });
+toast.success("Profile updated.", { icon: <AppIcon icon="check-circle" /> });
+toast.warning("You're offline.", { icon: <AppIcon icon="warning" /> });
+toast.error("Upload failed.", { icon: <AppIcon icon="error-circle" /> });
+```
+
+---
+
+## Description
+
+Pass `description` to add a line of detail below the message:
+
+<Preview>
+  <ToastDemo
+    label="Default"
+    type="error"
+    message="Upload failed."
+    position="bottom-center"
+  />
+  <ToastDemo
+    label="With description"
+    type="error"
+    message="Upload failed."
+    description="The file is larger than 10 MB."
+    position="bottom-center"
+  />
+</Preview>
+
+```ts
+toast.error("Upload failed.");
+
+toast.error("Upload failed.", {
+  description: "The file is larger than 10 MB.",
+});
+```
+
+---
+
+## Duration
+
+Pass `duration` to change how long the toast stays open, in milliseconds.
+The default is `5000`, and `0` keeps it open until it's closed. **A negative
+`duration` adds nothing**, and only logs a warning in development:
+
+<Preview>
+  <ToastDemo
+    label="Default"
+    message="Closes in 5 seconds."
+    position="bottom-center"
+  />
+  <ToastDemo
+    label="Long"
+    message="Closes in 10 seconds."
+    duration={10000}
+    position="bottom-center"
+  />
+</Preview>
+
+```ts
+toast("Closes in 5 seconds.");
+
+toast("Closes in 10 seconds.", { duration: 10000 });
+```
+
+---
+
+## Position
+
+Pass `position` to show the toast in another position. Without it, the toast
+goes to the `defaultPosition` of your store reader:
+
+<Preview>
+  <ToastDemo label="Default" message="Draft saved." position="bottom-center" />
+  <ToastDemo label="Top center" message="Draft saved." position="top-center" />
+</Preview>
+
+```ts
+toast("Draft saved.");
+
+toast("Draft saved.", { position: "top-center" });
+```
+
+---
+
+## Clearing Toasts
+
+`clearToasts` removes every toast right away, the ones showing and the ones
+waiting, without their closing animations. Call it when the toasts no longer
+apply, like on sign-out.
+
+```ts
+import { clearToasts } from "@wondesign/feedback/toast";
+
+export async function signOut() {
+  await api.signOut();
+  clearToasts();
+  router.push("/sign-in");
+}
+```

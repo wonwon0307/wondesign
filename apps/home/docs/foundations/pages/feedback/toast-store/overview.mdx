@@ -1,0 +1,33 @@
+# Imperative Toasts
+
+`@wondesign/feedback/toast` shows short messages from anywhere in your app,
+and closes them on their own. It holds the toasts and gives you a hook to
+read them, grouped by position, so how they look and where they're rendered
+is up to you.
+
+Use it for messages that don't need an answer, like "Saved" or "Upload
+failed". `@wondesign/ui` comes with a styled version ready to use,
+[Toaster](/ui/components/toaster). For messages the user has to answer
+before they carry on, use the [Alert Store](/foundations/feedback/alert-store)
+instead.
+
+```tsx
+import { createToastApi, useToastStore } from "@wondesign/feedback/toast";
+```
+
+---
+
+## Key Features
+
+- ✅ **Call From Anywhere**: Show a toast with one function call, from any code in the browser
+- ✅ **Your Own Look**: Render toasts with your own components, wherever you like
+- ✅ **Your Own Options**: Every option you pass reaches your components, fully typed
+- ✅ **Status Types**: Show info, success, warning and error toasts
+- ✅ **Grouped by Position**: Toasts come grouped into six positions, with a limit per position
+- ✅ **Safe on the Server**: Reads as empty on the server, and adds nothing there
+
+---
+
+## Used By
+
+- 🧩 **Toaster** in [`@wondesign/ui`](/ui/components/toaster)
