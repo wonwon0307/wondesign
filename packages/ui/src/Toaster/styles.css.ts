@@ -12,34 +12,34 @@ const group = recipe({
     position: {
       "top-left": {
         flexDirection: "column-reverse",
-        top: tokens.spacing.layoutSmall,
+        top: tokens.spacing.layoutMedium,
         left: tokens.spacing.layoutSmall,
       },
       "bottom-left": {
         flexDirection: "column",
-        bottom: tokens.spacing.layoutSmall,
+        bottom: tokens.spacing.layoutMedium,
         left: tokens.spacing.layoutSmall,
       },
       "top-center": {
         flexDirection: "column-reverse",
-        top: tokens.spacing.layoutSmall,
+        top: tokens.spacing.layoutMedium,
         left: "50%",
         transform: "translateX(-50%)",
       },
       "bottom-center": {
         flexDirection: "column",
-        bottom: tokens.spacing.layoutSmall,
+        bottom: tokens.spacing.layoutMedium,
         left: "50%",
         transform: "translateX(-50%)",
       },
       "top-right": {
         flexDirection: "column-reverse",
-        top: tokens.spacing.layoutSmall,
+        top: tokens.spacing.layoutMedium,
         right: tokens.spacing.layoutSmall,
       },
       "bottom-right": {
         flexDirection: "column",
-        bottom: tokens.spacing.layoutSmall,
+        bottom: tokens.spacing.layoutMedium,
         right: tokens.spacing.layoutSmall,
       },
     },

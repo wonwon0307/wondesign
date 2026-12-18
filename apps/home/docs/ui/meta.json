@@ -79,8 +79,10 @@
               "type": "group",
               "label": "Overlays",
               "items": [
-                "[Tooltip](/components/tooltip)",
-                "[Popover](/components/popover)"
+                "[Alert](/components/alert)",
+                "[Popover](/components/popover)",
+                "[Toast](/components/toast)",
+                "[Tooltip](/components/tooltip)"
               ]
             }
           ]

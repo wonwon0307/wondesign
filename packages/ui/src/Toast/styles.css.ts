@@ -16,6 +16,11 @@ const toast = recipe({
         backgroundColor: tokens.colors.surface,
         borderRadius: tokens.radius.md,
         boxShadow: tokens.elevation.lv1,
+        selectors: {
+          "&[hidden]": {
+            display: "none",
+          },
+        },
       },
     },
   },

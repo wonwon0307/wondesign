@@ -1,0 +1,243 @@
+import { ToastDemo } from "@/demos/toaster";
+import { Preview } from "@/widgets/preview";
+
+# Examples
+
+WonDesign provides parts with basic styles, so you can build your own toast.
+This page explains what each part and its props do. Each example shows the
+rendered result, followed by its code.
+
+Click the buttons in each preview to show their toasts. **They show at the
+bottom of the screen**, and close on their own.
+
+---
+
+## Area
+
+`ToastArea` is the live region every toast shows in. Render it once, near
+the root of your app, and put every `ToastRoot` inside it.
+
+Position the toasts inside `ToastArea` rather than on each toast, so several
+open toasts stack in a list instead of covering each other. Limiting how
+many show at once should be handled by `ToastArea` as well:
+
+<Preview>
+  <ToastDemo
+    label="Bottom right"
+    type="success"
+    message="Draft saved"
+    position="bottom-right"
+  />
+  <ToastDemo
+    label="Bottom center"
+    message="Link copied"
+    position="bottom-center"
+  />
+</Preview>
+
+```tsx
+<ToastArea>
+  <div className="bottom-right">
+    <SavedToast />
+  </div>
+  <div className="bottom-center">
+    <CopiedToast />
+  </div>
+</ToastArea>
+```
+
+- 📌 Place a container for each position inside the one `ToastArea`, instead
+  of making each container a `ToastArea`.
+- 📌 `useToastStore` from the [Toast Store](/foundations/feedback/toast-store)
+  limits how many toasts show at once for you.
+
+---
+
+## Root
+
+`ToastRoot` is one toast, built on
+[Headless Toast](/foundations/headless/toast/usage). Control it yourself
+with `isOpen` and `onOpenChange`, and set how long it stays open with
+`duration`, in milliseconds. For more, follow the headless page.
+
+Below, once the 3 seconds are up, `ToastRoot` calls `onOpenChange` with
+`false`, which sets `isCopied` back to `false`:
+
+<Preview>
+  <ToastDemo
+    label="Copy"
+    message="Link copied"
+    duration={3000}
+    position="bottom-center"
+  />
+</Preview>
+
+```tsx
+const [isCopied, setCopied] = useState(false);
+
+<Button onClick={() => setCopied(true)}>Copy</Button>
+
+<ToastRoot isOpen={isCopied} onOpenChange={setCopied} duration={3000}>
+  {/* ... */}
+</ToastRoot>
+```
+
+It comes with default styles. Pass `className` or `style` to add your own
+styles, or pass `reset` to drop the default ones and style it yourself:
+
+```tsx
+<ToastRoot
+  reset
+  style={{
+    padding: "var(--spacing-sm) var(--spacing-md)",
+    border: "1px solid var(--color-border)",
+    borderRadius: "var(--radius-sm)",
+  }}
+>
+  {/* ... */}
+</ToastRoot>
+```
+
+---
+
+## Message
+
+`ToastMessage` is the main line of the toast, and shows as a
+[Title](/ui/components/title) in an `<h2>`. **It always stays on a single
+line**, so a longer message is cut off with an ellipsis.
+
+The `size` property sets its size. The options are `"small"`, `"medium"` and
+`"large"`, and the default is `"medium"`. The `tone` property sets its color.
+The options are `"default"`, `"primary"`, `"success"`, `"warning"` and
+`"error"`, and the default is `"default"`:
+
+<Preview>
+  <ToastDemo
+    label="Default"
+    type="info"
+    message="Draft saved"
+    position="bottom-center"
+  />
+  <ToastDemo
+    label="Primary"
+    message="A new version is available"
+    position="bottom-center"
+  />
+</Preview>
+
+```tsx
+<ToastRoot>
+  <ToastMessage>Draft saved</ToastMessage>
+  {/* ... */}
+</ToastRoot>
+
+<ToastRoot>
+  <ToastMessage tone="primary">A new version is available</ToastMessage>
+  {/* ... */}
+</ToastRoot>
+```
+
+Pass `className` or `style` to add your own styles, or pass `asChild` to use
+your own element as the message instead:
+
+```tsx
+<ToastMessage asChild>
+  {/* another heading level */}
+  <h3 className="my-message">Upload failed</h3>
+</ToastMessage>
+```
+
+---
+
+## Description
+
+The optional `ToastDescription` adds detail under the message, and shows as a
+[Description](/ui/components/description). Place it inside the `ToastRoot`,
+next to the message, so it describes the toast.
+
+The `size` property sets its size. The options are `"small"`, `"medium"` and
+`"large"`, and the default is `"medium"`. The `tone` property sets its color.
+The options are `"default"`, `"muted"` and `"inverted"`, and the default is
+`"muted"`:
+
+<Preview>
+  <ToastDemo
+    label="Show"
+    type="info"
+    message="Update available"
+    description="Restart the app to install version 2.4."
+    position="bottom-center"
+  />
+</Preview>
+
+```tsx
+<ToastRoot>
+  {/* ... */}
+  <ToastDescription>Restart the app to install version 2.4.</ToastDescription>
+  {/* ... */}
+</ToastRoot>
+```
+
+Pass `className` or `style` to add your own styles, or pass `asChild` to use
+your own element as the description instead:
+
+```tsx
+<ToastDescription asChild>
+  <p className="my-description">Restart the app to install version 2.4.</p>
+</ToastDescription>
+```
+
+---
+
+## Close
+
+The optional `ToastClose` shows a [LinkButton](/ui/components/link-button),
+and closes the toast on click, so users can dismiss it before its `duration`
+runs out. **Adding one is strongly recommended when `duration` is `0`**,
+since the toast then stays open until it's closed.
+
+The `appearance` property sets its color. The options are `"primary"` and
+`"muted"`, and the default is `"primary"`:
+
+<Preview>
+  <ToastDemo
+    label="Primary"
+    message="File deleted"
+    action={{ label: "Undo" }}
+    position="bottom-center"
+  />
+  <ToastDemo
+    label="Muted"
+    message="You're offline"
+    duration={0}
+    action={{ label: "Dismiss", appearance: "muted" }}
+    position="bottom-center"
+  />
+</Preview>
+
+```tsx
+<ToastRoot>
+  {/* ... */}
+  <ToastClose>Undo</ToastClose>
+</ToastRoot>
+
+<ToastRoot duration={0}>
+  {/* ... */}
+  <ToastClose appearance="muted">Dismiss</ToastClose>
+</ToastRoot>
+```
+
+Pass `className` or `style` to add your own styles, or pass `asChild` to use
+your own button as the close button instead:
+
+```tsx
+<ToastClose asChild>
+  <IconButton icon="close" aria-label="Dismiss" />
+</ToastClose>
+```
+
+- 📌 Each toast is read as a whole, **including its close button's label**,
+  so pick one that makes sense after the message, like "Dismiss" or "Undo".
+- 📌 `onClick` runs first, then the toast closes. Call
+  `event.preventDefault()` to keep it open. For more details, refer to
+  [Headless Toast](/foundations/headless/toast/usage#running-an-action).
