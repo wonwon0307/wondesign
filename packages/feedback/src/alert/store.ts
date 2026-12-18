@@ -1,6 +1,6 @@
-import type { AlertRecord, AlertType } from "./types";
+import type { AlertType, BaseItem } from "./types";
 
-let alerts: AlertRecord[] = [];
+let alerts: BaseItem[] = [];
 const resolvers = new Map<number, (result?: unknown) => void>();
 const listeners = new Set<() => void>();
 let counter = 0;
@@ -63,7 +63,7 @@ export function addItem<T extends object>(
     return;
   }
 
-  const newAlert: AlertRecord = {
+  const newAlert: BaseItem = {
     ...options,
     type,
     id: counter++,
@@ -100,10 +100,10 @@ export function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
-export function getSnapshot(): AlertRecord | null {
+export function getSnapshot(): BaseItem | null {
   return alerts[0] ?? null;
 }
 
-export function getServerSnapshot(): AlertRecord | null {
+export function getServerSnapshot(): BaseItem | null {
   return null;
 }

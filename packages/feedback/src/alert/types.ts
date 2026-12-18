@@ -1,35 +1,5 @@
 export type AlertType = "alert" | "confirm" | "prompt";
 
-export type AlertRecord = {
-  id: number;
-  isOpen: boolean;
-  title: string;
-  message: string;
-} & (
-  | {
-      type: "alert";
-      dismiss: () => void;
-      remove: () => void;
-      closeLabel?: string;
-    }
-  | {
-      type: "confirm";
-      dismiss: (result?: boolean) => void;
-      remove: (result?: boolean) => void;
-      confirmLabel?: string;
-      cancelLabel?: string;
-    }
-  | {
-      type: "prompt";
-      dismiss: (result?: string | null) => void;
-      remove: (result?: string | null) => void;
-      confirmLabel?: string;
-      cancelLabel?: string;
-      defaultValue?: string;
-      placeholder?: string;
-    }
-);
-
 export interface BaseAlertOptions {
   closeLabel?: string;
 }
@@ -52,7 +22,7 @@ export interface BaseAlertItem {
   isOpen: boolean;
   title: string;
   message: string;
-  closeLabel: string;
+  closeLabel?: string;
   dismiss: () => void;
   remove: () => void;
 }
@@ -63,8 +33,8 @@ export interface BaseConfirmItem {
   isOpen: boolean;
   title: string;
   message: string;
-  confirmLabel: string;
-  cancelLabel: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
   dismiss: (result?: boolean) => void;
   remove: (result?: boolean) => void;
 }
@@ -75,8 +45,8 @@ export interface BasePromptItem {
   isOpen: boolean;
   title: string;
   message: string;
-  confirmLabel: string;
-  cancelLabel: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
   defaultValue?: string;
   placeholder?: string;
   dismiss: (result?: string | null) => void;
