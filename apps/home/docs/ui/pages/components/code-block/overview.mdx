@@ -38,7 +38,8 @@ import { CodeBlock, CodeBlockPre } from "@wondesign/ui/CodeBlock";
 `CodeBlock` helps you quickly show highlighted code with a copy button, and
 an optional title and icon, using its props. Pass the code as `code` and its
 language as `lang`, and set it up with props like `title` and `maxNumLines`.
-For what each prop does, refer to the
+
+For working examples of each prop and part, refer to the
 [Examples tab](/ui/components/code-block/examples).
 
 <Preview orientation="vertical">
@@ -61,19 +62,14 @@ const code = `export function add(a: number, b: number) {
 <CodeBlock title="math.ts" code={code} lang="ts" />;
 ```
 
-To change a code block's look beyond its props, pass `className` or
-`style`, which apply to the frame. For details, refer to
-[Styling](/ui/styling).
-For every prop, refer to the [API tab](/ui/components/code-block/api).
-
 - 📌 Only the languages in Shiki's
   [web bundle](https://shiki.style/guide/bundles#shiki-bundle-web) are
   highlighted. Any other language falls back to `"plaintext"`, with a warning
   in the console during development.
 
-To style the code itself, or to build your own code block, use `CodeBlockPre`,
-as shown in
-[Building Your Own](/ui/components/code-block/examples#building-your-own).
+`className` and `style` on `CodeBlock` apply to the frame, so to style the
+code itself, or to build your own code block, use `CodeBlockPre`. For every
+prop, refer to the [API tab](/ui/components/code-block/api).
 
 ---
 
