@@ -20,12 +20,9 @@ export { Toaster } from "./Toaster";
 export type { ToasterProps } from "./Toaster";
 export type { ToastAction, ToastItem, ToastOptions } from "./types";
 
-export { createToastApi } from "@wondesign/toast";
+export { clearToasts } from "@wondesign/feedback/toast";
 export type {
   ToastComponentProps,
   ToastType,
   ToastPosition,
-} from "@wondesign/toast";
-
-export { useToastStore, clearToasts } from "@wondesign/toast/store";
-export type { UseToastStoreResult } from "@wondesign/toast/store";
+} from "@wondesign/feedback/toast";
