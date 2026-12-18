@@ -2,15 +2,14 @@
 export { Alerter } from "./Alerter";
 export type { AlerterProps } from "./Alerter";
 export type {
-  AlerterItem,
   AlertComponentProps,
   ConfirmComponentProps,
   PromptComponentProps,
-} from "@wondesign/alert";
+} from "@wondesign/feedback/alert";
 
 // Imperative API
-export { showAlert, showConfirm } from "./api";
-export { showPrompt, clearAlerts } from "@wondesign/alert"; // will switch soon
+export { showAlert, showConfirm } from "./api"; // showPrompt coming soon
+export { clearAlerts } from "@wondesign/feedback/alert";
 export type {
   AlertItem,
   AlertOptions,

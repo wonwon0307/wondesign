@@ -1,4 +1,4 @@
-import type { AlertComponentProps } from "@wondesign/alert";
+import type { AlertComponentProps } from "@wondesign/feedback/alert";
 import { AlertProvider } from "@wondesign/headless/Alert";
 import { AppIcon } from "@wondesign/icons";
 
@@ -18,7 +18,7 @@ export function Alert({ alert }: Readonly<AlertComponentProps<AlertItem>>) {
   return (
     <AlertProvider isOpen={alert.isOpen} onOpenChange={alert.dismiss}>
       <AlertBackdrop />
-      <AlertContent centralize={centralize}>
+      <AlertContent centralize={centralize} className={styles.content}>
         <div className={styles.header({ centralize })}>
           {alert.icon && (
             <AppIcon
@@ -27,16 +27,13 @@ export function Alert({ alert }: Readonly<AlertComponentProps<AlertItem>>) {
               className={styles.icon({ variant })}
             />
           )}
-          <AlertTitle size="small">{alert.title}</AlertTitle>
+          <AlertTitle>{alert.title}</AlertTitle>
         </div>
-        <AlertMessage size="small">{alert.message}</AlertMessage>
+        <AlertMessage className={styles.description}>
+          {alert.message}
+        </AlertMessage>
         <div className={styles.buttons({ centralize })}>
-          <AlertClose
-            variant={variant}
-            outlined
-            stretch={centralize}
-            size="small"
-          >
+          <AlertClose variant={variant} outlined stretch={centralize}>
             {alert.closeLabel}
           </AlertClose>
         </div>
