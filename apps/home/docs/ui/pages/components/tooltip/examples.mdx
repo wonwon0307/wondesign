@@ -13,105 +13,71 @@ import { Preview } from "@/widgets/preview";
 
 # Examples
 
-This page explains what each prop of `Tooltip` and the tooltip's parts
-does. Each example shows the rendered result, followed by its code.
+This page explains what each prop of `Tooltip` and each of its parts do.
+Each example shows the rendered result, followed by its code.
+
 Hover over or focus the triggers in each preview to see their tooltips.
 
 ---
 
-## Trigger
+## Tooltip
 
-Pass the trigger as `children`. By default, it's wrapped in a
-[Pressable](/ui/components/pressable), a button with no look of its own. **If
-the trigger is already a button or a link, pass `asChild`**, so it's used as
-the trigger itself, instead of ending up as a button inside a button:
+The ready-made `Tooltip` puts the parts together into a text hint with an
+arrow. This section explains what it adds on top of the parts.
 
-<Preview>
-  <Tooltip
-    text="Shown on hover or focus"
-    style={{
-      padding: "var(--spacing-xs) var(--spacing-sm)",
-      border: "1px dashed var(--color-border)",
-    }}
-  >
-    {"Hover me"}
-  </Tooltip>
-  <Tooltip text="Copy link" asChild>
-    <IconButton icon="copy" aria-label="Copy link" />
-  </Tooltip>
-</Preview>
+`Tooltip` passes its `children`, `className`, `style` and `asChild` to
+`TooltipTrigger`, and its position, timing and open state props to
+`TooltipProvider`. For those, refer to [Trigger](#trigger) and
+[Provider](#provider) under Parts.
 
-```tsx
-<Tooltip
-  text="Shown on hover or focus"
-  style={{
-    padding: "var(--spacing-xs) var(--spacing-sm)",
-    border: "1px dashed var(--color-border)",
-  }}
->
-  Hover me
-</Tooltip>
-<Tooltip text="Copy link" asChild>
-  <IconButton icon="copy" aria-label="Copy link" />
-</Tooltip>
-```
+### Text
 
-- 📌 With `asChild`, the trigger should be focusable, like a button or a
-  link, so keyboard users can open the tooltip too.
-- 📌 **A tooltip describes its trigger, but doesn't name it.** Give an
-  icon-only trigger its own `aria-label`, like above.
-
----
-
-## Content
-
-Pass the hint as `text`. A long hint wraps onto more lines, up to `40ch`
-wide. Pass `maxWidth` to change how wide it can get, as any CSS length, or a
-number in pixels:
+Pass the hint as `text`. It takes any `ReactNode`, not just strings, so you
+can format words in it:
 
 <Preview>
   <Tooltip text="Copy the link to this page" asChild>
     <Button variant="secondary" outlined size="small">
-      {"Short"}
+      {"Plain"}
     </Button>
   </Tooltip>
   <Tooltip
-    text="Copies the link to this page, so you can share it with anyone in your workspace, even if they haven't opened it before"
+    text={
+      <>
+        {"Saved to "}
+        <strong>{"Drafts"}</strong>
+        {", not "}
+        <u>{"Published"}</u>
+      </>
+    }
     asChild
   >
     <Button variant="secondary" outlined size="small">
-      {"Long"}
-    </Button>
-  </Tooltip>
-  <Tooltip
-    text="Copies the link to this page, so you can share it with anyone in your workspace, even if they haven't opened it before"
-    maxWidth="20ch"
-    asChild
-  >
-    <Button variant="secondary" outlined size="small">
-      {"Narrower"}
+      {"Formatted"}
     </Button>
   </Tooltip>
 </Preview>
 
 ```tsx
 <Tooltip text="Copy the link to this page" asChild>
-  <Button variant="secondary" outlined size="small">Short</Button>
+  <Button>Plain</Button>
 </Tooltip>
-<Tooltip text="Copies the link to this page, so you can share it with anyone…" asChild>
-  <Button variant="secondary" outlined size="small">Long</Button>
-</Tooltip>
+
 <Tooltip
-  text="Copies the link to this page, so you can share it with anyone…"
-  maxWidth="20ch"
+  text={
+    <>
+      Saved to <strong>Drafts</strong>, not <u>Published</u>
+    </>
+  }
   asChild
 >
-  <Button variant="secondary" outlined size="small">Narrower</Button>
+  <Button>Formatted</Button>
 </Tooltip>
 ```
 
-- 📌 **Don't put links or buttons in the hint**. A tooltip closes when the pointer leaves, and can't be reached with the
-  keyboard. For interactive content, use [Popover](/ui/components/popover).
+- 📌 **Don't put links or buttons in the hint**. A tooltip closes when the
+  pointer leaves, and can't be reached with the keyboard. For interactive
+  content, use [Popover](/ui/components/popover).
 
 ### Left and Right
 
@@ -153,247 +119,71 @@ import { AppIcon } from "@wondesign/icons";
   left={<AppIcon icon="external-link" />}
   asChild
 >
-  <Button variant="secondary" outlined size="small">Left</Button>
+  <Button>Left</Button>
 </Tooltip>
+
 <Tooltip text="Copy" right={<Keyboard shortkey="Mod+C" />} asChild>
-  <Button variant="secondary" outlined size="small">Right</Button>
+  <Button>Right</Button>
 </Tooltip>
+
 <Tooltip
   text="Copy"
   left={<AppIcon icon="copy" />}
   right={<Keyboard shortkey="Mod+C" />}
   asChild
 >
-  <Button variant="secondary" outlined size="small">Both</Button>
+  <Button>Both</Button>
 </Tooltip>
 ```
 
-### Formatted Text
+### Width
 
-`text` also accepts your own elements, like bold or underlined words. They
-take the tooltip's color and font size:
+A long hint wraps onto more lines, up to `40ch` wide. Pass `maxWidth` to
+change how wide it can get, as any CSS length, or a number in pixels:
 
 <Preview>
   <Tooltip
-    text={
-      <>
-        {"Saved to "}
-        <strong>{"Drafts"}</strong>
-        {", not "}
-        <u>{"Published"}</u>
-      </>
-    }
+    text="Copies the link to this page, so you can share it with anyone in your workspace, even if they haven't opened it before"
     asChild
   >
-    <Button variant="secondary" outlined size="small">
-      {"Save"}
-    </Button>
-  </Tooltip>
-</Preview>
-
-```tsx
-<Tooltip
-  text={
-    <>
-      Saved to <strong>Drafts</strong>, not <u>Published</u>
-    </>
-  }
-  asChild
->
-  <Button variant="secondary" outlined size="small">
-    Save
-  </Button>
-</Tooltip>
-```
-
----
-
-## Position
-
-The tooltip picks a side of the trigger with room, and slides along it to
-stay on screen. These props set where it goes first, and how far it stays
-from the trigger and the screen's edges. For more details, refer to
-[Floating Position](/foundations/interactions/floating-position/usage).
-
-### Placement
-
-The `placement` property sets the side of the trigger. The options are
-`"top"`, `"bottom"`, `"left"` and `"right"`, and the default is `"bottom"`.
-Without room on that side, it flips to the opposite side. Pass
-`forcePlacement` to keep it on the side you picked:
-
-<Preview>
-  <Tooltip text="On top" placement="top" asChild>
-    <Button variant="secondary" outlined size="small">
-      {"Top"}
-    </Button>
-  </Tooltip>
-  <Tooltip text="Below" placement="bottom" asChild>
-    <Button variant="secondary" outlined size="small">
-      {"Bottom"}
-    </Button>
-  </Tooltip>
-  <Tooltip text="On the left" placement="left" asChild>
-    <Button variant="secondary" outlined size="small">
-      {"Left"}
-    </Button>
-  </Tooltip>
-  <Tooltip text="On the right" placement="right" asChild>
-    <Button variant="secondary" outlined size="small">
-      {"Right"}
-    </Button>
-  </Tooltip>
-</Preview>
-
-```tsx
-<Tooltip text="On top" placement="top" asChild>
-  <Button variant="secondary" outlined size="small">Top</Button>
-</Tooltip>
-<Tooltip text="Below" asChild>
-  <Button variant="secondary" outlined size="small">Bottom</Button>
-</Tooltip>
-<Tooltip text="On the left" placement="left" asChild>
-  <Button variant="secondary" outlined size="small">Left</Button>
-</Tooltip>
-<Tooltip text="On the right" placement="right" asChild>
-  <Button variant="secondary" outlined size="small">Right</Button>
-</Tooltip>
-```
-
-### Alignment
-
-The `align` property lines the tooltip up with the start, the center or the
-end of the trigger. The options are `"start"`, `"center"` and `"end"`, and
-the default is `"center"`:
-
-<Preview>
-  <Tooltip text="Lined up with the start" align="start" asChild>
-    <Button variant="secondary" outlined size="small">
-      {"Start"}
-    </Button>
-  </Tooltip>
-  <Tooltip text="Lined up with the center" asChild>
-    <Button variant="secondary" outlined size="small">
-      {"Center"}
-    </Button>
-  </Tooltip>
-  <Tooltip text="Lined up with the end" align="end" asChild>
-    <Button variant="secondary" outlined size="small">
-      {"End"}
-    </Button>
-  </Tooltip>
-</Preview>
-
-```tsx
-<Tooltip text="Lined up with the start" align="start" asChild>
-  <Button variant="secondary" outlined size="small">Start</Button>
-</Tooltip>
-<Tooltip text="Lined up with the center" asChild>
-  <Button variant="secondary" outlined size="small">Center</Button>
-</Tooltip>
-<Tooltip text="Lined up with the end" align="end" asChild>
-  <Button variant="secondary" outlined size="small">End</Button>
-</Tooltip>
-```
-
-### Spacing
-
-The `padding` property sets how close the tooltip can get to the screen's
-edges, in pixels, and the default is `8`.
-
-The `offset` property sets the gap between the trigger and the tooltip, in
-pixels, and the default is `4`:
-
-<Preview>
-  <Tooltip text="4px away" asChild>
     <Button variant="secondary" outlined size="small">
       {"Default"}
     </Button>
   </Tooltip>
-  <Tooltip text="12px away" offset={12} asChild>
+  <Tooltip
+    text="Copies the link to this page, so you can share it with anyone in your workspace, even if they haven't opened it before"
+    maxWidth="20ch"
+    asChild
+  >
     <Button variant="secondary" outlined size="small">
-      {"Further away"}
+      {"Narrower"}
     </Button>
   </Tooltip>
 </Preview>
 
 ```tsx
-<Tooltip text="4px away" asChild>
-  <Button variant="secondary" outlined size="small">Default</Button>
+<Tooltip text={longText} asChild>
+  <Button>Default</Button>
 </Tooltip>
-<Tooltip text="12px away" offset={12} asChild>
-  <Button variant="secondary" outlined size="small">Further away</Button>
+
+<Tooltip text={longText} maxWidth="20ch" asChild>
+  <Button>Narrower</Button>
 </Tooltip>
 ```
 
 ---
 
-## Timing
+## Parts
 
-The `showDelay` property sets how long the pointer has to rest on the
-trigger before the tooltip shows, in milliseconds, and the default is `300`.
+WonDesign provides parts with basic styles, so you can build your own
+tooltip. Put `TooltipTrigger` and `TooltipContent` inside `TooltipProvider`,
+with an optional `TooltipArrow` inside the content.
 
-The `hideDelay` property sets how long it stays after the pointer leaves, and
-the default is `0`:
+Use them for content the ready-made `Tooltip` doesn't cover, like a hint
+with a title, or a tooltip with your own look:
 
 <Preview>
-  <Tooltip text="Shown right away" showDelay={0} asChild>
-    <Button variant="secondary" outlined size="small">
-      {"No delay"}
-    </Button>
-  </Tooltip>
-  <Tooltip text="Stays for a second" hideDelay={1000} asChild>
-    <Button variant="secondary" outlined size="small">
-      {"Hide delay"}
-    </Button>
-  </Tooltip>
-</Preview>
-
-```tsx
-<Tooltip text="Shown right away" showDelay={0} asChild>
-  <Button variant="secondary" outlined size="small">No delay</Button>
-</Tooltip>
-<Tooltip text="Stays for a second" hideDelay={1000} asChild>
-  <Button variant="secondary" outlined size="small">Hide delay</Button>
-</Tooltip>
-```
-
-- 📌 The delays only apply to the pointer. **Focus and long press show and
-  hide it right away.**
-
----
-
-## Open State
-
-The tooltip keeps its own state and starts closed. Pass `isOpen` and
-`onOpenChange` to control it yourself. A closed tooltip is removed from the
-page. Pass `keepMounted` to keep it on the page, hidden, instead. For more
-details, refer to
-[Headless Tooltip](/foundations/headless/tooltip/usage#open-state):
-
-```tsx
-const [open, setOpen] = useState(false);
-
-<Tooltip text="Copy link" isOpen={open} onOpenChange={setOpen} asChild>
-  <IconButton icon="copy" aria-label="Copy link" />
-</Tooltip>;
-```
-
----
-
-## Building Your Own
-
-To build your own tooltip, put its parts together yourself:
-`TooltipProvider` around `TooltipTrigger` and `TooltipContent`, with an
-optional `TooltipArrow` inside the content. Use it for content the ready-made
-`Tooltip` doesn't cover, like a hint with a title, or a tooltip with your own
-look.
-
-`Tooltip` passes its position, timing and open state props to
-`TooltipProvider`, so they work the same way here:
-
-<Preview>
-  <TooltipProvider placement="top">
+  <TooltipProvider>
     <TooltipTrigger asChild>
       <Button variant="secondary" outlined size="small">
         {"Storage"}
@@ -411,11 +201,9 @@ look.
 </Preview>
 
 ```tsx
-<TooltipProvider placement="top">
+<TooltipProvider>
   <TooltipTrigger asChild>
-    <Button variant="secondary" outlined size="small">
-      Storage
-    </Button>
+    <Button>Storage</Button>
   </TooltipTrigger>
   <TooltipContent>
     <span>
@@ -427,17 +215,75 @@ look.
 </TooltipProvider>
 ```
 
+### Provider
+
+`TooltipProvider` holds the tooltip's state, so where it's placed, how
+quickly it shows and hides, and whether it's open are all set on it. It works
+just like the provider in
+[Headless Tooltip](/foundations/headless/tooltip/usage).
+
+For example, pass `placement="top"` to place the tooltip above the trigger:
+
+<Preview>
+  <Tooltip text="On top" placement="top" asChild>
+    <Button variant="secondary" outlined size="small">
+      {"Top"}
+    </Button>
+  </Tooltip>
+</Preview>
+
+```tsx
+<TooltipProvider placement="top">{/* ... */}</TooltipProvider>
+```
+
 ### Trigger
 
-Like `Tooltip`, `TooltipTrigger` wraps its children in a Pressable, or
-takes `asChild` for your own element.
+`TooltipTrigger` is wrapped by [Pressable](/ui/components/pressable), a
+button with no look of its own, by default. Pass `className` or `style` to
+style it, or pass `asChild` to use an element of your own:
+
+<Preview>
+  <Tooltip
+    text="Shown on hover or focus"
+    style={{
+      padding: "var(--spacing-xs) var(--spacing-sm)",
+      border: "1px dashed var(--color-border)",
+    }}
+  >
+    {"Hover me"}
+  </Tooltip>
+  <Tooltip text="Copy link" asChild>
+    <IconButton icon="copy" aria-label="Copy link" />
+  </Tooltip>
+</Preview>
+
+```tsx
+<TooltipTrigger
+  style={{
+    padding: "var(--spacing-xs) var(--spacing-sm)",
+    border: "1px dashed var(--color-border)",
+  }}
+>
+  Hover me
+</TooltipTrigger>
+
+<TooltipTrigger asChild>
+  <IconButton icon="copy" aria-label="Copy link" />
+</TooltipTrigger>
+```
+
+- 📌 **A tooltip describes its trigger, but doesn't name it.** Give an
+  icon-only trigger its own `aria-label`, like above.
+- 📌 **A button or a link passed as the trigger needs `asChild`**, or it ends
+  up inside a button.
+- 📌 With `asChild`, the trigger should be focusable, like a button or a
+  link, so keyboard users can open the tooltip too.
 
 ### Content
 
 `TooltipContent` comes with the tooltip's background, border, padding and
 font size, and takes `maxWidth` like `Tooltip`. Pass `reset` to drop the
-default styles, and style it yourself. The reset example below sets only a
-background color, so you can see where its edges are:
+default styles, and style it yourself:
 
 <Preview>
   <TooltipProvider>
@@ -456,7 +302,12 @@ background color, so you can see where its edges are:
     </TooltipTrigger>
     <TooltipContent
       reset
-      style={{ backgroundColor: "var(--color-background-muted)" }}
+      style={{
+        padding: "var(--spacing-sm) var(--spacing-md)",
+        backgroundColor: "var(--color-background-muted)",
+        border: "2px dashed var(--color-primary)",
+        fontSize: "var(--font-size-md)",
+      }}
     >
       {"No default styles"}
     </TooltipContent>
@@ -465,9 +316,15 @@ background color, so you can see where its edges are:
 
 ```tsx
 <TooltipContent>The default look</TooltipContent>
+
 <TooltipContent
   reset
-  style={{ backgroundColor: "var(--color-background-muted)" }}
+  style={{
+    padding: "var(--spacing-sm) var(--spacing-md)",
+    backgroundColor: "var(--color-background-muted)",
+    border: "2px dashed var(--color-primary)",
+    fontSize: "var(--font-size-md)",
+  }}
 >
   No default styles
 </TooltipContent>
@@ -527,7 +384,7 @@ default one:
     <svg width="12" height="12" viewBox="0 0 12 12">
       <path
         d="M6 0 L12 6 L6 12 L0 6 Z"
-        fill={tokens.colors.backgroundInverted}
+        fill="var(--color-background-inverted)"
       />
     </svg>
   </TooltipArrow>
@@ -536,5 +393,4 @@ default one:
 
 - 📌 The arrow is centered on the content's edge, so half of it sits inside
   the content.
-- 📌 `TooltipArrow` must be inside `TooltipContent`, or **it throws an
-  error**.
+- 📌 `TooltipArrow` must be inside `TooltipContent`, or it throws an error.
