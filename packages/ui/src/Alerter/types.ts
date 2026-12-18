@@ -20,7 +20,7 @@ export interface AlertItem extends Omit<BaseAlertItem, "closeLabel"> {
 export interface ConfirmOptions {
   icon?: IconName;
   centralize?: boolean;
-  variant?: "primary" | "destructive";
+  variant?: "primary" | "secondary" | "destructive";
   confirmLabel?: string;
   cancelLabel?: string;
 }
