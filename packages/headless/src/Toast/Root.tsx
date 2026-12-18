@@ -8,7 +8,7 @@ import { mergeRef } from "@/utils";
 import { ToastContext, useToastArea } from "./contexts";
 import { useTimer } from "./useTimer";
 
-export interface ToastProps extends Omit<
+export interface ToastRootProps extends Omit<
   React.ComponentProps<"div">,
   | "children"
   | "hidden"
@@ -29,7 +29,7 @@ export interface ToastProps extends Omit<
   asChild?: boolean;
 }
 
-export function Toast({
+export function ToastRoot({
   children,
   duration = 5000,
   isOpen: controlledOpen,
@@ -40,7 +40,7 @@ export function Toast({
   inert,
   ref,
   ...rest
-}: Readonly<ToastProps>) {
+}: Readonly<ToastRootProps>) {
   const { isOpen, hide: dismissToast } = useOpenState({
     controlledOpen,
     setControlledOpen: onOpenChange,
