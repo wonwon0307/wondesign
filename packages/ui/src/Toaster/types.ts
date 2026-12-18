@@ -3,11 +3,9 @@ import type {
   BaseToastOptions,
 } from "@wondesign/feedback/toast";
 
-import { type ButtonVariant } from "@/Button/Button";
-
 export interface ToastAction {
   label: string;
-  variant?: ButtonVariant;
+  appearance?: "primary" | "muted";
   onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
