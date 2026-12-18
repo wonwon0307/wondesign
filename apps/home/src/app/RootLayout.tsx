@@ -9,7 +9,7 @@ import { LightDarkProvider } from "@wondesign/theme/light-dark";
 import { LightDarkScript } from "@wondesign/theme/light-dark/server";
 import { wondesignTokenVariables } from "@wondesign/tokens";
 import { Alerter } from "@wondesign/ui/Alerter";
-import { Toaster } from "@wondesign/ui/Toast";
+import { Toaster } from "@wondesign/ui/Toaster";
 import { clsx } from "clsx";
 
 import { RootHeader } from "@/widgets/header";
