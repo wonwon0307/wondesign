@@ -22,9 +22,6 @@ Use it when the content belongs next to its trigger, like a short form, quick
 settings or a share menu. For a short hint with nothing to interact with, use
 [Tooltip](/ui/components/tooltip) instead.
 
-There's no ready-made `Popover`, since its content varies too much. Build it
-from its parts, with your own content inside.
-
 ```tsx
 import {
   PopoverProvider,
@@ -42,7 +39,7 @@ import {
 ## Key Features
 
 - ✅ **Composable**: Put the styled parts together, with your own content
-- ✅ **Accessible by Default**: Announced as a dialog, named by its title and described by its description
+- ✅ **Accessible by Default**: Announced as a dialog, with its title and description
 - ✅ **Easy to Dismiss**: Closes with a close button, a click outside, or <Keyboard>Esc</Keyboard>
 - ✅ **Focus Management**: Moves focus in when it opens, and returns it when it closes
 - ✅ **Non-Modal**: The page behind stays usable while it's open
@@ -54,12 +51,10 @@ import {
 
 Put `PopoverTrigger` and `PopoverContent` inside `PopoverProvider`. Inside
 the content, add a `PopoverTitle` to name it, an optional
-`PopoverDescription` to describe it, your own content, and `PopoverClose`
-buttons to close it.
+`PopoverDescription` to describe it, `PopoverClose` buttons to close it,
+and your own content.
 
-`PopoverTrigger` and `PopoverClose` are buttons already. To put your own
-button or link there, pass `asChild`, so it doesn't end up as a button
-inside a button. For what each prop does, refer to the
+For working examples of each part, refer to the
 [Examples tab](/ui/components/popover/examples).
 
 <Preview>
@@ -126,14 +121,14 @@ inside a button. For what each prop does, refer to the
       <input type="checkbox" /> Closed
     </label>
     <PopoverClose>Apply</PopoverClose>
+    <PopoverArrow />
   </PopoverContent>
 </PopoverProvider>
 ```
 
-Each part except `PopoverProvider` takes `className` and `style`. To change the content's look
-beyond them, pass `reset` and style it yourself, as shown in
-[Content](/ui/components/popover/examples#content). For every prop, refer to
-the [API tab](/ui/components/popover/api).
+Each part except `PopoverProvider` takes `className` and `style`. To change
+the content's look beyond them, pass `reset` and style it yourself. For every
+prop, refer to the [API tab](/ui/components/popover/api).
 
 ---
 
