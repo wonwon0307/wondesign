@@ -32,7 +32,7 @@
     "@wondesign/sidebar": "workspace:*",
     "@wondesign/tokens": "workspace:*",
     "clsx": "catalog:",
-    "shiki": "^4.6.0"
+    "shiki": "^4.6.1"
   },
   "devDependencies": {
     "@vanilla-extract/css": "catalog:",
