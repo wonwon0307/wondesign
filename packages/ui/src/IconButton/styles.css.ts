@@ -2,12 +2,14 @@ import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { mediaQueries, tokens } from "@wondesign/tokens";
 
+import { layered } from "@/layers.css";
+
 export const vars = {
   color: "--wondesign-icon-button-color",
 };
 
 const iconButton = recipe({
-  base: {
+  base: layered({
     flexShrink: 0,
     display: "inline-flex",
     alignItems: "center",
@@ -30,10 +32,10 @@ const iconButton = recipe({
         transition: "none",
       },
     },
-  },
+  }),
   variants: {
     appearance: {
-      filled: {
+      filled: layered({
         color: tokens.colors.onPrimary,
         backgroundColor: `var(${vars.color}, ${tokens.colors.primary})`,
         border: `1px solid var(${vars.color}, ${tokens.colors.primary})`,
@@ -46,8 +48,8 @@ const iconButton = recipe({
             },
           },
         },
-      },
-      outlined: {
+      }),
+      outlined: layered({
         color: `var(${vars.color}, ${tokens.colors.textMuted})`,
         backgroundColor: "transparent",
         border: `1px solid var(${vars.color}, ${tokens.colors.border})`,
@@ -60,8 +62,8 @@ const iconButton = recipe({
             },
           },
         },
-      },
-      ghost: {
+      }),
+      ghost: layered({
         color: `var(${vars.color}, ${tokens.colors.text})`,
         backgroundColor: "transparent",
         border: `1px solid transparent`,
@@ -74,31 +76,35 @@ const iconButton = recipe({
             },
           },
         },
-      },
+      }),
     },
     rounded: {
-      true: {
+      true: layered({
         borderRadius: tokens.radius.full,
-      },
+      }),
     },
     spacious: {
-      true: {
+      true: layered({
         padding: tokens.spacing.md,
-      },
+      }),
     },
   },
 });
 
-const hide = style({
-  opacity: tokens.opacity.hide,
-});
+const hide = style(
+  layered({
+    opacity: tokens.opacity.hide,
+  }),
+);
 
-const overlay = style({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  position: "absolute",
-  inset: 0,
-});
+const overlay = style(
+  layered({
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    position: "absolute",
+    inset: 0,
+  }),
+);
 
 export const styles = { iconButton, hide, overlay };

@@ -2,8 +2,10 @@ import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { mediaQueries, tokens } from "@wondesign/tokens";
 
+import { layered } from "@/layers.css";
+
 const formButton = recipe({
-  base: {
+  base: layered({
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
@@ -35,82 +37,86 @@ const formButton = recipe({
         transition: "none",
       },
     },
-  },
+  }),
   variants: {
     size: {
-      small: {
+      small: layered({
         padding: `${tokens.spacing.xs} ${tokens.spacing.md}`,
         fontSize: tokens.typography.fontSize.sm,
-      },
-      medium: {
+      }),
+      medium: layered({
         padding: `${tokens.spacing.xs} ${tokens.spacing.lg}`,
         fontSize: tokens.typography.fontSize.md,
-      },
-      large: {
+      }),
+      large: layered({
         padding: `${tokens.spacing.sm} ${tokens.spacing.xl}`,
         fontSize: tokens.typography.fontSize.lg,
-      },
+      }),
     },
     variant: {
-      "primary-outlined": {
+      "primary-outlined": layered({
         color: tokens.colors.primary,
         backgroundColor: "transparent",
         border: `1px solid ${tokens.colors.primary}`,
-      },
-      "primary-filled": {
+      }),
+      "primary-filled": layered({
         color: tokens.colors.onPrimary,
         backgroundColor: tokens.colors.primary,
         border: `1px solid ${tokens.colors.primary}`,
-      },
-      "secondary-outlined": {
+      }),
+      "secondary-outlined": layered({
         color: tokens.colors.text,
         backgroundColor: "transparent",
         border: `1px solid ${tokens.colors.text}`,
-      },
-      "secondary-filled": {
+      }),
+      "secondary-filled": layered({
         color: tokens.colors.textInverted,
         backgroundColor: tokens.colors.backgroundInverted,
         border: `1px solid ${tokens.colors.borderInverted}`,
-      },
-      "muted-outlined": {
+      }),
+      "muted-outlined": layered({
         color: tokens.colors.textMuted,
         backgroundColor: "transparent",
         border: `1px solid ${tokens.colors.textMuted}`,
-      },
-      "muted-filled": {
+      }),
+      "muted-filled": layered({
         color: tokens.colors.textMuted,
         backgroundColor: tokens.colors.backgroundMuted,
         border: `1px solid ${tokens.colors.backgroundMuted}`,
-      },
-      "destructive-outlined": {
+      }),
+      "destructive-outlined": layered({
         color: tokens.colors.error,
         backgroundColor: "transparent",
         border: `1px solid ${tokens.colors.error}`,
-      },
-      "destructive-filled": {
+      }),
+      "destructive-filled": layered({
         color: tokens.colors.textInverted,
         backgroundColor: tokens.colors.error,
         border: `1px solid ${tokens.colors.error}`,
-      },
+      }),
     },
     stretch: {
-      true: {
+      true: layered({
         width: "100%",
-      },
+      }),
     },
   },
 });
 
-const hide = style({
-  opacity: tokens.opacity.hide,
-});
+const hide = style(
+  layered({
+    opacity: tokens.opacity.hide,
+  }),
+);
 
-const overlay = style({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  position: "absolute",
-  inset: 0,
-});
+const overlay = style(
+  layered({
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    position: "absolute",
+    inset: 0,
+  }),
+);
 
 export const styles = { formButton, hide, overlay };

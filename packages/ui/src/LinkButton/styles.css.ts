@@ -1,8 +1,10 @@
 import { recipe } from "@vanilla-extract/recipes";
 import { mediaQueries, tokens } from "@wondesign/tokens";
 
+import { layered } from "@/layers.css";
+
 const link = recipe({
-  base: {
+  base: layered({
     fontWeight: tokens.typography.fontWeight.medium,
     whiteSpace: "nowrap",
     selectors: {
@@ -13,10 +15,10 @@ const link = recipe({
         opacity: tokens.opacity.pending,
       },
     },
-  },
+  }),
   variants: {
     underline: {
-      hover: {
+      hover: layered({
         "@media": {
           [mediaQueries.hoverable]: {
             selectors: {
@@ -26,17 +28,17 @@ const link = recipe({
             },
           },
         },
-      },
-      always: {
+      }),
+      always: layered({
         textDecoration: "underline",
-      },
+      }),
       none: {},
     },
     appearance: {
-      default: { color: "light-dark(#0B57D0, #8AB4F8)" },
-      primary: { color: tokens.colors.primary },
-      muted: { color: tokens.colors.textMuted },
-      inherit: { color: "inherit" },
+      default: layered({ color: "light-dark(#0B57D0, #8AB4F8)" }),
+      primary: layered({ color: tokens.colors.primary }),
+      muted: layered({ color: tokens.colors.textMuted }),
+      inherit: layered({ color: "inherit" }),
     },
   },
 });
