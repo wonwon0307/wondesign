@@ -1,6 +1,8 @@
 import { recipe } from "@vanilla-extract/recipes";
 import { colorWithOpacity, tokens } from "@wondesign/tokens";
 
+import { layered } from "@/layers.css";
+
 export const vars = {
   color: "--wondesign-badge-color",
 };
@@ -8,57 +10,43 @@ export const vars = {
 const colorVariable = `var(${vars.color}, ${tokens.colors.primary})`;
 
 const badge = recipe({
-  base: {
+  base: layered({
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
     padding: `${tokens.spacing.xs} ${tokens.spacing.md}`,
     gap: tokens.spacing.sm,
     whiteSpace: "nowrap",
-  },
+  }),
   variants: {
     size: {
-      small: {
-        fontSize: tokens.typography.fontSize.xs,
-      },
-      medium: {
-        fontSize: tokens.typography.fontSize.sm,
-      },
-      large: {
-        fontSize: tokens.typography.fontSize.md,
-      },
+      small: layered({ fontSize: tokens.typography.fontSize.xs }),
+      medium: layered({ fontSize: tokens.typography.fontSize.sm }),
+      large: layered({ fontSize: tokens.typography.fontSize.md }),
     },
     shape: {
-      rounded: {
-        borderRadius: tokens.radius.sm,
-      },
-      pill: {
-        borderRadius: tokens.radius.full,
-      },
+      rounded: layered({ borderRadius: tokens.radius.sm }),
+      pill: layered({ borderRadius: tokens.radius.full }),
     },
     bold: {
-      false: {
-        fontWeight: tokens.typography.fontWeight.regular,
-      },
-      true: {
-        fontWeight: tokens.typography.fontWeight.semibold,
-      },
+      false: layered({ fontWeight: tokens.typography.fontWeight.regular }),
+      true: layered({ fontWeight: tokens.typography.fontWeight.semibold }),
     },
     appearance: {
-      soft: {
+      soft: layered({
         color: colorVariable,
         backgroundColor: colorWithOpacity(colorVariable, 0.18),
         border: `1px solid transparent`,
-      },
-      solid: {
+      }),
+      solid: layered({
         color: tokens.colors.onPrimary,
         backgroundColor: colorVariable,
         border: `1px solid ${colorVariable}`,
-      },
-      outlined: {
+      }),
+      outlined: layered({
         color: colorVariable,
         border: `1px solid ${colorVariable}`,
-      },
+      }),
     },
   },
 });

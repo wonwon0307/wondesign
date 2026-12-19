@@ -1,18 +1,20 @@
 import { recipe } from "@vanilla-extract/recipes";
 import { tokens } from "@wondesign/tokens";
 
+import { layered } from "@/layers.css";
+
 export const vars = {
   line: "--wondesign-divider-line",
 };
 
 const horizontal = recipe({
-  base: {
+  base: layered({
     flexShrink: 0,
     alignSelf: "stretch",
-  },
+  }),
   variants: {
     withLabel: {
-      true: {
+      true: layered({
         display: "flex",
         alignItems: "center",
         gap: tokens.spacing.md,
@@ -28,27 +30,27 @@ const horizontal = recipe({
             borderTop: `var(${vars.line})`,
           },
         },
-      },
-      false: {
+      }),
+      false: layered({
         borderTop: `var(${vars.line})`,
-      },
+      }),
     },
     labelAlign: {
-      start: { selectors: { "&::before": { display: "none" } } },
+      start: layered({ selectors: { "&::before": { display: "none" } } }),
       center: {},
-      end: { selectors: { "&::after": { display: "none" } } },
+      end: layered({ selectors: { "&::after": { display: "none" } } }),
     },
   },
 });
 
 const vertical = recipe({
-  base: {
+  base: layered({
     flexShrink: 0,
     alignSelf: "stretch",
-  },
+  }),
   variants: {
     withLabel: {
-      true: {
+      true: layered({
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -65,15 +67,15 @@ const vertical = recipe({
             borderLeft: `var(${vars.line})`,
           },
         },
-      },
-      false: {
+      }),
+      false: layered({
         borderLeft: `var(${vars.line})`,
-      },
+      }),
     },
     labelAlign: {
-      start: { selectors: { "&::before": { display: "none" } } },
+      start: layered({ selectors: { "&::before": { display: "none" } } }),
       center: {},
-      end: { selectors: { "&::after": { display: "none" } } },
+      end: layered({ selectors: { "&::after": { display: "none" } } }),
     },
   },
 });

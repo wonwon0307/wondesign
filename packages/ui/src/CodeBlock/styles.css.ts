@@ -2,46 +2,46 @@ import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { tokens } from "@wondesign/tokens";
 
+import { layered } from "@/layers.css";
+
 export const vars = {
   numLines: "--wondesign-codeblock-numlines",
 };
 
-const wrapper = style({
-  display: "flex",
-  flexDirection: "column",
-  position: "relative",
-  borderRadius: tokens.radius.sm,
-  border: `1px solid ${tokens.colors.border}`,
-  boxShadow: tokens.elevation.lv1,
-  overflow: "hidden",
-});
+const wrapper = style(
+  layered({
+    display: "flex",
+    flexDirection: "column",
+    position: "relative",
+    borderRadius: tokens.radius.sm,
+    border: `1px solid ${tokens.colors.border}`,
+    boxShadow: tokens.elevation.lv1,
+    overflow: "hidden",
+  }),
+);
 
-const header = style({
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-  padding: `${tokens.spacing.sm} ${tokens.spacing.lg}`,
-  gap: tokens.spacing.md,
-  backgroundColor: tokens.colors.background,
-  borderBottom: `1px solid ${tokens.colors.borderMuted}`,
-});
+const header = style(
+  layered({
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    padding: `${tokens.spacing.sm} ${tokens.spacing.lg}`,
+    gap: tokens.spacing.md,
+    backgroundColor: tokens.colors.background,
+    borderBottom: `1px solid ${tokens.colors.borderMuted}`,
+  }),
+);
 
 const title = recipe({
-  base: {
+  base: layered({
     flex: 1,
     fontFamily: tokens.typography.fontFamily.code,
-  },
+  }),
   variants: {
     size: {
-      small: {
-        fontSize: tokens.typography.fontSize.xs,
-      },
-      medium: {
-        fontSize: tokens.typography.fontSize.sm,
-      },
-      large: {
-        fontSize: tokens.typography.fontSize.md,
-      },
+      small: layered({ fontSize: tokens.typography.fontSize.xs }),
+      medium: layered({ fontSize: tokens.typography.fontSize.sm }),
+      large: layered({ fontSize: tokens.typography.fontSize.md }),
     },
   },
 });
@@ -49,38 +49,32 @@ const title = recipe({
 const codeBlock = recipe({
   variants: {
     size: {
-      small: {
-        fontSize: tokens.typography.fontSize.xs,
-      },
-      medium: {
-        fontSize: tokens.typography.fontSize.sm,
-      },
-      large: {
-        fontSize: tokens.typography.fontSize.md,
-      },
+      small: layered({ fontSize: tokens.typography.fontSize.xs }),
+      medium: layered({ fontSize: tokens.typography.fontSize.sm }),
+      large: layered({ fontSize: tokens.typography.fontSize.md }),
     },
     vertical: {
-      hidden: {
+      hidden: layered({
         overflowY: "hidden",
-      },
-      scroll: {
+      }),
+      scroll: layered({
         maxHeight: `calc(var(${vars.numLines}) * 1lh)`,
         overflowY: "auto",
-      },
+      }),
     },
   },
 });
 
 const pre = recipe({
-  base: {
+  base: layered({
     margin: 0,
     whiteSpace: "pre",
     overflowX: "auto",
-  },
+  }),
   variants: {
     reset: {
       true: {},
-      false: {
+      false: layered({
         boxSizing: "content-box",
         padding: `${tokens.spacing.md} ${tokens.spacing.lg}`,
         lineHeight: tokens.typography.lineHeight.body,
@@ -94,31 +88,29 @@ const pre = recipe({
             outlineOffset: "-2px",
           },
         },
-      },
+      }),
     },
   },
 });
 
 const code = recipe({
-  base: {
+  base: layered({
     fontFamily: tokens.typography.fontFamily.code,
-  },
+  }),
   variants: {
     showLineNumbers: {
-      true: {
-        counterReset: "line",
-      },
+      true: layered({ counterReset: "line" }),
     },
   },
 });
 
 const line = recipe({
-  base: {
+  base: layered({
     display: "block",
-  },
+  }),
   variants: {
     showLineNumbers: {
-      true: {
+      true: layered({
         selectors: {
           "&::before": {
             counterIncrement: "line",
@@ -130,7 +122,7 @@ const line = recipe({
             userSelect: "none",
           },
         },
-      },
+      }),
     },
   },
 });
@@ -138,12 +130,12 @@ const line = recipe({
 const copy = recipe({
   variants: {
     floating: {
-      true: {
+      true: layered({
         position: "absolute",
         top: tokens.spacing.md,
         right: tokens.spacing.md,
         transform: "translate(10%, -10%)",
-      },
+      }),
       false: {},
     },
   },
