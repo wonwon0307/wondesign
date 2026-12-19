@@ -1,12 +1,14 @@
 import { recipe } from "@vanilla-extract/recipes";
 import { mediaQueries, tokens } from "@wondesign/tokens";
 
+import { layered } from "@/layers.css";
+
 export const vars = {
   color: "--wondesign-icon-link-color",
 };
 
 const iconlink = recipe({
-  base: {
+  base: layered({
     flexShrink: 0,
     display: "inline-flex",
     alignItems: "center",
@@ -25,10 +27,10 @@ const iconlink = recipe({
         transition: "none",
       },
     },
-  },
+  }),
   variants: {
     appearance: {
-      filled: {
+      filled: layered({
         color: tokens.colors.onPrimary,
         backgroundColor: `var(${vars.color}, ${tokens.colors.primary})`,
         border: `1px solid var(${vars.color}, ${tokens.colors.primary})`,
@@ -41,8 +43,8 @@ const iconlink = recipe({
             },
           },
         },
-      },
-      outlined: {
+      }),
+      outlined: layered({
         color: `var(${vars.color}, ${tokens.colors.textMuted})`,
         backgroundColor: "transparent",
         border: `1px solid var(${vars.color}, ${tokens.colors.border})`,
@@ -55,8 +57,8 @@ const iconlink = recipe({
             },
           },
         },
-      },
-      ghost: {
+      }),
+      ghost: layered({
         color: `var(${vars.color}, ${tokens.colors.text})`,
         backgroundColor: "transparent",
         border: `1px solid transparent`,
@@ -69,17 +71,17 @@ const iconlink = recipe({
             },
           },
         },
-      },
+      }),
     },
     rounded: {
-      true: {
+      true: layered({
         borderRadius: tokens.radius.full,
-      },
+      }),
     },
     spacious: {
-      true: {
+      true: layered({
         padding: tokens.spacing.md,
-      },
+      }),
     },
   },
 });
