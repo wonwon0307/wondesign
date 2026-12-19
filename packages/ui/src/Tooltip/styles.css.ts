@@ -2,6 +2,8 @@ import { keyframes } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { mediaQueries, tokens } from "@wondesign/tokens";
 
+import { layered } from "@/layers.css";
+
 export const vars = {
   maxWidth: "--wondesign-tooltip-max-width",
   contentX: "--wondesign-tooltip-content-x",
@@ -23,26 +25,22 @@ const fadeOut = keyframes({
 });
 
 const content = recipe({
-  base: {
+  base: layered({
     position: "fixed",
     left: 0,
     top: 0,
-    selectors: { "&[hidden]": { display: "none" } },
+    selectors: { "&[hidden]": { display: "none !important" } },
     transform: `translate3d(var(${vars.contentX}), var(${vars.contentY}), 0)`,
     zIndex: tokens.zIndex.tooltip,
-  },
+  }),
   variants: {
     isPositioned: {
-      true: {
-        visibility: "visible",
-      },
-      false: {
-        visibility: "hidden",
-      },
+      true: layered({ visibility: "visible" }),
+      false: layered({ visibility: "hidden" }),
     },
     reset: {
       true: {},
-      false: {
+      false: layered({
         display: "inline-flex",
         padding: `${tokens.spacing.sm} ${tokens.spacing.md}`,
         gap: tokens.spacing.sm,
@@ -77,21 +75,21 @@ const content = recipe({
             },
           },
         },
-      },
+      }),
     },
   },
 });
 
 const arrow = recipe({
-  base: {
+  base: layered({
     position: "absolute",
     top: 0,
     left: 0,
     transform: `translate3d(var(${vars.arrowX}), var(${vars.arrowY}), 0)`,
-  },
+  }),
   variants: {
     defaultArrow: {
-      true: {
+      true: layered({
         width: 8,
         height: 8,
         backgroundColor: "inherit",
@@ -111,7 +109,7 @@ const arrow = recipe({
             transform: `translate3d(var(${vars.arrowX}), var(${vars.arrowY}), 0) rotate(315deg)`,
           },
         },
-      },
+      }),
     },
   },
 });

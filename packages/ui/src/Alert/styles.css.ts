@@ -2,19 +2,26 @@ import { keyframes } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { mediaQueries, tokens } from "@wondesign/tokens";
 
+import { layered } from "@/layers.css";
+
 const backdrop = recipe({
-  base: {
+  base: layered({
     position: "fixed",
     inset: 0,
     zIndex: tokens.zIndex.overlay,
-  },
+    selectors: {
+      "&[hidden]": {
+        display: "none !important",
+      },
+    },
+  }),
   variants: {
     reset: {
       true: {},
-      false: {
+      false: layered({
         backgroundColor: tokens.colors.overlay,
         backdropFilter: "blur(4px)",
-      },
+      }),
     },
   },
 });
@@ -30,19 +37,24 @@ const fadeOut = keyframes({
 });
 
 const alert = recipe({
-  base: {
+  base: layered({
     zIndex: tokens.zIndex.alert,
-  },
+    selectors: {
+      "&[hidden]": {
+        display: "none !important",
+      },
+    },
+  }),
   variants: {
     centralize: {
-      true: {
+      true: layered({
         alignItems: "center",
         textAlign: "center",
-      },
+      }),
     },
     reset: {
       true: {},
-      false: {
+      false: layered({
         display: "flex",
         flexDirection: "column",
         padding: `${tokens.spacing.lg} ${tokens.spacing.xl}`,
@@ -55,9 +67,6 @@ const alert = recipe({
         backgroundColor: tokens.colors.surface,
         borderRadius: tokens.radius.md,
         selectors: {
-          "&[hidden]": {
-            display: "none",
-          },
           "&[data-state='open']": {
             animation: `${fadeIn} 0.3s ease`,
             "@media": {
@@ -75,13 +84,13 @@ const alert = recipe({
             },
           },
         },
-      },
+      }),
     },
   },
   compoundVariants: [
     {
       variants: { centralize: false, reset: false },
-      style: { minWidth: "24rem" },
+      style: layered({ minWidth: "24rem" }),
     },
   ],
 });
