@@ -1,5 +1,11 @@
 # @wondesign/reset-css
 
+## 0.2.0
+
+### Minor Changes
+
+- [#203](https://github.com/wonwon0307/wondesign/pull/203) [`ac50324`](https://github.com/wonwon0307/wondesign/commit/ac5032457dcca730d9594b57efcb337aee7c3250) Thanks [@wonwon0307](https://github.com/wonwon0307)! - Wrap the reset in the `wondesign-reset` cascade layer, so any unlayered CSS overrides it, regardless of specificity. Remove the obsolete `appearance: button` rule for buttons and button-type inputs.
+
 ## 0.1.1
 
 ### Patch Changes
