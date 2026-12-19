@@ -24,7 +24,7 @@ export function Tooltip({
   left,
   right,
   maxWidth,
-  asChild,
+  asChild = false,
   className,
   style,
   ...rest
@@ -36,7 +36,7 @@ export function Tooltip({
       </TooltipTrigger>
       <TooltipContent maxWidth={maxWidth}>
         {left}
-        <Description as="span" size="small" tone="inverted">
+        <Description as="span" tone="inverted">
           {text}
         </Description>
         {right}
