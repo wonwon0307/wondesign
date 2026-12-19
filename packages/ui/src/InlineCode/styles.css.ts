@@ -1,8 +1,10 @@
 import { recipe } from "@vanilla-extract/recipes";
 import { tokens } from "@wondesign/tokens";
 
+import { layered } from "@/layers.css";
+
 const inlineCode = recipe({
-  base: {
+  base: layered({
     display: "inline",
     fontWeight: tokens.typography.fontWeight.medium,
     fontFamily: tokens.typography.fontFamily.code,
@@ -14,21 +16,21 @@ const inlineCode = recipe({
     overflowWrap: "anywhere",
     boxDecorationBreak: "clone",
     WebkitBoxDecorationBreak: "clone",
-  },
+  }),
   variants: {
     size: {
-      small: {
+      small: layered({
         padding: `${tokens.spacing.xs} ${tokens.spacing.xs} 0 ${tokens.spacing.xs}`,
         fontSize: tokens.typography.fontSize.xs,
-      },
-      medium: {
+      }),
+      medium: layered({
         padding: `${tokens.spacing.xs} ${tokens.spacing.sm} 0 ${tokens.spacing.sm}`,
         fontSize: tokens.typography.fontSize.sm,
-      },
-      large: {
+      }),
+      large: layered({
         padding: `${tokens.spacing.xs} ${tokens.spacing.md} 0 ${tokens.spacing.md}`,
         fontSize: tokens.typography.fontSize.md,
-      },
+      }),
     },
   },
 });
