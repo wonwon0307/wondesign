@@ -21,13 +21,15 @@ pnpm add @wondesign/reset-css
 - ✅ **Plain CSS**: A single stylesheet, with no build step, config or JavaScript
 - ✅ **Even Baseline**: Every browser starts from the same box sizing, typography and form styles
 - ✅ **Works Anywhere**: Load it with any framework or bundler, or a plain `<link>` tag
+- ✅ **Easy to Override**: Your own styles win over it, whatever their specificity
 
 ---
 
 ## What It Changes
 
-Most of the reset only evens out browser differences. A few rules change how
-plain elements look:
+Most of the reset only evens out browser differences. It sits in a cascade
+layer, so your own styles override it. A few rules change how plain elements
+look:
 
 - 🔸 **Lists**: `ul` and `ol` lose their bullets and indent.
 - 🔸 **Links**: `a` takes its parent's color and loses its underline.
@@ -48,3 +50,6 @@ plain elements look:
 - ⚠️ **Safari doesn't announce lists**: Without a list style, Safari's
   VoiceOver **stops announcing `ul` and `ol` as lists**. Add `role="list"` to
   the lists that should still be announced.
+- ⚠️ **Old browsers ignore the reset**: It relies on cascade layers, so
+  **browsers without layer support skip it entirely**, like Safari before
+  15.4.
