@@ -2,6 +2,8 @@ import { keyframes, style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 import { mediaQueries, tokens } from "@wondesign/tokens";
 
+import { layered } from "@/layers.css";
+
 export const vars = {
   lineWidth: "--wondesign-skeleton-line-width",
   width: "--wondesign-skeleton-width",
@@ -18,40 +20,42 @@ const wave = keyframes({
   "80%, 100%": { transform: "translateX(100%)" },
 });
 
-const lines = style({
-  display: "flex",
-  flexDirection: "column",
-  gap: tokens.spacing.sm,
-  width: `var(${vars.lineWidth}, 100%)`,
-});
+const lines = style(
+  layered({
+    display: "flex",
+    flexDirection: "column",
+    gap: tokens.spacing.sm,
+    width: `var(${vars.lineWidth}, 100%)`,
+  }),
+);
 
 const skeleton = recipe({
-  base: {
+  base: layered({
     display: "block",
     backgroundColor: tokens.colors.border,
-  },
+  }),
   variants: {
     circle: {
-      true: {
+      true: layered({
         flexShrink: 0,
         width: `var(${vars.width}, 40px)`,
-        height: "auto",
+        height: `var(${vars.width}, 40px)`,
         aspectRatio: "1 / 1",
         borderRadius: tokens.radius.full,
-      },
-      false: {
+      }),
+      false: layered({
         width: `var(${vars.width}, 100%)`,
         height: `var(${vars.height}, 1em)`,
-      },
+      }),
     },
     animation: {
-      pulse: {
+      pulse: layered({
         animation: `${pulse} 1.5s ease-in-out infinite`,
         "@media": {
           [mediaQueries.reducedMotion]: { animationDuration: "3s" },
         },
-      },
-      wave: {
+      }),
+      wave: layered({
         position: "relative",
         overflow: "hidden",
         selectors: {
@@ -77,14 +81,14 @@ const skeleton = recipe({
             animation: `${pulse} 3s ease-in-out infinite`,
           },
         },
-      },
+      }),
       none: {},
     },
     radius: {
       none: {},
-      small: { borderRadius: tokens.radius.sm },
-      medium: { borderRadius: tokens.radius.md },
-      large: { borderRadius: tokens.radius.lg },
+      small: layered({ borderRadius: tokens.radius.sm }),
+      medium: layered({ borderRadius: tokens.radius.md }),
+      large: layered({ borderRadius: tokens.radius.lg }),
     },
   },
 });
