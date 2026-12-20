@@ -18,9 +18,9 @@ const title = recipe({
   }),
   variants: {
     size: {
-      small: layered({ fontSize: tokens.typography.fontSize.lg }),
-      medium: layered({ fontSize: tokens.typography.fontSize.xl }),
-      large: layered({ fontSize: tokens.typography.fontSize["2xl"] }),
+      small: layered({ fontSize: tokens.typography.fontSize.md }),
+      medium: layered({ fontSize: tokens.typography.fontSize.lg }),
+      large: layered({ fontSize: tokens.typography.fontSize.xl }),
     },
     weight: {
       medium: layered({ fontWeight: tokens.typography.fontWeight.medium }),
