@@ -1,12 +1,13 @@
 import { keyframes, style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
-import { colorWithOpacity, mediaQueries, tokens } from "@wondesign/tokens";
+import { colorWithFade, mediaQueries, tokens } from "@wondesign/tokens";
 
 const group = recipe({
   base: {
     display: "flex",
     gap: tokens.spacing.md,
     position: "fixed",
+    zIndex: tokens.zIndex.toast,
   },
   variants: {
     position: {
@@ -68,7 +69,10 @@ const slideDownExit = keyframes({
 
 const toast = recipe({
   base: {
-    backdropFilter: "blur(12px) saturate(1.5)",
+    display: "grid",
+    gridTemplateColumns: "auto 1fr auto",
+    alignItems: "center",
+    gap: `${tokens.spacing.sm} ${tokens.spacing.lg}`,
     transition: "background-color 0.3s ease",
     "@media": {
       [mediaQueries.reducedMotion]: {
@@ -79,67 +83,52 @@ const toast = recipe({
   variants: {
     type: {
       default: {
+        color: tokens.colors.primary,
+        backgroundColor: colorWithFade(tokens.colors.primary, 0.15),
+        border: `1px solid ${colorWithFade(tokens.colors.primary, 0.3)}`,
         selectors: {
-          "&&": {
-            color: tokens.colors.primary,
-            backgroundColor: colorWithOpacity(tokens.colors.primary, 0.2),
-            selectors: {
-              "&[data-paused]": {
-                backgroundColor: colorWithOpacity(tokens.colors.primary, 0.4),
-              },
-            },
+          "&[data-paused]": {
+            backgroundColor: colorWithFade(tokens.colors.primary, 0.22),
           },
         },
       },
       info: {
+        color: tokens.colors.text,
+        backgroundColor: colorWithFade(tokens.colors.text, 0.15),
+        border: `1px solid ${colorWithFade(tokens.colors.text, 0.3)}`,
         selectors: {
-          "&&": {
-            color: tokens.colors.text,
-            backgroundColor: colorWithOpacity(tokens.colors.text, 0.2),
-            selectors: {
-              "&[data-paused]": {
-                backgroundColor: colorWithOpacity(tokens.colors.text, 0.4),
-              },
-            },
+          "&[data-paused]": {
+            backgroundColor: colorWithFade(tokens.colors.text, 0.22),
           },
         },
       },
       success: {
+        color: tokens.colors.success,
+        backgroundColor: colorWithFade(tokens.colors.success, 0.15),
+        border: `1px solid ${colorWithFade(tokens.colors.success, 0.3)}`,
         selectors: {
-          "&&": {
-            color: tokens.colors.success,
-            backgroundColor: colorWithOpacity(tokens.colors.success, 0.2),
-            selectors: {
-              "&[data-paused]": {
-                backgroundColor: colorWithOpacity(tokens.colors.success, 0.4),
-              },
-            },
+          "&[data-paused]": {
+            backgroundColor: colorWithFade(tokens.colors.success, 0.22),
           },
         },
       },
       warning: {
+        color: tokens.colors.warning,
+        backgroundColor: colorWithFade(tokens.colors.warning, 0.15),
+        border: `1px solid ${colorWithFade(tokens.colors.warning, 0.3)}`,
         selectors: {
-          "&&": {
-            color: tokens.colors.warning,
-            backgroundColor: colorWithOpacity(tokens.colors.warning, 0.2),
-            selectors: {
-              "&[data-paused]": {
-                backgroundColor: colorWithOpacity(tokens.colors.warning, 0.4),
-              },
-            },
+          "&[data-paused]": {
+            backgroundColor: colorWithFade(tokens.colors.warning, 0.22),
           },
         },
       },
       error: {
+        color: tokens.colors.error,
+        backgroundColor: colorWithFade(tokens.colors.error, 0.15),
+        border: `1px solid ${colorWithFade(tokens.colors.error, 0.3)}`,
         selectors: {
-          "&&": {
-            color: tokens.colors.error,
-            backgroundColor: colorWithOpacity(tokens.colors.error, 0.2),
-            selectors: {
-              "&[data-paused]": {
-                backgroundColor: colorWithOpacity(tokens.colors.error, 0.4),
-              },
-            },
+          "&[data-paused]": {
+            backgroundColor: colorWithFade(tokens.colors.error, 0.22),
           },
         },
       },
@@ -187,14 +176,32 @@ const toast = recipe({
       },
       none: {},
     },
+    hasDescription: {
+      true: {
+        gridTemplateAreas: `"icon message close" ". description close"`,
+      },
+      false: {
+        gridTemplateAreas: `"icon message close"`,
+      },
+    },
   },
 });
 
-const main = style({
-  flex: 1,
-  display: "flex",
-  flexDirection: "column",
-  gap: tokens.spacing.sm,
+const icon = style({
+  gridArea: "icon",
 });
 
-export const styles = { group, toast, main };
+const message = style({
+  gridArea: "message",
+});
+
+const description = style({
+  gridArea: "description",
+});
+
+const close = style({
+  gridArea: "close",
+  fontSize: tokens.typography.fontSize.sm,
+});
+
+export const styles = { group, toast, icon, message, description, close };
