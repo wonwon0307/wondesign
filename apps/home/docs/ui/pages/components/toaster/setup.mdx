@@ -1,0 +1,147 @@
+# Setup
+
+This page explains what each prop of `Toaster` does, and how to place it in
+your app.
+
+---
+
+## Configuring the Toaster
+
+`Toaster` comes with props for the default position and the limit per
+position, and for rendering toasts with your own component.
+
+### Default Position
+
+Pass `defaultPosition` to choose where a toast shows when it's called
+without its own `position`. The default is `"bottom-right"`:
+
+```tsx
+<Toaster defaultPosition="top-center" />
+```
+
+- 📌 A `position` passed to `toast` always wins over `defaultPosition`.
+
+### Limit per Position
+
+Up to `maxPerPosition` toasts show at once in each position, and the default
+is `3`. Toasts over the limit **wait until an earlier one in the same
+position closes**, in the order they were called.
+
+**The limit counts each position on its own**, so for example, three toasts
+can show at the bottom right and another three at the top center:
+
+```tsx
+<Toaster maxPerPosition={5} />
+```
+
+- 📌 **A `maxPerPosition` of 0 or less shows no toasts at all**, and only
+  logs a warning in development.
+
+### Rendering Your Own Toasts
+
+To change how toasts look beyond their options, build your own component and
+pass it as `ToastComponent`. It renders every toast in place of the default
+one. Building it with [Toast](/ui/components/toast) is strongly recommended.
+
+Type it with `ToastComponentProps<ToastItem>` from `@wondesign/ui/Toaster`,
+so it receives the options of `toast` too.
+How your component closes and removes toasts is explained in
+[Toast Store](/foundations/feedback/toast-store/setup#build-your-components):
+
+```tsx
+import {
+  Toaster,
+  type ToastComponentProps,
+  type ToastItem,
+} from "@wondesign/ui/Toaster";
+
+function MyToast({ toast }: ToastComponentProps<ToastItem>) {
+  // `toast.type`, `toast.description` and `toast.action` are typed
+}
+
+<Toaster ToastComponent={MyToast} />;
+```
+
+---
+
+## Placing the Toaster
+
+Place `Toaster` once, where it stays in the page, like the root layout. It renders
+nothing until a toast is shown. Where the root layout lives depends on your
+framework.
+
+- ⚠️ **Don't place `Toaster` in more than one place.** Otherwise, **every
+  toast shows up twice**, and a warning is logged in development.
+- ⚠️ **Keep `Toaster` in the page at all times.** When it unmounts, **every
+  toast is removed**, including the waiting ones.
+
+### NextJS (App Router)
+
+`Toaster` is a client component, so a server layout can render it:
+
+```tsx
+// app/layout.tsx
+import { Toaster } from "@wondesign/ui/Toaster";
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Toaster />
+      </body>
+    </html>
+  );
+}
+```
+
+### React Router (Framework Mode)
+
+Render `Toaster` in the root `Layout`, next to the routes:
+
+```tsx
+// app/root.tsx
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Toaster } from "@wondesign/ui/Toaster";
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        {children}
+        <Toaster />
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+export default function App() {
+  return <Outlet />;
+}
+```
+
+### Client-only Apps
+
+In client-only apps (Vite, Rsbuild, Parcel, etc.), render `Toaster` next to
+your app at the root. With Vite:
+
+```tsx
+// main.tsx
+import { createRoot } from "react-dom/client";
+import { Toaster } from "@wondesign/ui/Toaster";
+
+createRoot(document.getElementById("root")!).render(
+  <>
+    <App />
+    <Toaster />
+  </>,
+);
+```

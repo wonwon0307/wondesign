@@ -1,0 +1,85 @@
+import { Keyboard } from "@wondesign/ui/Keyboard";
+import { ToastDemo } from "@/demos/toaster";
+import { Preview } from "@/widgets/preview";
+
+# Toaster
+
+`Toaster` shows styled toasts from a single `toast` call, from anywhere in
+your app, and closes them on their own. It's built on the
+[Toast Store](/foundations/feedback/toast-store), and renders each toast with
+the [Toast](/ui/components/toast) parts, so announcing them, the timer, and
+pausing while a toast is hovered or focused are already handled.
+
+Use it for messages that don't need an answer, like "Saved" or "Link
+copied". For messages the user has to answer, use
+[Alerter](/ui/components/alerter) instead.
+
+```tsx
+import { Toaster, toast, clearToasts } from "@wondesign/ui/Toaster";
+```
+
+---
+
+## Key Features
+
+- ✅ **Ready to Use**: Show a toast with one function call
+- ✅ **Composable**: Or render toasts with your own component, built from the Toast parts
+- ✅ **Call From Anywhere**: Show a toast from any code in the browser, even outside React
+- ✅ **Status Types**: Show info, success, warning and error toasts
+- ✅ **Actions**: Add a button to a toast, like "Undo"
+- ✅ **Closes on Its Own**: Closes after a set time, or stays until it's closed
+- ✅ **Waits for the User**: Pauses while hovered or focused
+- ✅ **Six Positions**: Show toasts at the top or bottom, on the left, center or right
+- ✅ **Many at Once**: Show several toasts together, up to a limit per position
+- ✅ **Closes on Esc**: <Keyboard>Esc</Keyboard> closes a toast while focus is inside
+- ✅ **Accessible by Default**: Announced to screen readers without moving focus
+
+---
+
+## Usage
+
+With `Toaster` in your root layout, call `toast` from anywhere, like an event
+handler, with the message. Each toast can also come with a status, a
+description and an action. To change their look beyond these options, render
+them with your own component, built from the Toast parts.
+
+For more details on placing `Toaster` and rendering your own toasts, refer to
+the [Setup tab](/ui/components/toaster/setup). For working examples of each
+option, refer to the [Examples tab](/ui/components/toaster/examples).
+
+<Preview>
+  <ToastDemo label="Save draft" message="Draft saved." />
+</Preview>
+
+```tsx
+import { toast } from "@wondesign/ui/Toaster";
+
+const save = () => {
+  saveDraft();
+  toast("Draft saved.");
+};
+
+<Button onClick={save}>Save draft</Button>;
+```
+
+- 📌 **On the server, `toast` shows nothing**, and only logs a warning in
+  development.
+
+For every function, prop and
+type, refer to the [API tab](/ui/components/toaster/api).
+
+---
+
+## Known Issues
+
+- 🐞 **Inherited from Headless Toast**: The toasts are built on
+  [Headless Toast](/foundations/headless/toast), so they share its
+  [known issues](/foundations/headless/toast#known-issues), like focus moving
+  to the start of the page when a focused toast closes.
+
+---
+
+## Upcoming Features
+
+- 🔜 **Stacked Toasts**: Choose between stacking the toasts in each position, and listing them one after another
+- 🔜 **Timer**: Show how much time is left before a toast closes, like with a small clock
