@@ -66,7 +66,14 @@ export const mdxComponents = {
     const code = children.props.children.replace(/\n$/, "");
     const language = children.props.className?.replace("language-", "");
 
-    return <CodeBlock {...rest} code={code} lang={language} />;
+    return (
+      <CodeBlock
+        {...rest}
+        code={code}
+        lang={language}
+        className={styles.codeBlock}
+      />
+    );
   },
   blockquote: (props: Props) => (
     <Callout {...props} className={styles.callout} />
