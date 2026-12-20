@@ -16,7 +16,7 @@ const header = style({
   right: 0,
   backgroundColor: tokens.colors.background,
   boxShadow: tokens.elevation.lv1,
-  zIndex: 1,
+  zIndex: tokens.zIndex.sticky,
   overflow: "hidden",
   "@media": {
     [mediaQueries.breakpoints.small]: {
