@@ -174,7 +174,6 @@ const toast = recipe({
           },
         },
       },
-      none: {},
     },
     hasDescription: {
       true: {
