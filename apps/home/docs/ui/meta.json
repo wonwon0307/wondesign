@@ -71,7 +71,6 @@
               "type": "group",
               "label": "Feedback",
               "items": [
-                "[Alerter](/components/alerter)",
                 "[Toaster](/components/toaster)",
                 "[Spinner](/components/spinner)",
                 "[Skeleton](/components/skeleton)"
