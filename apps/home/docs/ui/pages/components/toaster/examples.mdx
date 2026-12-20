@@ -1,0 +1,211 @@
+import { ClearToastsDemo, ToastDemo } from "@/demos/toaster";
+import { Preview } from "@/widgets/preview";
+
+# Examples
+
+This page explains what each option of `toast` does. Every option works the
+same with `toast`, `toast.success` and the rest. Each example shows the
+rendered result, followed by its code.
+
+Click the buttons in each preview to show their toasts. **They show at the
+bottom right of the screen**, and close on their own.
+
+---
+
+## Status Types
+
+Call `toast` for a default toast, or `toast.info`, `toast.success`,
+`toast.warning` and `toast.error` for a status. Each type comes with its own
+color and icon:
+
+<Preview>
+  <ToastDemo label="Default" message="Draft saved." />
+  <ToastDemo label="Info" type="info" message="A new version is available." />
+  <ToastDemo label="Success" type="success" message="Profile updated." />
+  <ToastDemo label="Warning" type="warning" message="You're offline." />
+  <ToastDemo label="Error" type="error" message="Upload failed." />
+</Preview>
+
+```tsx
+import { toast } from "@wondesign/ui/Toaster";
+
+toast("Draft saved.");
+toast.info("A new version is available.");
+toast.success("Profile updated.");
+toast.warning("You're offline.");
+toast.error("Upload failed.");
+```
+
+- 📌 **The message always stays on a single line**, so a longer one is cut
+  off with an ellipsis. Put the details in `description`.
+
+---
+
+## Description
+
+Pass `description` to add a line of detail below the message:
+
+<Preview>
+  <ToastDemo label="Default" type="error" message="Upload failed." />
+  <ToastDemo
+    label="With description"
+    type="error"
+    message="Upload failed."
+    description="The file is larger than 10 MB."
+  />
+</Preview>
+
+```tsx
+toast.error("Upload failed.");
+
+toast.error("Upload failed.", {
+  description: "The file is larger than 10 MB.",
+});
+```
+
+---
+
+## Duration
+
+Pass `duration` to change how long the toast stays open, in milliseconds.
+The default is `5000`, and `0` keeps it open until it's closed. **A negative
+`duration` shows nothing**, and only logs a warning in development:
+
+<Preview>
+  <ToastDemo label="Default" message="Closes in 5 seconds." />
+  <ToastDemo label="Short" message="Closes in 2 seconds." duration={2000} />
+</Preview>
+
+```tsx
+toast("Closes in 5 seconds.");
+
+toast("Closes in 2 seconds.", { duration: 2000 });
+```
+
+---
+
+## Position
+
+Pass `position` to choose where the toast shows: `"top-left"`,
+`"top-center"`, `"top-right"`, `"bottom-left"`, `"bottom-center"` or
+`"bottom-right"`. Without it, the toast goes to the `defaultPosition` of
+`Toaster`, and the default is `"bottom-right"`.
+
+At the top, newer toasts show above older ones, and at the bottom, below
+them:
+
+<Preview>
+  <ToastDemo label="Default" message="Draft saved." />
+  <ToastDemo label="Top center" message="Draft saved." position="top-center" />
+</Preview>
+
+```tsx
+toast("Draft saved.");
+
+toast("Draft saved.", { position: "top-center" });
+```
+
+---
+
+## Action
+
+Every toast comes with a close button. Pass `action` to show a button with
+its `label` in its place, like "Undo". Pressing it runs `onClick`, then
+closes the toast.
+
+The `appearance` property sets its color. The options are `"primary"` and
+`"muted"`, and the default is `"primary"`:
+
+<Preview>
+  <ToastDemo
+    label="Primary"
+    message="File deleted."
+    action={{
+      label: "Undo",
+      followUp: { message: "File restored.", type: "success" },
+    }}
+  />
+  <ToastDemo
+    label="Muted"
+    type="error"
+    message="Upload failed."
+    action={{
+      label: "Retry",
+      appearance: "muted",
+      followUp: { message: "Uploading again." },
+    }}
+  />
+</Preview>
+
+```tsx
+toast("File deleted.", {
+  action: { label: "Undo", onClick: restoreFile },
+});
+
+toast.error("Upload failed.", {
+  action: { label: "Retry", appearance: "muted", onClick: retryUpload },
+});
+```
+
+- 📌 Each toast is read as a whole, **including its action's label**, so
+  pick one that makes sense after the message, like "Undo" or "Retry".
+
+### Keeping the Toast Open
+
+Call `event.preventDefault()` in `onClick` to keep the toast open, like when
+the action fails and the user should be able to try again. **It doesn't stop
+the timer**, so the toast still closes on its own once the user moves away.
+To keep it until the user tries again, also pass `duration: 0`.
+
+Restoring fails the first time in this preview:
+
+<Preview>
+  <ToastDemo
+    label="Delete"
+    message="File deleted."
+    action={{
+      label: "Undo",
+      followUp: { message: "File restored.", type: "success" },
+      failFirst: "Couldn't restore the file. Try again.",
+    }}
+  />
+</Preview>
+
+```tsx
+toast("File deleted.", {
+  action: {
+    label: "Undo",
+    onClick: (event) => {
+      if (!canRestoreFile()) {
+        event.preventDefault(); // keeps the toast open
+        toast.error("Couldn't restore the file. Try again.");
+        return;
+      }
+
+      restoreFile();
+    },
+  },
+});
+```
+
+---
+
+## Clearing Toasts
+
+`clearToasts` removes every toast at once, including the waiting ones, like
+when the user logs out. **They disappear right away, without their closing
+animations**:
+
+<Preview>
+  <ToastDemo label="Show 5 toasts" message="Draft saved" count={5} />
+  <ClearToastsDemo />
+</Preview>
+
+```tsx
+import { clearToasts } from "@wondesign/ui/Toaster";
+
+async function logOut() {
+  clearToasts();
+  await signOut();
+}
+```

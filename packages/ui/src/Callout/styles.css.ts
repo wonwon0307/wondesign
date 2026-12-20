@@ -55,9 +55,9 @@ const icon = recipe({
       success: layered({ color: tokens.colors.success }),
     },
     size: {
-      small: layered({ fontSize: tokens.typography.fontSize.md }),
-      medium: layered({ fontSize: tokens.typography.fontSize.lg }),
-      large: layered({ fontSize: tokens.typography.fontSize.xl }),
+      small: layered({ fontSize: tokens.typography.fontSize.sm }),
+      medium: layered({ fontSize: tokens.typography.fontSize.md }),
+      large: layered({ fontSize: tokens.typography.fontSize.lg }),
     },
   },
 });

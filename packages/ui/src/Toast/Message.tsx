@@ -22,13 +22,7 @@ export function ToastMessage({
       {asChild ? (
         children
       ) : (
-        <Title
-          as="h2"
-          size={size}
-          weight="semibold"
-          tone={tone}
-          maxNumLines={1}
-        >
+        <Title as="h2" size={size} weight="medium" tone={tone} maxNumLines={1}>
           {children}
         </Title>
       )}

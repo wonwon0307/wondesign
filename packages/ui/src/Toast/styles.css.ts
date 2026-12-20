@@ -20,6 +20,7 @@ const toast = recipe({
         padding: `${tokens.spacing.md} ${tokens.spacing.lg}`,
         gap: tokens.spacing.lg,
         width: "24rem",
+        maxWidth: `calc(100vw - 2 * ${tokens.spacing.layoutSmall})`,
         backgroundColor: tokens.colors.surface,
         borderRadius: tokens.radius.md,
         boxShadow: tokens.elevation.lv1,

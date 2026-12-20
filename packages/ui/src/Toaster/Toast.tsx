@@ -3,6 +3,7 @@ import type { ToastComponentProps, ToastType } from "@wondesign/feedback/toast";
 import { useToast } from "@wondesign/headless/Toast";
 import { AppIcon, type IconName } from "@wondesign/icons";
 
+import { IconButton } from "@/IconButton/IconButton";
 import { ToastClose } from "@/Toast/Close";
 import { ToastDescription } from "@/Toast/Description";
 import { ToastMessage } from "@/Toast/Message";
@@ -24,25 +25,36 @@ export function Toast({ toast }: Readonly<ToastComponentProps<ToastItem>>) {
       isOpen={toast.isOpen}
       onOpenChange={toast.dismiss}
       keepMounted
-      className={styles.toast({ type: toast.type, animate })}
+      className={styles.toast({
+        type: toast.type,
+        animate,
+        hasDescription: !!toast.description,
+      })}
     >
-      <AppIcon icon={getIconName(toast.type)} size={24} />
-      <div className={styles.main}>
-        <ToastMessage size="small" tone={tone()}>
-          {toast.message}
-        </ToastMessage>
-        {toast.description && (
-          <ToastDescription size="small" tone="muted">
-            {toast.description}
-          </ToastDescription>
-        )}
-      </div>
-      {toast.action && (
+      <AppIcon
+        icon={getIconName(toast.type)}
+        size={20}
+        className={styles.icon}
+      />
+      <ToastMessage size="small" tone={tone()} className={styles.message}>
+        {toast.message}
+      </ToastMessage>
+      {toast.description && (
+        <ToastDescription className={styles.description}>
+          {toast.description}
+        </ToastDescription>
+      )}
+      {toast.action ? (
         <ToastClose
-          appearance={toast.action.appearance ?? "primary"}
+          appearance={toast.action.appearance}
           onClick={toast.action.onClick}
+          className={styles.close}
         >
           {toast.action.label}
+        </ToastClose>
+      ) : (
+        <ToastClose asChild className={styles.close}>
+          <IconButton icon="close" appearance="ghost" aria-label="Close" />
         </ToastClose>
       )}
       <RemoveControl remove={toast.remove} />
