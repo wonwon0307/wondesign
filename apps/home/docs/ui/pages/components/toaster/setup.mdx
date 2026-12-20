@@ -62,6 +62,13 @@ function MyToast({ toast }: ToastComponentProps<ToastItem>) {
 <Toaster ToastComponent={MyToast} />;
 ```
 
+- 📌 **Make sure your component always calls `remove`.** A toast that's never
+  removed keeps its place, so toasts over the limit wait behind it forever.
+
+For options of your own, like an icon or a tone, build your own API and
+component on the store instead. For how to, refer to
+[Custom Options](/foundations/feedback/toast-store/setup#custom-options).
+
 ---
 
 ## Placing the Toaster
