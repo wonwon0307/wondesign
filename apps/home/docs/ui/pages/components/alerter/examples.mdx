@@ -1,0 +1,247 @@
+import { AlertDemo } from "@/widgets/demos";
+import { Preview } from "@/widgets/preview";
+
+# Examples
+
+This page explains what each option of `showAlert` and `showConfirm` does.
+Each example shows the rendered result, followed by its code.
+
+Click the buttons in each preview to show their items.
+
+---
+
+## Icon
+
+Pass `icon` to show an icon next to the title, by the name of an
+[AppIcon](/ui/icons/app-icon/overview#icon-list):
+
+<Preview>
+  <AlertDemo
+    type="alert"
+    label="Without an icon"
+    title="Update available"
+    description="Restart the app to install version 2.4."
+  />
+  <AlertDemo
+    type="alert"
+    label="With an icon"
+    title="Update available"
+    description="Restart the app to install version 2.4."
+    icon="info"
+  />
+</Preview>
+
+```tsx
+showAlert("Update available", "Restart the app to install version 2.4.");
+
+showAlert("Update available", "Restart the app to install version 2.4.", {
+  icon: "info",
+});
+```
+
+---
+
+## Variant
+
+The `variant` option sets the color of a button. The options are
+`"primary"`, `"secondary"` and `"destructive"`, but the defaults differ
+between alerts and confirms.
+
+### Alerts
+
+On an alert, the variant sets the color of the close button, and the default
+is `"secondary"`:
+
+<Preview>
+  <AlertDemo
+    type="alert"
+    label="Primary"
+    title="Welcome aboard"
+    description="Your workspace is ready."
+    icon="info"
+    variant="primary"
+    closeLabel="Get started"
+  />
+  <AlertDemo
+    type="alert"
+    label="Secondary"
+    title="Update available"
+    description="Restart the app to install version 2.4."
+    icon="info"
+  />
+  <AlertDemo
+    type="alert"
+    label="Destructive"
+    title="Upload failed"
+    description="The file is larger than 10 MB."
+    icon="warning"
+    variant="destructive"
+    closeLabel="Choose another"
+  />
+</Preview>
+
+```tsx
+showAlert("Welcome aboard", "Your workspace is ready.", {
+  icon: "info",
+  variant: "primary",
+  closeLabel: "Get started",
+});
+
+showAlert("Update available", "Restart the app to install version 2.4.", {
+  icon: "info",
+});
+
+showAlert("Upload failed", "The file is larger than 10 MB.", {
+  icon: "warning",
+  variant: "destructive",
+  closeLabel: "Choose another",
+});
+```
+
+### Confirms
+
+On a confirm, the variant sets the color of the confirm button, and the
+default is `"primary"`. The cancel button always stays muted and outlined:
+
+<Preview>
+  <AlertDemo
+    type="confirm"
+    label="Primary"
+    title="Publish this post?"
+    description="It'll be visible to everyone."
+    icon="info"
+    confirmLabel="Publish"
+  />
+  <AlertDemo
+    type="confirm"
+    label="Secondary"
+    title="Leave this page?"
+    description="Your draft is saved."
+    icon="info"
+    variant="secondary"
+    confirmLabel="Leave"
+  />
+  <AlertDemo
+    type="confirm"
+    label="Destructive"
+    title="Delete this project?"
+    description="Every file in it is deleted too."
+    icon="warning"
+    variant="destructive"
+    confirmLabel="Delete"
+  />
+</Preview>
+
+```tsx
+showConfirm("Publish this post?", "It'll be visible to everyone.", {
+  icon: "info",
+  confirmLabel: "Publish",
+});
+
+showConfirm("Leave this page?", "Your draft is saved.", {
+  icon: "info",
+  variant: "secondary",
+  confirmLabel: "Leave",
+});
+
+showConfirm("Delete this project?", "Every file in it is deleted too.", {
+  icon: "warning",
+  variant: "destructive",
+  confirmLabel: "Delete",
+});
+```
+
+---
+
+## Centralize
+
+Pass `centralize` to center the icon, the title and the message, with the
+icon above the title, and the buttons stretched across the item:
+
+<Preview>
+  <AlertDemo
+    type="confirm"
+    label="Default"
+    title="Sign out?"
+    description="You'll need to sign in again on this device."
+    icon="info"
+    confirmLabel="Sign out"
+  />
+  <AlertDemo
+    type="confirm"
+    label="Centralized"
+    title="Sign out?"
+    description="You'll need to sign in again on this device."
+    icon="info"
+    confirmLabel="Sign out"
+    centralize
+  />
+</Preview>
+
+```tsx
+showConfirm("Sign out?", "You'll need to sign in again on this device.", {
+  icon: "info",
+  confirmLabel: "Sign out",
+});
+
+showConfirm("Sign out?", "You'll need to sign in again on this device.", {
+  icon: "info",
+  confirmLabel: "Sign out",
+  centralize: true,
+});
+```
+
+---
+
+## Labels
+
+Pass `closeLabel` to `showAlert`, or `confirmLabel` and `cancelLabel` to
+`showConfirm`, to change the buttons' labels for one item. Without them, the
+labels come from the label props of `Alerter`, as explained in
+[Default Labels](/ui/components/alerter/setup#default-labels):
+
+<Preview>
+  <AlertDemo
+    type="alert"
+    label="Alert"
+    title="Session expired"
+    description="Please sign in again."
+    closeLabel="Sign in"
+  />
+  <AlertDemo
+    type="confirm"
+    label="Confirm"
+    title="Save changes?"
+    description="Your team will see the new version."
+    confirmLabel="Save"
+    cancelLabel="Not yet"
+  />
+</Preview>
+
+```tsx
+showAlert("Session expired", "Please sign in again.", {
+  closeLabel: "Sign in",
+});
+
+showConfirm("Save changes?", "Your team will see the new version.", {
+  confirmLabel: "Save",
+  cancelLabel: "Not yet",
+});
+```
+
+---
+
+## Clearing Items
+
+`clearAlerts` removes every alert and confirm at once, including the waiting
+ones, like when the user logs out. **The open item skips its closing
+animation**, and each resolves as if cancelled:
+
+```tsx
+import { clearAlerts } from "@wondesign/ui/Alerter";
+
+async function logOut() {
+  clearAlerts();
+  await signOut();
+}
+```
