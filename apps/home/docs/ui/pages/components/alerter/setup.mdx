@@ -1,0 +1,146 @@
+# Setup
+
+This page explains what each prop of `Alerter` does, and how to place it in
+your app.
+
+For options of your own, like a tone or a third button, build your own APIs
+and components on the store instead. For how to, refer to
+[Custom Options](/foundations/feedback/alert-store/setup#custom-options).
+
+---
+
+## Configuring the Alerter
+
+`Alerter` comes with props for the default labels, and for rendering items
+with your own components.
+
+### Default Labels
+
+Pass `closeLabel`, `confirmLabel` and `cancelLabel` to change the button
+labels used whenever `showAlert` or `showConfirm` is called without its own.
+The defaults are "Close", "Confirm" and "Cancel".
+
+They come in handy when your app isn't in English, or uses its own words
+across the app, like "OK":
+
+```tsx
+<Alerter closeLabel="Back" confirmLabel="OK" cancelLabel="Go back" />
+```
+
+- 📌 A label passed to `showAlert` or `showConfirm` always wins over the one
+  on `Alerter`.
+
+### Custom Components
+
+To give your alerts and confirms a different look, pass your own components
+as `AlertComponent` and `ConfirmComponent`. They render every item in place
+of the default ones. Building them with the [Alert parts](/ui/components/alert)
+is strongly recommended.
+
+Type them with `AlertComponentProps<AlertItem>` and
+`ConfirmComponentProps<ConfirmItem>` from `@wondesign/ui/Alerter`, so they
+receive the options and labels too. How your components answer and remove
+items is explained in
+[Alert Store](/foundations/feedback/alert-store/setup#build-your-components):
+
+```tsx
+import {
+  Alerter,
+  type ConfirmComponentProps,
+  type ConfirmItem,
+} from "@wondesign/ui/Alerter";
+
+function MyConfirm({ confirm }: ConfirmComponentProps<ConfirmItem>) {
+  // `confirm.icon`, `confirm.variant` and `confirm.centralize` are typed
+}
+
+<Alerter ConfirmComponent={MyConfirm} />;
+```
+
+- 📌 **Make sure your components always call `remove`.** An item that's never
+  removed **blocks the ones waiting** behind it.
+
+---
+
+## Placing the Alerter
+
+Place `Alerter` once, where it stays in the page, like the root layout. It
+renders nothing until an item is shown. Where the root layout lives depends on
+your framework.
+
+- ⚠️ **Don't place `Alerter` in more than one place.** Otherwise, **every
+  item shows up twice**, and a warning is logged in development.
+- ⚠️ **Keep `Alerter` in the page at all times.** When it unmounts, **every
+  item is removed**, including the waiting ones, and each resolves as if
+  cancelled.
+
+### NextJS (App Router)
+
+`Alerter` is a client component, so a server layout can render it:
+
+```tsx
+// app/layout.tsx
+import { Alerter } from "@wondesign/ui/Alerter";
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Alerter />
+      </body>
+    </html>
+  );
+}
+```
+
+### React Router (Framework Mode)
+
+Render `Alerter` in the root `Layout`, next to the routes:
+
+```tsx
+// app/root.tsx
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Alerter } from "@wondesign/ui/Alerter";
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        {children}
+        <Alerter />
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+export default function App() {
+  return <Outlet />;
+}
+```
+
+### Client-only Apps
+
+In client-only apps (Vite, Rsbuild, Parcel, etc.), render `Alerter` next to
+your app at the root. With Vite:
+
+```tsx
+// main.tsx
+import { createRoot } from "react-dom/client";
+import { Alerter } from "@wondesign/ui/Alerter";
+
+createRoot(document.getElementById("root")!).render(
+  <>
+    <App />
+    <Alerter />
+  </>,
+);
+```

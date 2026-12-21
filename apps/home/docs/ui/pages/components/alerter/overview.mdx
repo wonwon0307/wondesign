@@ -1,0 +1,112 @@
+import { Keyboard } from "@wondesign/ui/Keyboard";
+import { AlertDemo } from "@/widgets/demos";
+import { Preview } from "@/widgets/preview";
+
+# Alerter
+
+`Alerter` shows styled alerts and confirms from a single `showAlert` or
+`showConfirm` call, from anywhere in your app, and lets you await the user's
+answer. It's built on the [Alert Store](/foundations/feedback/alert-store), and renders
+each item with the [Alert](/ui/components/alert) parts, so focus, the page
+behind and screen readers are already handled.
+
+Use it when the user has to answer before they carry on, like confirming a
+destructive action. For messages that don't need an answer, use
+[Toaster](/ui/components/toaster) instead.
+
+```tsx
+import {
+  Alerter,
+  showAlert,
+  showConfirm,
+  clearAlerts,
+} from "@wondesign/ui/Alerter";
+```
+
+---
+
+## Key Features
+
+- ✅ **Ready to Use**: Show an alert or a confirm with one function call
+- ✅ **Composable**: Or render items with your own components, built from the Alert parts
+- ✅ **Call From Anywhere**: Show an item from any code in the browser, even outside React
+- ✅ **Awaitable**: Await the user's answer, like the browser's own confirm
+- ✅ **One at a Time**: Items shown while another is open wait their turn, in order
+- ✅ **Closes on Esc**: <Keyboard>Esc</Keyboard> closes an alert, and cancels a confirm
+- ✅ **Accessible by Default**: Announced as an alert dialog, with focus moved in and kept inside
+
+---
+
+## Usage
+
+With `Alerter` in your root layout, call `showAlert` or `showConfirm` from
+anywhere, like an event handler, with the title and the message. Each item
+can also come with an icon, a variant, labels and a centered layout. To give them a different
+look, pass your own components to `Alerter`.
+
+Call `showAlert` when the user only needs to know something before they
+carry on, like a failed upload. Call `showConfirm` when the user needs to
+approve an action before it runs, like deleting a file.
+
+For more details on placing `Alerter` and rendering your own items, refer to
+the [Setup tab](/ui/components/alerter/setup). For working examples of each
+option, refer to the [Examples tab](/ui/components/alerter/examples).
+
+<Preview>
+  <AlertDemo
+    type="alert"
+    label="Show alert"
+    title="Upload failed"
+    description="The file is larger than 10 MB."
+  />
+  <AlertDemo
+    type="confirm"
+    label="Show confirm"
+    title="Delete this file?"
+    description="This can't be undone."
+    variant="destructive"
+    confirmLabel="Delete"
+  />
+</Preview>
+
+```tsx
+import { showAlert, showConfirm } from "@wondesign/ui/Alerter";
+
+const showError = () => {
+  showAlert("Upload failed", "The file is larger than 10 MB.");
+};
+
+const deleteFile = async () => {
+  const confirmed = await showConfirm(
+    "Delete this file?",
+    "This can't be undone.",
+    { variant: "destructive", confirmLabel: "Delete" },
+  );
+
+  if (confirmed) await removeFile();
+};
+
+<Button onClick={showError}>Show alert</Button>
+<Button onClick={deleteFile}>Show confirm</Button>
+```
+
+- 📌 **On the server, `showAlert` and `showConfirm` show nothing, and resolve
+  right away as if cancelled**, and only log a warning in development.
+
+For every function, prop and type, refer to the
+[API tab](/ui/components/alerter/api).
+
+---
+
+## Known Issues
+
+- 🐞 **Inherited from Headless Alert**: The items are built on
+  [Headless Alert](/foundations/headless/alert), so they share its
+  [known issues](/foundations/headless/alert#known-issues), like the page
+  shifting sideways while an item is open.
+
+---
+
+## Upcoming Features
+
+- 🔜 **Prompts**: Ask the user for a line of text, like a new file name

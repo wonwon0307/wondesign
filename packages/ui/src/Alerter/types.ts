@@ -6,7 +6,7 @@ import type { ButtonVariant } from "@/Button/Button";
 export interface AlertOptions {
   icon?: IconName;
   centralize?: boolean;
-  variant?: ButtonVariant;
+  variant?: Exclude<ButtonVariant, "muted">;
   closeLabel?: string;
 }
 
@@ -14,13 +14,13 @@ export interface AlertItem extends Omit<BaseAlertItem, "closeLabel"> {
   closeLabel: string; // make it required
   icon?: IconName;
   centralize?: boolean;
-  variant?: ButtonVariant;
+  variant?: Exclude<ButtonVariant, "muted">;
 }
 
 export interface ConfirmOptions {
   icon?: IconName;
   centralize?: boolean;
-  variant?: "primary" | "secondary" | "destructive";
+  variant?: Exclude<ButtonVariant, "muted">;
   confirmLabel?: string;
   cancelLabel?: string;
 }
@@ -33,5 +33,5 @@ export interface ConfirmItem extends Omit<
   cancelLabel: string; // make it required
   icon?: IconName;
   centralize?: boolean;
-  variant?: "primary" | "destructive";
+  variant?: Exclude<ButtonVariant, "muted">;
 }

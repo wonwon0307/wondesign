@@ -26,13 +26,7 @@ export function Confirm({
       <AlertBackdrop />
       <AlertContent centralize={centralize} className={styles.content}>
         <div className={styles.header({ centralize })}>
-          {confirm.icon && (
-            <AppIcon
-              icon={confirm.icon}
-              size={24}
-              className={styles.icon({ variant })}
-            />
-          )}
+          {confirm.icon && <AppIcon icon={confirm.icon} size={20} />}
           <AlertTitle>{confirm.title}</AlertTitle>
         </div>
         <AlertMessage className={styles.description}>

@@ -20,13 +20,7 @@ export function Alert({ alert }: Readonly<AlertComponentProps<AlertItem>>) {
       <AlertBackdrop />
       <AlertContent centralize={centralize} className={styles.content}>
         <div className={styles.header({ centralize })}>
-          {alert.icon && (
-            <AppIcon
-              icon={alert.icon}
-              size={24}
-              className={styles.icon({ variant })}
-            />
-          )}
+          {alert.icon && <AppIcon icon={alert.icon} size={20} />}
           <AlertTitle>{alert.title}</AlertTitle>
         </div>
         <AlertMessage className={styles.description}>
