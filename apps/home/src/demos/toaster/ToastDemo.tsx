@@ -4,22 +4,17 @@ import { Button } from "@wondesign/ui/Button";
 import {
   clearToasts,
   toast,
+  type ToastAction,
   type ToastOptions,
-  type ToastPosition,
   type ToastType,
 } from "@wondesign/ui/Toaster";
 
-interface Props {
+interface Props extends Omit<ToastOptions, "action"> {
   label: string;
   message: string;
   type?: ToastType;
-  description?: string;
-  duration?: number;
-  position?: ToastPosition;
   // shown as an action button
-  action?: {
-    label: string;
-    appearance?: "primary" | "muted";
+  action?: Omit<ToastAction, "onClick"> & {
     // shown as a toast when the action is pressed
     followUp?: { message: string; type?: ToastType };
     // shown as an error toast on the first press, which keeps the toast open
@@ -30,13 +25,13 @@ interface Props {
 }
 
 function showToast(type: ToastType, message: string, options?: ToastOptions) {
-  if (type === "default") toast(message, options);
-  else toast[type](message, options);
+  const show = type === "default" ? toast : toast[type];
+  show(message, options);
 }
 
 export function ClearToastsDemo() {
   return (
-    <Button variant="secondary" size="small" onClick={() => clearToasts()}>
+    <Button variant="secondary" onClick={() => clearToasts()}>
       Clear all
     </Button>
   );
@@ -46,11 +41,9 @@ export function ToastDemo({
   label,
   message,
   type = "default",
-  description,
-  duration,
-  position,
   action,
   count = 1,
+  ...options
 }: Readonly<Props>) {
   const show = (text: string) => {
     let hasFailed = false;
@@ -69,9 +62,7 @@ export function ToastDemo({
     };
 
     showToast(type, text, {
-      description,
-      duration,
-      position,
+      ...options,
       action: action && {
         label: action.label,
         appearance: action.appearance,
@@ -91,9 +82,5 @@ export function ToastDemo({
     }
   };
 
-  return (
-    <Button size="small" onClick={onClick}>
-      {label}
-    </Button>
-  );
+  return <Button onClick={onClick}>{label}</Button>;
 }

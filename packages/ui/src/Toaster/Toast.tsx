@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { ToastComponentProps, ToastType } from "@wondesign/feedback/toast";
+import type { ToastType } from "@wondesign/feedback/toast";
 import { useToast } from "@wondesign/headless/Toast";
 import { AppIcon, type IconName } from "@wondesign/icons";
 
@@ -11,7 +11,12 @@ import { ToastRoot } from "@/Toast/Root";
 import { styles } from "./styles.css";
 import type { ToastItem } from "./types";
 
-export function Toast({ toast }: Readonly<ToastComponentProps<ToastItem>>) {
+interface Props {
+  toast: ToastItem;
+  closeLabel?: string;
+}
+
+export function Toast({ toast, closeLabel = "Close" }: Readonly<Props>) {
   const animate = toast.position.includes("top") ? "slideDown" : "slideUp";
   const tone = () => {
     if (toast.type === "info") return "default";
@@ -54,7 +59,7 @@ export function Toast({ toast }: Readonly<ToastComponentProps<ToastItem>>) {
         </ToastClose>
       ) : (
         <ToastClose asChild className={styles.close}>
-          <IconButton icon="close" appearance="ghost" aria-label="Close" />
+          <IconButton icon="close" appearance="ghost" aria-label={closeLabel} />
         </ToastClose>
       )}
       <RemoveControl remove={toast.remove} />

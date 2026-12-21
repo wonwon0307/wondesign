@@ -3,17 +3,21 @@
 This page explains what each prop of `Toaster` does, and how to place it in
 your app.
 
+For options of your own, like an icon or a tone, build your own API and
+component on the store instead. For how to, refer to
+[Custom Options](/foundations/feedback/toast-store/setup#custom-options).
+
 ---
 
 ## Configuring the Toaster
 
-`Toaster` comes with props for the default position and the limit per
-position, and for rendering toasts with your own component.
+`Toaster` comes with props for the default position, the limit per position
+and the close label, and for rendering toasts with your own component.
 
 ### Default Position
 
-Pass `defaultPosition` to choose where a toast shows when it's called
-without its own `position`. The default is `"bottom-right"`:
+Pass `defaultPosition` to choose where a toast shows whenever `toast` is
+called without its own `position`. The default is `"bottom-right"`:
 
 ```tsx
 <Toaster defaultPosition="top-center" />
@@ -37,15 +41,33 @@ can show at the bottom right and another three at the top center:
 - 📌 **A `maxPerPosition` of 0 or less shows no toasts at all**, and only
   logs a warning in development.
 
-### Rendering Your Own Toasts
+### Close Label
 
-To change how toasts look beyond their options, build your own component and
-pass it as `ToastComponent`. It renders every toast in place of the default
-one. Building it with [Toast](/ui/components/toast) is strongly recommended.
+Pass `closeLabel` to change the label of the close button, which screen
+readers announce, since the button only shows an icon. The default is
+"Close".
+
+It comes in handy when your app isn't in English, or uses its own words
+across the app, like "Dismiss":
+
+```tsx
+<Toaster closeLabel="Dismiss" />
+```
+
+- 📌 **It only applies to the default close button.** A toast with an
+  `action` shows the action in its place, and a component passed as
+  `ToastComponent` renders its own close button.
+
+### Custom Components
+
+To give your toasts a different look, pass your own component as
+`ToastComponent`. It renders every toast in place of the default one.
+Building it with the [Toast parts](/ui/components/toast) is strongly
+recommended.
 
 Type it with `ToastComponentProps<ToastItem>` from `@wondesign/ui/Toaster`,
-so it receives the options of `toast` too.
-How your component closes and removes toasts is explained in
+so it receives the options of `toast` too. How your component closes and
+removes toasts is explained in
 [Toast Store](/foundations/feedback/toast-store/setup#build-your-components):
 
 ```tsx
@@ -64,10 +86,6 @@ function MyToast({ toast }: ToastComponentProps<ToastItem>) {
 
 - 📌 **Make sure your component always calls `remove`.** A toast that's never
   removed keeps its place, so toasts over the limit wait behind it forever.
-
-For options of your own, like an icon or a tone, build your own API and
-component on the store instead. For how to, refer to
-[Custom Options](/foundations/feedback/toast-store/setup#custom-options).
 
 ---
 

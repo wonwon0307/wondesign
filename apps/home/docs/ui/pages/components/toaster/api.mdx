@@ -34,6 +34,7 @@ interface ToasterProps {
   ToastComponent?: React.ComponentType<ToastComponentProps<ToastItem>>;
   defaultPosition?: ToastPosition; // defaults to `"bottom-right"`
   maxPerPosition?: number; // defaults to `3`
+  closeLabel?: string; // defaults to `"Close"`
   disablePortal?: boolean; // defaults to `false`
   // ...
 }
@@ -107,7 +108,7 @@ type ToastPosition =
 The component you pass as `ToastComponent` receives the toast, with its
 options and position filled in, and the functions to close and remove it.
 For how to use them, refer to
-[Rendering Your Own Toasts](/ui/components/toaster/setup#rendering-your-own-toasts).
+[Custom Components](/ui/components/toaster/setup#custom-components).
 
 ```ts
 // pass `ToastItem`, so the options above are typed too
