@@ -31,7 +31,7 @@ function showToast(type: ToastType, message: string, options?: ToastOptions) {
 
 export function ClearToastsDemo() {
   return (
-    <Button variant="secondary" size="small" onClick={() => clearToasts()}>
+    <Button variant="secondary" onClick={() => clearToasts()}>
       Clear all
     </Button>
   );
@@ -82,9 +82,5 @@ export function ToastDemo({
     }
   };
 
-  return (
-    <Button size="small" onClick={onClick}>
-      {label}
-    </Button>
-  );
+  return <Button onClick={onClick}>{label}</Button>;
 }
