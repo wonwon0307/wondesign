@@ -31,26 +31,6 @@ const description = style({
   padding: `0 ${tokens.spacing.xl}`,
 });
 
-const icon = recipe({
-  base: {},
-  variants: {
-    variant: {
-      primary: {
-        color: tokens.colors.text,
-      },
-      secondary: {
-        color: tokens.colors.text,
-      },
-      muted: {
-        color: tokens.colors.textMuted,
-      },
-      destructive: {
-        color: tokens.colors.error,
-      },
-    },
-  },
-});
-
 const buttons = recipe({
   base: {
     display: "flex",
@@ -58,10 +38,9 @@ const buttons = recipe({
     marginTop: tokens.spacing.lg,
     padding: `${tokens.spacing.md} ${tokens.spacing.xl}`,
     gap: tokens.spacing.md,
-    borderTop: `1px solid ${tokens.colors.borderMuted}`,
+    borderTop: `1px solid ${tokens.colors.border}`,
     borderBottomLeftRadius: "inherit",
     borderBottomRightRadius: "inherit",
-    backgroundColor: tokens.colors.backgroundMuted,
   },
   variants: {
     centralize: {
@@ -75,4 +54,4 @@ const buttons = recipe({
   },
 });
 
-export const styles = { content, header, description, icon, buttons };
+export const styles = { content, header, description, buttons };
