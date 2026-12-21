@@ -18,6 +18,7 @@ export interface ToasterProps extends Omit<
   ToastComponent?: React.ComponentType<ToastComponentProps<ToastItem>>;
   defaultPosition?: ToastPosition;
   maxPerPosition?: number;
+  closeLabel?: string;
 }
 
 let mountedToasters = 0;
@@ -32,9 +33,10 @@ const positions = [
 ] as ToastPosition[];
 
 export function Toaster({
-  ToastComponent = Toast,
+  ToastComponent,
   defaultPosition = "bottom-right",
   maxPerPosition = 3,
+  closeLabel = "Close",
   ...rest
 }: Readonly<ToasterProps>) {
   const toasts = useToastStore<ToastItem>({ defaultPosition, maxPerPosition });
@@ -58,9 +60,13 @@ export function Toaster({
     <ToastArea {...rest}>
       {positions.map((position) => (
         <div key={position} className={styles.group({ position })}>
-          {toasts[position].map((toast) => (
-            <ToastComponent key={toast.id} toast={toast} />
-          ))}
+          {toasts[position].map((toast) =>
+            ToastComponent ? (
+              <ToastComponent key={toast.id} toast={toast} />
+            ) : (
+              <Toast key={toast.id} toast={toast} closeLabel={closeLabel} />
+            ),
+          )}
         </div>
       ))}
     </ToastArea>
