@@ -65,7 +65,8 @@ function DefaultIcon({
   variant,
 }: Readonly<{ variant: "info" | "warning" | "error" | "success" }>) {
   if (variant === "info") return <AppIcon icon="info" size="1.25em" />;
-  if (variant === "warning") return <AppIcon icon="warning" size="1.25em" />;
-  if (variant === "error") return <AppIcon icon="alert" size="1.25em" />;
+  if (variant === "warning")
+    return <AppIcon icon="warning-fill" size="1.25em" />;
+  if (variant === "error") return <AppIcon icon="alert-fill" size="1.25em" />;
   return <AppIcon icon="check-fill" size="1.25em" />;
 }

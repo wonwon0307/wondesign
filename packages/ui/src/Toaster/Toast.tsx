@@ -82,13 +82,13 @@ function RemoveControl({ remove }: { remove: () => void }) {
 function getIconName(type: ToastType): IconName {
   switch (type) {
     case "success":
-      return "check-circle";
+      return "check-fill";
     case "error":
-      return "error-circle";
+      return "alert-fill";
     case "info":
       return "info";
     case "warning":
-      return "warning";
+      return "warning-fill";
     default:
       return "bell";
   }
