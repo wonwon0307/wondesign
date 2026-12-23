@@ -52,8 +52,8 @@ describe("Callout", () => {
     expect(getByText("Success Content")).toBeTruthy();
     expect(getByText("check-fill-icon")).toBeTruthy();
     expect(getByText("Warning Content")).toBeTruthy();
-    expect(getByText("warning-icon")).toBeTruthy();
+    expect(getByText("warning-fill-icon")).toBeTruthy();
     expect(getByText("Error Content")).toBeTruthy();
-    expect(getByText("alert-icon")).toBeTruthy();
+    expect(getByText("alert-fill-icon")).toBeTruthy();
   });
 });
