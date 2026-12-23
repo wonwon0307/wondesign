@@ -27,7 +27,7 @@ const preview = recipe({
 
 const iconGrid = style({
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))",
+  gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
   gap: tokens.spacing.md,
 });
 
