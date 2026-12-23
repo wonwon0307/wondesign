@@ -28,12 +28,12 @@ describe("IconButton", () => {
           data-testid="filled-button"
         />
         <IconButton
-          icon="check-fill"
+          icon="check"
           appearance="outlined"
           data-testid="outlined-button"
         />
         <IconButton
-          icon="check-circle"
+          icon="check"
           appearance="ghost"
           data-testid="ghost-button"
         />
