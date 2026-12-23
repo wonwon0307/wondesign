@@ -31,7 +31,7 @@ describe("Alerter", () => {
       showAlert("Centralized Test Alert", "This is a centralized test alert", {
         centralize: true,
         variant: "destructive",
-        icon: "error-circle",
+        icon: "alert-outline",
       });
     });
 
@@ -43,7 +43,11 @@ describe("Alerter", () => {
       showConfirm(
         "Centralized Test Confirm",
         "This is a centralized test confirm",
-        { centralize: true, variant: "destructive", icon: "error-circle" },
+        {
+          centralize: true,
+          variant: "destructive",
+          icon: "alert-outline",
+        },
       );
     });
 

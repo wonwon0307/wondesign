@@ -30,8 +30,8 @@ describe("ThemeButton", () => {
     const { getByText, queryByText } = render(<ThemeButton />);
 
     expect(getByText("Skeleton")).toBeTruthy();
-    expect(queryByText("sun-icon-button")).toBeNull();
-    expect(queryByText("moon-icon-button")).toBeNull();
+    expect(queryByText("sun-fill-icon-button")).toBeNull();
+    expect(queryByText("moon-fill-icon-button")).toBeNull();
   });
 
   it("renders the sun icon in light color scheme", () => {
@@ -46,7 +46,7 @@ describe("ThemeButton", () => {
 
     const { getByText } = render(<ThemeButton />);
 
-    expect(getByText("sun-icon-button")).toBeTruthy();
+    expect(getByText("sun-fill-icon-button")).toBeTruthy();
   });
 
   it("renders the moon icon in dark color scheme", () => {
@@ -61,6 +61,6 @@ describe("ThemeButton", () => {
 
     const { getByText } = render(<ThemeButton />);
 
-    expect(getByText("moon-icon-button")).toBeTruthy();
+    expect(getByText("moon-fill-icon-button")).toBeTruthy();
   });
 });

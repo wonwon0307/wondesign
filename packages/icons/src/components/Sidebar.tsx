@@ -5,7 +5,7 @@ export function Sidebar({ size = "1em", ...props }: Readonly<IconProps>) {
       {...props}
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
-      viewBox="0 0 24 24"
+      viewBox="0 0 16 16"
       width={size}
       height={size}
     >
@@ -13,8 +13,8 @@ export function Sidebar({ size = "1em", ...props }: Readonly<IconProps>) {
         stroke="currentColor"
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeWidth={2}
-        d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2M9 3v18"
+        strokeWidth={1.3}
+        d="M3.333 2h9.334C13.403 2 14 2.597 14 3.333v9.334c0 .736-.597 1.333-1.333 1.333H3.333A1.333 1.333 0 0 1 2 12.667V3.333C2 2.597 2.597 2 3.333 2M6 2v12"
       />
     </svg>
   );

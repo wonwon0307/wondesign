@@ -22,13 +22,9 @@ describe("IconLink", () => {
   it("renders all appearances correctly", () => {
     const { getByTestId } = render(
       <>
+        <IconLink icon="check" appearance="filled" data-testid="filled-link" />
         <IconLink
-          icon="check-circle"
-          appearance="filled"
-          data-testid="filled-link"
-        />
-        <IconLink
-          icon="check-fill"
+          icon="check"
           appearance="outlined"
           data-testid="outlined-link"
         />

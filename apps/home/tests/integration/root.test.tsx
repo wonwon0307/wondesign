@@ -34,7 +34,7 @@ describe("RootLayout", () => {
     expect(getByRole("contentinfo")).toBeTruthy(); // footer
 
     // sun icon by default
-    expect(getByText("sun-icon-button")).toBeTruthy();
+    expect(getByText("sun-fill-icon-button")).toBeTruthy();
   });
 
   it("renders the moon icon in dark mode", async () => {
@@ -56,7 +56,7 @@ describe("RootLayout", () => {
       await RootLayout({ children: <div>Main Content</div> }),
     );
 
-    expect(getByText("moon-icon-button")).toBeTruthy();
+    expect(getByText("moon-fill-icon-button")).toBeTruthy();
   });
 
   it("marks documentation link as active when on a document page", async () => {

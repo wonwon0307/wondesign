@@ -35,7 +35,7 @@ describe("AppIcon", () => {
   it("should handle aria attributes correctly", () => {
     const { getByTestId } = render(
       <>
-        <AppIcon icon="alert" aria-label="Alert" data-testid="icon" />
+        <AppIcon icon="alert-fill" aria-label="Alert" data-testid="icon" />
         <AppIcon
           icon="bell"
           aria-labelledby="icon-label"
