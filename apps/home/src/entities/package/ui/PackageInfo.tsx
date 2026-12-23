@@ -62,7 +62,7 @@ function Actions({ name, relPath }: Readonly<Pick<Props, "name" | "relPath">>) {
       >
         <IconLink
           href={`https://github.com/wonwon0307/wondesign/issues`}
-          icon="warning"
+          icon="warning-fill"
           appearance="ghost"
           aria-label="Report an issue"
           size={24}
