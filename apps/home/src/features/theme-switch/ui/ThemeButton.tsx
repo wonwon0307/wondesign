@@ -11,7 +11,7 @@ export function ThemeButton() {
 
   return (
     <IconButton
-      icon={colorScheme === "light" ? "sun" : "moon"}
+      icon={colorScheme === "light" ? "sun-fill" : "moon-fill"}
       size={24}
       appearance="ghost"
       aria-label="Theme Settings"
