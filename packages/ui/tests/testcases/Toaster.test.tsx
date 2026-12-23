@@ -1,4 +1,5 @@
 import { act, fireEvent, render } from "@testing-library/react";
+import type { ToastComponentProps } from "@wondesign/feedback/toast";
 
 import { Toaster } from "@/Toaster/Toaster";
 import { toast } from "@/Toaster/api";
@@ -75,6 +76,19 @@ describe("Toaster", () => {
 
     // waiting toast shows up
     expect(getByText("Test error toast")).toBeTruthy();
+  });
+
+  it("should render correctly with a custom component", () => {
+    const TestToast = ({ toast }: ToastComponentProps) => (
+      <div>{toast.message}</div>
+    );
+
+    const { getByText } = render(<Toaster ToastComponent={TestToast} />);
+
+    act(() => vi.advanceTimersToNextFrame());
+    act(() => toast("Test custom toast"));
+
+    expect(getByText("Test custom toast")).toBeTruthy();
   });
 
   it("should warn on console when multiple toasters are mounted in a non-production environment", () => {
