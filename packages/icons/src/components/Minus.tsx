@@ -1,8 +1,5 @@
 import type { IconProps } from "@wondesign/svg2tsx";
-export function HorizontalLine({
-  size = "1em",
-  ...props
-}: Readonly<IconProps>) {
+export function Minus({ size = "1em", ...props }: Readonly<IconProps>) {
   return (
     <svg
       {...props}

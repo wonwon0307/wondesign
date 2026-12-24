@@ -1,7 +1,6 @@
 import type { ComponentType } from "react";
 import type { IconProps } from "@wondesign/svg2tsx";
 
-import { Add } from "./components/Add";
 import { AlbumFill } from "./components/AlbumFill";
 import { AlbumOutline } from "./components/AlbumOutline";
 import { AlertFill } from "./components/AlertFill";
@@ -30,7 +29,6 @@ import { FileFill } from "./components/FileFill";
 import { FileOutline } from "./components/FileOutline";
 import { HelpFill } from "./components/HelpFill";
 import { HelpOutline } from "./components/HelpOutline";
-import { HorizontalLine } from "./components/HorizontalLine";
 import { Image } from "./components/Image";
 import { Info } from "./components/Info";
 import { LoadingBubble } from "./components/LoadingBubble";
@@ -41,11 +39,13 @@ import { LockFill } from "./components/LockFill";
 import { LockOpenFill } from "./components/LockOpenFill";
 import { LockOpenOutline } from "./components/LockOpenOutline";
 import { LockOutline } from "./components/LockOutline";
+import { Minus } from "./components/Minus";
 import { MoonFill } from "./components/MoonFill";
 import { MoonOutline } from "./components/MoonOutline";
 import { Package } from "./components/Package";
 import { Palette } from "./components/Palette";
 import { Play } from "./components/Play";
+import { Plus } from "./components/Plus";
 import { Refresh } from "./components/Refresh";
 import { RemoveFill } from "./components/RemoveFill";
 import { RemoveOutline } from "./components/RemoveOutline";
@@ -67,7 +67,6 @@ import { WarningFill } from "./components/WarningFill";
 import { WarningOutline } from "./components/WarningOutline";
 
 export type IconName =
-  | "add"
   | "album-fill"
   | "album-outline"
   | "alert-fill"
@@ -96,7 +95,6 @@ export type IconName =
   | "file-outline"
   | "help-fill"
   | "help-outline"
-  | "horizontal-line"
   | "image"
   | "info"
   | "loading-bubble"
@@ -107,11 +105,13 @@ export type IconName =
   | "lock-open-fill"
   | "lock-open-outline"
   | "lock-outline"
+  | "minus"
   | "moon-fill"
   | "moon-outline"
   | "package"
   | "palette"
   | "play"
+  | "plus"
   | "refresh"
   | "remove-fill"
   | "remove-outline"
@@ -133,7 +133,6 @@ export type IconName =
   | "warning-outline";
 
 export const iconMap: Record<IconName, ComponentType<IconProps>> = {
-  add: Add,
   "album-fill": AlbumFill,
   "album-outline": AlbumOutline,
   "alert-fill": AlertFill,
@@ -162,7 +161,6 @@ export const iconMap: Record<IconName, ComponentType<IconProps>> = {
   "file-outline": FileOutline,
   "help-fill": HelpFill,
   "help-outline": HelpOutline,
-  "horizontal-line": HorizontalLine,
   image: Image,
   info: Info,
   "loading-bubble": LoadingBubble,
@@ -173,11 +171,13 @@ export const iconMap: Record<IconName, ComponentType<IconProps>> = {
   "lock-open-fill": LockOpenFill,
   "lock-open-outline": LockOpenOutline,
   "lock-outline": LockOutline,
+  minus: Minus,
   "moon-fill": MoonFill,
   "moon-outline": MoonOutline,
   package: Package,
   palette: Palette,
   play: Play,
+  plus: Plus,
   refresh: Refresh,
   "remove-fill": RemoveFill,
   "remove-outline": RemoveOutline,

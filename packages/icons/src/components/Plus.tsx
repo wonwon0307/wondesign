@@ -1,5 +1,5 @@
 import type { IconProps } from "@wondesign/svg2tsx";
-export function Add({ size = "1em", ...props }: Readonly<IconProps>) {
+export function Plus({ size = "1em", ...props }: Readonly<IconProps>) {
   return (
     <svg
       {...props}
