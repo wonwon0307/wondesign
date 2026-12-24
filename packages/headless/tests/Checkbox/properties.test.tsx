@@ -2,7 +2,7 @@ import { fireEvent, render } from "@testing-library/react";
 
 import { CheckboxRoot } from "@/Checkbox/Root";
 import { CheckboxIndicator } from "@/Checkbox/Indicator";
-import { TestComponent } from "./test-component";
+import { TestComponent, TestFieldComponent } from "./test-component";
 
 describe("Checkbox - properties", () => {
   it("respects the indeterminate prop", () => {
@@ -74,5 +74,25 @@ describe("Checkbox - properties", () => {
     const hiddenInput = getByTestId("container").querySelector("input");
     expect(hiddenInput).toBeTruthy();
     expect(hiddenInput?.getAttribute("name")).toBe("checkbox");
+  });
+
+  it("carries properties from Field to the Checkbox", () => {
+    const { getByTestId } = render(
+      <TestFieldComponent isDisabled isInvalid isReadOnly isRequired />,
+    );
+
+    const checkbox = getByTestId("checkbox");
+
+    // all 4 state properties carry over
+    expect(checkbox.dataset.disabled).toBe("true");
+    expect(checkbox.getAttribute("aria-disabled")).toBe("true");
+
+    expect(checkbox.dataset.readonly).toBe("true");
+    expect(checkbox.getAttribute("aria-readonly")).toBe("true");
+
+    expect(checkbox.dataset.invalid).toBe("true");
+    expect(checkbox.getAttribute("aria-invalid")).toBe("true");
+    expect(checkbox.dataset.required).toBe("true");
+    expect(checkbox.getAttribute("aria-required")).toBe("true");
   });
 });

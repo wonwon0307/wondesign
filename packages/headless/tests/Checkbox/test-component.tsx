@@ -13,13 +13,24 @@ export function TestComponent(props: Omit<CheckboxRootProps, "children">) {
   );
 }
 
-export function TestFieldComponent(props: Omit<CheckboxRootProps, "children">) {
+export function TestFieldComponent({
+  isDisabled = false,
+  isInvalid = false,
+  isReadOnly = false,
+  isRequired = false,
+  ...rest
+}: Omit<CheckboxRootProps, "children">) {
   return (
-    <FieldProvider>
+    <FieldProvider
+      isDisabled={isDisabled}
+      isInvalid={isInvalid}
+      isReadOnly={isReadOnly}
+      isRequired={isRequired}
+    >
       <FieldLabel>Checkbox Label</FieldLabel>
       <FieldDescription>Checkbox Description</FieldDescription>
       <FieldError>Checkbox Error</FieldError>
-      <CheckboxRoot {...props} data-testid="checkbox">
+      <CheckboxRoot {...rest} data-testid="checkbox">
         <CheckboxIndicator data-testid="indicator" keepMounted />
       </CheckboxRoot>
     </FieldProvider>
