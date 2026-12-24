@@ -1,4 +1,4 @@
-import { useCheckboxInternal } from "./contexts";
+import { useCheckbox } from "./contexts";
 
 export interface CheckboxHiddenInputProps {
   name: string;
@@ -13,7 +13,7 @@ export function CheckboxHiddenInput({
   form,
   buttonRef,
 }: Readonly<CheckboxHiddenInputProps>) {
-  const { isChecked, isDisabled, isRequired } = useCheckboxInternal();
+  const { isChecked, isDisabled, isRequired } = useCheckbox();
 
   const handleInvalid = (event: React.InvalidEvent<HTMLInputElement>) => {
     event.preventDefault();

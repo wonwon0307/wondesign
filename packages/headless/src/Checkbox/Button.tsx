@@ -1,5 +1,5 @@
 import { AsChild } from "@/AsChild/AsChild";
-import { useCheckboxInternal } from "./contexts";
+import { useCheckbox } from "./contexts";
 
 export interface CheckboxButtonProps extends Omit<
   React.ComponentProps<"button">,
@@ -34,7 +34,7 @@ export function CheckboxButton({
     indeterminate,
     status,
     toggle,
-  } = useCheckboxInternal();
+  } = useCheckbox();
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (isDisabled || isReadOnly) {

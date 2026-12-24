@@ -15,7 +15,7 @@ type CheckboxContextValue = {
 
 export const CheckboxContext = createContext<CheckboxContextValue | null>(null);
 
-export function useCheckboxInternal() {
+export function useCheckbox() {
   const context = useContext(CheckboxContext);
 
   if (!context) {
@@ -25,10 +25,4 @@ export function useCheckboxInternal() {
   }
 
   return context;
-}
-
-export function useCheckbox() {
-  const { isChecked, indeterminate, status, toggle } = useCheckboxInternal();
-
-  return { isChecked, indeterminate, status, toggle };
 }

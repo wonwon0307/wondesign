@@ -3,7 +3,7 @@ import { usePresence } from "@wondesign/interactions/presence";
 
 import { AsChild } from "@/AsChild/AsChild";
 import { mergeRef } from "@/utils";
-import { useCheckboxInternal } from "./contexts";
+import { useCheckbox } from "./contexts";
 
 export interface CheckboxIndicatorProps extends Omit<
   React.ComponentProps<"span">,
@@ -28,7 +28,7 @@ export function CheckboxIndicator({
     isChecked,
     indeterminate,
     status,
-  } = useCheckboxInternal();
+  } = useCheckbox();
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const mergedRef = useMemo(() => mergeRef(ref, indicatorRef), [ref]);
   const { isPresent } = usePresence(indicatorRef, isChecked || indeterminate);
