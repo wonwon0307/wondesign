@@ -4,7 +4,6 @@ import { InlineCode } from "@wondesign/ui/InlineCode";
 import { styles } from "./styles.css";
 
 const allIcons: IconName[] = [
-  "add",
   "album-fill",
   "album-outline",
   "alert-fill",
@@ -33,7 +32,6 @@ const allIcons: IconName[] = [
   "file-outline",
   "help-fill",
   "help-outline",
-  "horizontal-line",
   "image",
   "info",
   "loading",
@@ -44,11 +42,13 @@ const allIcons: IconName[] = [
   "lock-outline",
   "lock-open-fill",
   "lock-open-outline",
+  "minus",
   "moon-fill",
   "moon-outline",
   "package",
   "palette",
   "play",
+  "plus",
   "refresh",
   "remove-fill",
   "remove-outline",
