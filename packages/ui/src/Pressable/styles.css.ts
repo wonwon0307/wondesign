@@ -25,7 +25,7 @@ const pressable = style(
     "@media": {
       [mediaQueries.hoverable]: {
         selectors: {
-          "&:not([data-disabled], [data-loading]):hover": {
+          "&:not([data-disabled], [data-loading], [data-readonly]):hover": {
             cursor: "pointer",
           },
         },
