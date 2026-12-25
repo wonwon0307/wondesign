@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 export type CheckboxStatus = "checked" | "unchecked" | "indeterminate";
 
@@ -19,12 +19,15 @@ export function useCheckboxState({
   const isControlled = controlledChecked !== undefined;
   const isChecked = isControlled ? controlledChecked : checked;
 
-  const handleCheckedChange = (newChecked: boolean) => {
-    setChecked(newChecked);
-    onCheckedChange?.(newChecked);
-  };
+  const handleCheckedChange = useCallback(
+    (newChecked: boolean) => {
+      setChecked(newChecked);
+      onCheckedChange?.(newChecked);
+    },
+    [onCheckedChange],
+  );
 
-  const toggleChecked = () => {
+  const toggleChecked = useCallback(() => {
     if (indeterminate) {
       handleCheckedChange(true);
       return;
@@ -34,7 +37,7 @@ export function useCheckboxState({
     } else {
       handleCheckedChange(true);
     }
-  };
+  }, [indeterminate, isChecked, handleCheckedChange]);
 
   const checkedState = isChecked ? "checked" : "unchecked";
   const status: CheckboxStatus = indeterminate ? "indeterminate" : checkedState;

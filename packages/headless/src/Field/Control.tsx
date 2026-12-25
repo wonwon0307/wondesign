@@ -9,6 +9,7 @@ export function FieldControl({ children }: Readonly<FieldControlProps>) {
   const {
     isDisabled,
     isInvalid,
+    isReadOnly,
     isRequired,
     controlId,
     descriptionId,
@@ -23,9 +24,11 @@ export function FieldControl({ children }: Readonly<FieldControlProps>) {
       id={controlId}
       aria-describedby={ariaDescribedBy}
       aria-disabled={isDisabled || undefined}
+      aria-readonly={isReadOnly || undefined}
       aria-required={isRequired || undefined}
       aria-invalid={isInvalid || undefined}
       data-disabled={isDisabled || undefined}
+      data-readonly={isReadOnly || undefined}
       data-required={isRequired || undefined}
       data-invalid={isInvalid || undefined}
     >
