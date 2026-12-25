@@ -1,5 +1,9 @@
-export { FieldProvider, useField } from "@wondesign/headless/Field";
-export type { FieldProps } from "@wondesign/headless/Field";
+export {
+  FieldProvider,
+  FieldControl,
+  useField,
+} from "@wondesign/headless/Field";
+export type { FieldProps, FieldControlProps } from "@wondesign/headless/Field";
 
 export { FieldDescription } from "./Description";
 export type { FieldDescriptionProps } from "./Description";
