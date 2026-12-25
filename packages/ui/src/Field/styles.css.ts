@@ -9,7 +9,7 @@ export const vars = {
 
 const label = recipe({
   base: layered({
-    lineHeight: tokens.typography.lineHeight.single,
+    lineHeight: tokens.typography.lineHeight.body,
     fontFamily: tokens.typography.fontFamily.normal,
     fontWeight: tokens.typography.fontWeight.regular,
     selectors: {
@@ -18,6 +18,7 @@ const label = recipe({
       },
       "&[data-required]::after": {
         content: '"*" / ""',
+        marginLeft: tokens.spacing.xs,
         color: tokens.colors.error,
       },
     },
