@@ -70,7 +70,11 @@ export function CheckboxField({
           {label}
         </FieldLabel>
         {description && (
-          <FieldDescription size={size} className={styles.description}>
+          <FieldDescription
+            size={size}
+            tone="muted"
+            className={styles.description}
+          >
             {description}
           </FieldDescription>
         )}
