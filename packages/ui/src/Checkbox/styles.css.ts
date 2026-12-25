@@ -12,22 +12,28 @@ const wrapper = style({
   display: "grid",
   gridTemplateColumns: "auto 1fr",
   gridTemplateAreas: `"indicator label" ". description" ". error"`,
+  alignItems: "center",
+  gap: `${tokens.spacing.sm} ${tokens.spacing.md}`,
 });
 
 const label = style({
   gridArea: "label",
+  display: "inline-flex",
 });
 
 const description = style({
   gridArea: "description",
+  display: "flex",
 });
 
 const error = style({
   gridArea: "error",
+  display: "inline-flex",
 });
 
 const fieldIndicator = style({
   gridArea: "indicator",
+  display: "inline-flex",
 });
 
 const checkbox = style(
@@ -50,7 +56,7 @@ const indicator = recipe({
     backgroundColor: `var(${vars.color}, ${tokens.colors.primary})`,
     border: `1px solid var(${vars.color}, ${tokens.colors.primary})`,
     borderRadius: tokens.radius.sm,
-    transition: "background-color 0.3s ease",
+    transition: "background-color 0.3s ease, border 0.3s ease",
     selectors: {
       "&[data-state='unchecked']": {
         backgroundColor: "transparent",
@@ -73,8 +79,8 @@ const indicator = recipe({
         height: "16px",
       }),
       medium: layered({
-        width: "20px",
-        height: "20px",
+        width: "18px",
+        height: "18px",
       }),
       large: layered({
         width: "24px",
