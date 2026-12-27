@@ -8,29 +8,41 @@ describe("useMultiSelect - simple case (strings)", () => {
 
     const selected = getByTestId("selected");
     const value = getByTestId("value");
+    const selectA = getByTestId("select-a");
+    const selectB = getByTestId("select-b");
 
     // initially, nothing is selected
     expect(selected.textContent).toBe("none");
     expect(value.textContent).toBe("none");
+    expect(selectA.dataset.selected).toBe("false");
+    expect(selectB.dataset.selected).toBe("false");
 
     // select a single value
     fireEvent.click(getByTestId("select-a"));
     expect(selected.textContent).toBe("a");
     expect(value.textContent).toBe("a");
+    expect(selectA.dataset.selected).toBe("true");
+    expect(selectB.dataset.selected).toBe("false");
 
     // select another single value, adding to the existing selection
     fireEvent.click(getByTestId("select-b"));
     expect(selected.textContent).toBe("a, b");
     expect(value.textContent).toBe("a, b");
+    expect(selectA.dataset.selected).toBe("true");
+    expect(selectB.dataset.selected).toBe("true");
 
     // select the same value again, which should deselect it
     fireEvent.click(getByTestId("select-a"));
     expect(selected.textContent).toBe("b");
     expect(value.textContent).toBe("b");
+    expect(selectA.dataset.selected).toBe("false");
+    expect(selectB.dataset.selected).toBe("true");
 
     fireEvent.click(getByTestId("select-b"));
     expect(selected.textContent).toBe("none");
     expect(value.textContent).toBe("none");
+    expect(selectA.dataset.selected).toBe("false");
+    expect(selectB.dataset.selected).toBe("false");
   });
 
   it("should select many on selectMany() calls", () => {
@@ -100,19 +112,23 @@ describe("useMultiSelect - simple case (strings)", () => {
     const onSelectedChange = vi.fn();
 
     const { getByTestId } = render(
-      <TestComponent selected={[]} onSelectedChange={onSelectedChange} />,
+      <TestComponent selected={["a"]} onSelectedChange={onSelectedChange} />,
     );
 
     const selected = getByTestId("selected");
     const value = getByTestId("value");
 
-    // initially, nothing is selected
-    expect(selected.textContent).toBe("none");
-    expect(value.textContent).toBe("none");
+    // initially, ["a"] is selected
+    expect(selected.textContent).toBe("a");
+    expect(value.textContent).toBe("a");
 
     // select both values
     fireEvent.click(getByTestId("select-both"));
     expect(onSelectedChange).toHaveBeenCalledWith(["a", "b"]);
+
+    // selectMany() with an empty array should do nothing
+    fireEvent.click(getByTestId("select-none"));
+    expect(onSelectedChange).toHaveBeenCalledTimes(1);
   });
 
   it("supports the `defaultSelected` option", () => {

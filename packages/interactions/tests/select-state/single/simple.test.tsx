@@ -8,25 +8,35 @@ describe("useSingleSelect - simple case (strings)", () => {
 
     const selected = getByTestId("selected");
     const value = getByTestId("value");
+    const selectA = getByTestId("select-a");
+    const selectB = getByTestId("select-b");
 
     // initially, nothing should be selected
     expect(selected.textContent).toBe("null");
     expect(value.textContent).toBe("null");
+    expect(selectA.dataset.selected).toBe("false");
+    expect(selectB.dataset.selected).toBe("false");
 
     // select "a"
     fireEvent.click(getByTestId("select-a"));
     expect(selected.textContent).toBe("a");
     expect(value.textContent).toBe("a");
+    expect(selectA.dataset.selected).toBe("true");
+    expect(selectB.dataset.selected).toBe("false");
 
     // select "b"
     fireEvent.click(getByTestId("select-b"));
     expect(selected.textContent).toBe("b");
     expect(value.textContent).toBe("b");
+    expect(selectA.dataset.selected).toBe("false");
+    expect(selectB.dataset.selected).toBe("true");
 
     // select none
     fireEvent.click(getByTestId("select-none"));
     expect(selected.textContent).toBe("null");
     expect(value.textContent).toBe("null");
+    expect(selectA.dataset.selected).toBe("false");
+    expect(selectB.dataset.selected).toBe("false");
   });
 
   it("supports controlled mode", () => {
@@ -42,6 +52,9 @@ describe("useSingleSelect - simple case (strings)", () => {
     // initially, "a" should be selected
     expect(selected.textContent).toBe("a");
     expect(value.textContent).toBe("a");
+
+    fireEvent.click(getByTestId("select-a"));
+    expect(onSelectedChange).not.toHaveBeenCalled();
 
     // select "b"
     fireEvent.click(getByTestId("select-b"));
