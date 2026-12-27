@@ -4,7 +4,7 @@ import type { UseSingleSelectOptions, UseSingleSelectReturn } from "./types";
 
 function defaultToValue<T = string>(item: T): string {
   if (typeof item !== "string") {
-    throw new Error(
+    throw new TypeError(
       "[WonDesign Interactions] Provide a toValue() function for non-string items.",
     );
   }
