@@ -1,7 +1,7 @@
 import { useMultiSelect } from "@/select-state/useMultiSelect";
 import type { UseMultiSelectOptions } from "@/select-state/types";
 
-export function TestComponent(options: UseMultiSelectOptions) {
+export function TestComponent(options: Readonly<UseMultiSelectOptions>) {
   const { selected, value, isSelected, selectOne, selectMany, clear } =
     useMultiSelect(options);
 
@@ -39,7 +39,9 @@ type TestType = {
 
 const testObjects = [{ name: "a" }, { name: "b" }];
 
-export function ComplexTestComponent(options: UseMultiSelectOptions<TestType>) {
+export function ComplexTestComponent(
+  options: Readonly<UseMultiSelectOptions<TestType>>,
+) {
   const { toValue } = options;
   const { selected, value, isSelected, selectOne, selectMany, clear } =
     useMultiSelect(options);
@@ -59,9 +61,9 @@ export function ComplexTestComponent(options: UseMultiSelectOptions<TestType>) {
         data-testid="select-both"
         onClick={() => selectMany(testObjects)}
       />
-      {testObjects.map((obj, index) => (
+      {testObjects.map((obj) => (
         <button
-          key={index}
+          key={obj.name}
           data-testid={`select-${obj.name}`}
           onClick={() => selectOne(obj)}
           data-selected={isSelected(obj)}

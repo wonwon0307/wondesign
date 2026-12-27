@@ -1,14 +1,14 @@
 import { useSingleSelect } from "@/select-state/useSingleSelect";
 import type { UseSingleSelectOptions } from "@/select-state/types";
 
-export function TestComponent(options: UseSingleSelectOptions) {
+export function TestComponent(options: Readonly<UseSingleSelectOptions>) {
   const { selected, value, isSelected, select, clear } =
     useSingleSelect(options);
 
   return (
     <div>
-      <p data-testid="selected">{selected === null ? "null" : selected}</p>
-      <p data-testid="value">{value === null ? "null" : value}</p>
+      <p data-testid="selected">{selected ?? "null"}</p>
+      <p data-testid="value">{value ?? "null"}</p>
       <button data-testid="select-none" onClick={() => select(null)} />
       <button
         data-testid="select-a"
@@ -32,7 +32,7 @@ type TestType = {
 const testObjects = [{ name: "a" }, { name: "b" }];
 
 export function ComplexTestComponent(
-  options: UseSingleSelectOptions<TestType>,
+  options: Readonly<UseSingleSelectOptions<TestType>>,
 ) {
   const { toValue } = options;
   const { selected, value, isSelected, select, clear } =
@@ -45,7 +45,7 @@ export function ComplexTestComponent(
       <p data-testid="selected">
         {selected === null ? "null" : toValue(selected)}
       </p>
-      <p data-testid="value">{value === null ? "null" : value}</p>
+      <p data-testid="value">{value ?? "null"}</p>
       {testObjects.map((obj) => (
         <button
           key={obj.name}
