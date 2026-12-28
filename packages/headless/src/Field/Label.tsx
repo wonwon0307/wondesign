@@ -14,7 +14,7 @@ export function FieldLabel({
   asChild = false,
   ...rest
 }: Readonly<FieldLabelProps>) {
-  const { isDisabled, isInvalid, isReadOnly, isRequired, controlId } =
+  const { isDisabled, isInvalid, isReadOnly, isRequired, controlId, labelId } =
     useFieldInternal();
 
   const Component = asChild ? AsChild : "label";
@@ -23,6 +23,7 @@ export function FieldLabel({
     <Component
       {...rest}
       htmlFor={controlId}
+      id={labelId}
       data-disabled={isDisabled || undefined}
       data-invalid={isInvalid || undefined}
       data-readonly={isReadOnly || undefined}

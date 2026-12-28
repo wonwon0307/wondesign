@@ -12,3 +12,7 @@ vi.stubGlobal(
     }
   },
 );
+
+Element.prototype.scrollIntoView = function () {
+  // No-op for testing environment
+};

@@ -18,6 +18,7 @@ export function FieldProvider({
   isRequired = false,
 }: Readonly<FieldProps>) {
   const controlId = useId();
+  const labelId = useId();
   const [descriptionId, setDescriptionId] = useState<string>();
   const [errorId, setErrorId] = useState<string>();
 
@@ -28,6 +29,7 @@ export function FieldProvider({
       isReadOnly,
       isRequired,
       controlId,
+      labelId,
       descriptionId,
       setDescriptionId,
       errorId,
@@ -39,6 +41,7 @@ export function FieldProvider({
       isReadOnly,
       isRequired,
       controlId,
+      labelId,
       descriptionId,
       errorId,
     ],
