@@ -6,6 +6,7 @@ type FieldContextValue = {
   isReadOnly: boolean;
   isRequired: boolean;
   controlId: string;
+  labelId: string;
   descriptionId: string | undefined;
   setDescriptionId: (id: string | undefined) => void;
   errorId: string | undefined;
