@@ -74,7 +74,7 @@ export function TestMultiFieldComponent({
   isReadOnly = false,
   isRequired = false,
   ...rest
-}: Omit<MultiListboxProps<string>, "children">) {
+}: Readonly<Omit<MultiListboxProps<string>, "children">>) {
   return (
     <FieldProvider
       isDisabled={isDisabled}
